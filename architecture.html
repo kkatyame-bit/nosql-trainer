@@ -465,7 +465,7 @@ function scene(){
  const x=lessons[idx],c=Math.floor(idx/4);
  return `<div class="line"><a href="#home">← Все сцены</a><span class="over">${chapters[c][0]} · Сцена ${title(idx)} / 12</span><a href="${href(idx+1)}">Дальше →</a></div>
  <div class="introcase card">${art(c,true)}<div><div class="over">${x.short}</div><h1>${x.name}</h1><p><strong>${x.role}</strong> «${x.line}»</p></div></div>
- <div class="workspace"><aside class="card padded"><h2>На пальцах</h2><p>${x.idea}</p>${diagram(idx)}<a class="button" style="margin-top:14px" href="inside.html#${['pg','mvcc','pg','pg','lock','wal','cache','replica','outbox','saga','view','wal'][idx]}">▶ Смотреть изнутри</a><div class="goal"><b>Твоё задание</b><p>${x.task}</p></div>
+ <div class="workspace"><aside class="card padded"><h2>На пальцах</h2><p>${x.idea}</p>${diagram(idx)}${x.id==='plan'?'<a class="button" href="engine.html#pg/0/0/2">Как планировщик выбирает путь →</a>':''}<a class="button" style="margin-top:14px" href="inside.html#${['pg','mvcc','pg','pg','lock','wal','cache','replica','outbox','saga','view','wal'][idx]}">▶ Смотреть изнутри</a><div class="goal"><b>Твоё задание</b><p>${x.task}</p></div>
  <details><summary>Как рассуждает аналитик</summary><p>${examples[idx]}</p><p>Теперь назови правило проката своими словами и придумай пример, который его нарушит.</p></details></aside>
  <section class="card padded bench"><div class="line"><h2>Проверь идею</h2><small>Учебная модель</small></div>
  ${x.controls.map(([name,options],j)=>`<fieldset><legend>${name}</legend><div class="opts">${options.map((y,k)=>`<button data-set="${j}" data-opt="${k}" aria-pressed="${params[j]===k}">${y}</button>`).join('')}</div></fieldset>`).join('')}

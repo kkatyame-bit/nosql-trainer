@@ -29,6 +29,9 @@ nav a,.foot a{font-size:.94rem;font-weight:630;text-decoration:none;color:var(--
 #settings>div,.route{display:flex;flex-wrap:wrap;gap:5px}
 #settings button[aria-pressed=true]{color:white;background:#19365a;border-color:#19365a}
 #settings #hands{background:#d3f6ea;color:#075e50;border-color:#87d9c2;font-weight:720}
+.engineLink{display:inline-block;background:#163858;color:#fff!important;padding:10px 14px;border-radius:12px;font-weight:680;line-height:1.28;text-decoration:none}
+.engineLink:hover{background:#086956}
+#reader .engineLink{margin-bottom:10px;font-size:15px}
 #labbody>p,#lesson p{margin:12px 0}
 #playground{background:#0e223c;border-radius:16px;margin:12px 0;color:#e1f1ff}
 #playground svg{display:block;width:100%}
@@ -725,7 +728,7 @@ function setup(){
  $('#title').textContent=s.name;
  $('#incident').innerHTML=`<span class="avatar">${s.who[0]}</span><div><b>${s.who}</b><p>${s.ticket}</p></div>`;
  $('#settings').innerHTML=`<div role="group" aria-label="Вариант опыта">${s.variants.map((v,k)=>`<button data-variant="${k}" aria-pressed="${variant===k}">${v}</button>`).join('')}</div>${s.inputs.length?`<div role="group" aria-label="Исходные данные">${s.inputs.map((v,k)=>`<button data-input="${k}" aria-pressed="${input===k}">${v}</button>`).join('')}</div>`:''}`;
- $('#settings').insertAdjacentHTML('beforeend',benchButton());
+ $('#settings').insertAdjacentHTML('beforeend',benchButton()+`<a class="engineLink" href="engine.html#${stories[s.id]}">Техническая схема · ${stories[s.id]==='pg'?'планировщик и B-tree':'внутри '+atlas.find(x=>x.id===stories[s.id]).brand} ↗</a>`);
  $('#words').innerHTML=simple[s.id].map(t=>'<p>'+safe(t)+'</p>').join('');
  $('#question').textContent=s.predict;
  $('#seek').max=trace.steps.length*1000;
@@ -749,7 +752,7 @@ function draw(){
   into.innerHTML=network(s,trace,f);
   wire=$('#wire');travel=$('#traveler');flag=$('#flag');length=wire.getTotalLength()
  }
- $('#reader').innerHTML=`<div class="eyebrow">Шаг ${index+1} · ${label}</div><h2>${f.title}</h2><p>${f.why}</p>
+ $('#reader').innerHTML=`<div class="eyebrow">Шаг ${index+1} · ${label}</div><h2>${f.title}</h2><p>${f.why}</p>${s.id==='pg'&&f.to===2?'<a class="engineLink" href="engine.html#pg/0/0/2">Как выбирают план · сравнить цены →</a>':''}
  ${lens?`<div class="insight"><b>Что это за узел</b><p>${context(s)}</p></div>`:`<button class="snapshot" data-node="${f.to}" aria-label="Открыть узел ${label}">${micro(f)}<span>Внутри · ${label}　↗</span></button>`}
  ${last()?`<div class="outcome"><small>Итог</small><strong>${trace.result}</strong><button id="contrast">Сменить вариант и повторить →</button></div>`:`<details><summary>Зачем этот механизм?</summary><p>${s.rule}</p></details>`}`;
  document.querySelectorAll('[data-to]').forEach(x=>x.setAttribute('aria-current',Number(x.dataset.to)===index?'step':'false'));

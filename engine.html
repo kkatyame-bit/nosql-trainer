@@ -1,0 +1,1195 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Технические схемы · Клуб данных</title><style>*{box-sizing:border-box}
+:root{--ink:#122f4e;--muted:#415b74;--line:#d5e0e9;--teal:#086956}
+body{margin:0;background:#f3f6f9;color:var(--ink);font:16px/1.49 "Segoe UI",Arial,sans-serif;overflow-wrap:anywhere}
+[hidden]{display:none!important}
+.wrap{width:min(1350px,94%);margin:auto}
+header{background:#fff;border-bottom:1px solid var(--line);padding:11px 0}
+.row,.buttons,.brand,.switch,#options,#options>div,#systems,#trail,.bar,footer{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.row,.intro,#options{justify-content:space-between}
+header .buttons{gap:20px}
+a{color:var(--ink);font-weight:650;text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:4px}
+.brand{font-size:20px;letter-spacing:-.03em}
+button,select{cursor:pointer;background:white;font:inherit;font-weight:600;color:var(--ink);border:1px solid #c8d6e2;border-radius:10px;padding:8px 14px;min-height:39px}
+button:disabled{opacity:.42;cursor:default}
+button:not(:disabled):hover{border-color:var(--teal);color:var(--teal)}
+:focus-visible{outline:3px solid #eb9634;outline-offset:3px}
+#systems{gap:7px;margin:17px 0}
+#systems a{font-size:15px;flex:auto;text-align:center;padding:9px 10px;border:1px solid var(--line);background:#fff;border-radius:11px}
+#systems a[aria-current],.switch button[aria-pressed=true]{color:white;background:#163858;border-color:#163858}
+.intro{margin:19px 0 16px}
+h1,h2,p{margin:0}
+h1,h2{line-height:1.16;letter-spacing:-.03em}
+h1{font-size:clamp(27px,2.4vw,36px);margin-bottom:5px}
+h2{font-size:clamp(22px,1.8vw,27px);margin:7px 0 12px}
+h2:focus{outline:none}
+.intro p,#limit,#detail,.hint,details p,footer{color:var(--muted)}
+.switch{background:#e2eaf1;border-radius:13px;padding:4px;gap:2px}
+.switch button{border:0;background:none}
+#options>div{gap:6px}
+#options button{font-size:15px}
+#options [aria-pressed=true],#trail [aria-current]{background:#dcf7ee;color:#035642;border-color:#61c7ad}
+#bench{scroll-margin-block:8px}
+#trail{margin:14px 0 10px;gap:6px}
+#trail button{flex:auto;font-size:14px;font-weight:650;padding:7px 9px;border-radius:9px;min-height:36px}
+#trail button span{font-size:12px;color:var(--muted);margin-right:3px}
+.work{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(355px,1fr);align-items:start;gap:15px}
+aside,.panel,.canvas{border-radius:19px;box-shadow:0 4px 14px #152b4808;min-width:0;overflow:hidden}
+.canvas{background:#102842;color:#fff}
+.cap{padding:10px 18px;font-size:14px;border-bottom:1px solid #274661}
+.cap span{color:#c1d4e6}
+.cap button,.controls button,.controls select{color:#eaf3ff;background:#1f405f;border-color:#43617e}
+.cap button{font-size:14px;padding:5px 10px;min-height:33px}
+.canvas button:not(:disabled):hover{border-color:#72e8c9;color:#91f9df}
+#art{background:radial-gradient(#29445c 1px,transparent 1.1px) 0 0/19px 19px,linear-gradient(115deg,#102843,#0e223c);overflow:auto}
+.blueprint{width:100%;display:block}
+.part{cursor:pointer}
+.part:hover rect,.part:focus-visible rect,.part:hover circle,.part:focus-visible circle{stroke:#ffd68f;stroke-width:3}
+.part:focus-visible{outline:none}
+.bar{margin:5px 21px 0;gap:12px;font-size:14px;font-variant-numeric:tabular-nums}
+input[type=range]{accent-color:#7febce;flex:1;cursor:pointer;min-width:60px}
+.controls{justify-content:center;padding:12px}
+#play,#play:hover{background:#8ff0d6;color:#102842;min-width:139px}
+.controls button{font-size:15px}
+aside,.panel{background:white;border:1px solid var(--line);padding:clamp(16px,1.6vw,23px)}
+.tag,small{text-transform:uppercase;font-size:12px;letter-spacing:.065em;color:var(--teal);font-weight:750}
+.transfer{display:grid;grid-template-columns:1fr 1fr;border:1px solid #cee6de;border-radius:12px;overflow:hidden;margin:16px 0}
+.transfer div{padding:12px 14px;min-width:0;background:#f0f5f8}
+.transfer div+div{background:#e4f8ef}
+.transfer small{font-size:11px;display:block;margin-bottom:4px}
+.transfer strong{display:block;font:600 14px/1.4 Consolas,monospace}
+summary{cursor:pointer;font-weight:680}
+details p{margin:8px 0;font-size:15px}
+#continued{margin-top:13px;color:var(--teal);width:100%;background:#eef9f4;border-color:#b4dacf}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;font:15px/1.5 Consolas,monospace;background:#e6edf4;border-radius:12px;padding:14px 18px}
+.hint{margin:16px 0}
+.hint b{color:var(--ink);margin-right:8px}
+#limit{display:block;margin-top:6px;font-size:14px}
+.panel{margin-top:16px}
+.panel details{border-top:1px solid var(--line);padding:12px 0 4px}
+#report{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin:12px 0;color:var(--muted)}
+#report div{font-size:14px;padding:12px;background:#eff5fa;border-radius:10px}
+#report b{display:block;font-size:18px;color:var(--ink)}
+.right,.retry{padding:12px;border-radius:10px;background:#ddf6ee;margin-top:12px}
+.retry{background:#fff2d6}
+footer{padding:24px 0 36px;gap:18px}
+footer a{color:var(--teal);padding-right:10px}
+.large .work{grid-template-columns:1fr}
+.large .blueprint{max-height:70vh}
+.large aside{max-width:100%}
+#experiment{font-size:15px;color:#0c5d91;width:100%;margin-top:7px;border:0;text-decoration:underline;text-underline-offset:3px}
+#range{scroll-margin:20px;padding:20px 0;border-top:1px solid var(--line);margin-top:20px}
+.chartGrid{display:grid;grid-template-columns:1.55fr 1fr;gap:26px;align-items:center;margin:15px 0}
+#sample .row{padding:7px 0;border-bottom:1px solid var(--line)}
+#chart svg,#volume{display:block;width:100%}
+#volume{margin:12px auto;width:85%}
+#range label{display:block;text-align:center;font-family:Consolas,monospace}
+#bound{color:#006957}
+#threshold{margin-top:12px;font-size:15px;color:#435f78}
+.winner{background:#e2f6ee;border-radius:12px;padding:14px;font-weight:650;margin:15px 0}
+.sum{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.sum>div{background:#eff5fa;padding:12px;flex:auto;border-radius:10px;font-size:14px}
+.sum b{display:block;font-size:18px}
+@media(max-width:1000px){
+ .chartGrid{grid-template-columns:1fr}
+ .work{grid-template-columns:1fr}
+ #report{grid-template-columns:repeat(3,1fr)}
+ #systems{display:grid;grid-template-columns:repeat(4,1fr)}
+ #systems a{font-size:14px;padding:8px 4px}
+ header .buttons{gap:12px}
+}
+@media(max-width:650px){
+ .wrap{width:95%}
+ #systems{grid-template-columns:repeat(3,1fr);margin:10px 0;gap:4px}
+ #systems a{font-size:13px}
+ #trail{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}
+ #trail button,#options button,.switch button{font-size:13px;padding:6px;min-height:35px}
+ #trail button span{margin:0}
+ .cap{padding:8px 10px;font-size:13px}
+ .cap span{display:none}
+ .controls{gap:5px;padding:9px}
+ .controls button,.controls select{min-width:0;font-size:14px;padding:6px 9px}
+ #play{min-width:0}
+ .controls button span{display:none}
+ .large .blueprint{width:690px;max-height:none}
+ #report{grid-template-columns:repeat(2,1fr)}
+ .intro{margin:10px 0}
+ header .buttons{font-size:14px}
+ .transfer{grid-template-columns:1fr}
+ .transfer div{padding:8px 10px}
+}
+</style></head>
+<body><header><div class="wrap row">
+ <a href="index.html" class="brand"><svg viewBox="0 0 42 42" width="36" height="36" aria-hidden="true"><rect width="42" height="42" rx="13" fill="#15355a"/><path d="M7 15l14-7 14 7-14 7z" fill="#7cf7d5"/><path d="M7 21l14 7 14-7m-28 6 14 7 14-7" stroke="#7cf7d5" stroke-width="3" fill="none"/></svg>Технические схемы</a>
+ <div class="buttons"><a id="back">← Общая схема</a><a href="architecture.html">Архитектура</a><a id="task">К запросам →</a></div>
+</div></header>
+<main class="wrap">
+<nav id="systems" aria-label="Выбери базу"></nav>
+<div class="intro row"><div><h1 id="title"></h1><p id="incident"></p></div>
+<div class="switch"><button id="read">Запрос</button><button id="write">Как записали?</button></div></div>
+<div id="options"></div>
+<div id="bench"><div id="trail" aria-label="Этапы"></div>
+<div class="work"><section class="canvas" aria-label="Движение данных">
+ <div class="row cap"><b id="now"></b><span>Нажимай на элементы схемы</span><button id="zoom">↗ Крупнее</button></div>
+ <div id="art"></div>
+ <div class="bar"><span id="count"></span><input id="seek" type="range" min="0" step="1" aria-label="Этап"></div>
+ <div class="buttons controls"><button id="first" aria-label="Сначала">↺</button><button id="prev" aria-label="Шаг назад">← <span>Назад</span></button><button id="play">▶ По шагам</button><button id="next" aria-label="Следующий шаг">Шаг →</button><select id="rate" aria-label="Время на шаг"><option value="4000">4 с</option><option value="8200" selected>8 с</option><option value="16000">16 с</option></select></div>
+</section>
+<aside aria-live="polite">
+ <div id="phase" class="tag"></div><h2 id="heading" tabindex="-1"></h2>
+ <p id="explain"></p>
+ <div class="transfer"><div><small>На входе</small><strong id="in"></strong></div><div><small id="arrow"></small><strong id="out"></strong></div></div>
+ <details open id="deep"><summary>Как это устроено технически</summary><p id="detail"></p></details>
+ <button id="continued"></button><button id="experiment" hidden>График цен · изменить число строк ↓</button>
+</aside></div></div>
+<pre id="command"></pre>
+<div class="hint"><b>Опыт для проверки</b> <span id="try"></span> <span id="limit"></span></div>
+<section class="panel" id="proof">
+ <div class="row"><div><div id="kind" class="tag"></div><h2>План и фактическая работа</h2></div>
+ <div class="buttons"><button id="recorded" hidden>Вернуть пример</button><button id="live" hidden>Выполнить в PostgreSQL</button></div></div>
+ <p role="status" id="status"></p><div id="report"></div>
+ <section id="range">
+ <h2>Когда план меняется?</h2>
+ <p>Отдельный опыт с индексом. Перетащи ползунок или нажми на график. Для каждого из 21 диапазона выполнен запрос к той же временной таблице. Сравниваем оценки двух способов и план, который база выбрала сама.</p>
+ <div class="chartGrid"><div><div id="chart"></div>
+ <label for="volume">SELECT name FROM cards WHERE id &lt;= <b id="bound"></b></label>
+ <input id="volume" type="range" min="0" max="20" value="10" step="1"></div>
+ <div><div id="sample" aria-live="polite"></div><p id="threshold"></p></div></div>
+ <div id="formula"></div>
+ </section>
+ <details><summary>Посмотреть EXPLAIN ANALYZE и прочитать его по полям</summary>
+ <p>Node Type — выбранный оператор. Plan Rows и Actual Rows — оценка и факт. Startup Cost и Total Cost — оценки затрат до первой строки и до конца. Временная таблица использует локальные буферы. Hit означает обращение к уже загруженному блоку, Read — загрузку блока из файла, возможно из кэша ОС.</p><pre id="raw"></pre></details>
+ <details><summary>Откуда взялись две цены на схеме?</summary>
+ <p>Для каждого условия выполняем три опыта на одинаковых данных. Первый — до создания индекса, второй — после создания с обычными настройками. В третьем на время транзакции делаем последовательный и растровый проходы нежелательными, чтобы посмотреть альтернативный индексный путь. Для столбиков используем первый и третий планы. Выбранный путь берём из второго опыта при наличии индекса, иначе из первого. Буферы между опытами прогреваются.</p>
+ <p>В таблице cards есть целочисленный id и текстовое имя. Номера идут от 1 до 20 000. Перед измерениями выполняется ANALYZE. Вся работа завершается откатом. Для повторного запуска нужен полный стенд, открытый на этом компьютере.</p><pre id="alt"></pre></details>
+</section>
+<section class="panel"><div class="tag">Проверь себя</div><h2 id="q"></h2><div class="buttons" id="answers"></div><p id="feedback" aria-live="polite"></p></section>
+<footer>Документация <div class="buttons" id="refs"></div></footer>
+<noscript>Включи JavaScript для показа схем.</noscript>
+</main><script>const DATA={"sales":[{"_id":"P17","client":"A42","day":"2026-03-02","tariff":"T8","paid":2400,"status":"paid","items":[{"sku":"YOGA","qty":8,"price":300}]},{"_id":"P18","client":"A42","day":"2026-03-11","tariff":"T1","paid":700,"status":"paid","items":[{"sku":"POOL","qty":1,"price":500},{"sku":"TOWEL","qty":1,"price":200}]},{"_id":"P19","client":"B07","day":"2026-03-11","tariff":"T8","paid":3000,"status":"paid","items":[{"sku":"YOGA","qty":8,"price":375}]},{"_id":"P20","client":"A42","day":"2026-03-15","tariff":"T8","paid":3000,"status":"refunded","items":[{"sku":"YOGA","qty":8,"price":375}]},{"_id":"P21","client":"A42","day":"2026-04-01","tariff":"T8","paid":3000,"status":"paid","items":[{"sku":"YOGA","qty":8,"price":375}]},{"_id":"P22","client":"A42","day":"2026-02-28","tariff":"T8","paid":2400,"status":"paid","items":[{"sku":"YOGA","qty":8,"price":300}]}],"vectors":[{"id":1,"vector":[1,0,0],"payload":{"title":"Йога для начинающих","club":"north"}},{"id":2,"vector":[0.9,0.2,0],"payload":{"title":"Пилатес","club":"north"}},{"id":3,"vector":[1,0.01,0],"payload":{"title":"Йога на рассвете","club":"south"}},{"id":4,"vector":[0,1,0],"payload":{"title":"Интервальный велотренажёр","club":"north"}},{"id":5,"vector":[0,0.1,1],"payload":{"title":"Свободное плавание","club":"south"}},{"id":6,"vector":[0.1,0.3,1],"payload":{"title":"Аквааэробика","club":"north"}},{"id":7,"vector":[0.72,0.45,0.12],"payload":{"title":"Вечерний стретчинг","club":"north"}}],"visits":[["A42","2026-03-01 09:00:00","V01","north","yoga"],["A42","2026-03-09 19:00:00","V02","south","pool"],["B07","2026-03-12 08:00:00","V03","north","pool"],["A42","2026-03-15 18:30:00","V04","north","bike"],["A42","2026-03-29 17:00:00","V05","south","pool"],["A42","2026-03-29 17:00:00","V06","north","yoga"],["L02","2026-03-29 20:00:00","V07","south","yoga"],["A42","2026-04-01 00:00:00","V08","north","yoga"],["B07","2026-03-10 09:00:00","V09","south","pool"],["B07","2026-03-15 12:00:00","V10","south","bike"],["D04","2026-03-15 14:30:00","V11","south","pool"],["D04","2026-02-28 23:59:59","V12","north","bike"]],"docs":[{"id":1,"title":"Йога для начинающих","info":"Мягкая йога для спины и растяжка","club":"north"},{"id":2,"title":"Пилатес","info":"Здоровая спина и растяжка","club":"north"},{"id":3,"title":"Йога на рассвете","info":"Йога и медитация","club":"south"},{"id":4,"title":"Интервальный велотренажёр","info":"Скорость и выносливость","club":"north"},{"id":5,"title":"Свободное плавание","info":"Восстановление в бассейне","club":"south"},{"id":6,"title":"Аквааэробика","info":"Мягкая нагрузка в воде","club":"north"},{"id":7,"title":"Вечерний стретчинг","info":"Йога и растяжка для опытных","club":"north"}]};
+const SNAP={
+  "keys": [
+    {
+      "id": 42,
+      "name": "Анна",
+      "tid": "(0,42)"
+    },
+    {
+      "id": 15042,
+      "name": "Лиза",
+      "tid": "(95,127)"
+    }
+  ],
+  "pages": 128,
+  "rows": 20000,
+  "before": [
+    {
+      "sql": "SELECT name FROM cards WHERE id = 42",
+      "plan": {
+        "Node Type": "Seq Scan",
+        "Parallel Aware": false,
+        "Async Capable": false,
+        "Relation Name": "cards",
+        "Alias": "cards",
+        "Startup Cost": 0,
+        "Total Cost": 378,
+        "Plan Rows": 1,
+        "Plan Width": 18,
+        "Actual Rows": 1,
+        "Actual Loops": 1,
+        "Filter": "(id = 42)",
+        "Rows Removed by Filter": 19999,
+        "Shared Hit Blocks": 0,
+        "Shared Read Blocks": 0,
+        "Shared Dirtied Blocks": 0,
+        "Shared Written Blocks": 0,
+        "Local Hit Blocks": 128,
+        "Local Read Blocks": 0,
+        "Local Dirtied Blocks": 0,
+        "Local Written Blocks": 0,
+        "Temp Read Blocks": 0,
+        "Temp Written Blocks": 0
+      }
+    },
+    {
+      "sql": "SELECT name FROM cards WHERE id = 15042",
+      "plan": {
+        "Node Type": "Seq Scan",
+        "Parallel Aware": false,
+        "Async Capable": false,
+        "Relation Name": "cards",
+        "Alias": "cards",
+        "Startup Cost": 0,
+        "Total Cost": 378,
+        "Plan Rows": 1,
+        "Plan Width": 18,
+        "Actual Rows": 1,
+        "Actual Loops": 1,
+        "Filter": "(id = 15042)",
+        "Rows Removed by Filter": 19999,
+        "Shared Hit Blocks": 0,
+        "Shared Read Blocks": 0,
+        "Shared Dirtied Blocks": 0,
+        "Shared Written Blocks": 0,
+        "Local Hit Blocks": 128,
+        "Local Read Blocks": 0,
+        "Local Dirtied Blocks": 0,
+        "Local Written Blocks": 0,
+        "Temp Read Blocks": 0,
+        "Temp Written Blocks": 0
+      }
+    },
+    {
+      "sql": "SELECT name FROM cards WHERE id <= 16000",
+      "plan": {
+        "Node Type": "Seq Scan",
+        "Parallel Aware": false,
+        "Async Capable": false,
+        "Relation Name": "cards",
+        "Alias": "cards",
+        "Startup Cost": 0,
+        "Total Cost": 378,
+        "Plan Rows": 16000,
+        "Plan Width": 18,
+        "Actual Rows": 16000,
+        "Actual Loops": 1,
+        "Filter": "(id <= 16000)",
+        "Rows Removed by Filter": 4000,
+        "Shared Hit Blocks": 0,
+        "Shared Read Blocks": 0,
+        "Shared Dirtied Blocks": 0,
+        "Shared Written Blocks": 0,
+        "Local Hit Blocks": 128,
+        "Local Read Blocks": 0,
+        "Local Dirtied Blocks": 0,
+        "Local Written Blocks": 0,
+        "Temp Read Blocks": 0,
+        "Temp Written Blocks": 0
+      }
+    }
+  ],
+  "normal": [
+    {
+      "sql": "SELECT name FROM cards WHERE id = 42",
+      "plan": {
+        "Node Type": "Index Scan",
+        "Parallel Aware": false,
+        "Async Capable": false,
+        "Scan Direction": "Forward",
+        "Index Name": "cards_id",
+        "Relation Name": "cards",
+        "Alias": "cards",
+        "Startup Cost": 0.29,
+        "Total Cost": 8.3,
+        "Plan Rows": 1,
+        "Plan Width": 18,
+        "Actual Rows": 1,
+        "Actual Loops": 1,
+        "Index Cond": "(id = 42)",
+        "Rows Removed by Index Recheck": 0,
+        "Shared Hit Blocks": 0,
+        "Shared Read Blocks": 0,
+        "Shared Dirtied Blocks": 0,
+        "Shared Written Blocks": 0,
+        "Local Hit Blocks": 1,
+        "Local Read Blocks": 2,
+        "Local Dirtied Blocks": 0,
+        "Local Written Blocks": 0,
+        "Temp Read Blocks": 0,
+        "Temp Written Blocks": 0
+      }
+    },
+    {
+      "sql": "SELECT name FROM cards WHERE id = 15042",
+      "plan": {
+        "Node Type": "Index Scan",
+        "Parallel Aware": false,
+        "Async Capable": false,
+        "Scan Direction": "Forward",
+        "Index Name": "cards_id",
+        "Relation Name": "cards",
+        "Alias": "cards",
+        "Startup Cost": 0.29,
+        "Total Cost": 8.3,
+        "Plan Rows": 1,
+        "Plan Width": 18,
+        "Actual Rows": 1,
+        "Actual Loops": 1,
+        "Index Cond": "(id = 15042)",
+        "Rows Removed by Index Recheck": 0,
+        "Shared Hit Blocks": 0,
+        "Shared Read Blocks": 0,
+        "Shared Dirtied Blocks": 0,
+        "Shared Written Blocks": 0,
+        "Local Hit Blocks": 2,
+        "Local Read Blocks": 1,
+        "Local Dirtied Blocks": 0,
+        "Local Written Blocks": 0,
+        "Temp Read Blocks": 0,
+        "Temp Written Blocks": 0
+      }
+    },
+    {
+      "sql": "SELECT name FROM cards WHERE id <= 16000",
+      "plan": {
+        "Node Type": "Seq Scan",
+        "Parallel Aware": false,
+        "Async Capable": false,
+        "Relation Name": "cards",
+        "Alias": "cards",
+        "Startup Cost": 0,
+        "Total Cost": 378,
+        "Plan Rows": 16000,
+        "Plan Width": 18,
+        "Actual Rows": 16000,
+        "Actual Loops": 1,
+        "Filter": "(id <= 16000)",
+        "Rows Removed by Filter": 4000,
+        "Shared Hit Blocks": 0,
+        "Shared Read Blocks": 0,
+        "Shared Dirtied Blocks": 0,
+        "Shared Written Blocks": 0,
+        "Local Hit Blocks": 128,
+        "Local Read Blocks": 0,
+        "Local Dirtied Blocks": 0,
+        "Local Written Blocks": 0,
+        "Temp Read Blocks": 0,
+        "Temp Written Blocks": 0
+      }
+    }
+  ],
+  "index": [
+    {
+      "sql": "SELECT name FROM cards WHERE id = 42",
+      "plan": {
+        "Node Type": "Index Scan",
+        "Parallel Aware": false,
+        "Async Capable": false,
+        "Scan Direction": "Forward",
+        "Index Name": "cards_id",
+        "Relation Name": "cards",
+        "Alias": "cards",
+        "Startup Cost": 0.29,
+        "Total Cost": 8.3,
+        "Plan Rows": 1,
+        "Plan Width": 18,
+        "Actual Rows": 1,
+        "Actual Loops": 1,
+        "Index Cond": "(id = 42)",
+        "Rows Removed by Index Recheck": 0,
+        "Shared Hit Blocks": 0,
+        "Shared Read Blocks": 0,
+        "Shared Dirtied Blocks": 0,
+        "Shared Written Blocks": 0,
+        "Local Hit Blocks": 3,
+        "Local Read Blocks": 0,
+        "Local Dirtied Blocks": 0,
+        "Local Written Blocks": 0,
+        "Temp Read Blocks": 0,
+        "Temp Written Blocks": 0
+      }
+    },
+    {
+      "sql": "SELECT name FROM cards WHERE id = 15042",
+      "plan": {
+        "Node Type": "Index Scan",
+        "Parallel Aware": false,
+        "Async Capable": false,
+        "Scan Direction": "Forward",
+        "Index Name": "cards_id",
+        "Relation Name": "cards",
+        "Alias": "cards",
+        "Startup Cost": 0.29,
+        "Total Cost": 8.3,
+        "Plan Rows": 1,
+        "Plan Width": 18,
+        "Actual Rows": 1,
+        "Actual Loops": 1,
+        "Index Cond": "(id = 15042)",
+        "Rows Removed by Index Recheck": 0,
+        "Shared Hit Blocks": 0,
+        "Shared Read Blocks": 0,
+        "Shared Dirtied Blocks": 0,
+        "Shared Written Blocks": 0,
+        "Local Hit Blocks": 3,
+        "Local Read Blocks": 0,
+        "Local Dirtied Blocks": 0,
+        "Local Written Blocks": 0,
+        "Temp Read Blocks": 0,
+        "Temp Written Blocks": 0
+      }
+    },
+    {
+      "sql": "SELECT name FROM cards WHERE id <= 16000",
+      "plan": {
+        "Node Type": "Index Scan",
+        "Parallel Aware": false,
+        "Async Capable": false,
+        "Scan Direction": "Forward",
+        "Index Name": "cards_id",
+        "Relation Name": "cards",
+        "Alias": "cards",
+        "Startup Cost": 0.29,
+        "Total Cost": 570.29,
+        "Plan Rows": 16000,
+        "Plan Width": 18,
+        "Actual Rows": 16000,
+        "Actual Loops": 1,
+        "Index Cond": "(id <= 16000)",
+        "Rows Removed by Index Recheck": 0,
+        "Shared Hit Blocks": 0,
+        "Shared Read Blocks": 0,
+        "Shared Dirtied Blocks": 0,
+        "Shared Written Blocks": 0,
+        "Local Hit Blocks": 132,
+        "Local Read Blocks": 15,
+        "Local Dirtied Blocks": 0,
+        "Local Written Blocks": 0,
+        "Temp Read Blocks": 0,
+        "Temp Written Blocks": 0
+      }
+    }
+  ],
+  "curve": [
+    {
+      "n": 1,
+      "type": "Index Scan",
+      "cost": 8.3,
+      "est": 1,
+      "actual": 1,
+      "seq": 378,
+      "idx": 8.3
+    },
+    {
+      "n": 1000,
+      "type": "Index Scan",
+      "cost": 39.79,
+      "est": 1000,
+      "actual": 1000,
+      "seq": 378,
+      "idx": 39.79
+    },
+    {
+      "n": 2000,
+      "type": "Index Scan",
+      "cost": 75.29,
+      "est": 2000,
+      "actual": 2000,
+      "seq": 378,
+      "idx": 75.29
+    },
+    {
+      "n": 3000,
+      "type": "Index Scan",
+      "cost": 111.79,
+      "est": 3000,
+      "actual": 3000,
+      "seq": 378,
+      "idx": 111.79
+    },
+    {
+      "n": 4000,
+      "type": "Index Scan",
+      "cost": 147.29,
+      "est": 4000,
+      "actual": 4000,
+      "seq": 378,
+      "idx": 147.29
+    },
+    {
+      "n": 5000,
+      "type": "Index Scan",
+      "cost": 182.79,
+      "est": 5000,
+      "actual": 5000,
+      "seq": 378,
+      "idx": 182.79
+    },
+    {
+      "n": 6000,
+      "type": "Index Scan",
+      "cost": 219.29,
+      "est": 6000,
+      "actual": 6000,
+      "seq": 378,
+      "idx": 219.29
+    },
+    {
+      "n": 7000,
+      "type": "Index Scan",
+      "cost": 250.79,
+      "est": 7000,
+      "actual": 7000,
+      "seq": 378,
+      "idx": 250.79
+    },
+    {
+      "n": 8000,
+      "type": "Index Scan",
+      "cost": 287.29,
+      "est": 8000,
+      "actual": 8000,
+      "seq": 378,
+      "idx": 287.29
+    },
+    {
+      "n": 9000,
+      "type": "Index Scan",
+      "cost": 322.79,
+      "est": 9000,
+      "actual": 9000,
+      "seq": 378,
+      "idx": 322.79
+    },
+    {
+      "n": 10000,
+      "type": "Index Scan",
+      "cost": 358.29,
+      "est": 10000,
+      "actual": 10000,
+      "seq": 378,
+      "idx": 358.29
+    },
+    {
+      "n": 11000,
+      "type": "Seq Scan",
+      "cost": 378,
+      "est": 11000,
+      "actual": 11000,
+      "seq": 378,
+      "idx": 394.79
+    },
+    {
+      "n": 12000,
+      "type": "Seq Scan",
+      "cost": 378,
+      "est": 12000,
+      "actual": 12000,
+      "seq": 378,
+      "idx": 430.29
+    },
+    {
+      "n": 13000,
+      "type": "Seq Scan",
+      "cost": 378,
+      "est": 13000,
+      "actual": 13000,
+      "seq": 378,
+      "idx": 466.79
+    },
+    {
+      "n": 14000,
+      "type": "Seq Scan",
+      "cost": 378,
+      "est": 14000,
+      "actual": 14000,
+      "seq": 378,
+      "idx": 498.29
+    },
+    {
+      "n": 15000,
+      "type": "Seq Scan",
+      "cost": 378,
+      "est": 15000,
+      "actual": 15000,
+      "seq": 378,
+      "idx": 533.79
+    },
+    {
+      "n": 16000,
+      "type": "Seq Scan",
+      "cost": 378,
+      "est": 16000,
+      "actual": 16000,
+      "seq": 378,
+      "idx": 570.29
+    },
+    {
+      "n": 17000,
+      "type": "Seq Scan",
+      "cost": 378,
+      "est": 17000,
+      "actual": 17000,
+      "seq": 378,
+      "idx": 605.79
+    },
+    {
+      "n": 18000,
+      "type": "Seq Scan",
+      "cost": 378,
+      "est": 18000,
+      "actual": 18000,
+      "seq": 378,
+      "idx": 642.29
+    },
+    {
+      "n": 19000,
+      "type": "Seq Scan",
+      "cost": 378,
+      "est": 19000,
+      "actual": 19000,
+      "seq": 378,
+      "idx": 677.79
+    },
+    {
+      "n": 20000,
+      "type": "Seq Scan",
+      "cost": 378,
+      "est": 20000,
+      "actual": 20000,
+      "seq": 378,
+      "idx": 709.29
+    }
+  ],
+  "costs": {
+    "page": 1,
+    "tuple": 0.01,
+    "op": 0.0025
+  }
+}
+;
+const REF={"pg":[["Планировщик","https://www.postgresql.org/docs/16/planner-optimizer.html"],["Как читать EXPLAIN","https://www.postgresql.org/docs/16/using-explain.html"],["B-tree","https://www.postgresql.org/docs/16/btree-implementation.html"],["Страница таблицы","https://www.postgresql.org/docs/16/storage-page-layout.html"],["Оценка строк","https://www.postgresql.org/docs/16/row-estimation-examples.html"]],"mongo":[["Выбор плана","https://www.mongodb.com/docs/v7.0/core/query-plans/"],["Счётчики explain","https://www.mongodb.com/docs/v7.0/reference/explain-results/"],["WiredTiger","https://www.mongodb.com/docs/v7.0/core/wiredtiger/"]],"redis":[["SET","https://redis.io/docs/latest/commands/set/"],["Срок жизни","https://redis.io/docs/latest/commands/expire/"],["Запись на диск","https://redis.io/docs/latest/operate/oss_and_stack/management/persistence/"]],"neo":[["Операторы Cypher","https://neo4j.com/docs/cypher-manual/current/planning-and-tuning/operators/operators-detail/"],["Планы запросов","https://neo4j.com/docs/cypher-manual/current/planning-and-tuning/execution-plans/"]],"cass":[["Движок хранения","https://cassandra.apache.org/doc/latest/cassandra/architecture/storage-engine.html"],["Репликация","https://cassandra.apache.org/doc/latest/cassandra/architecture/dynamo.html"]],"vectors":[["Индексы","https://qdrant.tech/documentation/concepts/indexing/"],["Поиск","https://qdrant.tech/documentation/search/search/"],["Сегменты","https://qdrant.tech/documentation/concepts/storage/"]],"search":[["Анализатор","https://docs.opensearch.org/latest/analyzers/"],["Refresh","https://docs.opensearch.org/latest/api-reference/index-apis/refresh/"],["Поиск","https://docs.opensearch.org/latest/api-reference/search-apis/search/"]],"analytics":[["Первичный индекс","https://clickhouse.com/docs/primary-indexes"],["MergeTree","https://clickhouse.com/docs/engines/table-engines/mergetree-family/mergetree"],["Отсечение гранул","https://clickhouse.com/docs/optimize/sparse-primary-indexes"]]};
+'use strict';
+// Состояния воспроизводимы в обе стороны. Только данные учебных примеров.
+const catalogue={
+ pg:['PostgreSQL','Кто выбирает путь к строке?','Почему поиск одной карточки и выгрузка почти всей базы идут разными путями?',['№ 42','№ 15 042','Первые 16 000 ID'],['С индексом','Без индекса']],
+ mongo:['MongoDB','Что открывает индекс чеков?','Поддержка ищет сумму покупки. Почему одного найденного ключа порой недостаточно?',['Борис · B07','Анна · A42'],['Через индекс','Перебор','Только ключи']],
+ redis:['Redis','Чья бронь останется в памяти?','Анна ещё платит. В какую секунду второму посетителю можно отдать коврик?',['Через 5 с','Через 16 с'],['Только свободное · NX','Перезаписать']],
+ neo:['Neo4j','Как два пути приводят к Юле?','У Анны два друга. Почему движок выдаёт больше строк, чем людей?',['Два перехода','Один переход'],['Уникальные люди','Все пути']],
+ cass:['Cassandra','Как собирается страница истории?','Два визита в одну секунду. Как база находит следующий среди файлов и свежих записей?',['До сброса','После сброса'],['Время + номер','Только время']],
+ vectors:['Qdrant','Кого пропустил поиск по графу?','Клиент ищет похожее занятие. Всегда ли быстрый маршрут даёт точную тройку?',['Кардио','Гибкость'],['Короткий обход','Все точки','Только север']],
+ search:['OpenSearch','Почему документ уже есть, а поиск пуст?','Добавили стретчинг с упоминанием йоги. Когда по слову найдётся карточка № 7?',['До refresh','После refresh'],['Оба поля','Только название']],
+ analytics:['ClickHouse','Как пропустить часть журнала?','Нужны входы за март. Какие куски данных можно отбросить до чтения строк?',['Север','Вся сеть'],['Весь март','С 29 марта']]
+};
+function engine(id,a,b,D,P){
+ const [db,name,question]=catalogue[id],steps=[];
+ const step=(node,title,from,to,why,detail)=>steps.push({node,title,from:String(from),to:String(to),why,detail});
+ const lab={id,db,name,question,a,b,steps};
+ const set=(cmd,tryIt,limit,check,correct,other,why,write)=>Object.assign(lab,{cmd,tryIt,limit,check,correct,other,why,write});
+ if(id==='pg'){
+  const one=a<2,key=P.keys[one?a:0],n=key.id;
+  const {sql,plan:q}=(b?P.before:P.normal)[a],cost=P.index[a].plan['Total Cost'],seq=P.before[a].plan['Total Cost'],expected=q['Plan Rows'],actual=q['Actual Rows'];
+  const use=q['Node Type']==='Index Scan',path=q['Node Type'],seen=actual+(q['Rows Removed by Filter']||0),expr=sql.split('WHERE ')[1];
+  Object.assign(lab,{one,key,n,q,seq,cost,path,expr,use,seen,expected,actual,pages:P.pages,rows:P.rows});
+  set(sql,'Начни с № 42. На этапе «Цена» переключись на 16 000 ID, затем убери индекс. Сравни оценки и фактическую работу.',
+   'Числа EXPLAIN получены на временной таблице PostgreSQL 16 из 20 000 строк. Физические адреса точечных ответов прочитаны через ctid. Границы ветвей и форма дерева на схеме условны. В первой истории клуба всего 12 карточек.',
+   'Кто получает адрес строки из листа B-tree?','Исполнитель при Index Scan','Планировщик при оценке цены','Планировщик сравнивает ожидаемую работу. По выбранному плану исполнитель читает страницы и проверяет версии строк.',
+   [['INSERT','Новый клиент','Сервер проверяет типы и ограничения, отводит место новой версии строки.'],['Heap','Блок и позиция','Таблица получает строку. У версии появляется адрес TID, который понадобится индексам.'],['B-tree','Новая пара ключ → TID','В нужном листе проверяется уникальность. Если места мало, возможны разделение страницы и новый указатель в родителе.'],['COMMIT','Видимость версии','При успехе транзакции новую версию смогут увидеть следующие снимки. Для обычной постоянной таблицы восстановлению служит WAL. Временная таблица опыта устроена иначе.']]);
+  step('Разбор','Из текста получаем задачу',sql,'cards → '+expr+' → name','Приложение просит вернуть имена. Сервер разбирает SQL, связывает названия с таблицей и столбцами, проверяет типы. Мы пока не открывали карточки клиентов.','После разбора и анализа правила переписывания могут изменить дерево запроса. Для этой простой таблицы условие остаётся прежним. Индекс по id '+(b?'отсутствует.':'содержит ключ, но не имя.'));
+  step('Статистика','Сколько строк мы ожидаем?',P.rows+' строк · '+P.pages+' блоков',expected+' из '+P.rows+' ≈ '+(expected/P.rows*100).toLocaleString('ru-RU',{maximumFractionDigits:3})+' %',one?'Номер встречается один раз. Планировщик может оценить это до поиска по уникальности или статистике разных значений.':'В таблице номера от 1 до 20 000. Граница 16 000 пропускает примерно 80 % строк. Этот прогноз называется оценкой числа строк.','ANALYZE собирает сведения о распределении значений. Статистика хранит, среди прочего, оценки числа разных значений и границы групп. Если данные резко изменились, прогноз может разойтись с фактом.');
+  step('Цена','Сравниваем способы чтения',expr+' · ожидаем '+expected,b?'Доступен Seq Scan':'Seq Scan '+seq+' · Index Scan '+cost,'Планировщик оценивает чтение страниц и работу процессора. Для прохода по таблице нужно проверить все строки.'+(b?' Без подходящего индекса второго пути здесь нет.':' Путь по индексу включает поиск ключей и обращения к самим строкам. Для большого ответа это дорого.'),'Стоимость условная. Здесь показаны отдельные замеры до создания индекса и с практически принудительным Index Scan. EXPLAIN обычного запроса показывает выбранное дерево. Он не перечисляет все отвергнутые варианты. Возможны и другие планы, например Bitmap Heap Scan.');
+  step('Выбор','Передаём план исполнителю','Оценки до исполнения',path+' · cost '+q['Startup Cost']+' … '+q['Total Cost'],use?'Для этого запроса выбран путь через индекс. Исполнителю передаётся условие поиска, а адрес строки он узнает на следующем этапе.':b?'В этой таблице без индекса исполнителю придётся проверять строки по пути.':'Даже с индексом выгоднее один раз пройти по таблице. Чтение большей части записей через отдельные указатели здесь дороже.','Первое число cost — ожидаемые затраты до первой строки, второе — до конца. Это не миллисекунды. Для запроса с LIMIT может оказаться важнее ранняя выдача. Здесь LIMIT нет.');
+  if(use){
+   step('Корень','Выбираем ветку по номеру','Ключ '+n,n<10000?'Ветка ниже 10 000':'Ветка от 10 000','Представь указатель в начале книги. В корне B-tree лежат разделители и ссылки на дочерние страницы. Сравниваем '+n+' с границей 10 000. Другая ветка не нужна.','B-tree читается «би-три». Это сбалансированное дерево с большим числом ветвей. Листья находятся на одной глубине. В реальном дереве может быть больше уровней и другие разделители. На рисунке промежуточные страницы свёрнуты.');
+   step('Лист','Меняем ключ на адрес','id = '+n,'TID '+key.tid,'На нижнем уровне среди отсортированных ключей находим '+n+'. Рядом адрес версии строки. Первое число указывает блок таблицы, второе — позицию указателя внутри блока.','Указатель ведёт в heap — хранилище строк. Адрес ctid может измениться при обновлении. Использовать его как постоянный клиентский номер опасно. При покрывающем индексе и достаточных данных карты видимости иногда возможен Index Only Scan.');
+   step('Буфер','Открываем страницу таблицы',key.tid,'Версия · '+key.name,'Исполнитель запрашивает блок по адресу. Если он уже в буфере, можно использовать копию. Внутри страницы берём указатель на позицию, а по нему — саму строку.','В опыте таблица временная, поэтому в отчёте видны local buffers. У обычных таблиц есть разделяемые буферы. Попадания считаются по обращениям. Чтение файла может обслужить кэш ОС.');
+  }else{
+   step('Блоки','Открываем блоки по порядку','Блок 0 → блок '+(P.pages-1),P.pages+' блоков таблицы','Читаем страницу за страницей. Для каждого кандидата нужна проверка видимости и условия. Верная строка может встретиться в начале, но запрос не ограничен первой находкой.','В реальном последовательном проходе проверки чередуются с чтением. Для ясности они показаны отдельными кадрами. Запрос не обещает определённого порядка выдачи без ORDER BY.');
+   step('Фильтр','Отбрасываем лишние записи',seen+' проверено',seen-actual+' не прошли фильтр','Для каждой видимой строки сравниваем номер с условием '+expr+'. Берём имя только из подходящих записей.','Rows Removed by Filter относится к фильтру конкретного оператора, а не ко всем пропущенным блокам. Здесь один проход, loops = 1.');
+  }
+  step('Видимость','Какую версию строки видит запрос?',use?key.tid:'Версии в каждой странице','Снимок → видимые данные','База допускает несколько версий одной строки. Она сверяет, какие изменения уже были зафиксированы и видны этому запросу. '+(use?'Сам факт нахождения ключа ещё не гарантирует выдачу имени.':'При проходе это делается перед проверкой условия каждой строки.'),'Это MVCC. Снимок задаёт видимость версий для читающей транзакции. Незавершённое изменение другой кассы не должно попасть в этот ответ. В данном опыте конкурирующих изменений нет.');
+  step('Факт','Сверяем прогноз с выполнением','Ожидали '+expected,one?key.name+' · 1 строка':actual+' имён','EXPLAIN ANALYZE исполнил запрос. Сверь Plan Rows и Actual Rows. Посмотри на обращения к локальным буферам. Затем измени объём выборки, оставив индекс на месте.','В этом опыте всего один оператор сканирования. В более сложном плане сначала посмотри на дочерние узлы. Если loops больше одного, Actual Rows показывает среднее за проход. Текст плана можно раскрыть под схемой.');
+ }
+ if(id==='mongo'){
+  const client=a?'A42':'B07',hits=D.sales.filter(x=>x.client===client),cover=b===2,docs=cover?0:b?D.sales.length:hits.length;
+  const ids=hits.map(x=>x._id).join(', ');
+  Object.assign(lab,{hits,client,docs,cover});
+  set(`db.sales.find({client:"${client}"}, ${cover?'{_id:0,client:1,status:1,day:1}':'{_id:1,paid:1}'})`,
+   'Сравни Бориса с Анной. В режиме «Только ключи» меняются и поля ответа. Найди, куда исчезло чтение документов.',
+   'Сравниваем заданные способы доступа к шести документам. Индекс {client:1,status:1,day:-1} есть на стенде. Счётчики на схеме вычислены для этих условий. Планировщик может выбрать иначе.',
+   'Где хранится paid при этом индексе?','В документе чека','В каждой записи индекса','Индекс перечисляет три других поля. Сумма требует чтения документа.',
+   [['Документ','Чек P19','Код приложения готовит BSON — двоичное представление полей и вложенных значений.'],['Коллекция','Новая запись','Движок получает запись и её внутренний идентификатор RecordId. Поле _id — идентификатор документа для приложения.'],['Индексы','B07 · paid · дата','Для каждого подходящего индекса добавляется ключ со ссылкой на документ. Лишние индексы увеличивают цену записи.'],['Подтверждение','Журнал и реплики','Когда клиент получит подтверждение, зависит от write concern. Требования к журналированию и числу реплик задаются отдельно.']]);
+  step('Запрос','Разделяем условие и поля',client,cover?'client · status · day':'_id · paid','Фильтр указывает, чьи покупки искать. Проекция задаёт, какие поля вернуть. Это два разных решения.','В проекции с включёнными полями MongoDB обычно добавляет _id. Чтобы полностью покрыть наш запрос составным индексом, явно выключаем _id.');
+  step('План','Выбираем источник кандидатов','sales · 6 документов',b===1?'COLLSCAN':cover?'IXSCAN → проекция':'IXSCAN → FETCH','Составной индекс начинается с client. Все чеки одного клиента образуют соседнюю группу. Перебор вместо этого читает документы коллекции.','Для новой формы запроса возможна пробная работа нескольких планов. Победитель может попасть в кэш. В опыте способ задан для сравнения. Размер коллекции сам по себе не гарантирует выбор индекса.');
+  step('Поиск',b===1?'Сверяем каждый документ':'Находим диапазон ключей',client,b===1?'Проверено 6':'Ключей · '+hits.length,'У Бориса одна покупка, у Анны пять. '+(b===1?'Читаем все шесть записей и отбрасываем чужие.':'В дереве находим начало группы и идём до следующего клиента.'),'Одинаковое значение первого поля допускает разные status и day. Поэтому один клиент даёт несколько записей. Здесь все три поля скалярные.');
+  step('Доступ',cover?'Собираем ответ из ключей':'Читаем нужные поля',cover?'Поля индекса':ids,'Открыто документов · '+docs,cover?'Все запрошенные поля уже в индексе. Сумму из такого ответа узнать нельзя.':b?'Документы уже открыты при переборе, второй раз их искать не нужно.':'По RecordId из индекса FETCH извлекает документ. Теперь видны номер покупки и сумма.','В explain сравнивают totalKeysExamined, totalDocsExamined и nReturned. Ключи и документы — разные единицы работы. Чтение документа не обязательно означает обращение к диску.');
+  step('Ответ','Возвращаем только выбранные поля','Совпадений · '+hits.length,cover?hits.map(x=>x.status).join(' · '):hits.map(x=>x._id+' · '+x.paid+' ₽').join(' / '),'Это поиск по клиенту, без ограничения на месяц или статус. В частности, у Анны есть возврат. Поэтому список нельзя просто сложить для отчёта.','Для оплаты за март добавьте status = paid и диапазон дня с 1 марта включительно до 1 апреля исключительно. Для суммы paid здесь всё ещё нужен документ.');
+ }
+ if(id==='redis'){
+  const sec=a?16:5,ok=!!(a||b),owner=ok?'B2':'A1',ttl=ok?15:10;
+  Object.assign(lab,{sec,ok,owner,ttl});
+  set('SET hold:Y17:8 B2 '+(b?'':'NX ')+'EX 15','Сначала попробуй через 5 секунд. Затем отключи NX. После этого верни NX и дождись 16-й секунды.',
+   'Модель одного сервера Redis 7. Моменты времени задаём вручную. Схема не моделирует задержки сети и переключение реплик.',
+   'Как снять бронь после задержки?','Сравнить владельца и удалить атомарно','Послать DEL по старому таймеру','За время ожидания ключ мог перейти к другой попытке. Удалять можно только свой резерв.',
+   [['0 с','A1 · EX 15','Анна получила OK. Значение хранит ID попытки. Время истечения привязано к ключу.'],['5 с','B2 · NX','Условная запись отклонена. Текущий срок A1 остаётся прежним.'],['16 с','B2 · EX 15','A1 истекла. Новая успешная команда устанавливает свой срок до 31-й секунды.'],['20 с','Пришёл ответ A1','Атомарная проверка не даёт A1 снять ключ B2. Статус платежа сверяют в системе продаж.']]);
+  step('Команда','Разбираем просьбу кассы','Борис · попытка B2','hold:Y17:8','Один ключ на одно занятие и место. B2 обозначает попытку, а не второй независимый коврик.','Клиент кодирует команду в протоколе RESP. Redis разбирает аргументы и ставит команду на исполнение. EX задаёт срок в секундах.');
+  step('Словарь','Находим значение в памяти','hold:Y17:8','A1 · срок до 15 с','По хешу ключа сервер находит нужную область словаря и сравнивает сами ключи. Для брони сохранены A1 и срок истечения.','Хеш не обязан быть уникальным. Полное сравнение различает ключи даже при совпадении хешей. Время жизни связано с ключом, значение не уменьшается каждую секунду.');
+  step('Срок','Проверяем время до замены','Часы · '+sec+' с',a?'Истёк · ключ доступен':'Осталось 10 с',a?'Дедлайн прошёл. При обращении старый ключ уже считается отсутствующим, даже если его не убрала фоновая очистка.':'До дедлайна осталось 15 − 5 = 10 секунд. Запись Анны ещё действует.','Истёкшие записи удаляются как при доступе, так и при фоновой проверке. Для клиента важен факт истечения, а не момент освобождения памяти.');
+  step('Условие','Проверяем и записываем одной командой',b?'Обычный SET':'SET с NX',ok?'OK · B2':'nil · без изменения',b?'Без NX значение перезаписывается. Если первая попытка ещё действует, мы нарушаем её обещание.':a?'Ключ свободен. Теперь B2 устанавливает собственный срок в 15 секунд.':'NX допускает запись только при отсутствии ключа. Отказ не продлевает срок Анны.','Отдельные GET и SET оставляют окно для другой кассы. Проверка и изменение внутри одной команды на этом сервере неделимы. Это не обеспечивает атомарность платежа в другой системе.');
+  step('Итог','Проверяем владельца и остаток',ok?'OK':'nil',owner+' · ещё '+ttl+' с','Касса получает результат своей попытки. Для подтверждения продажи нужно отдельно проверить действующий резерв и уникальность продажи в источнике заказов.','Чтобы снять удержание, в Redis 7 можно атомарно сравнить значение и удалить свой ключ в коротком Lua-скрипте. Если ответ потерялся, сначала нужно установить судьбу попытки.');
+ }
+ if(id==='neo'){
+  const depth=a?1:2,rows=a?['Борис','Лиза']:['Илья','Юля','Даша','Юля'],uniq=[...new Set(rows)],ans=b?rows:uniq;
+  Object.assign(lab,{depth,ans});
+  set(`MATCH (a:Club8 {id:'A42'})-[:FRIEND]${a?'':'-(f)-[:FRIEND]'}-(x)${a?'':' WHERE x <> a AND NOT (a)-[:FRIEND]-(x)'} RETURN ${b?'':'DISTINCT '}x.id`,
+   'Сравни один и два перехода. Переключи «Все пути» и посчитай два появления Юли.',
+   'Используем связи клуба в обе стороны. Показан один возможный логический порядок операций. Порядок выдачи без ORDER BY не фиксирован.',
+   'Какие данные теряем после DISTINCT x.id?','Число путей к каждому человеку','Идентификаторы всех кандидатов','Если нужен рейтинг, до удаления повторов сгруппируй по человеку и посчитай разных посредников.',
+   [['Узлы','B07 и Y06','Сначала находим конечные вершины по ID. Проверяем, что каждая ровно одна.'],['Связь','Борис → Юля','MERGE для заданных узлов создаёт отсутствующую связь FRIEND. В хранилище у связи есть направление.'],['Транзакция','Изменения вместе','При успехе фиксируем изменения в транзакции. При откате новая связь не остаётся.'],['Чтение','Борис ↔ Юля','Условие без стрелки позволяет пройти в обе стороны. Для подписок обычно важна конкретная сторона.']]);
+  step('Старт','Ищем начальную вершину','Club8 · id A42','Анна','По условию в круглых скобках движок находит вершину Анны. Дальше переходит к её связям.','Для подходящего индекса возможен NodeIndexSeek. Без него возможен NodeByLabelScan с фильтром. Индекс ускоряет поиск начала, а не заменяет обход.');
+  step('Соседи','Расширяем одну строку до двух','Анна','Борис · Лиза','Оператор Expand проходит по двум связям FRIEND. Теперь есть две строки с разными соседями.','Вершина может иметь много связей. Число промежуточных строк зависит от степени вершины и направления обхода. Условие без стрелки допускает обе стороны.');
+  if(!a){
+   step('Обход','Раскрываем каждого соседа','Борис / Лиза','6 продолжений','Борис связан с Лизой, Ильёй и Юлей. Лиза связана с Борисом, Дашей и Юлей. Внутри этого пути по той же связи обратно не идём.','У Бориса и Лизы есть ребро друг к другу. Два пути могут оканчиваться одной вершиной. Это разные строки даже при одинаковом конечном ID.');
+   step('Фильтр','Убираем прямых друзей','6 строк','4 пути','Уже знакомые Борис и Лиза не нужны. Остаются пути к Илье, Даше и два к Юле.','Условие NOT проверяет отсутствие прямой дружбы Анны с кандидатом. Сравнение x <> a исключает саму Анну.');
+  }
+  step('Строки',b?'Сохраняем повторы':'Объединяем по человеку',rows.join(' · '),ans.join(' · '),b?'Каждая цепочка даёт строку. Повтор Юли на втором шаге значит, что к ней привели разные друзья.':'Сравниваем идентификаторы конечных вершин. Первый раз сохраняем человека, при повторе второй раз не выводим.','Для рейтинга на двух шагах вместо DISTINCT x.id можно вернуть x.id, count(DISTINCT f). Для Юли получим два. Группировка по имени ошибочно объединит тёзок.');
+  step('Ответ','Сверяем смысл результата','Строк · '+ans.length,'Разных людей · '+uniq.length,'Уточняем вопрос заказчика. Список людей, число путей и рейтинг по общим друзьям требуют разных операций.','Проверь PROFILE на учебных данных. Rows показывает строки оператора, DB Hits — обращения к хранилищу. Это не число людей или физических чтений с диска.');
+ }
+ if(id==='cass'){
+  const next=b?'V04':'V05';
+  Object.assign(lab,{next});
+  set("SELECT * FROM ns8.visits_by_member WHERE member='A42' AND ym='2026-03' AND "+(b?"at_local < '2026-03-29 17:00:00'":"(at_local,visit_id) < ('2026-03-29 17:00:00','V06')")+' LIMIT 1',
+   'Меняй место хранения последних записей. Потом убери номер из закладки и посмотри, какой визит исчез.',
+   'Показано чтение одной партиции на одной реплике. Распределение по файлам условно. В стенде фактор репликации равен одному.',
+   'Что гарантирует положительный ответ фильтра Блума?','Раздел может быть в файле','Визит точно есть в файле','Фильтр проверяет возможность наличия ключа раздела. Положительный ответ требует дальнейшей проверки.',
+   [['Координатор','A42 + 2026-03','Ключ партиции определяет токен и набор реплик. Требуемое число подтверждений задаёт уровень согласованности.'],['Commit log','Новая мутация','На реплике изменение попадает в журнал для восстановления. Режим синхронизации определяет момент сброса журнала.'],['Memtable','V06 в памяти','Упорядоченная структура в памяти принимает изменение. Чтение уже может найти данные здесь.'],['Flush','Новая SSTable','На диск выводится новая неизменяемая таблица. Со временем compaction объединяет файлы с учётом версий и удалений.']]);
+  step('Раздел','Определяем адрес по двум полям','A42 + 2026-03','Токен → реплика','Координатор вычисляет токен из ключа раздела. Он определяет, к каким репликам можно обратиться. Апрель Анны — уже другой раздел.','Составной ключ партиции задан двойными скобками PRIMARY KEY ((member,ym),at_local,visit_id). Время и номер определяют порядок внутри раздела.');
+  step('Память','Проверяем свежие записи','Memtable',a?'Уже сброшено':'V06 · V05',a?'После сброса недавние записи ищем в новой SSTable.':'Последние два визита пока в памяти. Ждать записи в очередной файл для чтения не нужно.','Горячие данные могут оставаться и в кэшах. Commit log нужен для восстановления изменений, обычный SELECT не перечитывает его в поисках строки.');
+  step('Файлы','Отбрасываем неподходящий файл','SSTable A · B'+(a?' · C':''),a?'Проверить A и C':'Проверить A','Фильтр Блума отвечает для файла B «точно нет». Для A возможен нужный раздел. '+(a?'После сброса в C тоже есть нужный ключ.':'Свежие события уже найдены в памяти.'),'После положительной проверки индекс раздела помогает найти его в файле. Движок может учитывать диапазоны и пропускать лишние фрагменты. Все потенциальные источники на рисунке показаны для объяснения.');
+  step('Слияние','Собираем упорядоченный поток',a?'A + C':'A + память','V06 → V05 → V04','По времени новые визиты идут раньше. У V06 и V05 одинаковое время, поэтому первым будет больший номер.','Разные версии одной ячейки согласуются по меткам времени записи с учётом удалений. Это отдельный механизм. Порядок визитов задают столбцы кластеризации.');
+  step('Закладка','Продолжаем после V06','29 марта 17:00 · V06',next,b?'Строгое сравнение времени исключает всю секунду. Вместе с V06 исчезает V05, и следующей становится V04.':'При равном времени сравниваем номер. V05 меньше V06, поэтому проходит и становится следующим.','Здесь явная закладка приложения. Драйвер Cassandra также умеет передавать непрозрачный paging state для следующей страницы того же запроса.');
+ }
+ if(id==='vectors'){
+  const axis=a?0:1,points=D.vectors.map(x=>({id:x.id,v:x.vector,north:x.payload.club==='north',s:x.vector[axis]/Math.hypot(...x.vector)}));
+  const order=a?[4,7,2,3,1]:[4,7,2,5],pool=points.filter(x=>b===2?x.north:true),seen=b?pool:order.map(i=>points[i-1]);
+  const top=xs=>[...xs].sort((x,y)=>y.s-x.s||x.id-y.id).slice(0,3).map(x=>x.id);
+  const win=top(seen),ref=top(pool),miss=ref.filter(i=>!win.includes(i)),vec=a?'[1, 0, 0]':'[0, 1, 0]';
+  Object.assign(lab,{points,seen,win,ref,miss,vec});
+  set('Поиск по косинусу · '+vec+' · limit 3'+(b===2?' · club = north':''),
+   'Сравни кардио в коротком и полном поиске. Затем оставь только север и проверь первые три места.',
+   'Учебный граф и маршрут заданы вручную. Косинус и сортировка вычисляются по настоящим векторам тренажёра. На семи точках Qdrant может сразу выбрать точный поиск.',
+   'Что означает высокая близость?','Совпадение по выбранным признакам','Гарантированно есть место','Условия доступности проверяют отдельно от математического сходства.',
+   [['Анкета','Йога · ID 1','Приложение получает представление занятия. Здесь три числа заданы вручную.'],['Upsert','[1,0,0] и club','Точка хранит ID, координаты и дополнительные поля payload. Замена по ID обновляет точку.'],['Сегмент','Данные точки','Изменения проходят через журнал и попадают в сегмент. Момент подтверждения зависит от режима ожидания.'],['Оптимизация','Индекс по мере роста','Для достаточно крупных сегментов оптимизатор может построить HNSW. Фильтруемым полям помогает отдельный индекс payload.']]);
+  step('Вектор','Задаём направление',a?'Гибкость':'Кардио',vec,'Три координаты описывают гибкость, кардио и воду. Единица отмечает главный признак запроса.','Для сравнения берём векторы одинаковой размерности из одной системы признаков. В приложении их часто вычисляет модель, здесь числа можно проверить вручную.');
+  step('Отбор','Кто имеет право попасть в ответ?',points.length+' точек','Допустимо · '+pool.length,b===2?'Исключаем южный филиал до выбора тройки. Иначе после удаления уже найденных южных результатов список может оказаться неполным.':'Филиал не ограничен. Даже очень похожая тренировка может быть в другом городе.','Фильтр по payload ограничивает множество результатов. Индекс по полю помогает оценить число кандидатов. Физический порядок фильтрации и обхода зависит от плана.');
+  step('Обход',b?'Проверяем все допустимые точки':'Ограничиваем обход графа','Кандидаты',seen.map(x=>x.id).join(' → '),b?'Точный вариант проверяет каждый допустимый вектор. Это эталон для оценки потерь.':'На верхних слоях HNSW делают крупные переходы, внизу уточняют соседей. На рисунке показан сокращённый маршрут одного слоя. До некоторых точек поиск не доходит.','Бюджет поиска hnsw_ef влияет на ширину списка кандидатов. Это не число гарантированно посещённых точек. Повышение бюджета может улучшить полноту за счёт времени.');
+  const ex=points[6];
+  step('Метрика','Проверяем оценку точки 7',ex.v.join(' · '),ex.s.toFixed(5),'Косинус — скалярное произведение, делённое на произведение длин. Запрос имеет длину 1, поэтому достаточно разделить '+ex.v[axis]+' на длину вектора № 7.','Длина № 7 равна √(0,72² + 0,45² + 0,12²). В Qdrant для Cosine загружаемые векторы нормализуются. Тогда достаточно скалярного произведения нормированных векторов.');
+  step('Топ-3','Сверяем с точным ответом',win.join(' · '),'Эталон '+ref.join(' · '),miss.length?'Короткий обход не посетил № '+miss.join(', ')+'. В тройке отсутствует сильный кандидат. Расширь поиск и сравни снова.':'В этом примере тройки совпадают. Один удачный пример не гарантирует совпадения на следующем запросе.','Доля найденных из точной тройки — '+(3-miss.length)+'/3. Для оценки качества сравнивают много запросов с одинаковыми фильтрами и отдельно измеряют задержку.');
+ }
+ if(id==='search'){
+  const match=s=>s.toLowerCase().split(/[^а-яё]+/).includes('йога');
+  const ids=f=>D.docs.filter(x=>(a||x.id!==7)&&match(x[f])).map(x=>x.id);
+  const title=ids('title'),info=ids('info'),all=[...new Set([...title,...(b?[]:info)])],hits=all.filter(n=>D.docs[n-1].club==='north');
+  Object.assign(lab,{title,info,all,hits});
+  set('йога · '+(b?'title':'title ИЛИ info')+' · club = north',
+   'Сделай refresh, затем сузь поиск до названия. Выясни, почему № 7 снова исчез.',
+   'Сцена реконструирует добавление № 7. На заполненном стенде документ уже доступен. Показаны множества ID без моделирования точного ранжирования.',
+   'После refresh карточку всё ещё не находят. Что проверить?','Поля, разбор слов и фильтр','Сразу создать вторую копию','У карточки 7 слово «йога» есть только в описании.',
+   [['Запись','№ 7 · Стретчинг','Координирующий узел направляет документ на основной шард. В нашей коллекции шард один.'],['Анализатор','йога · и · растяжка …','Поле info разбирается на термы. У поля club тип keyword, точное значение north сохраняется целиком.'],['Буфер','Запись принята','Изменение поступает в память и журнал translog при обычной настройке долговечности. Успех записи ещё не обещает появление в поиске.'],['Refresh','Доступен новый сегмент','Открывается обновлённое представление индекса для поиска. Refresh и долговременная фиксация файлов — разные операции.']]);
+  step('Видимость','Проверяем, какой индекс видит поиск','Карточка 7 принята',a?'№ 7 доступна':'№ 7 ещё не видна',a?'После обновления поиску доступен новый сегмент с документом.':'Запрос по ID уже может увидеть запись. Поисковый запрос пока читает старое представление.','Refresh делает изменения доступными поиску. Он не означает, что выполнен отдельный flush. Частый принудительный refresh создаёт лишние мелкие сегменты.');
+  step('Анализ','Получаем поисковый терм','Йога','йога','Слово запроса приводим к форме, с которой оно попало в текстовый индекс. Название и описание — разные поля.','Для полей text настройки анализа определяют разбиение и нормализацию. В учебном наборе достаточно привести слово к нижнему регистру. Для проверки реальных токенов есть API _analyze.');
+  step('Списки','Смотрим обратный индекс','Терм «йога»',all.join(' · '),'Для каждого выбранного поля ищем список документов со словом. Объединяем по ID. Повторение в двух полях не создаёт вторую карточку.','Списки называют postings. Внутренние номера документов сегмента отличаются от прикладных ID на рисунке. Для расчёта релевантности могут использоваться частоты терминов.');
+  step('Фильтр','Пересекаем с северным клубом',all.join(' · '),hits.join(' · '),'Карточка 3 относится к south. Условие club = north исключает её независимо от совпадения по тексту.','Фильтр по keyword проверяет точное значение и не повышает текстовую оценку. Логическое пересечение показано отдельно, движок может объединять операции.');
+  step('Выдача','Открываем найденные карточки',hits.join(' · '),hits.map(n=>D.docs[n-1].title).join(' / '),hits.includes(7)?'Стретчинг найден по описанию, хотя в названии нет слова «йога».':a?'В названии стретчинга нет нужного терма. Подключи описание.':'Сначала дождись refresh, затем проверь выбор поля.','На стадии запроса отбираются лучшие кандидаты. На стадии fetch извлекаются нужные поля. На нескольких шардах координатор также объединяет локальные результаты.');
+ }
+ if(id==='analytics'){
+  const rows=[...D.visits].sort((x,y)=>x[3].localeCompare(y[3])||x[1].localeCompare(y[1])||x[2].localeCompare(y[2]));
+  const start='2026-03-'+(b?'29':'01'),match=x=>(a||x[3]==='north')&&x[1]>=start&&x[1]<'2026-04-01';
+  const gs=[0,3,6,9].map(n=>rows.slice(n,n+3)),read=gs.map((g,i)=>a||g[0][3]==='north'&&(!gs[i+1]||gs[i+1][0][3]!=='north'||gs[i+1][0][1]>=start));
+  const hits=rows.filter(match),opened=read.filter(Boolean).length*3,people=[...new Set(hits.map(x=>x[0]))];
+  Object.assign(lab,{gs,read,hits,opened,people,start});
+  set(`SELECT count(), uniqExact(member) FROM ns8_visits WHERE ${a?'':"club='north' AND "}at_local >= '${start}' AND at_local < '2026-04-01'`,
+   'Сравни март на севере с последними днями марта. Потом убери условие на клуб и сравни объём чтения.',
+   'Порядок (club, at_local, visit_id) совпадает со стендом. Для объяснения заданы одна часть и гранулы по три строки. Реальные размеры, число частей и отсечение могут отличаться.',
+   'Что хранит отметка первичного индекса?','Начало диапазона в части','Каждого уникального посетителя','Отметки помогают исключать гранулы. Внутри оставшихся строк нужен точный фильтр.',
+   [['Вставка','Пакет входов','Сервер получает блок записей с одинаковыми полями.'],['Сортировка','club → время → ID','Внутри новой части MergeTree строки упорядочиваются по ключу сортировки.'],['Часть','Столбцы и отметки','Данные столбцов кодируются и сжимаются. Строятся отметки для чтения гранул и разреженный первичный индекс.'],['Слияние','Крупная часть','Фоновые слияния объединяют подходящие части. Обычный MergeTree при этом не гарантирует уникальность клиентов.']]);
+  step('Порядок','Упорядочиваем внутри части','12 событий','4 гранулы по 3','Сначала идёт клуб, затем время и номер визита. Три соседние строки образуют на схеме одну гранулу — порцию для выбора диапазона.','Ключ сортировки задаётся ORDER BY при создании таблицы. В примере первичный ключ совпадает с ним и не запрещает повторяющиеся значения.');
+  step('Отметки','Смотрим начало каждой группы',a?'Даты без клуба':'north · с '+start,'Строк-кандидатов · '+opened+' из 12',a?'В этой консервативной модели без первого поля ключа проверяем все группы. Время снова начинается с более ранних дат при смене клуба.':'По первой записи каждой гранулы и началу следующей отбрасываем заведомо чужие диапазоны. Пограничную группу оставляем, если совпадение возможно.','Первичный индекс разреженный. Отметки в файлах столбцов указывают, откуда читать соответствующие диапазоны. Границы гранул и блоков сжатия могут не совпадать.');
+  step('Столбцы','Выбираем только нужные поля','5 столбцов',a?'Время · клиент':'Клуб · время · клиент','Нужны время для проверки периода и клиент для охвата. Поля занятия и номера события не читаем для вычисления агрегатов.','Оптимизация PREWHERE может сначала прочитать столбцы условия, а остальные читать по результату отбора. Здесь показана логическая потребность в полях.');
+  step('Маска','Уточняем условие построчно','Кандидатов · '+opened,hits.map(x=>x[2]).join(' · '),'Каждая строка получает признак «оставить» или «пропустить». Верхняя граница 1 апреля исключена. Наличие мартовских событий в грануле не делает все её строки мартовскими.','При обработке вектора значений оператор применяет маску сразу к блоку строк. Фактическое число прочитанных байтов зависит от кодеков, блоков, частей и кэша.');
+  step('Агрегаты','Считаем визиты и людей',people.join(' · '),'Входы · '+hits.length+' / люди · '+people.length,'count() учитывает каждое прошедшее событие. uniqExact(member) ведёт состояние для разных номеров и не прибавляет повторный вход как нового человека.','Уникальные значения по филиалам нельзя просто складывать. Для точного общего ответа нужно объединить множества или совместимые состояния агрегатов. На большом числе уникальных ID память под uniqExact растёт.');
+ }
+ return lab;
+}
+if(typeof module!=='undefined')module.exports={engine,catalogue};
+
+'use strict';
+function illustration(l,i,write=false){
+ const {id,a,b}=l,frame=write?l.write[i]:l.steps[i],last=l.steps.length-1;
+ const ink='#e8f4ff',cyan='#75f1cf',gold='#ffd07e',dim='#adc2d9',pink='#ffad99';
+ let marks='',wires='';
+ const area=(step,s,extra='')=>step==null?s:`<g role="button" class="part" ${extra} tabindex="0" data-jump="${step}" aria-label="${esc(write?l.write[step][0]:l.steps[step].node)}">${s}</g>`;
+ const rect=(x,y,w,h,fill,stroke,r=10)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${fill}" stroke="${stroke}" stroke-width="1.6"/>`;
+ const t=(x,y,str,size=17,c=ink,weight=580,anchor='middle')=>`<text x="${x}" y="${y}" fill="${c}" font-size="${size}" text-anchor="${anchor}" font-weight="${weight}">${esc(str)}</text>`;
+ const note=(...args)=>{marks+=t(...args)};
+ const box=(x,y,w,h,n,title,sub='',color=null,extra='')=>{
+   const c=color||(n===i?cyan:dim),on=n===i;
+   marks+=area(n,rect(x,y,w,h,on?'#184d53':'#183653',on?cyan:color||'#436382')+
+     t(x+w/2,y+h/2+(sub?-3:6),title,Math.min(19,(w-12)/(.59*Math.max(1,String(title).length))),c,720)+
+     (sub?t(x+w/2,y+h/2+20,sub,Math.min(16,(w-10)/(.59*String(sub).length)),ink,480):''),extra);
+ };
+ const line=(x,y,u,v,on=false,path='',arrow=true)=>{
+   const d=path||'M'+x+' '+y+' L'+u+' '+v;
+   wires+=`<path d="${d}" fill="none" stroke="${on?cyan:'#476786'}" stroke-width="${on?3:2}" ${arrow?'marker-end="url(#tip)"':''}/>`;
+   if(on&&!matchMedia('(prefers-reduced-motion: reduce)').matches)wires+=`<circle r="5.5" fill="${gold}" stroke="#142d47"><animateMotion path="${d}" dur="1.65s" repeatCount="indefinite"/></circle>`;
+ };
+ const bar=(x,y,w,z,max,c,n,label)=>{
+   marks+=area(n,rect(x,y,w,20,'#2c4661','none',5)+rect(x,y,Math.max(4,w*z/max),20,c,'none',5)+t(x+w+11,y+17,label,18,c,700,'start'));
+ };
+ function link(x,y,u,v,on){line(0,0,0,0,on,`M${x} ${y} V${(y+v)/2} H${u} V${v}`)}
+ if(write){
+  note(380,36,'Как появляется запись  /  '+l.db,21,ink);
+  for(let j=0;j<4;j++){
+   const x=j<2?40:410,y=j%2===0?74:225;
+   box(x,y,310,95,j,(j+1)+' · '+l.write[j][0],l.write[j][1],j===i?cyan:j<i?gold:dim);
+  }
+  line(195,169,195,222,i===1);
+  line(0,0,0,0,i===2,'M350 270 H380 V120 H407');
+  line(565,169,565,222,i===3);
+  note(380,365,'Нажми этап, чтобы разобрать изменение',16,dim);
+ }else if(id==='pg'){
+  const {one,key,n,q,seq,cost,path,expr,use,seen,expected,actual,pages,rows}=l;
+  if(i<4){
+   box(19,22,225,78,0,'Условие SQL',expr);
+   box(275,22,213,78,1,'Статистика',pages+' блоков · '+rows+' строк');
+   box(518,22,222,78,1,'Прогноз строк',expected+' из '+rows,cyan);
+   line(244,61,272,61,i<2);line(488,61,515,61,i<2);
+   link(630,100,380,146,i>=1);
+   marks+=rect(19,147,721,130,'#122c45',i===2?cyan:'#45607a');
+   note(40,175,'Оценка затрат  /  меньше — дешевле',17,dim,600,'start');
+   note(44,211,'Seq Scan',19,ink,700,'start');note(44,255,'Index Scan',19,b?dim:ink,700,'start');
+   const max=Math.max(seq,b?0:cost);
+   bar(180,194,430,seq,max,!use?cyan:gold,2,seq);
+   if(b)note(183,255,'Индекс не создан',17,dim,520,'start');else bar(180,238,430,cost,max,use?cyan:gold,2,cost);
+   line(380,277,380,303,i>=2);
+   box(145,306,470,69,3,'Планировщик → '+path,'выбранный путь · cost '+q['Total Cost'],cyan);
+  }else if(use&&i<=5){
+   const left=n<10000;
+   box(241,18,278,75,4,'Корень B-tree','разделитель 10 000',cyan);
+   for(let j=0;j<2;j++){
+    const x=22+374*j,yes=j===Number(!left),c=yes?cyan:dim;
+    link(380,93,x+171,147,yes);
+    box(x,150,342,80,4,j?'Правая ветвь':'Левая ветвь',j?'10 000 … 20 000':'1 … 9 999',c,'data-branch="'+j+'"');
+    const k=j?15042:42;
+    for(let z=0;z<3;z++){
+      const tx=x+116*z;
+      link(x+171,230,tx+55,279,yes&&z===1&&i===5);
+      box(tx,282,109,66,5,k+z-1,yes&&z===1?key.tid:'…',yes&&z===1?gold:dim,'data-branch="'+j+'"');
+    }
+   }
+   note(380,378,'Выбери ветку · показаны фрагменты листьев, границы условные',16,dim);
+  }else if(use){
+   const [block,slot]=key.tid.slice(1,-1).split(',').map(Number);
+   box(25,18,201,70,5,'Из листа',n+' → '+key.tid);
+   box(286,18,192,70,6,'Буфер','блок '+block);
+   box(534,18,201,70,last-1,'Снимок MVCC','видит версию');
+   line(226,53,283,53,i===6);line(478,53,531,53,i>6);
+   marks+=rect(24,128,710,160,'#152f4c','#537393');
+   note(44,157,'Страница таблицы  /  блок '+block,18,dim,650,'start');
+   box(42,185,158,73,6,'Позиция '+slot,'указатель',gold);
+   box(418,185,294,73,last-1,n+' · '+key.name,'поля версии строки',cyan);
+   line(200,222,415,222,true);
+   note(307,204,'смещение',16,dim);
+   link(564,258,380,311,i===last);
+   box(173,314,414,62,last,'Ответ · '+key.name,'local hit '+q['Local Hit Blocks']+'  /  read '+q['Local Read Blocks'],cyan);
+  }else{
+   note(380,37,'Последовательное чтение · '+pages+' блоков',22);
+   for(let j=0;j<128;j++)marks+=area(4,rect(42+j%32*21,60+Math.floor(j/32)*24,16,19,i>=4?'#4381a6':'#2e506b','#73cce5',3));
+   line(40,176,707,176,true);
+   note(40,199,'0',15,dim);note(708,199,pages-1,15,dim);
+   box(28,219,214,78,last-1,'Видимость',seen+' строк');
+   box(274,219,212,78,5,expr,'убрано '+(seen-actual),gold);
+   box(518,219,214,78,last,'Осталось',actual+' строк',cyan);
+   line(242,258,271,258,i===5);line(486,258,515,258,i>=5);
+   bar(32,334,535,actual,seen,cyan,last,actual+' / '+seen);
+  }
+ }else if(id==='mongo'){
+  const {client,hits,cover,docs}=l;
+  box(24,18,223,69,0,'Фильтр',client);
+  box(311,18,424,69,1,b===1?'COLLSCAN':'IXSCAN · составной индекс',b===1?'по всем документам':'client  /  status  /  day ↓');
+  line(247,53,308,53,i<2);
+  const items=b===1?DATA.sales:[...DATA.sales].sort((x,y)=>x.client.localeCompare(y.client)||x.status.localeCompare(y.status)||y.day.localeCompare(x.day));
+  items.forEach((v,j)=>{
+   const x=26+j*120,match=v.client===client;
+   link(522,87,x+53,123,i===2&&(match||b===1));
+   box(x,126,107,68,2,v.client,b===1?v._id:v.status,match?cyan:dim);
+   const visit=!cover&&(match||b===1);
+   line(x+53,194,x+53,232,i===3&&visit);
+   box(x,235,107,63,3,visit?v._id:'—',visit?v.paid+' ₽':'пропуск',visit?gold:dim);
+  });
+  box(116,322,528,54,4,'Документов · '+docs+'     /     ответов · '+hits.length,'',cyan);
+ }else if(id==='redis'){
+  const {sec,ok,owner,ttl}=l;
+  box(20,22,200,70,0,'Попытка B2',b?'SET · EX 15':'SET · NX · EX 15');
+  box(277,22,209,70,1,'Словарь','hold:Y17:8');
+  box(541,22,198,70,1,'Старая запись','A1 · до 15 с');
+  line(220,57,274,57,i<=1);line(486,57,538,57,i<=1);
+  note(38,139,'Время на сервере',18,dim,600,'start');
+  marks+=rect(44,175,672,16,'#304d69','none')+rect(44,175,315,16,'#f3bf75','none');
+  for(const z of [0,5,15,20,25,32])note(44+21*z,219,z+' с',15,z===15?gold:dim);
+  const at=44+21*sec;
+  marks+=area(2,rect(at-3,146,6,54,cyan,'none',2)+t(at,135,sec+' с',21,cyan));
+  box(26,262,210,80,2,'Ключ занят?',a?'Нет · истёк':'Да · ещё 10 с');
+  box(276,262,207,80,3,b?'Без NX':'Проверка NX',ok?'OK':'nil · отказ',ok?cyan:gold);
+  box(526,262,205,80,4,'Владелец '+owner,'ещё '+ttl+' с',b&&!a?pink:cyan);
+  line(236,302,273,302,i>=3);line(483,302,523,302,i===4);
+  note(380,376,'Срок текущей попытки отмеряется от успешной записи',16,dim);
+ }else if(id==='neo'){
+  const pos=[[94,193],[305,99],[305,286],[568,62],[568,193],[568,321],[702,192]],names=['Анна','Борис','Лиза','Илья','Юля','Даша','Роман'];
+  for(const [x,y] of [[0,1],[0,2],[1,2],[1,3],[1,4],[2,4],[2,5],[3,6],[5,6]]){
+   const on=x===0?i>0:!a&&x<3&&i>=2&&(y!==2||i===2);
+   line(...pos[x],...pos[y],on,'',false);
+  }
+  pos.forEach(([x,y],j)=>{
+   const active=j===0||j<3&&i>=1||!a&&j<6&&i>=2,c=j===4&&!a&&i>1?gold:active?cyan:dim;
+   const dest=j===0?0:j<3?1:a?last:2;
+   marks+=area(dest,`<circle cx="${x}" cy="${y}" r="43" fill="${active?'#204765':'#152b46'}" stroke="${c}" stroke-width="2.5"/>`+t(x,y+5,names[j],17,c,690));
+  });
+  note(95,55,'Старт',17,dim);note(305,29,'Шаг 1',17,dim);note(447,172,!a&&i>=2?'2 пути':'',17,gold);
+  box(24,321,221,53,last,'Строк в итоге · '+l.ans.length,'',cyan);
+ }else if(id==='cass'){
+  box(28,18,703,62,0,'Раздел · A42  /  2026-03','одна реплика');
+  const blocks=[['Memtable',a?'пусто':'V06 · V05'],['SSTable A','V04 · V02 · V01'],['SSTable B','точно нет'],['SSTable C',a?'V06 · V05':'ещё нет файла']];
+  blocks.forEach(([s,v],j)=>{
+   const x=22+183*j,on=j===1||j===(a?3:0);
+   link(380,80,x+82,125,i<3&&on);
+   box(x,128,165,73,j===0?1:2,s,v,on?cyan:dim);
+   if(on)link(x+82,201,380,245,i>=3);
+  });
+  box(77,248,606,58,3,'29.03 17:00 · V06   →   29.03 17:00 · V05   →   15.03 · V04');
+  line(380,306,380,320,true);
+  box(134,323,492,55,4,(b?'Только время':'Время + номер')+'   →   '+l.next,'',b?pink:cyan);
+ }else if(id==='vectors'){
+  const pos=[[77,279],[147,214],[84,117],[390,58],[399,281],[305,229],[247,143]];
+  const connect=(x,y,on)=>line(...pos[x-1],...pos[y-1],on,'',false);
+  for(const [x,y] of [[1,2],[1,3],[2,3],[2,7],[7,4],[4,6],[6,5],[2,5],[6,7]])connect(x,y,false);
+  if(!b)l.seen.slice(1).forEach((v,j)=>connect(l.seen[j].id,v.id,i>=2));
+  else l.seen.forEach(v=>line(...pos[v.id-1],484,167,i>=2,'',false));
+  note(35,40,'Граф соседей',18,dim,600,'start');
+  l.points.forEach((v,j)=>{
+   const [x,y]=pos[j],c=l.miss.includes(v.id)?pink:l.win.includes(v.id)?gold:l.seen.includes(v)?cyan:dim;
+   marks+=area(2,`<circle cx="${x}" cy="${y}" r="24" fill="#153753" stroke="${c}" stroke-width="2.5"/>`+t(x,y+6,v.id,18,c)+t(x,y+46,l.seen.includes(v)?v.s.toFixed(3):'—',16,c));
+  });
+  box(484,22,247,68,0,'Запрос',l.vec);
+  box(484,113,247,65,1,b===2?'Только north':'Все филиалы','Сравнений · '+l.seen.length);
+  box(484,200,247,67,3,'Кандидат № 7',l.points[6].s.toFixed(5));
+  box(484,291,247,67,4,'Топ · '+l.win.join('  '),'точно · '+l.ref.join('  '),gold);
+  note(233,369,l.miss.length?'Пропущен № '+l.miss[0]:'Показаны связи, а не расстояния',16,l.miss.length?pink:dim);
+ }else if(id==='search'){
+  box(21,17,326,71,0,'Карточка № 7',a?'refresh · доступна':'ожидает refresh',a?cyan:gold);
+  box(410,17,327,71,1,'Текст → терм','Йога → йога');
+  box(22,143,215,73,2,'title',l.title.join(' · '));
+  box(274,143,215,73,2,'info',b?'пропуск':l.info.join(' · '),b?dim:cyan);
+  box(522,143,215,73,3,'club = north','1 · 2 · 4 · 6'+(a?' · 7':''),gold);
+  link(575,88,130,140,i===1||i===2);link(575,88,380,140,i===2&&!b);
+  link(130,216,247,257,i>=2);link(380,216,247,257,!b&&i>=2);
+  box(65,260,365,75,3,'Объединение полей',l.all.join(' · '));
+  line(630,216,630,257,i>=3);line(430,298,497,298,i===4);
+  box(500,260,238,75,4,'После фильтра',l.hits.join(' · '),cyan);
+  note(380,373,'В ячейках — номера карточек из каталога',16,dim);
+ }else if(id==='analytics'){
+  for(let j=0;j<4;j++){
+   const x=18+184*j,g=l.gs[j],open=l.read[j],c=open?cyan:dim;
+   box(x,20,168,61,1,'Гранула '+(j+1),g[0][3]+' · '+g[0][1].slice(5,10),c);
+   line(x+84,81,x+84,112,open&&i>=1);
+   marks+=area(2,rect(x,116,168,151,'#183653',open?cyan:'#46617e')+
+    t(x+84,143,open?'клуб · день · ID':'пропуск',15,c));
+   g.forEach((row,k)=>{
+    const hit=l.hits.includes(row);
+    marks+=area(3,t(x+84,176+32*k,row[3][0].toUpperCase()+'   '+row[1].slice(5,10)+'   '+row[0],17,hit?gold:dim,hit?750:450));
+   });
+   if(open)link(x+84,267,380,306,i>=3);
+  }
+  box(100,309,560,64,4,'Входы · '+l.hits.length+'      /      Люди · '+l.people.length,l.people.join('  '),cyan);
+  note(380,297,'',16,dim);
+ }
+ return `<svg class="blueprint" viewBox="0 0 760 395" role="group" aria-label="${esc(write?frame[0]:frame.title)}">
+ <defs><marker id="tip" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#80b3cc"/></marker></defs>
+ ${wires}${marks}</svg>`;
+}
+
+'use strict';
+const $=q=>document.querySelector(q);
+const esc=v=>String(v).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+const local=location.port==='18480'&&['127.0.0.1','localhost'].includes(location.hostname);
+let id,a,b,i,writing,lab,timer,liveSnap,models=SNAP;
+const frameCount=()=>writing?lab.write.length:lab.steps.length;
+const titleAt=j=>writing?lab.write[j][0]:lab.steps[j].node;
+const pick=(n,len)=>Number.isInteger(+n)&&+n>=0&&+n<len?+n:0;
+const href=()=>id+'/'+a+'/'+b+'/'+i+(writing?'/w':'');
+function remember(){
+ const h='#'+href();
+ if(h!==location.hash)try{history.replaceState(null,'',h)}catch{}
+}
+function choose(){
+ end();
+ const [brand,x,y,n,w]=location.hash.slice(1).split('/');
+ id=Object.hasOwn(catalogue,brand)?brand:'pg';
+ a=pick(x,catalogue[id][3].length);b=pick(y,catalogue[id][4].length);
+ writing=w==='w';
+ lab=engine(id,a,b,DATA,models);
+ i=pick(n,frameCount());
+ render();
+}
+function render(){
+ document.title=lab.db+' · Техническая схема';
+ $('#systems').innerHTML=Object.entries(catalogue).map(([k,v])=>`<a href="#${k}" ${id===k?'aria-current="page"':''}>${v[0]}</a>`).join('');
+ $('#title').textContent=lab.name;
+ $('#incident').textContent=lab.question;
+ $('#back').href='inside.html#'+id;
+ $('#task').href=(local?'./':'START.html')+'#'+id;
+ $('#options').innerHTML=catalogue[id].slice(3).map((opts,j)=>`<div role="group" aria-label="${j?'Способ':'Условие'}">${opts.map((text,k)=>`<button data-arg="${j}" data-opt="${k}" aria-pressed="${k===(j?b:a)}">${esc(text)}</button>`).join('')}</div>`).join('');
+ $('#command').textContent=lab.cmd;
+ $('#try').textContent=lab.tryIt;
+ $('#limit').textContent=lab.limit;
+ $('#proof').hidden=id!=='pg';
+ $('#live').hidden=!local;
+ $('#recorded').hidden=!liveSnap||models===SNAP;
+ if(id==='pg'){
+  prices();
+  $('#kind').textContent=models===SNAP?'Записанный опыт · PostgreSQL 16':'Запрос со стенда · PostgreSQL 16';
+  $('#report').innerHTML=[['План',lab.path],['Прогноз строк',lab.expected],['Факт',lab.actual],['Убрано фильтром',lab.q['Rows Removed by Filter']||0],['Буфер · hit',lab.q['Local Hit Blocks']],['Файл · read',lab.q['Local Read Blocks']]].map(([k,v])=>`<div>${k}<b>${v}</b></div>`).join('');
+  $('#raw').textContent='EXPLAIN (ANALYZE, BUFFERS, TIMING OFF, FORMAT JSON)\n'+lab.cmd+'\n\n'+JSON.stringify(lab.q,null,2);
+  $('#alt').textContent=JSON.stringify({before:models.before[a].plan,index:models.index[a].plan},null,2);
+ }
+ $('#refs').innerHTML=REF[id].map(([label,url])=>`<a href="${url}" target="_blank" rel="noopener noreferrer">${label} ↗</a>`).join('');
+ $('#q').textContent=lab.check;
+ const reverse=Object.keys(catalogue).indexOf(id)%2===0;
+ $('#answers').innerHTML=[lab.correct,lab.other].map((_,k)=>`<button data-answer="${k}">${esc([lab.correct,lab.other][reverse?1-k:k])}</button>`).join('');
+ $('#feedback').textContent='';
+ draw();
+}
+function draw(){
+ const count=frameCount(),s=writing?lab.write[i]:lab.steps[i];
+ $('#read').setAttribute('aria-pressed',String(!writing));
+ $('#write').setAttribute('aria-pressed',String(writing));
+ $('#options').hidden=$('#command').hidden=writing;
+ $('#try').hidden=writing;
+ $('#proof').hidden=writing||id!=='pg';
+ $('#experiment').hidden=writing||id!=='pg'||i>3;
+ $('#trail').innerHTML=Array.from({length:count},(_,j)=>`<button data-jump="${j}" ${j===i?'aria-current="step"':''}><span>${j+1}</span> ${esc(titleAt(j))}</button>`).join('');
+ $('#art').innerHTML=illustration(lab,i,writing);
+ $('#count').textContent=(i+1)+' / '+count;
+ $('#prev').disabled=!i;$('#next').disabled=i===count-1;
+ $('#seek').max=count-1;$('#seek').value=i;
+ $('#phase').textContent=lab.db+'   /   '+(writing?'Запись':'Разбор')+'   /   '+(i+1)+' из '+count;
+ $('#heading').textContent=writing?s[0]+' · '+s[1]:s.title;
+ $('#explain').textContent=writing?s[2]:s.why;
+ $('#deep').hidden=writing;
+ $('#detail').textContent=writing?'':s.detail;
+ $('#in').textContent=writing?i?lab.write[i-1][1]:'Запрос приложения':s.from;
+ $('#out').textContent=writing?s[1]:s.to;
+ $('#arrow').textContent=writing?i===count-1?'Итог записи':'На выходе':i===count-1?'Ответ':'Передаём дальше';
+ $('#continued').textContent=i===count-1?(writing?'К чтению':'Как это записали?'):'Дальше · '+titleAt(i+1)+' →';
+ $('#continued').dataset.action=i===count-1?'mode':'next';
+ $('#now').textContent=titleAt(i);
+ playLabel();
+}
+function end(){clearInterval(timer);timer=null;playLabel()}
+function playLabel(){$('#play').textContent=timer?'Ⅱ Пауза':lab&&i===frameCount()-1?'↺ Повторить':'▶ По шагам'}
+function jump(n,stop=true){
+ if(stop)end();
+ i=Math.max(0,Math.min(frameCount()-1,n));
+ if(i===frameCount()-1)end();
+ draw();remember();
+}
+function play(){
+ if(timer){end();return}
+ if(i===frameCount()-1)jump(0);
+ timer=setInterval(()=>jump(i+1,false),+$('#rate').value);
+ playLabel();
+}
+function change(){
+ end();const old=lab.steps[i]?.node;
+ lab=engine(id,a,b,DATA,models);
+ const index=lab.steps.findIndex(s=>s.node===old);
+ i=index>=0?index:id==='pg'?3:Math.min(i,lab.steps.length-1);
+ render();remember();
+}
+function mode(write){writing=write;jump(0)}
+function focusBoard(){
+ const big=!document.body.classList.contains('large');
+ document.body.classList.toggle('large',big);
+ $('#zoom').textContent=big?'↙ Обычный вид':'↗ Крупнее';
+ $('#zoom').setAttribute('aria-pressed',String(big));
+ $('#bench').scrollIntoView({block:'start'});
+}
+document.addEventListener('click',e=>{
+ const el=e.target.closest('button,[data-jump]');if(!el)return;
+ const d=el.dataset;
+ if(d.jump!==undefined){
+  const inArt=el.closest('svg');
+  if(d.branch!==undefined&&a!==+d.branch){a=+d.branch;change()}
+  jump(+d.jump);if(inArt)$('#heading').focus({preventScroll:true});else $('#trail [aria-current]').focus({preventScroll:true});return}
+ if(d.arg!==undefined){
+  if(d.arg==='0')a=+d.opt;else b=+d.opt;
+  change();$('#options [data-arg="'+d.arg+'"][aria-pressed="true"]').focus({preventScroll:true});return
+ }
+ if(d.answer!==undefined){
+  end();const ok=el.textContent===lab.correct;
+  $('#feedback').textContent=(ok?'Верно. ':'Проверь ход решения. ')+lab.why;
+  $('#feedback').className=ok?'right':'retry';return
+ }
+ switch(d.action||el.id){
+  case 'read':mode(false);break;
+  case 'write':mode(true);break;
+  case 'mode':mode(!writing);break;
+  case 'next':jump(i+1);break;
+  case 'prev':jump(i-1);break;
+  case 'play':play();break;
+  case 'first':jump(0);break;
+  case 'zoom':focusBoard();break;
+  case 'recorded':models=SNAP;$('#status').textContent='';change();break;
+  case 'live':refresh();break;
+ }
+});
+document.addEventListener('keydown',e=>{
+ if(e.altKey||e.ctrlKey||e.metaKey)return;
+ if(e.key==='Escape'&&document.body.classList.contains('large'))focusBoard();
+ if(e.target.closest('svg [data-jump]')&&['Enter',' '].includes(e.key)){e.preventDefault();e.target.closest('[data-jump]').dispatchEvent(new MouseEvent('click',{bubbles:true}));return}
+ if(e.target.closest('button,a,input,select,summary'))return;
+ if(e.key==='ArrowRight')jump(i+1);
+ if(e.key==='ArrowLeft')jump(i-1);
+ if(e.key===' '){e.preventDefault();play()}
+});
+$('#seek').oninput=e=>jump(+e.target.value);
+$('#rate').onchange=()=>{if(timer){end();play()}};
+document.addEventListener('visibilitychange',()=>{if(document.hidden)end()});
+document.addEventListener('toggle',e=>{if(e.target instanceof HTMLDetailsElement&&e.target.open)end()},true);
+async function refresh(){
+ end();$('#live').disabled=true;$('#status').textContent='Создаём временную таблицу. Сравниваем планы…';
+ try{
+  const res=await fetch('/pg-demo',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:'engine',choices:[]}),signal:AbortSignal.timeout(18000)});
+  const obj=await res.json();
+  if(!res.ok||!obj.normal||obj.rows!==20000||obj.curve?.length!==21)throw Error();
+  liveSnap=models=obj;
+  $('#status').textContent='Готово. Таблица была временной. Транзакция завершена откатом.';
+  if(id==='pg'&&!writing)change();
+ }catch{$('#status').textContent='Нужен обновлённый полный стенд с PostgreSQL. Проверь start.cmd и готовность базы. Предыдущий результат сохранён.'}
+ finally{$('#live').disabled=false}
+}
+function prices(){
+ const {curve,costs,pages,rows}=models,k=+$('#volume').value,r=curve[k];
+ const x=j=>54+j*26,y=v=>224-v*190/Math.max(...curve.map(row=>Math.max(row.seq,row.idx)));
+ const ln=(field,c)=>`<polyline fill="none" stroke="${c}" stroke-width="3" points="${curve.map((d,j)=>x(j)+','+y(d[field])).join(' ')}"/>`;
+ const fmt=v=>v.toLocaleString('ru-RU',{maximumFractionDigits:4});
+ const changes=curve.findIndex((v,j)=>j&&v.type!==curve[j-1].type);
+ $('#chart').innerHTML=`<svg viewBox="0 0 620 270" role="img" aria-label="Стоимость двух путей по 21 измерению">
+ <path d="M54 26V224H575" stroke="#648099" fill="none"/>
+ ${[0,5,10,15,20].map(j=>`<text x="${x(j)}" y="249" text-anchor="middle" fill="#415b74" font-size="15">${fmt(curve[j].n)}</text>`).join('')}
+ <text x="54" y="18" font-size="15" fill="#415b74">Стоимость</text>
+ <text x="552" y="268" font-size="13" fill="#415b74">id ≤ N</text>
+ ${ln('idx','#006957')}${ln('seq','#b65212')}
+ <line x1="${x(k)}" x2="${x(k)}" y1="25" y2="224" stroke="#142d47" stroke-width="2" stroke-dasharray="4 4"/>
+ ${curve.map((v,j)=>`<circle cx="${x(j)}" cy="${y(v.idx)}" r="${j===k?7:3}" fill="#006957"/><rect x="${x(j)-12}" y="22" width="25" height="215" data-volume="${j}" fill="transparent" style="cursor:pointer"/>`).join('')}
+ <circle cx="${x(k)}" cy="${y(r.seq)}" fill="#b65212" r="6"/></svg>`;
+ $('#volume').setAttribute('aria-valuetext',fmt(r.n)+' строк');
+ $('#bound').textContent=r.n;
+ $('#sample').innerHTML=`<div class="row"><b style="color:#006957">По индексу</b><strong>${fmt(r.idx)}</strong></div><div class="row"><b style="color:#b65212">Вся таблица</b><strong>${fmt(r.seq)}</strong></div>
+ <div class="winner">Выбор PostgreSQL · ${esc(r.type)}<br>Ожидали ${fmt(r.est)} · получено ${fmt(r.actual)}</div>
+ <p>${r.type==='Index Scan'?'Мало строк проходят условие. Экономим на проверке остальных.':'Индекс по-прежнему есть. Выдача множества строк через указатели здесь обойдётся дороже.'}</p>`;
+ $('#threshold').textContent=changes<0?'Во всех замерах выбран один тип плана.':'В этой серии на '+fmt(curve[changes-1].n)+' строках выбран '+curve[changes-1].type+', а на '+fmt(curve[changes].n)+' — '+curve[changes].type+'. Точная граница между измерениями неизвестна.';
+ const p=pages*costs.page,t=rows*costs.tuple,c=rows*costs.op;
+ $('#formula').innerHTML=`<h3>Как получилась оценка ${fmt(r.seq)} для прохода по таблице?</h3>
+ <div class="sum"><div>Читаем все блоки<b>${fmt(pages)} × ${fmt(costs.page)} = ${fmt(p)}</b>seq_page_cost</div><div>Обрабатываем строки<b>${fmt(rows)} × ${fmt(costs.tuple)} = ${fmt(t)}</b>cpu_tuple_cost</div><div>Проверяем условие<b>${fmt(rows)} × ${fmt(costs.op)} = ${fmt(c)}</b>cpu_operator_cost</div></div>
+ <p>Сумма — ${fmt(p)} + ${fmt(t)} + ${fmt(c)} = ${fmt(p+t+c)}. Это оценка для данного простого запроса с одним сравнением. При сужении диапазона всё равно нужно проверить каждую строку. У индекса затраты зависят и от числа ключей, и от того, как разбросаны строки по страницам таблицы.</p>`;
+}
+$('#volume').oninput=()=>{end();prices()};
+$('#chart').onclick=e=>{const target=e.target.closest('[data-volume]');if(!target)return;$('#volume').value=target.dataset.volume;end();prices()};
+$('#experiment').onclick=()=>{end();$('#range').scrollIntoView({block:'start'});$('#volume').focus({preventScroll:true})};
+window.addEventListener('hashchange',()=>{choose();scrollTo(0,0)});
+choose();
+</script></body></html>
