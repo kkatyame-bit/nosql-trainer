@@ -44,6 +44,14 @@ aside,.panel,.canvas{border-radius:19px;box-shadow:0 4px 14px #152b4808;min-widt
 .cap button{font-size:14px;padding:5px 10px;min-height:33px}
 .canvas button:not(:disabled):hover{border-color:#72e8c9;color:#91f9df}
 #art{background:radial-gradient(#29445c 1px,transparent 1.1px) 0 0/19px 19px,linear-gradient(115deg,#102843,#0e223c);overflow:auto}
+#instruments{padding:10px 14px 4px;gap:6px}
+#instruments button{font-size:14px;min-height:32px;padding:5px 10px;color:#e5f0ff;background:#183754;border-color:#41627f}
+#instruments button[aria-pressed=true]{color:#102842;background:#84ebcf}
+#instruments button:disabled{opacity:.55}
+#toolHelp{font-size:13px;padding:4px 16px 9px;color:#bfd6ed;min-height:34px}
+.usingTool #glass{touch-action:none;user-select:none}
+.usingTool #picture{pointer-events:none}
+@media(max-width:650px){#instruments button{font-size:13px;padding:5px 8px}#instruments{padding:8px}#toolHelp{padding:4px 9px 8px}}
 .blueprint{width:100%;display:block}
 .part{cursor:pointer}
 .part:hover rect,.part:focus-visible rect,.part:hover circle,.part:focus-visible circle{stroke:#ffd68f;stroke-width:3}
@@ -123,7 +131,7 @@ footer a{color:var(--teal);padding-right:10px}
 </style></head>
 <body><header><div class="wrap row">
  <a href="index.html" class="brand"><svg viewBox="0 0 42 42" width="36" height="36" aria-hidden="true"><rect width="42" height="42" rx="13" fill="#15355a"/><path d="M7 15l14-7 14 7-14 7z" fill="#7cf7d5"/><path d="M7 21l14 7 14-7m-28 6 14 7 14-7" stroke="#7cf7d5" stroke-width="3" fill="none"/></svg>Технические схемы</a>
- <div class="buttons"><a id="back">← Общая схема</a><a href="architecture.html">Архитектура</a><a href="speed.html#plans">Оптимизация</a><a href="workbook.html">Тетрадь</a><a id="task">К запросам →</a></div>
+ <div class="buttons"><a id="back">← Общая схема</a><a href="architecture.html">Архитектура</a><a href="speed.html#tree">Дерево плана</a><a href="workbook.html">Тетрадь</a><a id="task">К запросам →</a></div>
 </div></header>
 <main class="wrap">
 <nav id="systems" aria-label="Выбери базу"></nav>
@@ -133,6 +141,11 @@ footer a{color:var(--teal);padding-right:10px}
 <div id="bench"><div id="trail" aria-label="Этапы"></div>
 <div class="work"><section class="canvas" aria-label="Движение данных">
  <div class="row cap"><b id="now"></b><span>Нажимай на элементы схемы</span><button id="zoom">↗ Крупнее</button></div>
+   <div id="instruments" class="buttons" role="group" aria-label="Инструменты для показа">
+    <button data-tool="cursor" aria-pressed="true">Курсор</button><button data-tool="lens">Лупа ×2</button><button data-tool="laser">Указка</button><button data-tool="pen">Перо</button>
+    <button id="undoInk" aria-label="Отменить последний штрих" disabled>↶ Отмена</button><button id="clearInk" disabled>Очистить</button><button id="still" aria-pressed="false">Стоп-кадр</button>
+   </div>
+   <div id="toolHelp"></div>
  <div id="art"></div>
  <div class="bar"><span id="count"></span><input id="seek" type="range" min="0" step="1" aria-label="Этап"></div>
  <div class="buttons controls"><button id="first" aria-label="Сначала">↺</button><button id="prev" aria-label="Шаг назад">← <span>Назад</span></button><button id="play">▶ По шагам</button><button id="next" aria-label="Следующий шаг">Шаг →</button><select id="rate" aria-label="Время на шаг"><option value="4000">4 с</option><option value="8200" selected>8 с</option><option value="16000">16 с</option></select></div>
@@ -1002,6 +1015,122 @@ function illustration(l,i,write=false){
 }
 
 'use strict';
+// Слой живёт только в текущей вкладке. Координаты храним в системе координат SVG,
+// поэтому при увеличении на проекторе рисунок остаётся на месте.
+const markup=new Map();
+let tool='cursor',ink=[],held=null,drawPath='',sx=380,sy=197,still=false;
+const toolBox=document.getElementById('instruments');
+const svgTag=(name,attrs={})=>{
+ const x=document.createElementNS('http://www.w3.org/2000/svg',name);
+ for(const [k,v] of Object.entries(attrs))x.setAttribute(k,v);
+ return x
+};
+function sketchPath(d){
+ return svgTag('path',{d,fill:'none',stroke:'#ffcf52','stroke-width':4.5,'stroke-linecap':'round','stroke-linejoin':'round'});
+}
+function initTools(){
+ const svg=$('#art .blueprint');
+ if(!svg)return;
+ held=null;drawPath='';sx=380;sy=197;tool='cursor';
+ const source=svgTag('g',{id:'picture'});
+ for(const child of [...svg.children])if(child.localName!=='defs')source.append(child);
+ svg.append(source);
+ ink=markup.get(href())||[];
+ const strokes=svgTag('g',{id:'marks','pointer-events':'none','aria-hidden':true});
+ svg.append(strokes);
+ const layer=svgTag('g',{id:'pointerLayer','aria-hidden':true});
+ layer.innerHTML=`<defs><clipPath id="windowLens"><circle id="clipRing" r="77"/></clipPath></defs>
+ <g id="lens" pointer-events="none"><g clip-path="url(#windowLens)"><rect width="760" height="395" fill="#102741"/><use href="#picture" id="enlarge"/><use href="#marks" id="inkZoom"/></g><circle id="lensRing" r="78" fill="none" stroke="#90ffe2" stroke-width="3"/></g>
+ <g id="beam" pointer-events="none"><circle r="19" stroke="#ffbb91" stroke-width="2.5" fill="#ff865b" fill-opacity=".26"/><circle r="6" fill="#ff785c" stroke="white" stroke-width="2"/></g>
+ <rect id="glass" x="0" y="0" width="760" height="395" fill="transparent"/>`;
+ svg.append(layer);
+ const glass=layer.querySelector('#glass');
+ function locate(ev){
+  const matrix=svg.getScreenCTM();if(!matrix)return;
+  const point=new DOMPoint(ev.clientX,ev.clientY).matrixTransform(matrix.inverse());
+  sx=Math.round(Math.max(0,Math.min(point.x,760)));sy=Math.round(Math.max(0,Math.min(point.y,395)));
+ }
+ glass.addEventListener('pointerdown',ev=>{
+   if(held!==null||ev.button!==0||tool==='cursor')return;
+   locate(ev);ev.preventDefault();
+   held=ev.pointerId;
+   if(ev.isTrusted)glass.setPointerCapture(held);
+   if(tool==='pen'){
+    drawPath='M'+sx+' '+sy+'l.1 .1';
+    strokes.append(sketchPath(drawPath))
+   }else positionTip();
+ });
+ glass.addEventListener('pointermove',ev=>{
+   if(tool==='cursor'||(held!==null&&held!==ev.pointerId))return;
+   const x=sx,y=sy;locate(ev);
+   if(tool!=='pen'){positionTip();return}
+   if(held===null||!drawPath||drawPath.length>24000||Math.abs(x-sx)+Math.abs(y-sy)<2)return;
+   drawPath+='L'+sx+' '+sy;strokes.lastChild.setAttribute('d',drawPath)
+ });
+ const release=ev=>{if(held===ev.pointerId)finishInk()};
+ for(const event of ['pointerup','pointercancel','lostpointercapture'])glass.addEventListener(event,release);
+ refreshTools();
+}
+function finishInk(){
+ held=null;
+ if(drawPath){
+  ink.push(drawPath);
+  if(ink.length>60)ink.shift();
+  markup.set(href(),ink);drawPath='';
+  refreshTools();
+ }
+}
+function positionTip(){
+ if(tool==='laser')$('#beam').setAttribute('transform','translate('+sx+' '+sy+')');
+ if(tool!=='lens')return;
+ const x=Math.max(80,Math.min(sx,680)),y=Math.max(80,Math.min(sy,315));
+ for(const s of ['#clipRing','#lensRing']){
+  $(s).setAttribute('cx',x);$(s).setAttribute('cy',y);
+ }
+ for(const s of ['#enlarge','#inkZoom'])$(s).setAttribute('transform','translate('+x+' '+y+') scale(2) translate('+(-sx)+' '+(-sy)+')');
+}
+function refreshTools(){
+ const svg=$('#art .blueprint');
+ if(!svg)return;
+ $('#marks').replaceChildren(...ink.map(sketchPath));
+ $('#pointerLayer').style.display=tool==='cursor'?'none':'';
+ $('#lens').style.display=tool==='lens'?'':'none';
+ $('#beam').style.display=tool==='laser'?'':'none';
+ $('#glass').style.cursor=tool==='laser'?'none':'crosshair';
+ svg.classList.toggle('usingTool',tool!=='cursor');
+ $('#picture').toggleAttribute('inert',tool!=='cursor');
+ for(const part of svg.querySelectorAll('.part'))part.setAttribute('tabindex',tool==='cursor'?'0':'-1');
+ if(still||tool!=='cursor')svg.pauseAnimations?.();else svg.unpauseAnimations?.();
+ for(const button of toolBox.querySelectorAll('[data-tool]'))button.setAttribute('aria-pressed',String(tool===button.dataset.tool));
+ $('#undoInk').disabled=$('#clearInk').disabled=!ink.length;
+ $('#still').setAttribute('aria-pressed',String(still));
+ $('#still').textContent=still?'Оживить':'Стоп-кадр';
+ $('#toolHelp').textContent={
+   cursor:'Выбирай узлы схемы. Пометки хранятся на каждом шаге до перезагрузки.',
+   lens:'Веди лупу мышью или пальцем. Для выбора узлов нажми «Курсор» или Esc.',
+   laser:'Покажи нужное место на схеме. Нажми Esc, чтобы снова выбирать узлы.',
+   pen:'Рисуй мышью или пальцем. Отмена убирает последний штрих. Esc вернёт курсор.'
+ }[tool];
+ positionTip();
+}
+toolBox.addEventListener('click',ev=>{
+ const b=ev.target.closest('button');
+ if(!b)return;
+ ev.stopPropagation();end();finishInk();
+ if(b.dataset.tool)tool=tool===b.dataset.tool?'cursor':b.dataset.tool;
+ if(b.id==='still'){still=!still;tool='cursor'}
+ if(b.id==='undoInk')ink.pop();
+ if(b.id==='clearInk')ink.length=0;
+ refreshTools();
+});
+document.addEventListener('keydown',ev=>{
+ if(ev.key==='Escape'&&tool!=='cursor'){
+  ev.preventDefault();ev.stopImmediatePropagation();
+  finishInk();tool='cursor';refreshTools();$('#instruments [data-tool="cursor"]').focus({preventScroll:true})
+ }
+},true);
+
+'use strict';
 const $=q=>document.querySelector(q);
 const esc=v=>String(v).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 const local=location.port==='18480'&&['127.0.0.1','localhost'].includes(location.hostname);
@@ -1062,6 +1191,7 @@ function draw(){
  $('#experiment').hidden=writing||id!=='pg'||i>3;
  $('#trail').innerHTML=Array.from({length:count},(_,j)=>`<button data-jump="${j}" ${j===i?'aria-current="step"':''}><span>${j+1}</span> ${esc(titleAt(j))}</button>`).join('');
  $('#art').innerHTML=illustration(lab,i,writing);
+ initTools();
  $('#count').textContent=(i+1)+' / '+count;
  $('#prev').disabled=!i;$('#next').disabled=i===count-1;
  $('#seek').max=count-1;$('#seek').value=i;
@@ -1088,6 +1218,7 @@ function jump(n,stop=true){
 }
 function play(){
  if(timer){end();return}
+ if(tool!=='cursor'||still){finishInk();tool='cursor';still=false;refreshTools()}
  if(i===frameCount()-1)jump(0);
  timer=setInterval(()=>jump(i+1,false),+$('#rate').value);
  playLabel();

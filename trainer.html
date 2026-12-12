@@ -306,7 +306,7 @@ function header(){
  document.title=(cur()?.title||'Смена в клубе')+' · Как устроены базы данных';
 }
 function pathList(){
- return `<section class="studyRoute"><b>Разбор смены · почему тормозит база?</b><div class="row"><a href="speed.html#case">Начать с заявки →</a><a href="speed.html#latency">Скорость</a><a href="speed.html#indexes">Индексы</a><a href="speed.html#parts">Партиции</a><a href="speed.html#plans">Планы</a><a href="speed.html#tx">Изоляция</a></div></section><div class="grid">${items.map((x,j)=>`<a href="#${x.id}" class="episode"><span class="ic">${icon(x.id,43)}</span><div><small>${x.time} · ${x.place}</small><strong>${x.short}</strong></div><b>${done(x)?'✓':'→'}</b></a>`).join('')}</div>`
+ return `<section class="studyRoute"><b>Разбор смены · почему тормозит база?</b><div class="row"><a href="speed.html#case">Начать с заявки →</a><a href="speed.html#latency">Скорость</a><a href="speed.html#indexes">Индексы</a><a href="speed.html#parts">Партиции</a><a href="speed.html#tree">Дерево плана</a><a href="speed.html#tx">Изоляция</a></div></section><div class="grid">${items.map((x,j)=>`<a href="#${x.id}" class="episode"><span class="ic">${icon(x.id,43)}</span><div><small>${x.time} · ${x.place}</small><strong>${x.short}</strong></div><b>${done(x)?'✓':'→'}</b></a>`).join('')}</div>`
 }
 function welcome(){
  const x=items.find(a=>!done(a))||items[0];

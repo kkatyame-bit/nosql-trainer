@@ -151,6 +151,55 @@ button[data-k="guess"]{width:100%;text-align:left}
  #paper section{break-inside:avoid}
  #paper b{break-after:avoid}
 }
+.flow{margin:18px 0 24px;border:1px solid #c8d8e6;border-radius:20px;overflow:hidden;background:white;box-shadow:0 6px 25px #0e345408;scroll-margin-top:8px}
+.flow>.row,.quickPaths,.flowInfo,.flow details{padding:14px 20px}
+.flow h2,.flow p{margin:3px 0 0}
+.flowNote{display:flex;gap:6px 18px;flex-wrap:wrap;background:#173855;border-bottom:1px solid #335575;color:#e3efff;font-size:14px;padding:9px 20px}.flowNote span:first-child{color:#8cebd6;font-weight:650}.flowNote span:last-child{margin-left:auto;color:#ffda90}
+@media(max-width:760px){.flowNote{padding:9px 12px;font-size:12px;gap:4px 10px}.flowNote span:last-child{margin-left:0}}
+.flow .over{margin:0}
+.flow button,.flow select{padding:7px 12px}
+.quickPaths{padding-top:0;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.quickPaths b{margin-right:5px;font-size:14px}
+.map{background:radial-gradient(#29475d 1px,transparent 1.4px) 0 0/19px 19px,linear-gradient(120deg,#0e2540,#102d47);overflow:auto;max-height:580px;scrollbar-color:#69869c #163453;overscroll-behavior:contain}
+.zoomBox{margin:auto;position:relative;overflow:hidden}
+.net{position:absolute;left:0;top:0;transform-origin:top left}
+.net>svg{display:block;position:absolute;left:0;top:0}
+.net [data-edge] path{fill:none;stroke:#7692ad;stroke-width:2.2}
+.net .reached path{stroke:#7be1c6}
+.net .trace path{stroke:#ffd488;stroke-width:3}
+.net .trace:not(.emptyEdge) path:first-child{stroke-dasharray:10 6;animation:travelRows 1s linear 2}
+.net .emptyEdge path:first-child{stroke-dasharray:3 6;opacity:.76}
+@keyframes travelRows{to{stroke-dashoffset:-32}}
+.flow .point{position:absolute;width:168px;height:72px;border:1.6px solid #647e9c;background:#1a3b5c;border-radius:12px;padding:7px;display:grid;grid-template-columns:34px 1fr;grid-template-rows:19px 18px 17px;gap:0 4px;line-height:1.1;text-align:left;color:white;letter-spacing:-.25px}
+.point>span:first-child{grid-row:1/4;align-self:center;color:#8ce9d5}
+.pointLabel{font-size:13px;font-weight:650;white-space:nowrap}
+.pointCount{font-size:15px;color:#a6f1dc;font-weight:700}
+.point small{font-size:12px;color:#bed3e9;white-space:nowrap}
+.flow .point.past{border-color:#5ac8b4;background:#123e4e}
+.flow .point.onPath{border-color:#ffd488}
+.flow .point:hover,.flow .point:focus-visible{outline:2px solid #96f2dc;outline-offset:3px}
+.flow .point[aria-pressed=true]{color:white;background:#664826;border:2px solid #ffda8b;box-shadow:0 0 0 4px #ffcd7640;text-decoration:none}
+.flow .point[aria-pressed=true] span,.flow .point[aria-pressed=true] small{color:#fff3d4}
+.flow .console{background:#102a43;color:#fff;padding:11px 20px;border-top:1px solid #34516a;font-size:14px}
+.flow .console button,.flow .console select{background:#1b405e;color:#eef6ff;border-color:#587791;font-size:14px}
+.flow .console button:hover{border-color:#80eccf;color:#89edda}
+.flow #walkPlay{background:#85efd1;color:#102a43}
+.flowInfo{display:grid;grid-template-columns:1fr minmax(240px,27%);gap:20px;align-items:center;min-height:110px}
+.flowInfo p{font-size:15px}
+.numbers{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}
+.numbers>div{background:#e8f3f6;text-align:center;padding:9px 3px;border-radius:9px}
+.numbers b{display:block;font-size:17px}
+.flow details{margin:0;padding-top:0}
+.fullFlow{position:fixed;inset:0;overflow:auto;z-index:20;margin:0;border-radius:0;box-shadow:0 0 0 100vmax #102a43}
+.fullFlow .map{max-height:63vh}
+body.focusPlan{overflow:hidden}
+@media(max-width:760px){
+ .flowInfo{grid-template-columns:1fr;gap:12px}.flow>.row,.flowInfo,.quickPaths,.flow details{padding:12px}
+ .flow .map{max-height:380px}.flow button:not(.point),.flow select{font-size:13px;padding:7px}
+ .flow .buttons,.quickPaths{gap:5px}.flow .console>span{display:none}.flow .console{padding:10px}
+ .quickPaths b{display:none}.flow .numbers>div{padding:6px 0}.quickPaths{padding-top:0}
+}
+@media(prefers-reduced-motion:reduce){.flow .net .trace path:first-child{animation:none}}
 </style></head>
  <body class="lab"><header><div class="wrap row">
  <a href="index.html" class="brand"><svg viewBox="0 0 42 42" width="36" height="36" aria-hidden="true"><rect width="42" height="42" rx="13" fill="#15355a"/><path d="M7 15l14-7 14 7-14 7z" fill="#7cf7d5"/><path d="M7 21l14 7 14-7m-28 6 14 7 14-7" stroke="#7cf7d5" stroke-width="3" fill="none"/></svg>Клуб данных</a>
@@ -158,8 +207,22 @@ button[data-k="guess"]{width:100%;text-align:left}
  <noscript>Для интерактивных занятий включи JavaScript.</noscript>
  <main class="wrap"><nav id="tabs" aria-label="Разделы практикума"></nav><div id="host"></div>
  <div class="row tail"><a class="btn" href="scale.html">Игра · партиции и шардинг →</a><a class="btn main" id="transfer">В тетрадь · перенести наблюдение ↗</a><a id="continue" class="btn"></a></div>
- <footer><span>PostgreSQL 16</span><nav class="buttons" id="docs"></nav><a href="https://www.chartjs.org/" target="_blank" rel="noopener">Chart.js · MIT ↗</a></footer>
+ <footer><span>PostgreSQL 16</span><nav class="buttons" id="docs"></nav><a href="https://www.chartjs.org/" target="_blank" rel="noopener">Chart.js · MIT ↗</a><a href="https://d3js.org/d3-hierarchy/tree" target="_blank" rel="noopener">D3 · ISC ↗</a></footer>
  </main><script>/*
+Copyright 2010-2021 Mike Bostock
+
+Permission to use, copy, modify, and/or distribute this software for any purpose
+with or without fee is hereby granted, provided that the above copyright notice
+and this permission notice appear in all copies.
+
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES WITH
+REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF MERCHANTABILITY AND
+FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY SPECIAL, DIRECT,
+INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES WHATSOEVER RESULTING FROM LOSS
+OF USE, DATA OR PROFITS, WHETHER IN AN ACTION OF CONTRACT, NEGLIGENCE OR OTHER
+TORTIOUS ACTION, ARISING OUT OF OR IN CONNECTION WITH THE USE OR PERFORMANCE OF
+THIS SOFTWARE.
+
 The MIT License (MIT)
 
 Copyright (c) 2014-2024 Chart.js Contributors
@@ -181,6 +244,9 @@ The above copyright notice and this permission notice shall be included in all c
 THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 */
+// https://d3js.org/d3-hierarchy/ v3.1.2 Copyright 2010-2021 Mike Bostock
+!function(n,r){"object"==typeof exports&&"undefined"!=typeof module?r(exports):"function"==typeof define&&define.amd?define(["exports"],r):r((n="undefined"!=typeof globalThis?globalThis:n||self).d3=n.d3||{})}(this,(function(n){"use strict";function r(n,r){return n.parent===r.parent?1:2}function t(n,r){return n+r.x}function e(n,r){return Math.max(n,r.y)}function i(n){var r=0,t=n.children,e=t&&t.length;if(e)for(;--e>=0;)r+=t[e].value;else r=1;n.value=r}function u(n,r){n instanceof Map?(n=[void 0,n],void 0===r&&(r=f)):void 0===r&&(r=o);for(var t,e,i,u,a,l=new h(n),p=[l];t=p.pop();)if((i=r(t.data))&&(a=(i=Array.from(i)).length))for(t.children=i,u=a-1;u>=0;--u)p.push(e=i[u]=new h(i[u])),e.parent=t,e.depth=t.depth+1;return l.eachBefore(c)}function o(n){return n.children}function f(n){return Array.isArray(n)?n[1]:null}function a(n){void 0!==n.data.value&&(n.value=n.data.value),n.data=n.data.data}function c(n){var r=0;do{n.height=r}while((n=n.parent)&&n.height<++r)}function h(n){this.data=n,this.depth=this.height=0,this.parent=null}function l(n){return null==n?null:p(n)}function p(n){if("function"!=typeof n)throw new Error;return n}function d(){return 0}function s(n){return function(){return n}}h.prototype=u.prototype={constructor:h,count:function(){return this.eachAfter(i)},each:function(n,r){let t=-1;for(const e of this)n.call(r,e,++t,this);return this},eachAfter:function(n,r){for(var t,e,i,u=this,o=[u],f=[],a=-1;u=o.pop();)if(f.push(u),t=u.children)for(e=0,i=t.length;e<i;++e)o.push(t[e]);for(;u=f.pop();)n.call(r,u,++a,this);return this},eachBefore:function(n,r){for(var t,e,i=this,u=[i],o=-1;i=u.pop();)if(n.call(r,i,++o,this),t=i.children)for(e=t.length-1;e>=0;--e)u.push(t[e]);return this},find:function(n,r){let t=-1;for(const e of this)if(n.call(r,e,++t,this))return e},sum:function(n){return this.eachAfter((function(r){for(var t=+n(r.data)||0,e=r.children,i=e&&e.length;--i>=0;)t+=e[i].value;r.value=t}))},sort:function(n){return this.eachBefore((function(r){r.children&&r.children.sort(n)}))},path:function(n){for(var r=this,t=function(n,r){if(n===r)return n;var t=n.ancestors(),e=r.ancestors(),i=null;n=t.pop(),r=e.pop();for(;n===r;)i=n,n=t.pop(),r=e.pop();return i}(r,n),e=[r];r!==t;)r=r.parent,e.push(r);for(var i=e.length;n!==t;)e.splice(i,0,n),n=n.parent;return e},ancestors:function(){for(var n=this,r=[n];n=n.parent;)r.push(n);return r},descendants:function(){return Array.from(this)},leaves:function(){var n=[];return this.eachBefore((function(r){r.children||n.push(r)})),n},links:function(){var n=this,r=[];return n.each((function(t){t!==n&&r.push({source:t.parent,target:t})})),r},copy:function(){return u(this).eachBefore(a)},[Symbol.iterator]:function*(){var n,r,t,e,i=this,u=[i];do{for(n=u.reverse(),u=[];i=n.pop();)if(yield i,r=i.children)for(t=0,e=r.length;t<e;++t)u.push(r[t])}while(u.length)}};const v=4294967296;function x(){let n=1;return()=>(n=(1664525*n+1013904223)%v)/v}function y(n,r){for(var t,e,i=0,u=(n=function(n,r){let t,e,i=n.length;for(;i;)e=r()*i--|0,t=n[i],n[i]=n[e],n[e]=t;return n}(Array.from(n),r)).length,o=[];i<u;)t=n[i],e&&w(e,t)?++i:(e=M(o=g(o,t)),i=0);return e}function g(n,r){var t,e;if(_(r,n))return[r];for(t=0;t<n.length;++t)if(m(r,n[t])&&_(z(n[t],r),n))return[n[t],r];for(t=0;t<n.length-1;++t)for(e=t+1;e<n.length;++e)if(m(z(n[t],n[e]),r)&&m(z(n[t],r),n[e])&&m(z(n[e],r),n[t])&&_(B(n[t],n[e],r),n))return[n[t],n[e],r];throw new Error}function m(n,r){var t=n.r-r.r,e=r.x-n.x,i=r.y-n.y;return t<0||t*t<e*e+i*i}function w(n,r){var t=n.r-r.r+1e-9*Math.max(n.r,r.r,1),e=r.x-n.x,i=r.y-n.y;return t>0&&t*t>e*e+i*i}function _(n,r){for(var t=0;t<r.length;++t)if(!w(n,r[t]))return!1;return!0}function M(n){switch(n.length){case 1:return function(n){return{x:n.x,y:n.y,r:n.r}}(n[0]);case 2:return z(n[0],n[1]);case 3:return B(n[0],n[1],n[2])}}function z(n,r){var t=n.x,e=n.y,i=n.r,u=r.x,o=r.y,f=r.r,a=u-t,c=o-e,h=f-i,l=Math.sqrt(a*a+c*c);return{x:(t+u+a/l*h)/2,y:(e+o+c/l*h)/2,r:(l+i+f)/2}}function B(n,r,t){var e=n.x,i=n.y,u=n.r,o=r.x,f=r.y,a=r.r,c=t.x,h=t.y,l=t.r,p=e-o,d=e-c,s=i-f,v=i-h,x=a-u,y=l-u,g=e*e+i*i-u*u,m=g-o*o-f*f+a*a,w=g-c*c-h*h+l*l,_=d*s-p*v,M=(s*w-v*m)/(2*_)-e,z=(v*x-s*y)/_,B=(d*m-p*w)/(2*_)-i,A=(p*y-d*x)/_,b=z*z+A*A-1,q=2*(u+M*z+B*A),E=M*M+B*B-u*u,S=-(Math.abs(b)>1e-6?(q+Math.sqrt(q*q-4*b*E))/(2*b):E/q);return{x:e+M+z*S,y:i+B+A*S,r:S}}function A(n,r,t){var e,i,u,o,f=n.x-r.x,a=n.y-r.y,c=f*f+a*a;c?(i=r.r+t.r,i*=i,o=n.r+t.r,i>(o*=o)?(e=(c+o-i)/(2*c),u=Math.sqrt(Math.max(0,o/c-e*e)),t.x=n.x-e*f-u*a,t.y=n.y-e*a+u*f):(e=(c+i-o)/(2*c),u=Math.sqrt(Math.max(0,i/c-e*e)),t.x=r.x+e*f-u*a,t.y=r.y+e*a+u*f)):(t.x=r.x+t.r,t.y=r.y)}function b(n,r){var t=n.r+r.r-1e-6,e=r.x-n.x,i=r.y-n.y;return t>0&&t*t>e*e+i*i}function q(n){var r=n._,t=n.next._,e=r.r+t.r,i=(r.x*t.r+t.x*r.r)/e,u=(r.y*t.r+t.y*r.r)/e;return i*i+u*u}function Node(n){this._=n,this.next=null,this.previous=null}function E(n,r){if(!(o=(t=n,n="object"==typeof t&&"length"in t?t:Array.from(t)).length))return 0;var t,e,i,u,o,f,a,c,h,l,p,d;if((e=n[0]).x=0,e.y=0,!(o>1))return e.r;if(i=n[1],e.x=-i.r,i.x=e.r,i.y=0,!(o>2))return e.r+i.r;A(i,e,u=n[2]),e=new Node(e),i=new Node(i),u=new Node(u),e.next=u.previous=i,i.next=e.previous=u,u.next=i.previous=e;n:for(c=3;c<o;++c){A(e._,i._,u=n[c]),u=new Node(u),h=i.next,l=e.previous,p=i._.r,d=e._.r;do{if(p<=d){if(b(h._,u._)){i=h,e.next=i,i.previous=e,--c;continue n}p+=h._.r,h=h.next}else{if(b(l._,u._)){(e=l).next=i,i.previous=e,--c;continue n}d+=l._.r,l=l.previous}}while(h!==l.next);for(u.previous=e,u.next=i,e.next=i.previous=i=u,f=q(e);(u=u.next)!==i;)(a=q(u))<f&&(e=u,f=a);i=e.next}for(e=[i._],u=i;(u=u.next)!==i;)e.push(u._);for(u=y(e,r),c=0;c<o;++c)(e=n[c]).x-=u.x,e.y-=u.y;return u.r}function S(n){return Math.sqrt(n.value)}function k(n){return function(r){r.children||(r.r=Math.max(0,+n(r)||0))}}function I(n,r,t){return function(e){if(i=e.children){var i,u,o,f=i.length,a=n(e)*r||0;if(a)for(u=0;u<f;++u)i[u].r+=a;if(o=E(i,t),a)for(u=0;u<f;++u)i[u].r-=a;e.r=o+a}}}function T(n){return function(r){var t=r.parent;r.r*=n,t&&(r.x=t.x+n*r.x,r.y=t.y+n*r.y)}}function j(n){n.x0=Math.round(n.x0),n.y0=Math.round(n.y0),n.x1=Math.round(n.x1),n.y1=Math.round(n.y1)}function O(n,r,t,e,i){for(var u,o=n.children,f=-1,a=o.length,c=n.value&&(e-r)/n.value;++f<a;)(u=o[f]).y0=t,u.y1=i,u.x0=r,u.x1=r+=u.value*c}var R={depth:-1},D={},L={};function $(n){return n.id}function N(n){return n.parentId}function P(n){let r=n.length;if(r<2)return"";for(;--r>1&&!C(n,r););return n.slice(0,r)}function C(n,r){if("/"===n[r]){let t=0;for(;r>0&&"\\"===n[--r];)++t;if(0==(1&t))return!0}return!1}function F(n,r){return n.parent===r.parent?1:2}function G(n){var r=n.children;return r?r[0]:n.t}function H(n){var r=n.children;return r?r[r.length-1]:n.t}function J(n,r,t){var e=t/(r.i-n.i);r.c-=e,r.s+=t,n.c+=e,r.z+=t,r.m+=t}function K(n,r,t){return n.a.parent===r.parent?n.a:t}function Q(n,r){this._=n,this.parent=null,this.children=null,this.A=null,this.a=this,this.z=0,this.m=0,this.c=0,this.s=0,this.t=null,this.i=r}function U(n,r,t,e,i){for(var u,o=n.children,f=-1,a=o.length,c=n.value&&(i-t)/n.value;++f<a;)(u=o[f]).x0=r,u.x1=e,u.y0=t,u.y1=t+=u.value*c}Q.prototype=Object.create(h.prototype);var V=(1+Math.sqrt(5))/2;function W(n,r,t,e,i,u){for(var o,f,a,c,h,l,p,d,s,v,x,y=[],g=r.children,m=0,w=0,_=g.length,M=r.value;m<_;){a=i-t,c=u-e;do{h=g[w++].value}while(!h&&w<_);for(l=p=h,x=h*h*(v=Math.max(c/a,a/c)/(M*n)),s=Math.max(p/x,x/l);w<_;++w){if(h+=f=g[w].value,f<l&&(l=f),f>p&&(p=f),x=h*h*v,(d=Math.max(p/x,x/l))>s){h-=f;break}s=d}y.push(o={value:h,dice:a<c,children:g.slice(m,w)}),o.dice?O(o,t,e,i,M?e+=c*h/M:u):U(o,t,e,M?t+=a*h/M:i,u),M-=h,m=w}return y}var X=function n(r){function t(n,t,e,i,u){W(r,n,t,e,i,u)}return t.ratio=function(r){return n((r=+r)>1?r:1)},t}(V);var Y=function n(r){function t(n,t,e,i,u){if((o=n._squarify)&&o.ratio===r)for(var o,f,a,c,h,l=-1,p=o.length,d=n.value;++l<p;){for(a=(f=o[l]).children,c=f.value=0,h=a.length;c<h;++c)f.value+=a[c].value;f.dice?O(f,t,e,i,d?e+=(u-e)*f.value/d:u):U(f,t,e,d?t+=(i-t)*f.value/d:i,u),d-=f.value}else n._squarify=o=W(r,n,t,e,i,u),o.ratio=r}return t.ratio=function(r){return n((r=+r)>1?r:1)},t}(V);n.Node=h,n.cluster=function(){var n=r,i=1,u=1,o=!1;function f(r){var f,a=0;r.eachAfter((function(r){var i=r.children;i?(r.x=function(n){return n.reduce(t,0)/n.length}(i),r.y=function(n){return 1+n.reduce(e,0)}(i)):(r.x=f?a+=n(r,f):0,r.y=0,f=r)}));var c=function(n){for(var r;r=n.children;)n=r[0];return n}(r),h=function(n){for(var r;r=n.children;)n=r[r.length-1];return n}(r),l=c.x-n(c,h)/2,p=h.x+n(h,c)/2;return r.eachAfter(o?function(n){n.x=(n.x-r.x)*i,n.y=(r.y-n.y)*u}:function(n){n.x=(n.x-l)/(p-l)*i,n.y=(1-(r.y?n.y/r.y:1))*u})}return f.separation=function(r){return arguments.length?(n=r,f):n},f.size=function(n){return arguments.length?(o=!1,i=+n[0],u=+n[1],f):o?null:[i,u]},f.nodeSize=function(n){return arguments.length?(o=!0,i=+n[0],u=+n[1],f):o?[i,u]:null},f},n.hierarchy=u,n.pack=function(){var n=null,r=1,t=1,e=d;function i(i){const u=x();return i.x=r/2,i.y=t/2,n?i.eachBefore(k(n)).eachAfter(I(e,.5,u)).eachBefore(T(1)):i.eachBefore(k(S)).eachAfter(I(d,1,u)).eachAfter(I(e,i.r/Math.min(r,t),u)).eachBefore(T(Math.min(r,t)/(2*i.r))),i}return i.radius=function(r){return arguments.length?(n=l(r),i):n},i.size=function(n){return arguments.length?(r=+n[0],t=+n[1],i):[r,t]},i.padding=function(n){return arguments.length?(e="function"==typeof n?n:s(+n),i):e},i},n.packEnclose=function(n){return y(n,x())},n.packSiblings=function(n){return E(n,x()),n},n.partition=function(){var n=1,r=1,t=0,e=!1;function i(i){var u=i.height+1;return i.x0=i.y0=t,i.x1=n,i.y1=r/u,i.eachBefore(function(n,r){return function(e){e.children&&O(e,e.x0,n*(e.depth+1)/r,e.x1,n*(e.depth+2)/r);var i=e.x0,u=e.y0,o=e.x1-t,f=e.y1-t;o<i&&(i=o=(i+o)/2),f<u&&(u=f=(u+f)/2),e.x0=i,e.y0=u,e.x1=o,e.y1=f}}(r,u)),e&&i.eachBefore(j),i}return i.round=function(n){return arguments.length?(e=!!n,i):e},i.size=function(t){return arguments.length?(n=+t[0],r=+t[1],i):[n,r]},i.padding=function(n){return arguments.length?(t=+n,i):t},i},n.stratify=function(){var n,r=$,t=N;function e(e){var i,u,o,f,a,l,p,d,s=Array.from(e),v=r,x=t,y=new Map;if(null!=n){const r=s.map(((r,t)=>function(n){let r=(n=`${n}`).length;C(n,r-1)&&!C(n,r-2)&&(n=n.slice(0,-1));return"/"===n[0]?n:`/${n}`}(n(r,t,e)))),t=r.map(P),i=new Set(r).add("");for(const n of t)i.has(n)||(i.add(n),r.push(n),t.push(P(n)),s.push(L));v=(n,t)=>r[t],x=(n,r)=>t[r]}for(o=0,i=s.length;o<i;++o)u=s[o],l=s[o]=new h(u),null!=(p=v(u,o,e))&&(p+="")&&(d=l.id=p,y.set(d,y.has(d)?D:l)),null!=(p=x(u,o,e))&&(p+="")&&(l.parent=p);for(o=0;o<i;++o)if(p=(l=s[o]).parent){if(!(a=y.get(p)))throw new Error("missing: "+p);if(a===D)throw new Error("ambiguous: "+p);a.children?a.children.push(l):a.children=[l],l.parent=a}else{if(f)throw new Error("multiple roots");f=l}if(!f)throw new Error("no root");if(null!=n){for(;f.data===L&&1===f.children.length;)f=f.children[0],--i;for(let n=s.length-1;n>=0&&(l=s[n],l.data===L);--n)l.data=null}if(f.parent=R,f.eachBefore((function(n){n.depth=n.parent.depth+1,--i})).eachBefore(c),f.parent=null,i>0)throw new Error("cycle");return f}return e.id=function(n){return arguments.length?(r=l(n),e):r},e.parentId=function(n){return arguments.length?(t=l(n),e):t},e.path=function(r){return arguments.length?(n=l(r),e):n},e},n.tree=function(){var n=F,r=1,t=1,e=null;function i(i){var a=function(n){for(var r,t,e,i,u,o=new Q(n,0),f=[o];r=f.pop();)if(e=r._.children)for(r.children=new Array(u=e.length),i=u-1;i>=0;--i)f.push(t=r.children[i]=new Q(e[i],i)),t.parent=r;return(o.parent=new Q(null,0)).children=[o],o}(i);if(a.eachAfter(u),a.parent.m=-a.z,a.eachBefore(o),e)i.eachBefore(f);else{var c=i,h=i,l=i;i.eachBefore((function(n){n.x<c.x&&(c=n),n.x>h.x&&(h=n),n.depth>l.depth&&(l=n)}));var p=c===h?1:n(c,h)/2,d=p-c.x,s=r/(h.x+p+d),v=t/(l.depth||1);i.eachBefore((function(n){n.x=(n.x+d)*s,n.y=n.depth*v}))}return i}function u(r){var t=r.children,e=r.parent.children,i=r.i?e[r.i-1]:null;if(t){!function(n){for(var r,t=0,e=0,i=n.children,u=i.length;--u>=0;)(r=i[u]).z+=t,r.m+=t,t+=r.s+(e+=r.c)}(r);var u=(t[0].z+t[t.length-1].z)/2;i?(r.z=i.z+n(r._,i._),r.m=r.z-u):r.z=u}else i&&(r.z=i.z+n(r._,i._));r.parent.A=function(r,t,e){if(t){for(var i,u=r,o=r,f=t,a=u.parent.children[0],c=u.m,h=o.m,l=f.m,p=a.m;f=H(f),u=G(u),f&&u;)a=G(a),(o=H(o)).a=r,(i=f.z+l-u.z-c+n(f._,u._))>0&&(J(K(f,r,e),r,i),c+=i,h+=i),l+=f.m,c+=u.m,p+=a.m,h+=o.m;f&&!H(o)&&(o.t=f,o.m+=l-h),u&&!G(a)&&(a.t=u,a.m+=c-p,e=r)}return e}(r,i,r.parent.A||e[0])}function o(n){n._.x=n.z+n.parent.m,n.m+=n.parent.m}function f(n){n.x*=r,n.y=n.depth*t}return i.separation=function(r){return arguments.length?(n=r,i):n},i.size=function(n){return arguments.length?(e=!1,r=+n[0],t=+n[1],i):e?null:[r,t]},i.nodeSize=function(n){return arguments.length?(e=!0,r=+n[0],t=+n[1],i):e?[r,t]:null},i},n.treemap=function(){var n=X,r=!1,t=1,e=1,i=[0],u=d,o=d,f=d,a=d,c=d;function h(n){return n.x0=n.y0=0,n.x1=t,n.y1=e,n.eachBefore(l),i=[0],r&&n.eachBefore(j),n}function l(r){var t=i[r.depth],e=r.x0+t,h=r.y0+t,l=r.x1-t,p=r.y1-t;l<e&&(e=l=(e+l)/2),p<h&&(h=p=(h+p)/2),r.x0=e,r.y0=h,r.x1=l,r.y1=p,r.children&&(t=i[r.depth+1]=u(r)/2,e+=c(r)-t,h+=o(r)-t,(l-=f(r)-t)<e&&(e=l=(e+l)/2),(p-=a(r)-t)<h&&(h=p=(h+p)/2),n(r,e,h,l,p))}return h.round=function(n){return arguments.length?(r=!!n,h):r},h.size=function(n){return arguments.length?(t=+n[0],e=+n[1],h):[t,e]},h.tile=function(r){return arguments.length?(n=p(r),h):n},h.padding=function(n){return arguments.length?h.paddingInner(n).paddingOuter(n):h.paddingInner()},h.paddingInner=function(n){return arguments.length?(u="function"==typeof n?n:s(+n),h):u},h.paddingOuter=function(n){return arguments.length?h.paddingTop(n).paddingRight(n).paddingBottom(n).paddingLeft(n):h.paddingTop()},h.paddingTop=function(n){return arguments.length?(o="function"==typeof n?n:s(+n),h):o},h.paddingRight=function(n){return arguments.length?(f="function"==typeof n?n:s(+n),h):f},h.paddingBottom=function(n){return arguments.length?(a="function"==typeof n?n:s(+n),h):a},h.paddingLeft=function(n){return arguments.length?(c="function"==typeof n?n:s(+n),h):c},h},n.treemapBinary=function(n,r,t,e,i){var u,o,f=n.children,a=f.length,c=new Array(a+1);for(c[0]=o=u=0;u<a;++u)c[u+1]=o+=f[u].value;!function n(r,t,e,i,u,o,a){if(r>=t-1){var h=f[r];return h.x0=i,h.y0=u,h.x1=o,void(h.y1=a)}var l=c[r],p=e/2+l,d=r+1,s=t-1;for(;d<s;){var v=d+s>>>1;c[v]<p?d=v+1:s=v}p-c[d-1]<c[d]-p&&r+1<d&&--d;var x=c[d]-l,y=e-x;if(o-i>a-u){var g=e?(i*y+o*x)/e:o;n(r,d,x,i,u,g,a),n(d,t,y,g,u,o,a)}else{var m=e?(u*y+a*x)/e:a;n(r,d,x,i,u,o,m),n(d,t,y,i,m,o,a)}}(0,a,n.value,r,t,e,i)},n.treemapDice=O,n.treemapResquarify=Y,n.treemapSlice=U,n.treemapSliceDice=function(n,r,t,e,i){(1&n.depth?U:O)(n,r,t,e,i)},n.treemapSquarify=X,Object.defineProperty(n,"__esModule",{value:!0})}));
+;
 /*!
  * Chart.js v4.6.3
  * https://www.chartjs.org
@@ -428,6 +494,214 @@ function indexVisual(m){
 }
 
 'use strict';
+// Геометрия берётся из фактической вложенности операторов EXPLAIN.
+// Покадровый обход показывает зависимости, а не физическую хронологию.
+let walkTimer,walkView,walkZoom=1,walkRate=2800,walkFrame=0;
+const captions={
+ 'Limit':'Выдача','Sort':'Сортировка','Append':'Объединение',
+ 'Seq Scan':'Чтение таблицы','Index Scan':'Поиск по ключу',
+ 'Bitmap Index Scan':'Карта адресов','Bitmap Heap Scan':'Чтение по карте'
+};
+const blueprints={
+ 'Seq Scan':'<ellipse cx="17" cy="8" rx="11" ry="4"/><path d="M6 8v17c1 6 22 6 22 0V8M6 16c1 6 22 6 22 0"/>',
+ 'Index Scan':'<path d="M5 5h16M5 11h10M5 17h6M5 23h5m15 1 6 6"/><circle cx="21" cy="19" r="7"/>',
+ 'Bitmap Index Scan':'<rect x="4" y="4" width="26" height="26" rx="3"/><path d="M4 13h26M4 21h26M13 4v26M21 4v26"/><path d="M5 5h7v7H5zm9 17h6v7h-6zM22 14h7v6h-7z" fill="currentColor"/>',
+ 'Bitmap Heap Scan':'<rect x="5" y="4" width="24" height="26" rx="3"/><path d="M5 12h24M5 21h24M13 4v26M17 16h8M17 25h5"/>',
+ 'Append':'<path d="M3 5h5q5 0 6 6t6 6H3m0 12h5q5 0 6-6t6-6h11m-5-5 5 5-5 5"/>',
+ 'Sort':'<path d="M8 5v24m-5-5 5 5 5-5M15 7h15M15 14h11m-11 7h8m-8 7h4"/>',
+ 'Limit':'<path d="M5 8h24M5 17h24M5 26h24M10 5v6M20 14v6M15 23v6"/>'
+};
+function iconFor(op){
+ return `<svg width="30" height="30" viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${blueprints[op]||blueprints['Seq Scan']}</svg>`;
+}
+function buildFlow(t){
+ const stack=[];
+ t.operators.forEach((v,index)=>{
+  const item={v,index,children:[]};
+  if(v.level)stack[v.level-1].children.push(item);
+  stack[v.level]=item;
+ });
+ const tree=d3.hierarchy(stack[0]);
+ const gap=tree.height>=4?227:tree.height===3?244:278;
+ d3.tree().nodeSize([84,gap]).separation(()=>1)(tree);
+ const all=tree.descendants(),left=Math.min(...all.map(x=>x.x)),right=Math.max(...all.map(x=>x.x));
+ const width=tree.height*gap+203,height=right-left+106;
+ const steps=[];
+ tree.eachAfter(n=>{
+  const v=n.data.v;
+  n.cx=width-102-n.y;n.cy=n.x-left+53;
+  n.data.hits=v.actual*v.loops;
+  n.data.month=months[Number((v.relation||v.index||'').match(/visits_m(\d)/)?.[1])-1]||'';
+  n.order=steps.length;steps.push(n);
+ });
+ return {t,all,tree,steps,width,height};
+}
+function flowName(n){
+ const {v,month}=n.data;
+ return (month?month+' · ':'')+(captions[v.op]||v.op);
+}
+function flowExplanation(n){
+ const {v,hits,month}=n.data,gone=v.removed*v.loops;
+ const received=(n.children||[]).reduce((a,c)=>a+c.data.hits,0);
+ const where=month?'секция «'+month+'»':'общая таблица';
+ if(!v.loops)return 'Этот оператор есть в плане, но в опыте его не запускали. Его вклад в выдачу равен нулю.';
+ switch(v.op){
+  case 'Seq Scan':return 'Источник — '+where+'. Фильтр проверил '+num(hits+gone)+' строк. Условию подошло '+num(hits)+', отброшено '+num(gone)+'. '+(hits?'Подходящие записи идут дальше.':'Работа по чтению выполнена даже при пустом ответе.');
+  case 'Bitmap Index Scan':return 'Индекс даёт адреса кандидатов. В этом проходе найдено '+num(hits)+'. Сами строки визитов возьмёт из таблицы следующая операция.';
+  case 'Bitmap Heap Scan':return 'Читаем строки по собранным адресам, источник — '+where+'. Дополнительный фильтр отбросил '+num(gone)+'. Передано дальше '+num(hits)+'. Порядок индекса при этом не гарантирован.';
+  case 'Index Scan':return 'Поиск по индексу, источник — '+where+'. Получено '+num(hits)+', отсеяно фильтром '+num(gone)+'. '+(v.cond?'Индекс сразу ограничил поиск по условию. ':'')+'Если порядок совпадает с запросом, LIMIT может остановить чтение раньше.';
+  case 'Append':return 'Собираем результаты отдельных веток. Получили '+n.children.map(c=>num(c.data.hits)).join(' + ')+' = '+num(hits)+'. Объединение само по себе не сортирует строки.';
+  case 'Sort':return 'Снизу получено '+num(received)+' строк. Выбираем самые поздние визиты по времени, при равенстве — по номеру. Родитель запросил '+num(hits)+'. Цифра на Sort показывает выдачу, а не весь объём работы.';
+  case 'Limit':return 'Приложение запросило последние десять визитов. Выдано '+num(hits)+'. '+(n.children?.[0]?.data.v.op==='Index Scan'?'Здесь индекс поставляет их в нужном порядке, отдельного Sort нет.':'Чтобы понять цену этих десяти строк, проверь объём работы слева.');
+  default:return namesForOps[v.op]||'Сопоставь оценку и фактическую выдачу этого оператора.';
+ }
+}
+function flowHTML(t){
+ const view=walkView=buildFlow(t),{tree,all,steps,width,height}=view;
+ const picked=steps.find(n=>n.data.index===op)||steps[0];
+ walkFrame=picked.order;
+ const paths=tree.links().map(({source:a,target:b})=>{
+  const x=b.cx+86,y=b.cy,u=a.cx-88,v=a.cy,mid=(x+u)/2;
+  const path=`M${x} ${y} C${mid} ${y},${mid} ${v},${u} ${v}`;
+  return `<g data-edge="${b.order}" class="${b.data.hits?'':'emptyEdge'}"><path d="${path}"/><path d="M${u-6} ${v-4} l6 4 -6 4" class="tip"/></g>`;
+ }).join('');
+ const nodes=steps.map(n=>{
+  const {v,hits,month}=n.data;
+  return `<button type="button" class="point" data-frame="${n.order}" style="left:${n.cx-84}px;top:${n.cy-36}px" aria-label="Шаг ${n.order+1}. ${e(flowName(n))}. Выход ${hits}">
+  <span>${iconFor(v.op)}</span><span class="pointLabel">${e(captions[v.op]||v.op)}</span>
+  <span class="pointCount">${month?month+' · ':''}${v.loops?num(hits):'пропуск'}</span><small>${e(v.op)}</small></button>`;
+ }).join('');
+ const files=all.filter(n=>n.data.v.relation&&n.data.v.loops).length;
+ return `<section class="flow" id="flow" aria-label="Дерево плана PostgreSQL">
+ <div class="row"><div><span class="over">Путь данных · слева направо</span><h2>Как получились десять строк?</h2></div>
+ <div class="buttons"><button id="zoomOut" aria-label="Уменьшить схему">−</button><button id="autoFit">Обзор</button><button id="zoomIn" aria-label="Увеличить схему">+</button><button id="wideView" aria-pressed="false">На весь экран</button></div></div>
+ <div class="quickPaths"><b>Сравни</b><button data-preset="7">Все месяцы</button><button data-preset="6">Только март</button><button data-preset="10">Март с индексом</button></div>
+ <div class="flowNote"><span>Цель та же · 10 визитов за март</span><span>${fn?'Функция date_trunc':'Диапазон дат'}</span><span>${e(indexTitles[idx])}</span><span>Отброшено фильтром · ${num(t.operators.reduce((s,n)=>s+n.removed*n.loops,0))}</span></div>
+ <div class="map" tabindex="0" aria-label="Перемещайся между операциями стрелками. Масштаб меняется кнопками над схемой.">
+ <div class="zoomBox"><div class="net" style="width:${width}px;height:${height}px">
+ <svg viewBox="0 0 ${width} ${height}" width="${width}" height="${height}" aria-hidden="true">${paths}</svg>${nodes}</div></div></div>
+ <div class="row console"><div class="buttons"><button id="fromStart" aria-label="К началу">↺</button><button id="stepBack" aria-label="Предыдущий оператор">←</button><button id="walkPlay">▶ Разобрать</button><button id="stepNext">Шаг →</button><select id="walkRate" aria-label="Время на шаг">${[1800,2800,5500].map(t=>`<option value="${t}" ${t===walkRate?'selected':''}>${num(t/1000)} с</option>`).join('')}</select></div><b id="flowCount"></b><span>Таблиц открыто · ${files}</span></div>
+ <div class="flowInfo"><div aria-live="polite"><b id="flowTitle"></b><p id="flowText"></p></div><div class="numbers" id="flowStats"></div></div>
+ <details><summary>Как читать ветки и числа?</summary><p>Карточки слева получают данные. Справа находится выдача приложению. Число на карточке — результат оператора за все проходы по данным плана. Карта адресов передаёт адреса, остальные операции здесь передают строки. Пунктирная линия с нулевым результатом показывает пустой выход. Нажми на узел для разбора. Стрелки на клавиатуре меняют шаг.</p>
+ <p>Порядок показа разбирает зависимости, это не хронометраж работы процессора. В реальности верхний оператор запрашивает данные у нижнего и может остановить его раньше. Оценка и фактические строки в карточке пояснения даны за проход. Умножение округлённых значений на число проходов может давать приближение.</p></details>
+ </section>`;
+}
+function stopFlow(){
+ clearInterval(walkTimer);walkTimer=null;
+ const play=$('#walkPlay');
+ if(play)play.textContent=walkFrame===walkView.steps.length-1?'↺ Повторить':'▶ Разобрать';
+}
+function zoomFlow(z,fit=false){
+ const box=$('#flow .map');
+ if(!box)return;
+ const {width,height}=walkView;
+ walkZoom=fit?Math.min(1.25,(box.clientWidth-4)/width,box.closest(".fullFlow")?innerHeight*.62/height:1.25):Math.max(.55,Math.min(2,z));
+ const holder=$('#flow .zoomBox');
+ holder.style.width=(width*walkZoom)+'px';holder.style.height=(height*walkZoom)+'px';
+ $('#flow .net').style.transform='scale('+walkZoom+')';
+ $('#zoomIn').disabled=walkZoom>=2;$('#zoomOut').disabled=walkZoom<=.55;
+}
+function showFrame(k,focus=false){
+ const el=$('#flow');if(!el)return;
+ const {steps}=walkView;
+ walkFrame=Math.max(0,Math.min(steps.length-1,k));
+ const n=steps[walkFrame],{v,index}=n.data;
+ op=index;
+ const branch=new Set();
+ for(const a of n.ancestors()){branch.add(a.order);if(!a.data.hits)break}
+ for(const b of el.querySelectorAll('.point')){
+  const j=+b.dataset.frame;
+  b.setAttribute('aria-pressed',j===walkFrame);
+  b.classList.toggle('onPath',branch.has(j));
+  b.classList.toggle('past',j<walkFrame);
+ }
+ for(const g of el.querySelectorAll('[data-edge]')){
+  g.classList.toggle('trace',branch.has(+g.dataset.edge));
+  g.classList.toggle('reached',+g.dataset.edge<walkFrame);
+ }
+ const pressed=el.querySelector('.point[aria-pressed="true"]');
+ if(focus)pressed.focus({preventScroll:true});
+ const box=el.querySelector('.map');
+ const x=n.cx*walkZoom,y=n.cy*walkZoom;
+ if(x-88*walkZoom<box.scrollLeft||x+88*walkZoom>box.scrollLeft+box.clientWidth)box.scrollLeft=x-box.clientWidth/2;
+ if(y-42*walkZoom<box.scrollTop||y+42*walkZoom>box.scrollTop+box.clientHeight)box.scrollTop=y-box.clientHeight/2;
+ $('#flowCount').textContent='Шаг '+(walkFrame+1)+' из '+steps.length;
+ $('#stepBack').disabled=!walkFrame;$('#stepNext').disabled=walkFrame===steps.length-1;
+ $('#flowTitle').textContent=flowName(n)+' · '+v.op;
+ $('#flowText').textContent=flowExplanation(n);
+ $('#flowStats').innerHTML=metric('Прогноз',num(v.estimate))+metric('Факт',num(v.actual))+metric('Проходы',num(v.loops));
+ if(walkFrame===steps.length-1)stopFlow();
+ $('#walkPlay').textContent=walkTimer?'Ⅱ Пауза':walkFrame===steps.length-1?'↺ Повторить':'▶ Разобрать';
+ for(const b of document.querySelectorAll('.operators button'))b.setAttribute('aria-pressed',Number(b.dataset.n)===op);
+ const detail=$('.operators + .result');
+ if(detail)detail.innerHTML=opDetail(v);
+}
+function playFlow(){
+ if(walkTimer){stopFlow();return}
+ if(walkFrame===walkView.steps.length-1)showFrame(0);
+ walkTimer=setInterval(()=>showFrame(walkFrame+1),walkRate);
+ $('#walkPlay').textContent='Ⅱ Пауза';
+}
+function fullscreenFlow(show){
+ const board=$('#flow');
+ if(!board)return;
+ board.classList.toggle('fullFlow',show);
+ document.body.classList.toggle('focusPlan',show);
+ $('#wideView').textContent=show?'Свернуть':'На весь экран';
+ $('#wideView').setAttribute('aria-pressed',show);
+ zoomFlow(1,true);showFrame(walkFrame);
+ if(!show)board.scrollIntoView({block:'nearest'});
+}
+function initFlow(){
+ const board=$('#flow');if(!board)return;
+ board.querySelectorAll('[data-preset]').forEach(x=>x.setAttribute('aria-pressed',+x.dataset.preset===part*6+idx*2+fn));
+ zoomFlow(Math.min(1,Math.max(.9,($('.map').clientWidth-4)/walkView.width)));
+ showFrame(walkFrame);
+ board.addEventListener('click',ev=>{
+  const b=ev.target.closest('button');
+  if(!b)return;
+  ev.stopPropagation();
+  if(b.id==='walkPlay'){playFlow();return}
+  stopFlow();
+  if(b.dataset.frame!==undefined){if(walkZoom<.75)zoomFlow(1);showFrame(Number(b.dataset.frame),true);return}
+  if(b.dataset.preset!==undefined){
+   const code=Number(b.dataset.preset),wide=board.classList.contains('fullFlow');
+   part=1;idx=code===10?2:0;fn=code===7?1:0;op=-1;
+   render();
+   if(wide)fullscreenFlow(true);
+   else $('#flow').scrollIntoView({block:'start'});
+   $('#flow [data-preset="'+code+'"]').focus({preventScroll:true});
+   return;
+  }
+  switch(b.id){
+   case 'stepBack':showFrame(walkFrame-1);break;
+   case 'stepNext':showFrame(walkFrame+1);break;
+   case 'fromStart':showFrame(0);break;
+   case 'zoomIn':zoomFlow(walkZoom+.2);showFrame(walkFrame);break;
+   case 'zoomOut':zoomFlow(walkZoom-.2);showFrame(walkFrame);break;
+   case 'autoFit':zoomFlow(1,true);showFrame(walkFrame);break;
+   case 'wideView':fullscreenFlow(!board.classList.contains('fullFlow'));break;
+  }
+ });
+ $('#walkRate').onchange=ev=>{walkRate=+ev.target.value;if(walkTimer){stopFlow();playFlow()}};
+ board.addEventListener('keydown',ev=>{
+  if(ev.altKey||ev.ctrlKey||ev.metaKey||ev.target.matches('select,summary'))return;
+  if(['ArrowRight','ArrowLeft'].includes(ev.key)){ev.preventDefault();stopFlow();showFrame(walkFrame+(ev.key==='ArrowRight'?1:-1),true)}
+ });
+}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stopFlow()});
+window.addEventListener('resize',()=>{if($('#flow'))showFrame(walkFrame)});
+document.addEventListener('keydown',ev=>{
+ if(ev.key==='Tab'&&$('#flow.fullFlow')){
+  const ends=$('#flow').querySelectorAll('button:not(:disabled),[tabindex="0"],select,summary');
+  const first=ends[0],last=ends[ends.length-1];
+  if(ev.shiftKey&&document.activeElement===first){ev.preventDefault();last.focus()}
+  else if(!ev.shiftKey&&document.activeElement===last){ev.preventDefault();first.focus()}
+ }
+ if(ev.key==='Escape'&&$('#flow.fullFlow')){stopFlow();fullscreenFlow(false);$('#wideView').focus({preventScroll:true})}
+});
+
+'use strict';
 const $=q=>document.querySelector(q);
 const e=v=>String(v).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 const local=location.port==='18480'&&['127.0.0.1','localhost'].includes(location.hostname);
@@ -442,7 +716,7 @@ const docs=[
  [['EXPLAIN','using-explain'],['Статистика','planner-stats'],['VACUUM','routine-vacuuming']],
  [['Уровни изоляции','transaction-iso'],['Повтор транзакции','mvcc-serialization-failure-handling'],['Блокировки','explicit-locking']]
 ];
-let page=0,caseNo=0,action=-1,request=7,method=0,challenge=0,tried=false,part=location.hash==='#plans'?0:1,idx=0,fn=0,op=0,baseline,session=SNAP,busy=false,err='',kind=1,level=1,flip=false,turn=0,timer,chart,note='';
+let page=0,caseNo=0,action=-1,request=7,method=0,challenge=0,tried=false,part=location.hash==='#plans'?0:1,idx=0,fn=0,op=-1,baseline,session=SNAP,busy=false,err='',kind=1,level=1,flip=false,turn=0,timer,chart,note='';
 const choice=(name,labels,selected)=>`<div class="buttons">${labels.map((v,i)=>`<button data-k="${name}" data-n="${i}" aria-pressed="${selected===i}">${e(v)}</button>`).join('')}</div>`;
 const tag=t=>`<span class="over">${e(t)}</span>`;
 const select=(key,values,v)=>`<select id="${key}" data-select="${key}">${values.map((s,j)=>`<option value="${j}" ${j===v?'selected':''}>${j+1} · ${e(s)}</option>`).join('')}</select>`;
@@ -504,12 +778,18 @@ function indexes(){
 const indexTitles=['Без индекса','Только клиент','Клиент + время + ID'];
 const months=['Январь','Февраль','Март','Апрель','Май','Июнь'];
 const namesForOps={'Limit':'Верхний предел выдачи. Может остановить чтение раньше конца.','Seq Scan':'Чтение таблицы по порядку. Сколько строк пришлось проверить и отбросить?','Sort':'Упорядочивание кандидатов перед выдачей. При LIMIT возможна сортировка с хранением только лучших строк.','Bitmap Index Scan':'Сначала собираем подходящие адреса из индекса.','Bitmap Heap Scan':'Читаем по собранным адресам, группируя обращения к страницам. Порядок индекса при этом теряется.','Index Scan':'Индекс указывает на строки. При совпадении порядка можно получать результат сразу и остановиться по LIMIT.','Append':'Сюда поступают строки из нескольких дочерних планов. Посмотри, какие секции действительно запускались.'};
+function opDetail(x){
+ return `<b>${e(x.op)}</b><p>${e(namesForOps[x.op]||'Проверь, откуда узел получает данные и сколько строк передаёт выше.')}</p>
+ Прогноз · ${x.estimate}. Факт за проход · ${x.actual}. Проходов · ${x.loops}. Фильтр отбросил · ${x.removed}. ${x.order?e(x.order):''}
+ ${x.cond||x.filter||x.index?`<pre>${e([x.index,x.cond,x.filter].filter(Boolean).join('\n'))}</pre>`:''}`;
+}
 function report(){
  const t=session.tests[part*6+idx*2+fn],ops=t.operators,root=ops[0],source=session===SNAP?'Запись PostgreSQL 16':'Запуск на этом компьютере';
  const files=[...new Set(ops.filter(o=>o.loops&&o.relation).map(o=>o.relation))];
  const gone=ops.reduce((s,n)=>s+n.removed*n.loops,0),buf=root.reads+root.hits;
  const desc=[part?'6 секций':'Одна таблица',indexTitles[idx],fn?'date_trunc':'диапазон'].join(' · ');
  const summary=`${source}. ${desc}. Открыто таблиц ${files.length} (${files.join(', ')}), фильтр отбросил ${gone}, буферы ${buf}, время ${units(t.execution)}, сортировка ${ops.some(v=>v.op==='Sort')?'есть':'не нужна'}. ID ответа ${t.ids.join(', ')}.`;
+ if(page===2&&op<0)op=0;
  const x=ops[op]||root;
  note=(baseline?'До · '+baseline.summary+'\nПосле · ':'')+summary+' Медиана 7 запусков · '+units(medianRun(t))+'. Индексы · '+kib(t)+'.';
  const exact=baseline&&baseline.ids===t.ids.join();
@@ -519,6 +799,7 @@ function report(){
  <div role="status">${e(err)}</div>
  <div class="ticket">Найди десять последних входов клиента 42 за март. В каждом месяце 10 000 событий. ${page===2?'Выбери шесть секций, затем сравни две формы условия при одном индексе.':'Сохрани исходный план. Не меняя таблицу и условие, переключи индекс. Сравни сортировку и проверь десять ID.'}</div>
  <div class="choices"><div>${tag('Хранение') }${choice('part',['Одна таблица','6 секций'],part)}</div><div>${tag('Время') }${choice('fn',['Диапазон','date_trunc'],fn)}</div><div>${tag('Индекс') }${choice('idx',indexTitles,idx)}</div></div>
+ ${page===3?flowHTML(t):'<p><a class="btn" href="#plans">Проследить путь строк на дереве плана →</a></p>'}
  <div class="split"><section class="card">
  <pre>${e(t.sql)}</pre>
  <div class="diagram"><div class="row"><b>${part?'Секции по visited_at':'Общий журнал'}</b><span>Открыто · ${files.length} из ${part?6:1}</span></div>
@@ -531,9 +812,9 @@ function report(){
  </section>
  <aside class="card"><h2>План запроса</h2><p>Нажимай операторы. Читай снизу вверх, от получения данных к выдаче.</p>
  <div class="operators">${ops.map((n,j)=>`<button data-k="op" data-n="${j}" aria-pressed="${j===op}" style="margin-left:${n.level*9}px"><b>${e(n.op)}</b> ${e(n.relation||'')} · ${n.loops?n.actual:'пропущен'}</button>`).join('')}</div>
- <div class="result"><b>${e(x.op)}</b><p>${e(namesForOps[x.op]||'Проверь, откуда узел получает данные и сколько строк передаёт выше.')}</p>
- Прогноз · ${x.estimate}. Факт за проход · ${x.actual}. Проходов · ${x.loops}. Фильтр отбросил · ${x.removed}. ${x.order?e(x.order):''}
- ${x.cond||x.filter||x.index?`<pre>${e([x.index,x.cond,x.filter].filter(Boolean).join('\n'))}</pre>`:''}</div>
+ <div class="result">${opDetail(x)}</div>
+
+
  <h3>Почему такой путь?</h3>
  <p>${part?(fn?'Здесь функция над ключом не даёт прямо сопоставить условие с границами секций. В плане видны и другие месяцы.':'Диапазон от 1 марта включительно до 1 апреля исключительно совпадает с границами марта. PostgreSQL исключает лишние секции даже без индекса.'):'В общей таблице нет месячных секций. Для ускорения можно сократить работу внутри неё.'}</p>
  <p>${idx===2?'Упорядоченный индекс начинается с member. Далее идут visited_at DESC и id DESC. Если путь сохраняет нужный порядок, LIMIT может остановить выдачу без отдельной сортировки.':idx?'Обычный индекс по member помогает найти кандидатов, но не задаёт порядок их визитов.':'Без подходящего индекса оператор проверяет строки доступных таблиц.'}</p>
@@ -573,19 +854,26 @@ function keepLink(){
 }
 function stop(){clearInterval(timer);timer=null}
 function render(){
+ stopFlow();document.body.classList.remove('focusPlan');
  if($('#pairPanel'))openPair=$('#pairPanel').open;
  if($('.series'))openRuns=$('.series').open;
  if(chart){chart.destroy();chart=null}
  $('#tabs').innerHTML=[5,0,1,2,3,4].map(j=>`<a href="#${tags[j]}" ${j===page?'aria-current="page"':''}>${j===5?'Начать · 5 решений':'0'+(j+1)+' · '+names[j]}</a>`).join('');
  $('#host').innerHTML=[diagnostic,indexes,report,report,concurrent,investigation][page]();
  if(!page)paintSample();
+ if(page===3)initFlow();
  keepLink();$('#moreJoin')?.remove();if(page===3)$('#continue').insertAdjacentHTML('beforebegin','<a class="btn" id="moreJoin" href="scale.html#ops/join">Как работает JOIN →</a>');$('#continue').href=page===5?'#latency':page===4?'workbook.html#report':'#'+tags[page+1];
  $('#continue').textContent=page===5?'К графику задержек →':page===4?'Написать ответ поддержке →':'Дальше · '+names[page+1]+' →';
  $('#docs').innerHTML=docs[page===5?3:page].map(([label,url])=>`<a href="${pg+url}.html" target="_blank" rel="noopener">${label} ↗</a>`).join('');
  document.title=names[page]+' · Диагностика';
 }
 function route(){
- stop();page=Math.max(0,tags.indexOf(location.hash.slice(1)));render();scrollTo(0,0);
+ stop();
+ if(location.hash==='#tree'){page=3;part=1;idx=0;fn=1}
+ else page=Math.max(0,tags.indexOf(location.hash.slice(1)));
+ if(page===3)op=-1;
+ render();
+ if(location.hash==='#tree')$('#flow').scrollIntoView({block:'start'});else scrollTo(0,0);
 }
 function tick(){
  const last=schedule(kind,level,flip).length-1;
@@ -613,7 +901,7 @@ async function queryReal(){
   const r=await fetch('/pg-demo',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:'speed',choices:[]}),signal:AbortSignal.timeout(24000)});
   const d=await r.json();
   if(!r.ok||d.tests?.length!==12||d.tests.some(t=>t.timings?.length!==7||!Number.isFinite(t.indexBytes)||t.ids.length!==10||t.ids.join()!==d.tests[0].ids.join()))throw Error();
-  session=d;baseline=null;op=0;err='Проверены все 12 вариантов. Десять ID совпали. Временные таблицы удалены при откате.';
+  session=d;baseline=null;op=-1;err='Проверены все 12 вариантов. Десять ID совпали. Временные таблицы удалены при откате.';
  }catch{err='Не удалось проверить все варианты. Нужен обновлённый полный стенд с PostgreSQL. Предыдущий результат сохранён.'}
  finally{busy=false;if(page===2||page===3)render()}
 }
@@ -639,11 +927,11 @@ document.addEventListener('click',ev=>{
   case 'method':case 'style':alternative=0;method=k==='style'?v+6:v;tried=false;break;
   case 'checkMethod':tried=true;break;
   case 'nextCase':challenge=(challenge+1)%examples.length;tried=false;break;
-  case 'part':part=v;op=0;break;
-  case 'idx':idx=v;op=0;break;
-  case 'fn':fn=v;op=0;break;
+  case 'part':part=v;op=-1;break;
+  case 'idx':idx=v;op=-1;break;
+  case 'fn':fn=v;op=-1;break;
   case 'op':op=v;break;
-  case 'snapshot':session=SNAP;err='';op=0;baseline=null;break;
+  case 'snapshot':session=SNAP;err='';op=-1;baseline=null;break;
   case 'live':queryReal();return;
   case 'pin':{
    const t=session.tests[part*6+idx*2+fn],p=t.operators[0];
