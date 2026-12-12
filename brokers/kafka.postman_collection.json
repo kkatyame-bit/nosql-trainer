@@ -1,0 +1,397 @@
+{
+  "info": {
+    "name": "Клуб данных · Билет в Kafka",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Запусти Student/studio/full.cmd. Выполни 00–07 один раз по порядку. HTTP-запросы идут на локальный учебный сервер. Пока выполняется коллекция, на странице не нажимай «Прочитать новые»."
+  },
+  "variable": [
+    {
+      "key": "ticketId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "issuedId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "cancelId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "member",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "part",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "offset",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "original",
+      "value": "",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "00 · Подключиться и начать опыт",
+      "request": {
+        "method": "POST",
+        "url": "http://127.0.0.1:18580/api/tickets/prepare",
+        "description": "Сначала full.cmd. При запуске этого шага выдаются новые учебные ID.",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const id=Date.now().toString(36).toUpperCase()+Math.floor(Math.random()*1000);",
+              "pm.collectionVariables.set(\"ticketId\",\"T-\"+id);",
+              "pm.collectionVariables.set(\"issuedId\",\"evt-\"+id);",
+              "pm.collectionVariables.set(\"cancelId\",\"evt-\"+id+\"-C\");",
+              "pm.collectionVariables.set(\"member\",\"A42\");"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\",()=>pm.response.to.have.status(200));",
+              "const d=pm.response.json();",
+              "pm.test(\"Тема и 3 партиции\",()=>{pm.expect(d.topic).to.equal(\"club.tickets.v1\");pm.expect(d.partitions).to.have.lengthOf(3)});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "01 · Отправить выпуск",
+      "request": {
+        "method": "POST",
+        "url": "http://127.0.0.1:18580/api/tickets/publish",
+        "description": "Пример или своё тело из редактора. Найди result в ответе и сверяй с Messages.",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"key\": \"{{ticketId}}\",\n  \"value\": {\n    \"eventId\": \"{{issuedId}}\",\n    \"type\": \"TicketIssued\",\n    \"ticketId\": \"{{ticketId}}\",\n    \"member\": \"{{member}}\",\n    \"lesson\": \"Y7\",\n    \"version\": 1,\n    \"zone\": \"B\"\n  }\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 201\",()=>pm.response.to.have.status(201));",
+              "const d=pm.response.json();",
+              "pm.test(\"Kafka подтвердила запись\",()=>{",
+              " pm.expect(d.result.result).to.equal(\"sent\");",
+              " pm.expect(d.result.partition).to.be.within(0,2);",
+              " pm.expect(d.result.offset).to.match(/^[0-9]+$/);",
+              " pm.expect(d.result.key).to.equal(d.result.value.ticketId);",
+              "});",
+              "if(d.result){",
+              " const r=d.result;",
+              " pm.collectionVariables.set(\"ticketId\",r.key);",
+              " pm.collectionVariables.set(\"issuedId\",r.value.eventId);",
+              " pm.collectionVariables.set(\"member\",r.value.member);",
+              " pm.collectionVariables.set(\"part\",String(r.partition));",
+              " pm.collectionVariables.set(\"offset\",String(r.offset));",
+              " pm.collectionVariables.set(\"original\",JSON.stringify({key:r.key,value:r.value}));",
+              "}"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "02 · Впустить участника",
+      "request": {
+        "method": "POST",
+        "url": "http://127.0.0.1:18580/api/tickets/read?key={{ticketId}}",
+        "description": "Читатель обрабатывает новые записи всех билетов, сверяем именно своё событие.",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\",()=>pm.response.to.have.status(200));",
+              "const d=pm.response.json();",
+              "const row=d.result.find(x=>x.value&&x.value.eventId===pm.collectionVariables.get(\"issuedId\")&&x.result===\"issued\");",
+              "pm.test(\"Обработка · issued\",()=>pm.expect(row).to.be.an(\"object\"));",
+              "pm.test(\"Состояние пропуска\",()=>pm.expect(d.pass.active).to.equal(true));",
+              "pm.test(\"Следующая позиция подтверждена\",()=>{",
+              " const p=d.partitions.find(p=>p.partition===row.partition);",
+              " pm.expect(Number(p.position)).to.be.above(Number(row.offset));",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "03 · Ещё раз отправить тот же факт",
+      "request": {
+        "method": "POST",
+        "url": "http://127.0.0.1:18580/api/tickets/publish",
+        "description": "Предыдущий key и value. Сравни номера записей.",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{{original}}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 201\",()=>pm.response.to.have.status(201));",
+              "const d=pm.response.json();",
+              "pm.test(\"Kafka подтвердила запись\",()=>{",
+              " pm.expect(d.result.result).to.equal(\"sent\");",
+              " pm.expect(d.result.partition).to.be.within(0,2);",
+              " pm.expect(d.result.offset).to.match(/^[0-9]+$/);",
+              " pm.expect(d.result.key).to.equal(d.result.value.ticketId);",
+              "});",
+              "pm.test(\"Та же партиция и более поздний offset\",()=>{",
+              " pm.expect(String(d.result.partition)).to.equal(pm.collectionVariables.get(\"part\"));",
+              " pm.expect(Number(d.result.offset)).to.be.above(Number(pm.collectionVariables.get(\"offset\")));",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "04 · Поймать повтор",
+      "request": {
+        "method": "POST",
+        "url": "http://127.0.0.1:18580/api/tickets/read?key={{ticketId}}",
+        "description": "Читатель обрабатывает новые записи всех билетов, сверяем именно своё событие.",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\",()=>pm.response.to.have.status(200));",
+              "const d=pm.response.json();",
+              "const row=d.result.find(x=>x.value&&x.value.eventId===pm.collectionVariables.get(\"issuedId\")&&x.result===\"duplicate\");",
+              "pm.test(\"Обработка · duplicate\",()=>pm.expect(row).to.be.an(\"object\"));",
+              "pm.test(\"Состояние пропуска\",()=>pm.expect(d.pass.active).to.equal(true));",
+              "pm.test(\"Следующая позиция подтверждена\",()=>{",
+              " const p=d.partitions.find(p=>p.partition===row.partition);",
+              " pm.expect(Number(p.position)).to.be.above(Number(row.offset));",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "05 · Отправить отмену",
+      "request": {
+        "method": "POST",
+        "url": "http://127.0.0.1:18580/api/tickets/publish",
+        "description": "Прежний ticketId и новый eventId.",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"key\": \"{{ticketId}}\",\n  \"value\": {\n    \"eventId\": \"{{cancelId}}\",\n    \"type\": \"TicketCancelled\",\n    \"ticketId\": \"{{ticketId}}\",\n    \"member\": \"{{member}}\",\n    \"lesson\": \"Y7\",\n    \"version\": 1,\n    \"zone\": \"B\"\n  }\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 201\",()=>pm.response.to.have.status(201));",
+              "const d=pm.response.json();",
+              "pm.test(\"Kafka подтвердила запись\",()=>{",
+              " pm.expect(d.result.result).to.equal(\"sent\");",
+              " pm.expect(d.result.partition).to.be.within(0,2);",
+              " pm.expect(d.result.offset).to.match(/^[0-9]+$/);",
+              " pm.expect(d.result.key).to.equal(d.result.value.ticketId);",
+              "});",
+              "pm.test(\"Та же партиция и более поздний offset\",()=>{",
+              " pm.expect(String(d.result.partition)).to.equal(pm.collectionVariables.get(\"part\"));",
+              " pm.expect(Number(d.result.offset)).to.be.above(Number(pm.collectionVariables.get(\"offset\")));",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "06 · Проверить закрытие входа",
+      "request": {
+        "method": "POST",
+        "url": "http://127.0.0.1:18580/api/tickets/read?key={{ticketId}}",
+        "description": "Читатель обрабатывает новые записи всех билетов, сверяем именно своё событие.",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\",()=>pm.response.to.have.status(200));",
+              "const d=pm.response.json();",
+              "const row=d.result.find(x=>x.value&&x.value.eventId===pm.collectionVariables.get(\"cancelId\")&&x.result===\"cancelled\");",
+              "pm.test(\"Обработка · cancelled\",()=>pm.expect(row).to.be.an(\"object\"));",
+              "pm.test(\"Состояние пропуска\",()=>pm.expect(d.pass.active).to.equal(false));",
+              "pm.test(\"Следующая позиция подтверждена\",()=>{",
+              " const p=d.partitions.find(p=>p.partition===row.partition);",
+              " pm.expect(Number(p.position)).to.be.above(Number(row.offset));",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "07 · Ошибка в договоре",
+      "request": {
+        "method": "POST",
+        "url": "http://127.0.0.1:18580/api/tickets/publish",
+        "description": "Версия намеренно записана строкой. Ожидается 422 до вызова Kafka.",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"key\": \"{{ticketId}}\",\n  \"value\": {\n    \"eventId\": \"{{issuedId}}\",\n    \"type\": \"TicketIssued\",\n    \"ticketId\": \"{{ticketId}}\",\n    \"member\": \"{{member}}\",\n    \"lesson\": \"Y7\",\n    \"version\": \"1\",\n    \"zone\": \"B\"\n  }\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 422\",()=>pm.response.to.have.status(422));",
+              "const d=pm.response.json();",
+              "pm.test(\"Ошибка в поле version\",()=>pm.expect(d.error).to.include(\"version\"));"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

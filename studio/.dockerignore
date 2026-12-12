@@ -2,4 +2,6 @@
 !package*.json
 !lab.js
 !meeting.js
+!ticket-contract.js
+!tickets.js
 !index.html

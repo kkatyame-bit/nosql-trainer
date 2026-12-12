@@ -1,0 +1,611 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="referrer" content="no-referrer">
+<title>Билет Анны · Мастерская Kafka</title><style>*{box-sizing:border-box}
+:root{--ink:#172e47;--muted:#51647a;--bg:#eff4f7;--sea:#006452;--line:#d4dfe8}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.49 'Segoe UI',Arial,sans-serif;overflow-wrap:anywhere}
+[hidden]{display:none!important}
+.wrap{width:min(1210px,94%);margin:auto}
+header{background:#fff;border-bottom:1px solid var(--line)}
+header nav,.line,.buttons,.keyline,.topic,.logrow,#route{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+header nav{min-height:60px;gap:12px 26px;padding:12px 0}
+a,summary{font-weight:650;color:var(--sea);text-underline-offset:3px}
+header a,#route a{text-decoration:none;color:var(--ink)}
+header a:first-child{margin-right:auto;font-size:1.04rem}
+a:hover{text-decoration:underline}
+h1,h2{line-height:1.14;margin:0;letter-spacing:-.03em}
+h1{font-size:clamp(28px,3.3vw,42px)}
+h2{font-size:clamp(21px,2vw,25px)}
+p{margin:10px 0 15px}
+small,.over,footer,#logMode{font-size:14px;color:var(--muted)}
+.over{text-transform:uppercase;letter-spacing:.09em;font-size:12px;color:var(--sea);font-weight:750;margin:0 0 9px}
+.line,.topic{justify-content:space-between}
+.watchline{display:flex;align-items:center;gap:8px 18px;flex-wrap:wrap;font-size:14px;color:var(--muted)}
+.watchline label{color:var(--sea);display:flex;align-items:center;gap:7px;cursor:pointer}
+.watchline input{width:18px;height:18px;accent-color:var(--sea)}
+#watchStatus{display:block;color:var(--sea)}
+#reportHint{font-weight:600}
+.intro{margin:26px 0 0}
+.pill{background:#ddf6e8;padding:8px 14px;border:1px solid #a8d7c8;border-radius:22px;font-size:14px;text-decoration:none}
+#environment:not(:empty){padding:12px 16px;border:1px solid #f1debb;background:#fff5e3;border-radius:14px;margin:12px 0}
+#route{margin:18px 0;gap:17px}
+#route a{position:relative;flex:1;background:#dfe9f3;display:grid;min-width:0;padding:12px 24px;border-radius:14px}
+#route a:not(:last-child):after{content:'→';position:absolute;top:calc(50% - 14px);right:-18px;color:#49748c;font-size:19px}
+#route a:first-child,#route.published a:nth-child(2),#route.consumed a:last-child{background:#173651;color:#fff}
+#route span{font-size:14px}
+.card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:clamp(16px,1.9vw,24px);min-width:0}
+main>.card{margin-top:16px}
+.columns,.right,.builder,.experiments{display:grid;gap:16px;min-width:0}
+.columns{grid-template-columns:1.13fr 1fr;align-items:start}
+#chooseKey{margin:8px 0}
+#keyWhy{color:var(--sea)}
+.observing #gate{grid-row:1}
+.observing .intro h1{font-size:26px}
+.observing .intro{margin-top:12px}
+.observing .lead,.observing .over{display:none}
+.observing .watchline{margin:8px 0}
+.observing #route{margin:10px 0}
+.observing #route a{padding:9px 13px}
+.observing #pass{min-height:130px}
+.observing #pass svg{max-width:180px}
+.observing .right{gap:12px}
+.builder,.experiments{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:13px 0}
+button,.button,input,textarea,select{font:inherit;color:inherit;max-width:100%;border:1px solid #b7c8d6;background:#fff;border-radius:10px;padding:9px 12px}
+button,.button,summary{cursor:pointer;font-size:15px;font-weight:650}
+button:hover,.button:hover,button[aria-pressed=true]{background:#e2f5ee;border-color:#76b9a2;color:#045647}
+.primary,.primary:hover{color:white;background:#026855;border-color:#026855}
+.primary:hover{background:#004a40}
+button:disabled{opacity:.52;cursor:default}
+:focus-visible{outline:3px solid #d98425;outline-offset:3px}
+.button{display:inline-block;text-decoration:none;margin-top:12px}
+label{font-weight:650;font-size:15px;display:block;min-width:0}
+input,textarea,select{display:block;width:100%;min-width:0;font-size:16px;font-weight:400;background:#f7fafc}
+.builder select,.builder input{margin-top:5px;height:44px}
+.keyline{flex-wrap:nowrap;margin:5px 0 9px}
+.keyline input{flex:1}
+code,pre,textarea,#key,#ticket{font-family:Consolas,'Courier New',monospace}
+textarea{margin:7px 0;resize:vertical;min-height:105px;font-size:15px;line-height:1.42;tab-size:2}
+#value,pre{color:#d8fff2;background:#142e49;padding:13px 16px;white-space:pre-wrap;overflow-wrap:anywhere;border-radius:13px}
+#value{height:225px}
+#check,#message:not(:empty),#response:not(:empty){font-size:14px;padding:9px 12px;border-radius:9px;margin:10px 0}
+.good{background:#e3f7ef;color:#075b4b}
+.bad,#message:not(:empty),#response:not(:empty){background:#fff3dc;color:#774819}
+.topic{margin:14px 0 10px;color:#4f6281;font-size:14px}
+.topic code{color:#513588;font-weight:bold}
+#tracks{display:grid;gap:6px}
+#tracks button{display:flex;align-items:center;gap:12px;padding:7px 10px;font-size:14px;border-color:#dbe4eb}
+.slots{flex:1;display:flex;gap:5px;flex-wrap:wrap;align-items:center}
+.slots i{font-style:normal;padding:1px 9px;border-radius:6px;background:#dce7f1}
+.slots .current{background:#594282;color:#fff}
+#receipt{margin:11px 0 5px;font-weight:650}
+#inspect:not(:empty){font-size:14px;border-left:3px solid #9884c6;padding-left:9px;margin-top:8px}
+#pass{background:#fff1d9;display:flex;align-items:center;justify-content:space-between;min-height:114px;margin:14px 0 8px;padding:8px 14px;border-radius:14px}
+#pass>div{display:grid;min-width:0}
+#pass b{font-size:22px;letter-spacing:-.025em}
+#pass svg{color:#d85b3e;width:34%;max-width:155px;flex-shrink:0}
+#pass[data-state=open]{background:#d8f6e9}
+#pass[data-state=open] svg{color:#00816a}
+#pass[data-state=closed]{background:#ffe5dc}
+#arm{transform-origin:47px 51px}
+#pass[data-state=open] #arm{transform:rotate(-30deg)}
+@media(prefers-reduced-motion:no-preference){
+ #arm,#pass,#route a{transition:transform .65s,background .4s}
+ .current{animation:land .45s ease-out}
+ @keyframes land{from{transform:translateY(-5px);opacity:.4}}
+}
+#group,#recent:not([hidden]){display:block;margin-top:10px}
+#logs{display:grid;gap:6px;max-height:360px;overflow:auto;padding:5px}
+#logs:empty{display:none}
+.logrow{display:grid;text-align:left;grid-template-columns:70px 80px 110px 155px 125px 1fr;font-size:14px;font-weight:400;gap:10px;border-color:var(--line)}
+#evidence:not(:empty){margin-top:14px}
+#evidence pre{margin:7px 0;font-size:14px}
+.experiments>div{background:#f0f5f9;padding:16px;border-radius:12px}
+.experiments p{margin-bottom:0}
+ol{padding-left:22px}
+li{margin:9px 0}
+details{margin-top:13px}
+dt{font-weight:700;color:#41327a}
+dd{margin:0 0 9px}
+pre{font-size:14px}
+footer{padding:24px 0 40px}
+section{scroll-margin:14px}
+#report .buttons{gap:16px;margin-top:14px}
+@media(max-width:980px){
+ .columns{grid-template-columns:1fr}
+ .observing .right{grid-row:1}
+ .observing #route{font-size:14px}
+ .observing .watchline span{display:none}
+ .logrow{grid-template-columns:repeat(3,1fr)}
+ .logrow span:last-child{grid-column:1/-1}
+}
+@media(max-width:690px){
+ header nav{font-size:14px;gap:5px 15px}
+ header a:first-child{width:100%}
+ .intro{margin-top:16px}
+ #route{gap:5px}
+ #route a{font-size:13px;padding:9px 7px;align-self:stretch}
+ #route a:not(:last-child):after{display:none}
+ #route span{font-size:12px}
+ .experiments{grid-template-columns:1fr}
+ .builder{grid-template-columns:1fr 1fr}
+ .builder label:nth-child(2){grid-column:1/-1;grid-row:2}
+ .logrow{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #value{font-size:14px;height:231px;padding:10px}
+ #pass b{font-size:18px}
+ button,.button{font-size:14px;padding:8px 10px}
+ #tracks button{gap:6px}
+ .slots i{padding:1px 4px}
+ #pass small{font-size:12px}
+}</style></head>
+<body>
+<header><nav class="wrap"><a href="index.html">← Брокеры сообщений</a><a href="#setup">Как подключиться</a><a href="#postman">Postman</a><a href="#console">Консоль Kafka</a><a href="#report">Что сдать</a></nav></header>
+<main class="wrap">
+<div class="line intro"><div><div class="over">Городской фестиваль &nbsp; / &nbsp; Брокеры сообщений</div><h1>Билет есть. Почему вход закрыт?</h1></div><a id="mode" class="pill" href="#setup">Учебная модель</a></div>
+<p class="lead">Анна купила билет на йогу. Сервис продажи должен сообщить об этом турникету. Собери сообщение, отправь его и проверь, на каком шаге Анна сможет войти.</p>
+<div id="environment"></div>
+<div class="watchline" id="watchline" hidden><label><input id="watch" type="checkbox"> Следить за Postman</label><span>Автоматически показывать последний билет со стенда</span></div>
+<nav id="route" aria-label="Путь события">
+<a href="#write"><b>01 &nbsp; Продажа</b><span id="producerState">Составь сообщение</span></a>
+<a href="#broker"><b>02 &nbsp; Kafka</b><span id="kafkaState">Журнал событий</span></a>
+<a href="#gate"><b>03 &nbsp; Турникет</b><span id="gateState">Нет билета</span></a>
+</nav>
+<div class="columns">
+<section class="card" id="write">
+<div id="draft">
+<div class="line"><h2>1. Спроектируй событие</h2><button id="empty">С чистого листа</button></div>
+<p>Ключ определяет путь билета. В самом сообщении опиши, что произошло. Возьми пример или напиши свой JSON по договору ниже.</p>
+<div class="buttons"><button id="fresh">Новый билет</button><button id="repeat" disabled>Повторить событие</button><button id="cancel" disabled>Отменить билет</button></div>
+<div class="builder">
+<label>Участник<select id="member"><option value="A42">Анна · A42</option><option value="B07">Борис · B07</option></select></label>
+<label>Номер билета<input id="ticket" spellcheck="false" maxlength="24"></label>
+<label>Вход<select id="zone"><option value="">Не указывать</option><option value="A">Вход A</option><option value="B">Вход B</option></select></label>
+</div>
+<label for="key">Key · ключ Kafka</label>
+<div class="keyline"><input id="key" spellcheck="false" autocapitalize="off" maxlength="48"><button id="useId">Взять ticketId</button></div>
+<details id="chooseKey"><summary>Попробуй три ключа. Что изменится?</summary>
+ <p>Продажа и отмена должны обрабатываться по порядку в рамках билета. Выбери поле для Key и посмотри, сохранится ли связь. Для этого опыта договор требует ticketId.</p>
+ <div class="buttons"><button data-pick="eventId">Номер события</button><button data-pick="member">Участник</button><button data-pick="ticketId">Номер билета</button></div>
+ <p id="keyWhy" role="status"></p></details>
+<div class="line label"><label for="value">Value · текст JSON</label><button id="newId">Новый eventId</button></div>
+<textarea id="value" aria-describedby="check" spellcheck="false" autocapitalize="off" maxlength="3200"></textarea>
+<div id="check" role="status"></div>
+<div class="buttons"><button id="send" class="primary">Отправить</button><button id="copy">Скопировать для Postman</button></div>
+<div id="message" role="status"></div>
+<details id="contract"><summary>Договор о полях и подсказки для JSON</summary>
+<p>Событие — уже случившийся факт. Укажи только учебные данные. В JSON строку пишем в двойных кавычках, число — без них. Между полями ставь запятую.</p>
+<dl>
+<dt>ticketId</dt><dd>Номер билета, например <code>"T-72"</code>. Сохрани его при отмене. Укажи точно такое же значение отдельно в Key, там кавычки не нужны.</dd>
+<dt>eventId</dt><dd>Номер факта, например <code>"evt-72"</code>. При повторной доставке он прежний. При отмене факт другой, дай ему новый номер.</dd>
+<dt>type</dt><dd><code>"TicketIssued"</code> означает выпуск, <code>"TicketCancelled"</code> — отмену.</dd>
+<dt>member</dt><dd>Код участника <code>"A42"</code> или <code>"B07"</code>. Имя и телефон в сообщение не входят.</dd>
+<dt>lesson</dt><dd><code>"Y7"</code> — занятие йогой в этот день.</dd>
+<dt>version</dt><dd>Число <code>1</code> обозначает версию структуры. После добавления необязательного поля старые билеты должны по-прежнему читаться.</dd>
+<dt>zone</dt><dd>Необязательная строка <code>"A"</code> или <code>"B"</code>. Если её нет, вход A. Укажи B и посмотри, как изменится билет после чтения.</dd></dl>
+<p>Проверь защиту. Поменяй ключ на номер события или запиши версию строкой. Исправь ошибку по подсказке. Эти правила проверяют отправитель и получатель нашего приложения. Kafka хранит набор байтов.</p>
+</details></div>
+<div id="monitor" hidden>
+<h2>1. Отправляй из Postman</h2>
+<p>Открой <a href="kafka.postman_collection.json" download>коллекцию</a> в Postman. Нажимай Send по очереди с 00 по 07. Новые данные со стенда появятся здесь автоматически.</p>
+<p><strong>01, 03 и 05</strong> отправляют сообщения. <strong>02, 04 и 06</strong> запускают чтение. В 07 ошибка намеренная. В журнале новых событий не будет.</p>
+<b id="watchStatus">Ждём ответ стенда…</b><pre id="watchValue"></pre>
+<p>На экране последнее событие с этого компьютера, включая прежние опыты. Сверяй ticketId с ответом на запрос 01. Чтобы вернуться к своему черновику, сними флажок над схемой.</p>
+</div>
+</section>
+<div class="right">
+<section class="card" id="broker">
+<div class="line"><h2>2. Найди запись</h2><a id="ui" href="#setup">Kafka UI ↗</a></div>
+<div class="topic"><code>club.tickets.v1</code><span>3 партиции</span></div>
+<div id="tracks"></div>
+<div id="receipt" aria-live="polite"></div>
+<small>Топик — журнал по теме. Партиция — одна из его частей. Offset — номер записи только внутри этой части. Показаны до пяти последних номеров из журнала приложения. «Ждут» — сколько записей осталось прочитать по последнему замеру. Нажми на P0, P1 или P2.</small>
+<div id="inspect" role="status"></div>
+</section>
+<section class="card" id="gate">
+<h2>3. Проверь вход</h2>
+<div id="pass" data-state="wait">
+<div><small id="passId"></small><b id="passStatus"></b><span id="passText"></span></div>
+<svg viewBox="0 0 170 105" aria-hidden="true">
+<path d="M12 85l71-35 74 35-71 18z" fill="#162844" opacity=".14"/>
+<path d="M35 79V31l-11-6v48zM142 78V31l-11-6v47z" fill="#182f4b"/>
+<path d="M35 79V31l21-10v48zM142 78V31l21-10v48z" fill="#47607e"/>
+<path d="M35 31L24 25l21-10 11 6zm107 0-11-6 21-10 11 6z" fill="#f3fbff"/>
+<path d="M39 36l13-6v11l-13 6zM146 36l13-6v11l-13 6z" fill="currentColor"/>
+<path d="M68 56l10-25 16 1 4 24m-15-6-4 33m12-32 6 29" fill="none" stroke="#1b3853" stroke-width="8" stroke-linecap="round"/>
+<path d="M75 5q17-12 21 9l2 13h-22z" fill="#302946"/>
+<circle cx="85" cy="16" r="10" fill="#f9bf8e"/><path d="M74 15Q77-5 94 9L86 8l-9 10z" fill="#302946"/>
+<path d="M75 31q9-8 20 0l1 24H74z" fill="#8460bb"/>
+<g id="arm"><rect x="47" y="46" width="93" height="9" rx="4" fill="currentColor"/>
+<path d="M60 46l6 9m18-9 6 9m18-9 6 9" stroke="white" stroke-width="5"/></g>
+<circle cx="47" cy="51" r="6" fill="#172f4a"/>
+</svg></div>
+<p id="effect"></p>
+<div class="buttons"><button class="primary" id="read">Прочитать новые</button><button id="refresh">Проверить Kafka</button></div>
+<div id="response" role="status"></div><small id="group"></small>
+<div id="recent" hidden></div>
+</section></div></div>
+<section class="card" id="journal">
+<div class="line"><h2>Журнал приложения</h2><span id="logMode"></span></div>
+<p>Сначала посмотри строку «Запись», затем «Чтение». У одной и той же записи совпадут ключ, партиция и offset. Нажми на запись, чтобы увидеть поля и результат.</p>
+<div id="logs"></div>
+<div id="evidence"></div>
+</section>
+<section class="card" id="test">
+<h2>Теперь сломай сценарий</h2>
+<div class="experiments">
+<div><b>Дважды нажали «Купить»</b><p>После первого чтения нажми «Повторить событие», отправь и прочитай. Найди один eventId с разными offset. Сколько билетов выпущено?</p></div>
+<div><b>Анна передумала</b><p>Нажми «Отменить билет». Сравни два ID с предыдущим сообщением. Отправь, открой Messages, затем прочитай. Почему закрывается вход?</p></div>
+<div><b>Неверная версия</b><p>Замени число 1 строкой "1". На каком этапе остановилась отправка? Проверь, появилась ли запись в Kafka. Исправь поле.</p></div>
+</div>
+<p>Здесь читатель запоминает eventId и сверяет содержание. Защита действует в памяти учебного процесса. В рабочей системе нужно надёжно хранить факт обработки вместе с результатом. При сбое между эффектом и Commit возможно повторное чтение. <a href="../integrations/meeting.html#kafka">Попробовать чтение без Commit →</a></p>
+</section>
+<section class="card" id="setup">
+<h2>Как подключиться к реальной Kafka</h2>
+<ol><li>Скачай <a href="https://kkatyame-bit.github.io/nosql-trainer/Student.zip">Student.zip</a> и распакуй. Запусти <a href="https://www.docker.com/products/docker-desktop/" target="_blank" rel="noopener">Docker Desktop</a>. В папке <code>Student/studio</code> открой <code>full.cmd</code>. Для терминала в той же папке команда <code>docker compose --profile full up -d --build</code>. Дождись запуска контейнеров.</li>
+<li>Открой <a href="http://127.0.0.1:18580/brokers/producer.html">локальную мастерскую</a>. Нажми «Проверить Kafka». Стенд создаст тему с тремя партициями, если её ещё нет. На одном учебном компьютере работает один брокер. Отдельная регистрация или ключ API не нужны.</li>
+<li>При отправке браузер обращается к приложению на <code>127.0.0.1:18580</code>. Внутри Docker отправитель KafkaJS подключается к <code>kafka:9092</code>. В <code>studio/compose.yaml</code> это адрес из KAFKA_ADVERTISED_LISTENERS. В Postman используй HTTP-адрес приложения.</li>
+<li>Открой <a href="http://127.0.0.1:18581/ui/clusters/festival/all-topics/club.tickets.v1/messages" target="_blank" rel="noopener">Kafbat UI → festival → Topics → club.tickets.v1 → Messages</a>. Нажми Refresh и раскрой свою строку. Сверь Key, eventId, Partition и Offset. Здесь UI работает на чтение. Писать можно из мастерской, Postman и консоли.</li>
+<li>Нажми «Прочитать новые». В <a href="http://127.0.0.1:18581/ui/clusters/festival/consumer-groups" target="_blank" rel="noopener">Consumers</a> найди группу turnstile с экрана. После обработки всех новых записей позиция для партиции равна последнему обработанному offset + 1. Группа без активных читателей после отключения ожидаема. Запись остаётся в Messages.</li></ol>
+<details><summary>Как устроен опыт и где посмотреть логи</summary>
+<p>У всех событий одного билета один Key. При неизменных числе партиций и алгоритме выбора они идут в одну партицию. Разные ключи могут попасть в одну и ту же часть журнала. Общего порядка между частями нет. Топик предназначен для событий билетов, когда один факт могут независимо читать разные службы.</p>
+<p>Страница модели работает без сети. Маршрут там упрощён, номера не предсказывают поведение реальной Kafka. На полном стенде Kafka подтверждает запись, затем по команде отдельный читатель обрабатывает накопившиеся события до границы на момент начала чтения и подтверждает позицию после каждого. Решение открыть вход принимает учебное приложение.</p>
+<p>Группа общая на один запуск web. При перезапуске web новая группа читает с начала доступной истории. Память приложения очищается. Логи последних сообщений показываются для всех билетов на этом компьютере. Бессрочного хранения нет. Пользуйся только вымышленными кодами.</p>
+<p>В терминале из Student/studio выполни <code>docker compose --profile full logs --tail 60 web kafka kafka-ui</code>. При 503 проверь <code>docker compose --profile full ps</code>. После занятия запусти <code>stop.cmd</code>.</p>
+<p><a href="https://kafka.js.org/docs/producing">Отправка в KafkaJS</a> · <a href="https://kafka.js.org/docs/consuming">Потребители и позиции</a> · <a href="https://kafka.apache.org/39/getting-started/quickstart/">Консоль Apache Kafka</a></p></details>
+</section>
+<section class="card" id="postman">
+<h2>Отправь своё событие из Postman</h2>
+<a class="button" download href="kafka.postman_collection.json">Скачать коллекцию Kafka ↓</a>
+<ol><li>Открой <a href="http://127.0.0.1:18580/brokers/producer.html?watch">экран наблюдения</a> рядом с Postman. В <a href="https://www.postman.com/downloads/">Postman Desktop</a> нажми Import → выбери скачанный JSON. Запусти <b>00</b> кнопкой Send. Каждый запуск 00 создаёт свежие номера для примера.</li>
+<li>Открой <b>01</b>. На вкладке Body → raw → JSON посмотри на поля key и value. Отправь шаблон или в мастерской нажми «Скопировать для Postman» и замени тело 01 целиком. В новом запросе выбери метод <code>POST</code> и адрес <code>http://127.0.0.1:18580/api/tickets/publish</code>. HTTP-обёртка передаёт ключ отдельно от объекта события.</li>
+<li>Ожидай 201. Внизу в Body → result проверь partition и offset. Сверь автоматически появившийся билет на экране наблюдения. Пока выполняешь коллекцию, чтение запускай только через Postman. Запрос <b>02</b> читает новые записи через <code>POST /api/tickets/read</code>. Сверь пропуск. Запрос 01 сохраняет твои поля выпуска для повторной отправки. Не меняй имена переменных в других шагах.</li>
+<li>Для готового сценария оставь шаблон 01 и выполняй 00–07 по порядку. В 03 повторится выпуск, в 05 уйдёт отмена. В 07 специально испорчена версия, ожидаем 422. Успешная запись в Kafka и выпуск билета проверяются отдельно.</li></ol>
+<pre id="httpSample"></pre>
+</section>
+<section class="card" id="console">
+<h2>Напрямую через консоль Kafka</h2>
+<p>На локальном стенде нажми «Проверить Kafka». В папке <code>Student/studio</code> открой терминал и запусти штатный отправитель Apache Kafka внутри контейнера.</p>
+<pre>docker compose --profile full exec kafka /opt/kafka/bin/kafka-console-producer.sh --bootstrap-server kafka:9092 --topic club.tickets.v1 --property parse.key=true --property "key.separator=|"</pre>
+<p>Дождись приглашения <code>&gt;</code>. Скопируй одну строку ниже и вставь её в консоль. Слева от вертикальной черты ключ, справа — JSON. Нажми Enter один раз, через несколько секунд заверши ввод Ctrl+C. Найди запись в Messages и нажми «Прочитать новые» в локальной мастерской. Консоль пишет напрямую, поэтому строки отправки от приложения не будет.</p>
+<pre id="lineSample"></pre><button id="copyLine">Скопировать строку</button><span id="copied" role="status"></span>
+</section>
+<section class="card" id="report">
+<h2>Что сдать преподавателю</h2>
+<p>В файле будут операции по выбранному билету из последних 40 записей приложения. Приложи снимок Messages без личных данных и объяснение, почему повтор не дал второй билет.</p>
+<p id="reportHint"></p>
+<label for="reason">Почему выбрал этот ключ? Когда безопасно повторить отправку? Что подтверждает Commit?</label>
+<textarea id="reason" maxlength="2000" rows="3" placeholder="Напиши вывод своими словами"></textarea>
+<div class="buttons"><button id="save">Скачать наблюдения ↓</button><a href="index.html#partition">Задачи про партиции →</a></div>
+</section>
+<footer>Клуб данных · Брокеры сообщений</footer>
+</main><script>'use strict';
+// Общий контракт редактора, модели и локального потребителя.
+const ticketLab=(()=>{
+ const topic='club.tickets.v1';
+ const fields=['eventId','type','ticketId','member','lesson','version','zone'];
+ const ticketId=/^T[0-9A-Z-]{1,23}$/;
+ const object=v=>!!v&&typeof v==='object'&&!Array.isArray(v);
+ function validate(packet){
+  if(!object(packet)||Object.keys(packet).sort().join(',')!=='key,value')return ['Передай объект из двух полей key и value.'];
+  const {key,value:v}=packet;
+  if(!object(v))return ['Value должен быть объектом JSON. Убери внешние кавычки или скобки массива.'];
+  const problems=[];
+  if(Object.keys(v).some(k=>!fields.includes(k)))problems.push('Есть лишние поля. Допустимы только '+fields.join(', ')+'. Не присылай имена, телефоны и секреты.');
+  if(typeof v.ticketId!=='string'||!ticketId.test(v.ticketId))problems.push('ticketId — строка из 2–24 символов. Начни с T, дальше используй заглавные латинские буквы, цифры и дефис.');
+  if(!key||key!==v.ticketId)problems.push('Key должен совпасть с ticketId. Выпуск и отмена одного билета должны идти по одному маршруту.');
+  if(typeof v.eventId!=='string'||!/^evt-[A-Za-z0-9-]{1,48}$/.test(v.eventId))problems.push('eventId — строка вида evt-101. Для нового факта нужен новый номер, для повтора оставь прежний.');
+  if(!['TicketIssued','TicketCancelled'].includes(v.type))problems.push('type — TicketIssued для выпуска или TicketCancelled для отмены.');
+  if(!['A42','B07'].includes(v.member))problems.push('member — строка A42 для Анны или B07 для Бориса.');
+  if(v.lesson!=='Y7')problems.push('lesson — строка Y7. В учебной смене доступна йога.');
+  if(v.version!==1)problems.push('version — число 1 без кавычек. Это версия договора о полях.');
+  if(v.zone!==undefined&&!['A','B'].includes(v.zone))problems.push('Дополнительное поле zone — строка A или B. Его можно убрать.');
+  return problems;
+ }
+ function createGate(){
+  const tickets=new Map(),seen=new Map();
+  function apply({value:v}){
+   const fingerprint=JSON.stringify(fields.map(k=>v[k]));
+   if(seen.has(v.eventId))return seen.get(v.eventId)===fingerprint?'duplicate':'conflict';
+   seen.set(v.eventId,fingerprint);
+   const old=tickets.get(v.ticketId);
+   if(old&&old.member!==v.member)return 'owner';
+   if(v.type==='TicketCancelled'){
+    if(!old||!old.active)return 'missing';
+    tickets.set(v.ticketId,{...old,active:false});
+    return 'cancelled';
+   }
+   if(old)return 'exists';
+   tickets.set(v.ticketId,{ticketId:v.ticketId,member:v.member,lesson:v.lesson,zone:v.zone||'A',active:true});
+   return 'issued';
+  }
+  return {apply,lookup:key=>tickets.get(key)||null};
+ }
+ const messages={
+  sent:'Kafka подтвердила запись. Доступ пока не менялся.',
+  issued:'Билет выпущен. Турникет разрешает вход.',
+  duplicate:'Повтор того же eventId. Второй билет не выпущен.',
+  conflict:'С этим eventId уже пришли другие данные. Изменение отклонено.',
+  owner:'Билет принадлежит другому участнику. Доступ не изменён.',
+  missing:'Нет активного билета для отмены. Выпусти новый билет с новым eventId.',
+  exists:'Такой билет уже выпускали. Для новой покупки нужен новый ticketId.',
+  cancelled:'Билет отменён. Турникет больше не пропускает по нему.',
+  invalid:'Сообщение из Kafka нарушает контракт. Пропущено без выдачи билета.'
+ };
+ return {topic,validate,createGate,messages,ticketId};
+})();
+if(typeof module!=='undefined')module.exports=ticketLab;
+'use strict';
+const by=id=>document.getElementById(id);
+const put=(id,t)=>{by(id).textContent=t};
+const pretty=v=>JSON.stringify(v,null,2);
+const live=location.protocol==='http:'&&['127.0.0.1:18580','localhost:18580'].includes(location.host);
+const {validate,createGate,messages,ticketId,topic}=ticketLab;
+const root='/api/tickets';
+const id=()=>crypto.getRandomValues(new Uint32Array(1))[0].toString(36).toUpperCase();
+const eventId=()=>'evt-'+id();
+const person=m=>m==='A42'?'Анна':'Борис';
+const address=r=>'P'+r.partition+' · offset '+r.offset;
+const demoGate=createGate(),queue=[];
+let snapshot={partitions:live?[]:[0,1,2].map(partition=>({partition,end:'0',start:'0',position:null,pending:'0'})),journal:[],group:live?'':'модель',revision:0,pass:null};
+let focusKey='',busy=false,request=0,activeRow=null,activePart=-1;
+function make(tag,text,cls){
+ const node=document.createElement(tag);node.textContent=text;if(cls)node.className=cls;return node;
+}
+function watching(){return live&&by('watch').checked}
+function switchMode(){
+ const auto=watching();
+ request++;activeRow=null;activePart=-1;
+ by('draft').hidden=auto;by('monitor').hidden=!auto;
+ document.body.classList.toggle('observing',auto);
+ put('response','');put('message','');
+ if(!auto)focusKey=packet()?.value?.ticketId;
+ if(typeof focusKey!=='string'||!ticketId.test(focusKey))focusKey='T-DRAFT';
+ snapshot.pass=null;
+ paint();poll(true)
+}
+function packet(){
+ try{return {key:by('key').value,value:JSON.parse(by('value').value)}}catch{return null}
+}
+function check(){
+ const p=packet(),v=p?.value;
+ const errors=p?validate(p):['JSON не читается. Проверь двойные кавычки, запятые между полями и фигурные скобки.'];
+ by('check').className=errors.length?'bad':'good';
+ put('check',errors.length?errors.join(' '):'✓ Договор соблюдён. '+(v.type==='TicketIssued'?'Выпуск':'Отмена')+' · '+v.ticketId+' · '+person(v.member));
+ const valid=!errors.length;
+ for(const k of ['send','copy','copyLine'])by(k).disabled=busy||!valid;
+ for(const k of ['member','zone','ticket','newId','useId'])by(k).disabled=busy||!v||typeof v!=='object'||Array.isArray(v);
+ if(v&&typeof v==='object'){
+  by('member').value=typeof v.member==='string'?v.member:'';
+  by('zone').value=typeof v.zone==='string'?v.zone:'';
+  if(by('ticket')!==document.activeElement)by('ticket').value=typeof v.ticketId==='string'?v.ticketId:'';
+ }
+ if(!watching())put('producerState',valid?v.type+' · '+p.key:'Проверь поля');
+ put('httpSample',valid?pretty(p):'Сначала исправь поля в редакторе.');
+ put('lineSample',valid?p.key+'|'+JSON.stringify(v):'Сначала исправь поля в редакторе.');
+ return valid;
+}
+function setPacket(p){
+ by('value').value=pretty(p.value);by('key').value=p.key;
+ put('message','');put('copied','');put('keyWhy','');check()
+}
+function fresh(){
+ const k='T-'+id();
+ setPacket({key:k,value:{eventId:eventId(),type:'TicketIssued',ticketId:k,member:'A42',lesson:'Y7',version:1}});
+ follow(k)
+}
+function follow(k){
+ if(focusKey===k)return;
+ focusKey=k;activeRow=null;activePart=-1;request++;
+ put('response','');
+ snapshot.pass=live?null:demoGate.lookup(k);
+ paint();
+ if(live)poll()
+}
+function edit(){
+ put('message','');put('copied','');put('keyWhy','');
+ if(check())follow(packet().key)
+}
+function updateField(id){
+ const p=packet();if(!p)return;
+ const v=p.value;
+ if(id==='ticket')p.key=v.ticketId=by(id).value;
+ if(id==='member')v.member=by(id).value;
+ if(id==='zone'){if(by(id).value)v.zone=by(id).value;else delete v.zone}
+ if(id==='newId')v.eventId=eventId();
+ if(id==='useId')p.key=typeof v.ticketId==='string'?v.ticketId:'';
+ setPacket(p);edit();
+}
+function rowForKey(){return snapshot.journal.find(x=>x.key===focusKey)}
+function lock(){
+ for(const n of ['empty','fresh','value','key','read','refresh'])by(n).disabled=busy;
+ by('watch').disabled=busy;
+ by('read').hidden=by('refresh').hidden=watching();
+ by('repeat').disabled=busy||!rowForKey();
+ by('cancel').disabled=busy||!snapshot.pass?.active;
+ for(const b of document.querySelectorAll('#logs button,#recent button,[data-pick]'))b.disabled=busy;
+ check()
+}
+function partitionDetails(){
+ const p=snapshot.partitions.find(p=>p.partition===activePart);
+ put('inspect',p?'P'+activePart+' · следующая запись получит номер '+p.end+'. Позиция группы — '+(p.position??'пока не сохранена')+'. Осталось прочитать в этом опыте · '+p.pending+'.':'')
+}
+function paint(){
+ const last=rowForKey(),pass=snapshot.pass;
+ if(watching()){
+  put('producerState',last?last.value.type+' · '+last.key:'Нет сообщений');
+  put('watchStatus',last?address(last)+' · '+messages[last.result]:'Отправь выпуск через запрос 01.');
+  put('watchValue',last?pretty({key:last.key,value:last.value}):'Ждём запись…')
+ }
+ const number=snapshot.journal.filter(r=>r.key===focusKey).length;
+ put('reportHint',number?'Билет '+focusKey+' · операций для выгрузки — '+number:'Сначала отправь билет или выбери его в журнале.');
+ by('save').disabled=!number;
+ put('kafkaState',last?address(last):'Ждём запись для '+focusKey);
+ put('gateState',pass?(pass.active?'Проход открыт':'Билет отменён'):'В списке ещё нет');
+ by('route').className=last?(last.result==='sent'?'published':'consumed'):'';
+ const rack=by('tracks');rack.replaceChildren();
+ for(let i=0;i<3;i++){
+  const p=snapshot.partitions.find(p=>p.partition===i),b=make('button','');
+  b.append(make('strong','P'+i));
+  const bar=make('span','','slots');
+  const offsets=[...new Set(snapshot.journal.filter(x=>x.partition===i).map(x=>x.offset))].slice(0,5).reverse();
+  for(const n of offsets){
+   const selected=last?.partition===i&&last.offset===n;
+   bar.append(make('i',n,selected?'current':''));
+  }
+  if(!offsets.length)bar.append(make('small','—'));
+  b.append(bar,make('span',p?'Ждут '+p.pending:'—'));
+  b.setAttribute('aria-pressed',String(i===activePart));
+  b.onclick=()=>{activePart=i;for(const x of rack.children)x.setAttribute('aria-pressed',String(x===b));partitionDetails()};
+  rack.append(b);
+ }
+ partitionDetails();
+ const note=last?'Билет '+last.key+' · '+address(last)+' · '+last.value.eventId:'После записи здесь появятся партиция и offset билета '+focusKey+'.';
+ put('receipt',note);
+ by('pass').dataset.state=pass?(pass.active?'open':'closed'):'wait';
+ put('passId','Билет '+focusKey);
+ put('passStatus',pass?(pass.active?'Вход разрешён':'Билет отменён'):'Вход закрыт');
+ put('passText',pass?person(pass.member)+' · Йога Y7 · Вход '+pass.zone:'Билета пока нет в списке входа');
+ put('effect',last?messages[last.result]+(last.result==='sent'?' Нажми «Прочитать новые».':''):'Получатель изменит доступ после чтения. Отправка и чтение — два разных шага.');
+ put('group',snapshot.group?'Группа чтения · '+snapshot.group:'Группа появится после подключения.');
+ const recent=by('recent');recent.replaceChildren();recent.hidden=!snapshot.lastKey||snapshot.lastKey===focusKey;
+ if(!recent.hidden){
+  const next=make('button','Открыть последний билет · '+snapshot.lastKey);
+  next.onclick=()=>selectRow(snapshot.journal.find(r=>r.key===snapshot.lastKey));recent.append(next);
+ }
+ const logs=by('logs');logs.replaceChildren();
+ if(!snapshot.journal.length)logs.append(make('p','Записей пока нет. Начни с выпуска билета.'));
+ for(const row of snapshot.journal){
+  const button=make('button','','logrow');button.append(make('span',new Date(row.at).toLocaleTimeString('ru-RU')),make('b',row.result==='sent'?'Запись':'Чтение'),make('span',row.key||'Ошибка полей'),make('code',row.value?.eventId||'—'),make('span',address(row)),make('span',messages[row.result]));
+  button.setAttribute('aria-pressed',String(!!activeRow&&activeRow.partition===row.partition&&activeRow.offset===row.offset&&activeRow.result===row.result));
+  button.onclick=()=>selectRow(row);logs.append(button);
+ }
+ const evidence=by('evidence');evidence.replaceChildren();
+ if(activeRow){
+  evidence.append(make('strong',address(activeRow)+' · '+messages[activeRow.result]));
+  if(activeRow.value)evidence.append(make('pre',pretty({key:activeRow.key,value:activeRow.value})));
+  if(activeRow.key&&!watching())evidence.append(make('small','Турникет показывает текущее состояние билета '+activeRow.key+'. Чтобы загрузить последнюю версию в редактор, нажми «Повторить событие».'));
+ }
+ lock()
+}
+function selectRow(row){
+ if(busy||!row)return;
+ if(!watching()&&row.key)follow(row.key);
+ activeRow=row;activePart=row.partition;paint();
+ by('evidence').scrollIntoView({block:'nearest'});
+}
+function demo(action,p){
+ const s=snapshot;
+ const log=row=>{s.journal.unshift({...row,at:new Date().toISOString()});s.journal.length=Math.min(40,s.journal.length);s.lastKey=row.key};
+ let result;
+ if(action==='publish'){
+  const partition=[...p.key].reduce((n,c)=>(n+c.charCodeAt(0))%3,0);
+  const lane=s.partitions[partition];
+  result={...p,partition,offset:lane.end,result:'sent'};
+  lane.end=String(+lane.end+1);lane.pending=String(+lane.pending+1);queue.push(result);log(result)
+ }
+ if(action==='read'){
+  result=[];
+  while(queue.length){
+   const row=queue.shift(),lane=s.partitions[row.partition];
+   const consumed={...row,result:demoGate.apply(row)};
+   result.push(consumed);log(consumed);
+   lane.position=String(+row.offset+1);lane.pending=String(+lane.pending-1)
+  }
+ }
+ s.pass=demoGate.lookup(focusKey);
+ return {...s,result}
+}
+async function poll(force=false){
+ if(!live||busy||document.hidden)return;
+ const seq=++request;
+ try{
+  const r=await fetch(root+'?key='+encodeURIComponent(watching()?'':focusKey),{signal:AbortSignal.timeout(6000)});
+  if(!r.ok)throw Error();
+  const data=await r.json();if(seq!==request||busy)return;
+  put('mode','Локальный стенд · Apache Kafka');
+  if(force!==true&&data.group===snapshot.group&&data.revision===snapshot.revision&&JSON.stringify(data.pass)===JSON.stringify(snapshot.pass))return;
+  if(snapshot.group!==data.group)activeRow=null;
+  if(watching()){
+   focusKey=data.lastKey||'T-DRAFT';activeRow=data.journal.find(x=>x.key===focusKey)||null;activePart=activeRow?.partition??-1
+  }
+  snapshot=data;paint()
+ }catch{if(seq===request)put('mode','Нет связи · проверь full.cmd')}
+}
+async function execute(action){
+ if(busy||action==='publish'&&!check())return;
+ const p=packet();
+ if(action==='publish')follow(p.key);
+ busy=true;request++;lock();
+ put('message',live?'Ждём ответ локального стенда…':'Выполняем шаг…');
+ put('response','Выполняем шаг…');
+ try{
+  let data;
+  if(live){
+   const r=await fetch(root+'/'+action+'?key='+encodeURIComponent(focusKey),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(action==='publish'?p:{}),signal:AbortSignal.timeout(28000)});
+   data=await r.json();if(!r.ok)throw Error(data.error||'Ошибка стенда.')
+  }else data=demo(action,p);
+  snapshot=data;
+  const last=rowForKey();
+  activeRow=last||null;activePart=last?.partition??-1;
+  let msg;
+  if(action==='prepare')msg='Топик готов. Видны позиции трёх партиций.';
+  if(action==='publish')msg=(live?'Kafka приняла запись':'Модель сохранила запись')+' · '+address(data.result)+'. Теперь прочитай её на турникете.';
+  if(action==='read')msg=data.result.length?'Прочитано записей · '+data.result.length+'. '+(data.result.findLast(r=>r.key===focusKey)?messages[last.result]:'Выбери билет в журнале.'):'Новых записей нет. Сохранённая позиция уже в конце журнала.';
+  put('message',msg);put('response',msg);
+  if(live)put('mode','Локальный стенд · Apache Kafka');
+ }catch(err){
+  const msg=err.name==='Error'?err.message:'Нет подтверждения. Проверь full.cmd и Messages перед повтором.';
+  put('message',msg);put('response',msg)
+ }finally{busy=false;paint()}
+}
+async function copy(line){
+ const target=line?'lineSample':'httpSample',notice=line?'copied':'message';
+ try{await navigator.clipboard.writeText(by(target).textContent);put(notice,'Скопировано.')}
+ catch{const rng=document.createRange();rng.selectNodeContents(by(target));const selection=getSelection();selection.removeAllRanges();selection.addRange(rng);by(target).scrollIntoView({block:'center'});put(notice,'Текст выделен. Нажми Ctrl+C.')}
+}
+const choices={
+ eventId:'Для отмены номер события меняется. При разных ключах два факта могут попасть в разные партиции. Тогда общий порядок для билета не гарантирован.',
+ member:'Пока владелец один, его билеты пойдут вместе. Но события всех его билетов привязаны к одному участнику. При переоформлении билета смена владельца может изменить маршрут.',
+ ticketId:'Продажа и отмена имеют общий ticketId. Если алгоритм и число партиций не меняются, эти события записываются в одну партицию. Порядок отправки по-прежнему важен.'
+};
+for(const b of document.querySelectorAll('[data-pick]'))b.onclick=()=>{
+ const field=b.dataset.pick,x=packet()?.value?.[field];
+ if(typeof x!=='string'){put('keyWhy','Сначала заполни поле '+field+' в JSON.');return}
+ by('key').value=x;edit();put('keyWhy',field+' → '+x+'. '+choices[field])
+};
+by('fresh').onclick=fresh;
+by('empty').onclick=()=>{
+ by('value').value='{}';by('key').value='';by('contract').open=true;edit();by('value').focus()
+};
+by('repeat').onclick=()=>{
+ const {key,value}=rowForKey();setPacket({key,value});put('message','Сверь eventId и отправь ещё раз. В журнале появится новый offset.')
+};
+by('cancel').onclick=()=>{
+ const p=snapshot.pass;
+ setPacket({key:p.ticketId,value:{eventId:eventId(),type:'TicketCancelled',ticketId:p.ticketId,member:p.member,lesson:p.lesson,version:1}});
+ put('message','Новый факт с прежним ключом. Нажми «Отправить», затем прочитай отмену.')
+};
+for(const n of ['member','zone','ticket'])by(n).oninput=()=>updateField(n);
+for(const n of ['newId','useId'])by(n).onclick=()=>updateField(n);
+for(const n of ['key','value'])by(n).oninput=edit;
+by('copy').onclick=()=>copy(false);by('copyLine').onclick=()=>copy(true);
+by('send').onclick=()=>execute('publish');
+by('read').onclick=()=>execute('read');
+by('refresh').onclick=()=>execute('prepare');
+by('save').onclick=()=>{
+ const rows=snapshot.journal.filter(r=>r.key===focusKey).reverse();
+ const report=[live?'Локальный стенд · Apache Kafka':'Учебная модель',topic,snapshot.group,'Билет '+focusKey,...rows.map(r=>[r.at,address(r),messages[r.result],pretty({key:r.key,value:r.value})].join(' · ')),'Срез позиций группы',pretty(snapshot.partitions),'Мой вывод',by('reason').value].join('\n\n');
+ const link=make('a','');link.href=URL.createObjectURL(new Blob([report],{type:'text/plain;charset=utf-8'}));link.download='kafka-'+focusKey+'.txt';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),1000)
+};
+put('logMode',live?'Последние 40 операций этого стенда':'Локальная модель вкладки');
+put('send',live?'Отправить в Kafka':'Отправить в модель');
+if(live){
+ put('mode','Локальный стенд · подключение');
+ by('ui').href='http://127.0.0.1:18581/ui/clusters/festival/all-topics/'+topic+'/messages';by('ui').target='_blank';by('ui').rel='noopener';
+ by('watchline').hidden=false;by('watch').onchange=switchMode;
+ setInterval(poll,1800)
+}else{
+ by('environment').innerHTML='Сейчас работает модель в браузере. Для реальной отправки <a href="#setup">запусти full.cmd</a> и открой <a href="http://127.0.0.1:18580/brokers/producer.html">локальную мастерскую ↗</a>.';
+ put('refresh','Проверить модель');put('ui','Как открыть Kafka UI ↓')
+}
+fresh();
+if(live&&new URLSearchParams(location.search).has('watch')){by('watch').checked=true;switchMode()}</script></body></html>

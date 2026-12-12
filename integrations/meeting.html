@@ -157,7 +157,7 @@ button:disabled{opacity:.55;cursor:default}
  <li>Позиция — следующий offset для группы. Lag — разница между концом раздела и позицией группы. Прочерк означает, что ещё нет сохранённой позиции. В опыте фиксируется только раздел выбранной записи.</li></ol>
  <p>Журнал выше пишет учебное приложение по фактическим ответам Kafka. Номер раздела и позиция группы обновляются при действиях на стенде. Если пять минут ничего не делать, перед Commit понадобится повторное чтение. Для системных логов в папке Student/studio выполни <code>docker compose --profile full logs --tail 60 web kafka kafka-ui</code>. Если интерфейс пока недоступен, проверь <code>docker compose --profile full ps</code>. Адрес интерфейса — 127.0.0.1:18581, режим чтения.</p></details>
  </section>
- <footer>Для защиты запиши путь двух полей, eventId, раздел, offset и позицию группы после Commit. <a href="2gis.html#finish">Открыть лист результатов →</a></footer>
+ <footer>Для защиты запиши путь двух полей, eventId, раздел, offset и позицию группы после Commit. <a href="2gis.html#finish">Открыть лист результатов →</a> · <a href="../brokers/producer.html">Спроектировать и отправить своё событие в Kafka →</a></footer>
  </main><script>'use strict';
 const $=q=>document.querySelector(q);
 const local=location.protocol==='http:'&&['127.0.0.1:18580','localhost:18580'].includes(location.host);

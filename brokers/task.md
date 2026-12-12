@@ -410,6 +410,16 @@ Retention определяет доступное окно журнала с у�
 
 [Изнутри](https://kkatyame-bit.github.io/nosql-trainer/brokers/index.html#contract/inside) · [Сравнить решения](https://kkatyame-bit.github.io/nosql-trainer/brokers/index.html#contract/choice) · [Открыть опыт](https://kkatyame-bit.github.io/nosql-trainer/brokers/index.html#contract/lab) · [Материал для углубления](https://www.asyncapi.com/docs/reference/specification/latest)
 
+## Самостоятельная работа · Билет Анны в Kafka
+
+Участница A42 (Анна) купила билет на йогу Y7. Турникет о продаже пока не знает. Сервис продажи может отправить один факт дважды. При отмене вход должен закрыться.
+
+1. В [мастерской](https://kkatyame-bit.github.io/nosql-trainer/brokers/producer.html) прочитай договор о полях. Придумай номер билета и номер события. Составь key и value с чистого листа. Укажи необязательный вход B. Проверь, что числовая версия и ключ корректны.
+2. Запусти Docker Desktop и Student/studio/full.cmd. В [локальной мастерской](http://127.0.0.1:18580/brokers/producer.html) нажми «Проверить Kafka» и отправь событие. Открой [Messages](http://127.0.0.1:18581/ui/clusters/festival/all-topics/club.tickets.v1/messages). Сверь ID, раздел и offset. Предскажи состояние входа до чтения.
+3. Нажми «Прочитать новые». Отправь тот же факт ещё раз, снова прочитай. Затем оформи отмену, отправь и прочитай. Проверь, как меняется билет. Наконец, намеренно нарушь договор о типе version. Где отклонили сообщение?
+4. Повтори на другом билете через [Postman](https://kkatyame-bit.github.io/nosql-trainer/brokers/producer.html#postman) или [консоль Kafka](https://kkatyame-bit.github.io/nosql-trainer/brokers/producer.html#console). Запускай по одному способу за раз.
+5. Сдай файл наблюдений по своему билету, снимок Messages и объяснение выбора ключа. Различи подтверждение отправки, обработку события и сохранение следующей позиции. Если доступна только модель, укажи это в работе.
+
 ## Дополнительный кейс · Kafka UI
 
 [Открой экран встречи](https://kkatyame-bit.github.io/nosql-trainer/integrations/meeting.html#kafka). Запусти полный стенд, отправь один выбор Анны и дважды прочитай его до Commit. Найди ключ, событие и раздел в Kafbat UI. После Commit сверь позицию группы и объясни, что изменилось.
