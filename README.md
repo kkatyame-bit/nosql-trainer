@@ -1,5 +1,7 @@
 # Смена в клубе
 
+[![Состояние сборки](https://github.com/kkatyame-bit/nosql-trainer/actions/workflows/pages.yml/badge.svg?branch=main)](https://github.com/kkatyame-bit/nosql-trainer/actions/workflows/pages.yml) · [Сборки и публикации сайта](https://github.com/kkatyame-bit/nosql-trainer/actions/workflows/pages.yml)
+
 [Новые практикумы фестиваля](studio/index.html) · [Интеграции](integrations/index.html) · [Брокеры](brokers/index.html) · [Архитектура](design/index.html) · [Как запустить стенд](studio/README.md)
 
 Начни с [рабочей тетради](https://kkatyame-bit.github.io/nosql-trainer/workbook.html). Для первого занятия нужны только листы 1–6 и браузер. В архиве открой workbook.html. Записи хранятся у тебя. Сохрани копию JSON для переноса, а файл club-workbook.txt отправь преподавателю.

@@ -1,0 +1,79 @@
+name: Проверка и публикация сайта
+run-name: "Сайт · #${{ github.run_number }} · ${{ github.ref_name }} · ${{ github.event_name }}"
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: site-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Проверка материалов и сборка сайта
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - name: Получить ученический комплект
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Подготовить Node.js 24
+        uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+          package-manager-cache: false
+
+      - name: Проверить HTML, JavaScript, PDF и содержимое Student.zip
+        run: python3 .github/build_site.py _site
+
+      - name: Проверить конфигурации локальных стендов
+        run: |
+          docker compose -f compose.yaml --profile full config --quiet
+          docker compose -f studio/compose.yaml --profile full config --quiet
+
+      - name: Подготовить артефакт GitHub Pages
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+          include-hidden-files: true
+
+  deploy:
+    name: Публикация на GitHub Pages
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    needs: build
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.publish.outputs.page_url }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - name: Опубликовать проверенную сборку
+        id: publish
+        uses: actions/deploy-pages@v5
+
+      - name: Подтвердить версию на сайте
+        env:
+          SITE: ${{ steps.publish.outputs.page_url }}
+        run: |
+          for attempt in {1..18}; do
+            revision=$(curl -fsSL --max-time 10 "${SITE%/}/revision.txt?v=$GITHUB_SHA-$attempt" || true)
+            if [[ "$revision" == "$GITHUB_SHA" ]]; then
+              echo "[Открыть сайт]($SITE) · опубликован коммит ${GITHUB_SHA:0:8}" >> "$GITHUB_STEP_SUMMARY"
+              exit 0
+            fi
+            sleep 5
+          done
+          echo "::error::На сайте пока нет ожидаемой версии $GITHUB_SHA"
+          exit 1
