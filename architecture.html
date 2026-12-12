@@ -435,7 +435,7 @@ const art=(c,mini=false)=>`<div role="img" aria-label="${['Максим встр
 function home(){
  let n=lessons.findIndex((x,i)=>!complete(i));
  return `<section class="hello line"><div><div class="over">Смена 02 · Архитектура данных</div><h1>Последний велосипед</h1><p>Ты системный аналитик велопроката. До открытия три проверки. Как сохранить историю, избежать двойной выдачи и пережить сбой?</p></div><a class="button primary" href="${n<0?'#defense':href(n)}">${n<0?'К защите':n?'Продолжить':'Выйти на смену'} →</a></section>
- <div class="row" style="margin:0 0 16px"><a class="button" style="background:#132f50;color:white" href="inside.html">▶ Внутри базы · 16 движущихся схем</a></div>
+ <div class="row" style="margin:0 0 16px"><a class="button" style="background:#132f50;color:white" href="inside.html">▶ Внутри базы · 16 движущихся схем</a> <a class="button" href="speed.html#tx">Уровни изоляции</a> <a class="button" href="workbook.html#bike">Тетрадь</a></div>
  <div class="chapters">${chapters.map(([tag,name,text],c)=>`<article class="card"><a href="${href(c*4)}" class="pic">${art(c)}<span>0${c+1} · ${tag}</span></a><div class="padded"><h2>${name}</h2><p>${text}</p>
  ${lessons.slice(4*c,c*4+4).map((x,k)=>{const i=c*4+k;return `<a class="level" href="#${x.id}"><b>${title(i)}</b><strong>${x.short}</strong><span>${complete(i)?'✓':passed(i)?'½':'→'}</span></a>`}).join('')}</div></article>`).join('')}</div>
  <section class="card padded band"><div class="line"><div><div class="over">Бонус · 8 случаев из практики</div><h2>Когда хватит одной базы?</h2></div><a class="button" href="#compare">Сравнить SQL и NoSQL →</a></div></section>

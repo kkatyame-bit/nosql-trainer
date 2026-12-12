@@ -1,13 +1,47 @@
 'use strict';
 // Только фиксированные учебные опыты. Соединение удерживается до полного отката.
 module.exports=async function demo(pool,{name,choices}){
- const limits={plan:[2,2,2],race:[2,3],atomic:[2,2],engine:[]};
+ const limits={plan:[2,2,2],race:[2,3],atomic:[2,2],engine:[],speed:[]};
  const bounds=Object.hasOwn(limits,name)&&limits[name];
  if(!bounds||!Array.isArray(choices)||choices.length!==bounds.length||!choices.every((n,i)=>Number.isInteger(n)&&n>=0&&n<bounds[i]))throw Error('Проверь параметры опыта.');
  const [a,b]=choices;
  const client=await pool.connect(),run=(sql,vals)=>client.query(sql,vals);
  try{
   await run('BEGIN');
+  if(name==='speed'){
+   // Условия опыта зафиксированы. Параметры SQL не поступают из браузера.
+   await run("SET LOCAL statement_timeout = '6s'");
+   const source='(id int, member int, visited_at timestamp, club text)';
+   await run('CREATE TEMP TABLE visits_all '+source);
+   await run('CREATE TEMP TABLE visits_parts '+source+' PARTITION BY RANGE(visited_at)');
+   for(let m=1;m<=6;m++){
+    const bounds="FROM ('2026-0"+m+"-01') TO ('2026-0"+(m+1)+"-01')";
+    await run('CREATE TEMP TABLE visits_m'+m+' PARTITION OF visits_parts FOR VALUES '+bounds);
+   }
+   await run("INSERT INTO visits_all SELECT n+1, n%400, timestamp '2026-01-01' + (n/10000)*interval '1 month' + (n%10000)*interval '4 minutes', CASE WHEN n%7<3 THEN 'north' ELSE 'south' END FROM generate_series(0,59999) n");
+   await run('INSERT INTO visits_parts SELECT * FROM visits_all');
+   const tests=[];
+   for(const table of ['visits_all','visits_parts']){
+    await run('ANALYZE '+table);
+    for(let idx=0;idx<3;idx++){
+     if(idx)await run('CREATE INDEX '+table+'_idx ON '+table+(idx===1?' (member)':' (member, visited_at DESC, id DESC)'));
+     for(const condition of ["visited_at >= TIMESTAMP '2026-03-01' AND visited_at < TIMESTAMP '2026-04-01'","date_trunc('month', visited_at) = TIMESTAMP '2026-03-01'"]){
+      const sql='SELECT id, visited_at, club FROM '+table+'\nWHERE member = 42 AND '+condition+'\nORDER BY visited_at DESC, id DESC LIMIT 10';
+      const data=(await run('EXPLAIN (ANALYZE, BUFFERS, FORMAT JSON) '+sql)).rows[0]['QUERY PLAN'][0];
+      const ids=(await run(sql)).rows.map(x=>x.id);
+      const operators=[];
+      function walk(p,d=0){
+       operators.push({op:p['Node Type'],level:d,relation:p['Relation Name'],index:p['Index Name'],cond:p['Index Cond'],filter:p.Filter,order:p['Sort Method'],loops:p['Actual Loops'],estimate:p['Plan Rows'],actual:p['Actual Rows'],removed:p['Rows Removed by Filter']||0,hits:p['Local Hit Blocks'],reads:p['Local Read Blocks'],ms:p['Actual Total Time']});
+       for(const child of p.Plans||[])walk(child,d+1);
+      }
+      walk(data.Plan);
+      tests.push({sql,operators,ids,planning:data['Planning Time'],execution:data['Execution Time']});
+     }
+     if(idx)await run('DROP INDEX '+table+'_idx');
+    }
+   }
+   return {tests};
+  }
   if(name==='engine'){
    await run("SET LOCAL statement_timeout = '5s'");
    await run("CREATE TEMP TABLE cards AS SELECT n AS id, CASE n WHEN 42 THEN 'Анна' WHEN 15042 THEN 'Лиза' ELSE 'Клиент '||n END AS name FROM generate_series(1,20000) n");
