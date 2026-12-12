@@ -128,7 +128,7 @@ const server=http.createServer(async(req,res)=>{
  const send=(code,v,type='application/json')=>{res.writeHead(code,{'Content-Type':type+'; charset=utf-8','Cache-Control':'no-store','X-Content-Type-Options':'nosniff','Content-Security-Policy':"default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; frame-ancestors 'none'; base-uri 'none'"});res.end(type==='application/json'?JSON.stringify(v):v)};
  try{
   check(/^(?:127\.0\.0\.1|localhost):18480$/.test(req.headers.host||''),'Используйте http://127.0.0.1:18480');
-  if(req.method==='GET'&&req.url==='/')return send(200,fs.readFileSync('desk.html'),'text/html');
+  if(req.method==='GET'&&['/','/START.html'].includes(req.url))return send(200,fs.readFileSync('desk.html'),'text/html');
   if(req.method==='GET'&&req.url==='/status')return send(200,status);
   if(req.method==='GET'&&['/index-demo','/index-demo?client=B07','/index-demo?client=A42'].includes(req.url)){
    const client=req.url.endsWith('=A42')?'A42':'B07';
