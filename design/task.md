@@ -222,3 +222,24 @@ RPO и RTO — RPO ограничивает потерю данных во вр�
 Составь план учебного восстановления, критерий готовности и правила сверки с внешним банком.
 
 [Изнутри](https://kkatyame-bit.github.io/nosql-trainer/design/index.html#recovery/inside) · [Сравнить решения](https://kkatyame-bit.github.io/nosql-trainer/design/index.html#recovery/choice) · [Открыть опыт](https://kkatyame-bit.github.io/nosql-trainer/design/index.html#recovery/lab) · [Материал для углубления](https://www.postgresql.org/docs/16/continuous-archiving.html)
+
+## Самостоятельная работа · Спроектируй продажу билета
+
+[Конструктор сервисов](https://kkatyame-bit.github.io/nosql-trainer/design/workshop.html) · [Что сдать](https://kkatyame-bit.github.io/nosql-trainer/design/workshop.html#pilot/defense)
+
+Витрина показывает занятие Анне. Бронь удерживает место, оплата обращается к банку, билеты открывают вход. Системный аналитик отвечает за границы ответственности, путь данных и последствия отказа.
+
+1. Выбери один проект и прочитай ограничения. Начни с пустой схемы или разложи четыре модуля по сервисам. Назови их, укажи владельцев данных и опиши хотя бы один договор обмена.
+2. Запомни вариант А. Построй Б. При неизменных условиях сравни результат, число обращений между программами и цену для команды. Измени один параметр, найди границу применимости решения.
+3. Останови путь на неудачном шаге. Запиши, что увидит Анна, что должен сделать оператор и как проверить восстановление. Подготовь аргумент в пользу отклонённого решения.
+4. Заполни раздел защиты. Сдай файл Markdown и JSON для повторного запуска. Если выполнял локальный опыт, отметь, где были реальные HTTP и Kafka и что моделировалось.
+
+1. [Собрать пилот за месяц](https://kkatyame-bit.github.io/nosql-trainer/design/workshop.html#pilot)
+2. [Пережить старт продаж](https://kkatyame-bit.github.io/nosql-trainer/design/workshop.html#rush)
+3. [Не заморозить витрину](https://kkatyame-bit.github.io/nosql-trainer/design/workshop.html#bank)
+4. [Деньги списаны, билет не выдан](https://kkatyame-bit.github.io/nosql-trainer/design/workshop.html#payment)
+5. [Перенести старый каталог](https://kkatyame-bit.github.io/nosql-trainer/design/workshop.html#migration)
+6. [Восстановить продажи](https://kkatyame-bit.github.io/nosql-trainer/design/workshop.html#recovery)
+7. [Платёж без билета · Outbox](https://kkatyame-bit.github.io/nosql-trainer/design/workshop.html#delivery)
+
+Для дополнительного опыта запусти Docker Desktop и Student/studio/full.cmd. На [локальной доске](http://127.0.0.1:18580/design/workshop.html#delivery) сравни прямой вызов и событие. Проверь остановку перед отправкой, затем повтор после потери подтверждения. Сверь ID в [Kafka UI](http://127.0.0.1:18581/ui/clusters/festival/all-topics/club.architecture.v1/messages).

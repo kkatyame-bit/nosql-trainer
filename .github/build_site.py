@@ -24,6 +24,7 @@ studio/Dockerfile studio/lab.js studio/compose.yaml studio/start.cmd studio/full
 studio/stop.cmd studio/README.md
 """.split())
 FILES.update(f"{m}/{f}" for m in MODULES for f in ("index.html", "task.md", "workbook.pdf"))
+FILES.update(("design/workshop.html", "studio/design.js"))
 FILES.update(("studio/tickets.js", "studio/ticket-contract.js", "brokers/producer.html", "brokers/kafka.postman_collection.json"))
 FILES.update(("studio/meeting.js", "integrations/meeting.html", "integrations/2gis.html", "integrations/2gis.postman_collection.json"))
 

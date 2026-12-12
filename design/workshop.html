@@ -1,0 +1,697 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="referrer" content="no-referrer">
+<title>Конструктор сервисов · Городской фестиваль</title>
+<style>*{box-sizing:border-box}
+:root{--ink:#172e47;--muted:#51647a;--line:#d5e0e9;--mint:#006451;--pale:#def6ec}
+body{margin:0;color:var(--ink);background:#eff4f7;font:16px/1.45 'Segoe UI',Arial,sans-serif;overflow-wrap:anywhere}
+.wrap{width:min(1300px,95%);margin:auto}
+[hidden]{display:none!important}
+header{background:#fff;border-bottom:1px solid var(--line)}
+nav,.line,.buttons,.below,.ends,#footprint,#progress,footer,.stepbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+nav{padding:10px 0;gap:12px 23px}
+nav a,nav button{color:var(--ink);border:0;background:none;font-size:15px;text-decoration:none;padding:6px 0}
+#back{font-size:18px;margin-right:auto}
+#saved,small,.small,footer{font-size:14px;color:var(--muted)}
+a,button,.btn,summary{font-weight:650;cursor:pointer}
+a,summary{color:var(--mint);text-underline-offset:3px}
+button,input,textarea,.btn,select{font:inherit;color:inherit;max-width:100%;background:white;border:1px solid #b9c9d7;border-radius:10px;padding:8px 11px}
+button,.btn{font-size:14px;font-weight:650;line-height:1.35}
+button:hover,.btn:hover,button[aria-pressed=true]{color:#024b40;border-color:#79c3b0;background:var(--pale)}
+button:disabled{opacity:.5;cursor:default}
+.main,.main:hover{background:#006452;color:#fff;border-color:#006452}
+:focus-visible{outline:3px solid #e1911b;outline-offset:3px}
+.intro{margin:19px 0 15px}
+.intro select{font-weight:650;cursor:pointer}
+h1,h2,h3{letter-spacing:-.03em;line-height:1.16;margin:0}
+h1{font-size:clamp(26px,3vw,39px)}
+h2{font-size:clamp(20px,1.8vw,25px)}
+p{margin:9px 0 14px}
+.over{font-size:12px;letter-spacing:.08em;text-transform:uppercase;font-weight:780;color:var(--mint);margin:0 0 6px}
+.line,.ends,.below,.stepbar{justify-content:space-between}
+.brief,.work,#notes{display:grid;grid-template-columns:1.62fr 1fr;gap:16px}
+.brief{background:#fff6e8;border:1px solid #f1dfbf;border-radius:16px;margin-bottom:15px;padding:14px 19px;font-size:15px;grid-template-columns:1.2fr 1fr}
+.brief strong{font-size:14px;color:#86511b}
+.brief p{margin:4px 0 0}
+.work{align-items:start;grid-template-columns:minmax(0,1.74fr) minmax(355px,1fr)}
+.card{background:#fff;padding:19px;border-radius:18px;border:1px solid var(--line);min-width:0}
+main>.card,footer{margin-top:16px}
+section,aside,#board,details{scroll-margin:10px}
+.plan p{margin:10px 0}
+.u0{--h:#086856;--b:#d4f5ea}
+.u1{--h:#2158a6;--b:#e0edff}
+.u2{--h:#6c409e;--b:#efe4ff}
+.u3{--h:#994526;--b:#feeadb}
+.u-1{--h:#606b79;--b:#e7edf3}
+#owners{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin:12px 0}
+#owners button{position:relative;text-align:left;color:var(--h);display:flex;gap:7px;align-items:center;font-size:14px;padding:8px;min-width:0}
+#owners button b{background:var(--h);color:white;display:grid;place-items:center;min-width:23px;border-radius:7px;min-height:26px}
+#owners button span{min-width:0}
+#owners small{display:block;color:var(--muted);font-size:12px;font-weight:500}
+#owners button[aria-pressed=true],#owners button:hover{border-color:var(--h);background:var(--b)}
+.drawing{display:grid;grid-template-columns:minmax(0,1fr) 21% minmax(0,1fr);grid-template-rows:auto minmax(105px,auto) 61px minmax(105px,auto) auto;background:#112c48 radial-gradient(#284760 1px,transparent 1px) 0 0/19px 19px;padding:12px 20px;align-items:stretch;border-radius:16px;position:relative}
+.ends{grid-column:1/4;color:#c7e4f8;padding-bottom:9px;font-size:14px;font-weight:600}
+.bottom{grid-row:5;padding:10px 0 0}
+.b0{grid-area:2/1}.b1{grid-area:2/3}.b2{grid-area:4/3}.b3{grid-area:4/1}
+.block,.block:hover,.block[aria-pressed=true]{position:relative;display:flex;align-items:start;flex-direction:column;justify-content:center;text-align:left;padding:10px 13px;background:#fff;color:var(--ink);border:2px solid white;box-shadow:0 4px 0 #0001;min-width:0;gap:4px;cursor:grab}
+.block .unit{font-size:13px;font-weight:720;color:var(--h);background:var(--b);border-radius:6px;padding:3px 7px;margin-right:20px;max-width:93%}
+.block i{position:absolute;right:9px;top:10px;font-size:21px;color:#819ab1;font-style:normal}
+.block strong{display:flex;align-items:center;gap:8px;font-size:clamp(17px,1.5vw,21px)}
+.block svg{color:var(--h);flex:none}
+.db{color:#415b74;font-size:14px;font-weight:500}
+.block[aria-pressed=true],.block:hover{border-color:#77dabf;outline:2px solid #77dabf}
+.block.active{outline:4px solid #ffd168;background:#fffae7}
+.block.fault{outline:4px solid #ffa18d;background:#fff0eb}
+.wire,.wire:hover,.wire[aria-pressed=true]{padding:0;display:grid;place-items:center;align-content:center;position:relative;background:transparent;border:0;color:#a6f1dc;min-width:0}
+.w0{grid-area:2/2}.w1{grid-area:3/3}.w2{grid-area:4/2}
+.wire i{display:block;background:currentColor;width:100%;height:2px;position:absolute;left:0;top:50%}
+.wire b{position:absolute;right:0;font-size:23px;line-height:1;top:calc(50% - 12px)}
+.wire span{font-size:13px;z-index:2;display:block;padding:3px 6px;border-radius:6px;max-width:100%;background:#204660;border:1px solid #4f8391;transform:translateY(-21px)}
+.w2 b{left:0;right:auto}
+.w1 i{width:2px;height:100%;left:50%;top:0}
+.w1 b{top:auto;bottom:0;left:calc(50% - 7px);right:auto}
+.w1 span{transform:translateX(-65%)}
+.wire:hover span,.wire[aria-pressed=true] span,.wire.active span{border-color:#ffd374;color:#ffdc95}
+.wire.broken{color:#ffb5a3}
+.wire.broken i{background:transparent;border:1px dashed currentColor}
+@media(prefers-reduced-motion:no-preference){
+ .wire.active i:after{content:'';position:absolute;width:10px;height:10px;background:#ffcf77;box-shadow:0 0 12px #fbc83e;border-radius:50%;top:-4px;animation:across 1.65s ease-in-out infinite}
+ .w2.active i:after{animation-direction:reverse}
+ .w1.active i:after{animation-name:down;left:-4px}
+ @keyframes across{from{left:0}to{left:94%}}@keyframes down{from{top:0}to{top:80%}}
+}
+#footprint,#progress{margin:12px 0;gap:6px}
+#footprint span,#progress span{padding:5px 9px;border-radius:8px;background:#eff4f9;font-size:14px}
+#footprint b{color:#006452}
+#footprint .good{background:var(--pale)}
+#footprint .overbudget{background:#ffead6}
+#footprint .overbudget b{color:#9e3f17}
+#progress .good{background:var(--pale);color:var(--mint)}
+.below .main{font-size:16px}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;background:#eaf1f6;padding:4px;border-radius:12px;margin-bottom:15px}
+.tabs button{background:transparent;border:none;padding:9px 3px}
+.tabs [aria-pressed=true]{background:white;box-shadow:0 2px 6px #091c3515}
+#inspector{font-size:15px}
+#inspector h2{margin:8px 0}
+#inspector .line button{padding:5px 9px}
+#inspector label,#notes label{display:block;font-weight:650;margin:10px 0;font-size:14px}
+input,select,textarea{width:100%;font-size:16px;font-weight:400;background:#f8fafc;display:block;min-width:0;margin-top:5px}
+.intro select{width:auto;margin:0}
+textarea{resize:vertical;min-height:65px}
+input[type=range]{accent-color:#147664;padding:3px 0;cursor:pointer}
+output{float:right;color:var(--mint);font-size:16px}
+.fact,.outcome,.step{padding:13px 15px;background:#edf4fc;border-radius:12px;margin:12px 0}
+.fact span,.fact code{display:block;margin-top:6px}
+code,pre{font:14px/1.5 Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+.fact.risk,.fail{background:#fff1df}
+.fail .over{color:#8f511a}
+.ok{background:#e4f7ef}
+.metrics{display:flex;gap:13px;flex-wrap:wrap}
+.metrics span{font-size:13px}
+.metrics b{display:block;font-size:18px}
+.outcome p,.step p{margin:7px 0 0;font-size:14px}
+.rowtests{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin:6px 0}
+.rowtests button{font-size:13px;padding:8px 4px;line-height:1.42}
+.rowtests button[aria-pressed=true]{border:2px solid #193952}
+.rowtests .fail{background:#ffead6;color:#89451e}
+.rowtests strong{display:block}
+.inputs{margin-top:12px;border-top:1px solid var(--line)}
+details{margin:13px 0}
+.table>div{display:grid;grid-template-columns:minmax(74px,.6fr) repeat(2,minmax(0,1fr));gap:8px;padding:10px;border-bottom:1px solid var(--line);font-size:15px}
+.diff{background:#e4f7ef}
+#notes{grid-template-columns:repeat(3,minmax(0,1fr))}
+#notes label{display:flex;flex-direction:column;justify-content:space-between}
+#toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#133451;color:#fff;padding:13px 20px;border-radius:14px;max-width:94%;width:max-content;z-index:10;pointer-events:none}
+footer{padding:13px 0 35px;gap:18px}
+@media(max-width:1050px){#owners{grid-template-columns:repeat(2,minmax(0,1fr))}.card{padding:15px}.drawing{padding:12px}.wire span{font-size:12px}}
+@media(max-width:900px){.work,.brief,#notes{grid-template-columns:1fr}.brief{gap:9px}.drawing{padding:14px}.intro{gap:15px}.card{padding:16px}}
+@media(max-width:580px){
+ nav{gap:4px 14px}nav button,nav a{font-size:14px}#back{width:100%}
+ .intro .buttons{width:100%;flex-wrap:nowrap}.intro label{display:none}.intro select{flex:1}
+ .card{padding:12px}.brief{font-size:14px;padding:12px}.kits{gap:5px}
+ .drawing{grid-template-columns:minmax(0,1fr) 20% minmax(0,1fr);padding:10px;grid-template-rows:auto minmax(102px,auto) 54px minmax(102px,auto) auto}
+ .wire span{font-size:11px;padding:3px 1px;transform:translateY(-26px);max-width:118%}.w1 span{transform:translateX(-55%)}
+ .block,.block:hover,.block[aria-pressed=true]{padding:6px}.block strong{font-size:15px;gap:4px}.block svg{width:17px}
+ .block .unit{margin:0;font-size:11px}.block i{display:none}.db,.ends{font-size:12px}
+ .table>div{padding:7px 3px;gap:6px;font-size:13px}
+ .kits button,.below button,#footprint span,.tabs button{font-size:13px;padding:7px}
+}
+@media print{body{background:white}header,footer,.kits,.below,.tabs,#live button,#defense .buttons,#toast,#help{display:none}.work,#notes{display:block}.drawing{print-color-adjust:exact}.card{break-inside:avoid}textarea{height:110px}}</style></head>
+<body>
+<header><nav class="wrap"><a href="index.html" id="back">← Архитектура</a><a href="#board" data-go="board">Схема</a><button data-act="patterns">Паттерны</button><button data-act="compare">Два варианта</button><a href="#defense" data-go="defense">Защита проекта</a><span id="saved"></span></nav></header>
+<main class="wrap">
+<div class="intro line"><div><div class="over">Городской фестиваль / мастерская архитектора</div>
+<h1>Спроектируй продажу билета</h1></div>
+<div class="buttons"><label for="project">Проект</label><select id="project"></select><button id="next" title="Следующий проект" aria-label="Следующий проект">→</button></div></div>
+<div class="brief"><div><strong id="voice"></strong><p id="story"></p></div><div><strong>Условие приёмки</strong><p id="goal"></p></div></div>
+<div class="work" id="board">
+<section class="card plan">
+<div class="line"><h2>Схема сервисов</h2><div class="buttons kits">
+<button data-kit="one">Одна программа</button><button data-kit="all">4 сервиса</button><button data-kit="empty">С нуля</button><button data-act="undo" id="undo">Отменить ход</button></div></div>
+<p class="small">Выбери модуль и нажми на его новый сервис. Можно перетащить модуль за значок ⠿. Нажми на стрелку, чтобы поменять связь.</p>
+<div id="owners" aria-label="Назначить выбранный модуль сервису"></div>
+<div class="drawing" id="drawing" aria-label="Схема пути заявки"></div>
+<div id="footprint"></div>
+<div class="line below"><button data-act="pin" id="pin">Запомнить вариант А</button><button data-act="simulate" class="main" id="simulate">▶ Испытать схему</button></div>
+</section>
+<aside class="card" id="editor">
+<div class="tabs"><button data-panel="build">Устройство</button><button data-panel="test">Испытание</button><button data-panel="patterns">Паттерны</button></div>
+<div id="inspector"></div>
+</aside>
+</div>
+<section class="card" id="comparison" hidden></section>
+<section class="card" id="live"></section>
+<section class="card" id="defense">
+<div class="line"><h2>Защити своё решение</h2><span class="over">ADR · запись архитектурного решения</span></div>
+<p id="question"></p><div id="notes"></div>
+<div id="progress"></div>
+<div class="buttons"><button class="main" data-act="export">Скачать проект и решение ↓</button><button data-act="svg">Схема SVG ↓</button><button data-act="json">Сохранить схему JSON</button><label class="btn" for="upload" tabindex="0">Загрузить проект</label><input id="upload" type="file" accept=".json,application/json" hidden><button data-act="print">Печать</button></div>
+<p class="small">SVG — картинка для презентации. Markdown можно открыть как текст. В нём есть схема Mermaid, назначения, расчёты и наблюдения. JSON позволяет продолжить работу на другом компьютере. При загрузке текущая версия этого проекта станет доступна через «Отменить ход». Вводимые поля остаются в этом браузере.</p>
+</section>
+<details class="card" id="help"><summary>Как показать на уроке и что означают обозначения</summary>
+<ol><li>В проекте 1 нажми «4 сервиса» и «Запомнить вариант А». Перенеси все модули в один сервис. Объясни, какие стрелки изменились и почему пересчитался срок.</li>
+<li>Выбери любой модуль. Впиши название сервиса и договор обмена. Затем нажми на связь. Попробуй убрать её и восстановить. Карточка модуля содержит данные, за которые он отвечает.</li>
+<li>Запусти испытание. Ставь путь на паузу, открывай любой шаг и меняй одно условие за раз. Во вкладке «Паттерны» можно узнать, зачем так делают и чем рискуют.</li>
+<li>В проекте 7 сначала потеряй отправку, затем попробуй Outbox. Повтори доставку с защитой и без неё. Для проверки реальных вызовов используй локальный стенд.</li></ol>
+<p><b>Границы.</b> Модуль — часть кода с одной ответственностью. Здесь сервис — отдельно поставляемая программа. В нём может быть несколько модулей. Одинаковая буква на схеме означает общую поставку. Буква не задаёт количество машин. Четыре копии одного сервиса выполняют тот же код.</p>
+<p><b>Данные.</b> Владелец данных меняет их и отвечает за правила. Остальные получают сведения по договору. На схеме указаны логические наборы данных. Отдельная физическая база для каждого модуля не требуется.</p>
+<p><b>Передача.</b> «Внутри» означает вызов кода в одной программе. HTTP — сетевой запрос между сервисами с ожиданием ответа. Через Kafka отправитель оставляет событие в журнале. Читатель может получить его позже. Банк и устройство на входе находятся за рамками расчёта внутренних вызовов.</p>
+<p>Схема отражает заданный маршрут продажи и границы поставки. Стоимость и все числовые ограничения — условия учебных проектов. На практике их измеряют на своей нагрузке. <a href="https://c4model.com/diagrams/container">Как показать контейнеры в C4 ↗</a></p>
+</details>
+<footer><a href="../studio/index.html">Все практикумы</a><a href="../brokers/producer.html">Собрать событие для Kafka →</a><a href="../integrations/index.html#repeat">Проверить API брони →</a></footer>
+</main><div role="status" hidden id="toast"></div>
+<script>'use strict';
+// Схема состоит из четырёх обязанностей. Номер означает границу развёртывания.
+const Studio=(()=>{
+ const roles=[
+  ['Витрина','Занятие Y7','catalog','Показывает Анне йогу и передаёт выбранное занятие. Владеет описанием и расписанием. Свободное место проверяют при бронировании.','GET /sessions/Y7 → имя, время, версия'],
+  ['Бронь','Резерв R7','reservations','Защищает последнее место. Владеет сроком резерва и его состоянием. Только этот модуль может занять или освободить место.','POST /bookings · A42, Y7 → R7, срок'],
+  ['Оплата','Платёж P19','payments','Хранит ссылку R7-1 и результат сверки с внешним банком. Ответ банка может потеряться после списания.','POST /payments · R7, R7-1 → P19, статус'],
+  ['Билеты','Пропуск T7','tickets','Принимает подтверждённую оплату с действующей бронью. Владеет допуском на вход. При повторе обязан проверить, не выдан ли билет раньше.','POST /tickets · R7, P19 → T7']
+ ];
+ const options=(key,label,...items)=>({key,label,items});
+ const range=(key,label,min,max)=>({key,label,min,max});
+ const patterns=[
+  ['Модульный монолит','Одна программа с разными модулями. У каждой таблицы остаётся свой владелец.','Маленькая команда меняет правила вместе. Локальный вызов проще отследить.','Изменение витрины требует выпуска всей программы. Сбой процесса затрагивает все модули.','Собери всё в одном блоке. Потом вынеси только витрину и сравни срок и число HTTP-вызовов.','https://martinfowler.com/bliki/MonolithFirst.html','pilot'],
+  ['Сервисы и владение данными','У каждой службы своя ответственность, свой выпуск и право менять свои данные. Соседи обращаются через договор.','Каталог меняется независимо от продаж. Можно масштабировать только нужную часть.','У каждого удалённого вызова есть задержка и риск недоступности. Потребуются версии контрактов, логи и наблюдение.','Выдели каталог, разорви связь с бронью, затем восстанови её. Кто теперь отвечает за последнее место?','https://learn.microsoft.com/en-us/azure/architecture/microservices/model/domain-analysis','pilot'],
+  ['Горизонтальное масштабирование','Балансировщик раздаёт работу здоровым копиям приложения. N−1 означает, что одна из копий недоступна.','Параллельные запросы можно обслужить несколькими копиями.','Копии требуют ресурсов. Единственная база может ограничить весь поток, а локальная сессия исчезнуть при переключении.','Выключи одну копию. Сравни три и четыре узла, затем повысь поток до 320.','https://learn.microsoft.com/en-us/azure/architecture/guide/design-principles/scale-out','rush'],
+  ['Circuit Breaker · размыкатель','После серии ошибок прекращаем обращения на время. Затем один пробный вызов проверяет восстановление.','Зависимость недоступна. Можно быстро ответить без нарастающих повторов.','До следующей проверки мы можем упустить момент восстановления. Нужен запасной ответ или явный отказ.','Сравни число вызовов при пяти запросах. Придумай сигнал для закрытия размыкателя.','https://learn.microsoft.com/en-us/azure/architecture/patterns/circuit-breaker','bank'],
+  ['Кэш и запасной ответ','Сохраняем последнюю пригодную копию расписания и помечаем её возраст.','Клиенту нужно посмотреть расписание во время сбоя.','Копия устаревает. Последнее место нельзя продать без проверки у владельца остатков.','Установи возраст 60 секунд, затем 61. Сравни, что можно показать и что можно продать.','https://learn.microsoft.com/en-us/azure/architecture/patterns/cache-aside','bank'],
+  ['Saga · согласование шагов','После каждого локального решения известны следующий шаг и действие для исправления уже выполненной операции.','Бронь и банк подтверждают изменения независимо. При поздней оплате понадобится возврат.','Существуют промежуточные состояния. Даже возврат может зависнуть. Нужны сверка, сроки и ответственный.','Потеряй ответ банка. Сначала узнай его результат на четвёртой минуте, затем на шестой.','https://learn.microsoft.com/en-us/azure/architecture/patterns/saga','payment'],
+  ['Strangler Fig и канареечный выпуск','Маршрутизатор постепенно отдаёт функции новой реализации. Сначала небольшой доле посетителей.','Можем прекратить перевод чтений, пока старый каталог остаётся владельцем записи.','Придётся поддерживать две версии. Дополнительные записи в обе системы усложнят возврат.','Сравни 12 ошибок у 500 и у 10 000 посетителей. Проверь, кому разрешена запись.','https://learn.microsoft.com/en-us/azure/architecture/patterns/strangler-fig','migration'],
+  ['Восстановление на момент времени','Разворачиваем копию отдельно и применяем журнал изменений до безопасного момента перед ошибкой.','Цены испорчены и на основной базе, и на реплике. Нужна более ранняя версия.','Копии и журналы нужно хранить и регулярно проверять. Увеличение времени сверки может сорвать срок.','Сравни переключение на реплику и восстановление из копии с журналом.','https://www.postgresql.org/docs/16/continuous-archiving.html','recovery'],
+  ['Transactional Outbox','Платёж и запись о будущем событии сохраняются одной локальной транзакцией. Отдельный отправитель читает эти записи и публикует события.','Программа может остановиться между сохранением платежа и отправкой сообщения.','Нужны обработчик очереди, контроль возраста и очистка. После повторной отправки читатель должен быть готов к дубликату.','Выбери отправку без Outbox и останови процесс. Повтори с Outbox. Затем потеряй подтверждение.','https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/transactional-outbox.html','delivery'],
+  ['Идемпотентный потребитель','Получатель узнаёт уже обработанный факт по стабильному eventId. Повтор не меняет итог второй раз.','Отправитель повторил доставку после потери подтверждения.','Нужна надёжная запись ID вместе с результатом. Внешние действия требуют собственной защиты от повторов.','Сравни два вызова с E19 без проверки и с проверкой. Что произойдёт при новом ID?','https://microservices.io/patterns/communication-style/idempotent-consumer.html','delivery']
+ ];
+ const cases=[
+  {id:'pilot',title:'Успеть к открытию',voice:'Организатор',story:'Через 20 рабочих дней фестиваль. Четыре разработчика должны запустить расписание, бронь, оплату и выдачу билета. Банк остаётся снаружи.',goal:'Уложись в бюджет. Объясни, какие части можно будет выпускать отдельно.',initial:[0,1,2,3],values:{budget:60},controls:[range('budget','Бюджет, человеко-дни',40,90)],why:'Код модулей занимает 36 человеко-дней. Для одной программы добавь 6. Для нескольких добавь по 12 на каждую. В этом опыте считаем только стоимость границ. Мощность команды ограничена 4 × 20 днями.',ask:'Какое измеримое неудобство оправдает выделение следующего сервиса?'},
+  {id:'rush',title:'Очередь на старте',voice:'Дежурный инженер',story:'В 10 утра Анна и ещё сотни людей открывают витрину. Один сервер надо вывести из балансировки. Анна уже вошла в свой аккаунт.',goal:'Не потеряй сеанс Анны и не создай очередь. Можно оплатить до четырёх копий витрины.',initial:[0,1,1,1],values:{load:240,copies:3,loss:1,session:0},controls:[range('load','Запросов за секунду',60,360),range('copies','Копий витрины',1,4),options('loss','Проверка','Все работают','Минус одна'),options('session','Сеанс Анны','В памяти сервера','Общее хранилище')],why:'Анна попала на отключаемый сервер. Копия выдерживает 90 запросов/с. База выдерживает 300 чтений/с, одно на запрос. Общая сессия доступна и отдельно обеспечена ресурсами. Считаем одну секунду ровного потока.',ask:'Что измерить под нагрузкой, прежде чем обещать время ответа?'},
+  {id:'bank',title:'Расписание недоступно',voice:'Поддержка',story:'Поставщик расписания перестал отвечать. В клубе осталось одно место. Анна хочет увидеть занятие и купить билет.',goal:'Покажи допустимое расписание. Во время сбоя сделай максимум два вызова поставщика. Возраст копии не больше 60 с. Продажа требует свежей проверки.',initial:[0,1,1,1],values:{down:1,policy:0,age:20},controls:[options('down','Поставщик','Работает','Возвращает 503'),options('policy','Действие витрины','Три попытки','После двух ошибок — копия','Продать по копии'),range('age','Возраст копии, с',0,120)],why:'Пять запросов приходят подряд в пределах паузы. После двух ошибок размыкатель открыт 30 секунд. Дальше нужен пробный вызов. Даже допустимый снимок не гарантирует свободное место.',ask:'Что показать вместо устаревшего сеанса и когда снова обратиться к поставщику?'},
+  {id:'payment',title:'Деньги уже списаны',voice:'Анна',story:'В банке списание видно, на экране крутится загрузка. Ответ потерялся. Клуб держит место пять минут, после этого его может купить Борис.',goal:'Не спиши деньги дважды. При позднем успехе не отнимай место у Бориса и подготовь возврат.',initial:[0,1,2,1],values:{decision:0,minute:4,paid:1},controls:[options('decision','После тайм-аута','Заплатить с новым ID','Проверить операцию R7-1','Освободить сразу'),options('paid','Факт у банка','Отказ','Деньги списаны'),range('minute','Ответ на сверку, мин',1,10)],why:'Тайм-аут означает неопределённость. Резерв существует на интервале от 0 до 5 минут, ровно на пятой минуте его уже нет. В модели повтор с новым номером банк принимает. Возврат требует отдельного подтверждения.',ask:'Кто проверит зависший возврат и как обнаружить повторное списание?'},
+  {id:'migration',title:'Перенести каталог',voice:'Владелец портала',story:'Старый каталог ещё обслуживает фестиваль. Новую версию надо испытать на части из 10 000 чтений. Запись должна оставаться у одного владельца.',goal:'Выдели витрину отдельно. Начни с 5%. При ошибках выше 1% останови расширение. Предусмотри возврат на старый каталог.',initial:[0,0,0,0],values:{share:0,errors:12,owner:0,rollback:0},controls:[options('share','Доля новой версии','5%','25%','100%'),range('errors','Ошибок в новой группе',0,120),options('owner','Кто меняет данные','Старый каталог','Оба каталога'),options('rollback','При превышении 1%','Продолжить','Вернуть чтения')],why:'Доля ошибок считается внутри пилота. Число ошибок задаётся отдельно для каждого окна. 25% и 100% моделируют более поздние этапы с уже пройденным пилотом. Проверяем чтение до смены владельца записи.',ask:'Когда можно передать право записи и как вернуть данные при откате после переключения?'},
+  {id:'recovery',title:'Вернуть верные цены',voice:'Кассир',story:'В 11:00 администратор заменил все цены нулями. Реплика уже получила ошибку. Пока идёт сверка, продавать нельзя.',goal:'Верни корректные цены. Потеря данных не больше 5 минут, простой не больше 30 минут. Проверь оба ограничения.',initial:[0,1,1,1],values:{restore:0,copy:12,lossMin:3},controls:[options('restore','Источник','Реплика','Ночная копия','Копия и журнал'),range('copy','Развернуть копию, мин',5,35),range('lossMin','Отставание годной точки журнала, мин',1,15)],why:'RPO — сколько последних минут данных допустимо потерять. RTO — за сколько минут вернуть работу. Реплика переключается за минуту. Ночная копия отстаёт на 6 часов. Журнал добавляет 8 минут работы, сверка перед открытием — ещё 6.',ask:'Как убедиться, что восстановлены именно оплаченные билеты, и когда разрешить продажи?'},
+  {id:'delivery',title:'Платёж без билета',voice:'Поддержка',story:'Анна заплатила. Как передать подтверждение от оплаты к билетам, если сервис останавливается или не получает подтверждение отправки?',goal:'Один оплаченный заказ должен дать один билет. Прогони остановку до отправки и повтор после потери ответа.',initial:[0,0,1,2],values:{incident:1,dedup:0},controls:[options('incident','Сбой','Нет сбоя','До отправки','Потерян ответ'),options('dedup','Повтор E19','Выдавать снова','Узнать тот же ID')],why:'Для прямого вызова и обычной публикации в этой модели сначала сохраняют платёж. Автосверки пропусков у них нет. Outbox хранит намерение вместе с платежом. При потере ответа отправитель повторяет тот же E19.',ask:'Как заметить зависшую отправку и где хранить защиту от повторного выпуска?'}
+ ];
+ const delivery=['Прямой вызов','Kafka','Kafka + Outbox','Нет связи'];
+ const labels=['Витрина','Бронирование','Платежи','Доступ'];
+ function start(c){
+  const names=[...labels];
+  if(c.initial.filter(x=>x===0).length>1)names[0]='Фестиваль';
+  if(c.initial.filter(x=>x===1).length>1)names[1]='Продажи';
+  return {units:[...c.initial],names,links:[true,true],delivery:c.id==='delivery'?1:0,values:{...c.values},notes:['','',''],contracts:['','','','']};
+ }
+ function link(d,i){
+  if(d.units[i]<0||d.units[i+1]<0)return 'Не собрана';
+  if(i<2&&!d.links[i]||i===2&&d.delivery===3)return 'Нет связи';
+  if(i===2&&d.delivery)return delivery[d.delivery];
+  return d.units[i]===d.units[i+1]?'Внутри':'HTTP';
+ }
+ const display=(d,i)=>d.units[i]<0?'Не назначено':d.names[d.units[i]]||'Сервис '+(d.units[i]+1);
+ function evaluate(c,d){
+  const a=d.units,v=d.values,route=[0,1,2].map(i=>link(d,i)),count=new Set(a.filter(x=>x>=0)).size;
+  const calls=route.filter(x=>x==='HTTP').length;
+  const days=36+(count===1?6:count*12);
+  const steps=[];
+  const step=(node,title,text,bad=false)=>steps.push({node,title,text,bad});
+  const result=(ok,title,reason,price,metrics)=>({ok,title,reason,price,metrics,count,calls,days,route,steps});
+  let blocked=a.indexOf(-1);
+  if(blocked!==-1){
+   step(blocked,'Нет ответственного',roles[blocked][2]+' остаётся без владельца.',true);
+   return result(false,'Назначь модуль «'+roles[blocked][0]+'»','Выбери карточку, затем сервис, который будет отвечать за эти данные.','Прежде чем делить работу, определи все обязанности.',[['Назначено',a.filter(x=>x>=0).length+' из 4']]);
+  }
+  const gap=route.indexOf('Нет связи');
+  if(gap!==-1){
+   step(gap,'Отправитель готов',display(d,gap)+' подготовил данные.');
+   step(gap+1,'Маршрут прерван','Получатель не знает, что делать дальше.',true);
+   return result(false,'Потеряна связь между модулями',roles[gap][0]+' → '+roles[gap+1][0]+'. Восстанови стрелку на схеме.','Проверяем полный путь покупки до проверки отдельного инцидента.',[['Разрыв','Шаг '+(gap+1)]]);
+  }
+  const begin=()=>step(0,'Анна выбрала йогу','Витрина показывает занятие Y7. Владелец расписания — '+display(d,0)+'.');
+  const reserve=()=>step(1,'Место удерживается','Через «'+route[0]+'» пришла заявка A42 на Y7. Сервис «'+display(d,1)+'» создал резерв R7.');
+  const paid=()=>step(2,'Банк подтвердил платёж','Через «'+route[1]+'» передали R7. Платёж P19 сохранён у «'+display(d,2)+'».');
+  const issued=()=>step(3,'Вход разрешён','Через «'+route[2]+'» пришло подтверждение P19. Выдан билет T7 для A42.');
+  if(c.id==='pilot'){
+   begin();reserve();paid();issued();
+   const limit=Math.min(80,v.budget),ok=days<=limit;
+   return result(ok,ok?'Команда успевает':'Не хватает '+(days-limit)+' чел.-дн.', '36 + '+(count===1?'6':count+' × 12')+' = '+days+' чел.-дн. Лимит с учётом бюджета и команды — '+limit+'. Прогон показывает, как будет работать проект после запуска.',count===1?'Один выпуск дешевле. Даже правка расписания потребует общей поставки.':'Раздельные выпуски требуют версий контрактов и проверки сетевых отказов.',[['Нужно',days+' чел.-дн.'],['Запас',(limit-days)+' чел.-дн.'],['Поставок',count]]);
+  }
+  if(c.id==='rush'){
+   const available=v.copies-v.loss,capacity=Math.min(available*90,300),waiting=Math.max(0,v.load-capacity),lost=v.loss&&!v.session;
+   step(0,'Балансировщик принимает запросы',v.load+' запросов за первую секунду. В пуле '+v.copies+' копий.');
+   step(0,'Проверка доступности','Доступно '+available+'. '+(lost?'Сеанс Анны остался на выключенном узле.':'Сеанс Анны доступен.'),!!lost);
+   step(0,'Чтение расписания','Мощность · min('+available+' × 90, 300) = '+capacity+' запросов/с.',!!waiting);
+   const colocated=a.filter(x=>x===a[0]).length;
+   return result(!waiting&&!lost,waiting?'Очередь растёт':lost?'Анну выбросило из аккаунта':'Витрина выдерживает поток',waiting?v.load+' − '+capacity+' = '+waiting+' новых ожидающих за секунду. '+(available*90>=300?'Предел задаёт база.':'Предел задаёт число доступных копий.'):lost?'Свободная мощность есть, сеанс с отключённого узла недоступен.':'После переключения хватает мощности и сохранён сеанс.','Модулей в каждой копии витрины — '+colocated+'. '+(v.session?'Нужно обслуживать общее хранилище сессий.':'Локальный сеанс зависит от конкретного узла.'),[['Предел',capacity+' /с'],['В очередь',waiting+' /с'],['Сеанс',lost?'Утерян':'Сохранён']]);
+  }
+  if(c.id==='bank'){
+   if(!v.down){
+    begin();reserve();paid();issued();
+    return result(true,'Анна получила билет','Поставщик доступен. Для пяти запросов получены пять успешных ответов. Место проверено отдельно.','Успешный сценарий ещё не показывает поведение при отказе.',[['Вызовы',5],['Билет','T7']]);
+   }
+   const stale=v.age>60,cache=v.policy===1&&!stale,unsafe=v.policy===2;
+   step(0,'Поставщик вернул 503','Первая попытка не получила расписание. Последний снимок сделан '+v.age+' с назад.',true);
+   step(0,v.policy===1?'Две ошибки подряд':'Обработка отказа',v.policy===1?'Открываем размыкатель на 30 с. Следующие три запроса не идут к поставщику.':unsafe?'Витрина принимает старые данные за истину.':'Пять запросов по три попытки дают 15 отказов.',v.policy!==1);
+   step(1,unsafe?'Риск двойной продажи':'Продажа приостановлена',unsafe?'Копия не подтверждает наличие последнего места.':cache?'Показываем помеченную копию. Запросить бронь пока нельзя.':'Свежего ответа нет, отображаем недоступность.',unsafe);
+   return result(cache,cache?'Расписание видно, покупка закрыта':unsafe?'Последнее место под угрозой':stale&&v.policy===1?'Копия просрочена':'Расписание не открылось',stale&&v.policy===1?'Снимок старше 60 секунд. Отказ безопасен, но требование показа не выполнено.':cache?'Возраст снимка в пределах договора. Два неуспешных вызова вместо пятнадцати.':'Проверь, кто имеет право подтвердить место, и сколько попыток пришлось на пять человек.','Цена размыкателя — задержка до следующей пробы. Для копии нужны обновление и время получения.',[['Вызовы',[15,2,5][v.policy]],['Снимок',cache||unsafe?v.age+' с':'Скрыт'],['Продажа',unsafe?'Риск':'Закрыта']]);
+  }
+  if(c.id==='payment'){
+   begin();reserve();
+   step(2,'Вместо ответа — тайм-аут','Банк получил R7-1. В приложении статус payment_unknown. Пока судьбу платежа не знаем.',true);
+   const check=v.decision===1,late=v.minute>=5,refund=check&&v.paid&&late;
+   if(!check){
+    step(v.decision===0?2:1,v.decision===0?'Ушла новая оплата':'Место отдано Борису',v.decision===0?'Банк примет R7-2 как отдельный платёж.':'Первый платёж мог уже пройти. У Анны пока нет билета.',true);
+   }else{
+    step(2,'Сверка R7-1 на минуте '+v.minute,v.paid?'Банк подтвердил одно списание.':'Банк отказал. Выдавать билет нельзя.');
+    if(refund)step(2,'Нужна компенсация','Срок истёк. Создаём возврат по P19 с постоянным номером и ждём подтверждения.');
+    else if(v.paid)issued();
+    else step(1,'Закрываем заявку','Убеждаемся, что R7 больше не удерживает место. Списаний нет.');
+   }
+   const charges=v.paid+(v.decision===0?1:0);
+   return result(check,check?refund?'Возврат ожидает подтверждения':v.paid?'Одна оплата, один билет':'Отказ банка подтверждён':'Риск не устранён',check?refund?'Борис сохраняет место. Анне сообщаем срок проверки возврата.':'Узнали исход по прежнему номеру и сверили резерв.':charges>1?'У Анны два списания. Новый номер не связан с первой попыткой.':'Отдельный исход может оказаться удачным. Этот алгоритм не защищает от позднего успеха первой попытки.','Сверка требует хранения неизвестных состояний, повторных проверок и правил для возврата.',[['Списаний',charges],['Билет',check&&v.paid&&!late?'T7':'Нет'],['Возврат',refund?'В работе':'—']]);
+  }
+  if(c.id==='migration'){
+   const size=[500,2500,10000][v.share],pct=v.errors*100/size,stop=pct>1,isolated=a.filter(x=>x===a[0]).length===1;
+   step(0,'Маршрутизатор выбрал группу',size+' из 10 000 чтений идут в новый каталог. '+(isolated?'Каталог выделен.':'Этот релиз затронет и другие модули.'),!isolated);
+   step(0,'Считаем только внутри новой группы',v.errors+' / '+size+' × 100 = '+pct.toLocaleString('ru-RU')+'%.',stop);
+   step(0,'Решение по чтениям',stop&&v.rollback?'Вернули чтение старому порталу.':stop?'Порог превышен, испытание продолжается.':'Допустимая доля ошибок. Следующий шаг требует нового окна измерений.',!!(stop&&!v.rollback));
+   const ok=isolated&&!v.owner&&(!stop||v.rollback);
+   return result(ok,!isolated?'Выдели витрину':v.owner?'Два владельца записи':stop?v.rollback?'Пилот остановлен вовремя':'Нужен откат':'Порог соблюдён',!isolated?'В этом проекте новый каталог нужно выпускать отдельно от остальных модулей.':v.owner?'Возврат трафика не объединит два разных журнала изменений.':stop?'Ошибка чаще чем в 1% пилота. Старая версия может снова принять чтение.':'Оцени свежесть данных и задержки перед ростом доли.', 'На время миграции нужны две версии и сравнение результатов. Менять запись сложнее, чем вернуть чтение.',[['Пилот',size],['Ошибки',pct.toLocaleString('ru-RU')+'%'],['Пишут',v.owner?2:1]]);
+  }
+  if(c.id==='recovery'){
+   const good=v.restore!==0,mins=good?v.copy+(v.restore===2?8:0)+6:1,loss=v.restore===2?v.lossMin:360;
+   step(0,'Продажу остановили','В основной базе неверные цены. Ошибка уже попала на реплику.',true);
+   step(0,['Переключили на реплику','Подняли ночную копию','Применили журнал до безопасной точки'][v.restore],good?'Данные отстают на '+loss+' минут.':'Цены по-прежнему нулевые.',!good||loss>5);
+   step(2,'Сверка оплат',good?'Сравниваем билеты и платежи с банком. На это заложили 6 минут.':'Открывать продажи нельзя.',!good);
+   const ok=good&&mins<=30&&loss<=5;
+   return result(ok,ok?'Можно открыть продажи':!good?'Ошибка осталась':loss>5?'Слишком много потерянных изменений':'Простой больше 30 минут',good?v.copy+' + '+(v.restore===2?8:0)+' + 6 = '+mins+' мин. Допустимо 30 мин. Проверь также потерю последних изменений.':'Переключение заняло минуту, но услуга не восстановлена.', 'Время восстановления подтверждают репетициями. Для каждой отдельной базы нужна согласованная точка возврата.',[['Потеря',good?loss+' мин':'—'],['Простой',good?mins+' мин':'Не окончен'],['Цены',good?'Верны':'Неверны']]);
+  }
+  begin();reserve();paid();
+  const stopped=v.incident===1,box=d.delivery===2,n=stopped&&!box?0:v.incident===2?2:1,tickets=v.dedup?Math.min(n,1):n;
+  if(box)steps.at(-1).text+=' В той же транзакции оставили запись E19 на отправку.';
+  if(stopped)step(2,'Программа остановилась',box?'После запуска отправитель находит E19 в списке.':'Платёж есть. Задания на отправку не осталось.',true);
+  if(n)issued();
+  if(n===2)step(3,'Получили E19 повторно',v.dedup?'E19 уже обработано. Оставляем один T7.':'Выпускаем лишний T8 по тому же P19.',!v.dedup);
+  return result(tickets===1,tickets===1?'Анна проходит':tickets?'Два билета на одну оплату':'Деньги есть, допуска нет',!n?'Остановка попала в разрыв между двумя действиями. Сам брокер ещё ничего не получил.':n===2?'Две доставки одного факта. Защиту от повтора проверяем на стороне выдачи.':'Одно подтверждение дошло до получателя.',box?'Нужны обработчик списка, контроль возраста и очистка. Проверку повторов всё равно проектируют отдельно.':d.delivery===1?'Kafka позволяет читателю отставать. Остался риск потери до отправки.':'Прямой вызов проще увидеть в ответе, но сервис выдачи должен быть доступен сразу.',[['Платежи',1],['Доставки',n],['Билеты',tickets]]);
+ }
+ return {cases,roles,patterns,delivery,start,link,evaluate,display};
+})();
+if(typeof module!=='undefined')module.exports=Studio;
+'use strict';
+const {cases,roles,patterns,delivery,start,link,evaluate,display}=Studio;
+const $=s=>document.querySelector(s),esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+const local=location.protocol==='http:'&&['127.0.0.1:18580','localhost:18580'].includes(location.host);
+const num=n=>String(n+1).padStart(2,'0'),letter=i=>'ABCD'[i]||'?',label=(d,i)=>d.names[i]||'Сервис '+letter(i);
+const btn=(a,t,cl='')=>'<button class="'+cl+'" data-act="'+a+'">'+esc(t)+'</button>';
+const sel=(id,arr,v)=>'<select '+id+'>'+arr.map((x,i)=>'<option value="'+i+'" '+(v===i?'selected':'')+'>'+esc(x)+'</option>').join('')+'</select>';
+const reportLabels=['В чём различие вариантов А и Б? Почему выбран этот?','Чем платим? Какой риск и что увидит клиент при сбое?','Какая метрика и при каком значении заставит пересмотреть решение?'];
+const iconPaths=[
+ '<path d="M3 9l2-6h14l2 6M4 10v11h16V10M8 21v-7h5v7M3 9q2 5 6 0 3 5 6 0 4 5 6 0"/>',
+ '<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18m-13 5 3 3 5-5"/>',
+ '<rect x="2" y="4" width="20" height="16" rx="3"/><path d="M2 9h20M6 15h4"/>',
+ '<path d="M3 5h18v5a2 2 0 0 0 0 4v5H3v-5a2 2 0 0 0 0-4zM15 5v3m0 3v2m0 3v3"/>'
+];
+const icon=i=>'<svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">'+iconPaths[i]+'</svg>';
+let c,d,baseline,view='build',node=0,edge=-1,frame=-1,clock,toastClock,pattern=0,receipt=null,running=false,revision=0,historyList=[],showCompare=false;
+const memory=new Map(),storage=id=>'festival.board.1.'+id;
+const doc=()=>({format:1,project:c.id,design:d,baseline});
+const clone=x=>JSON.parse(JSON.stringify(x));
+function save(){
+ const json=JSON.stringify(doc());memory.set(c.id,json);
+ try{localStorage.setItem(storage(c.id),json);$('#saved').textContent='Сохранено в браузере'}
+ catch{$('#saved').textContent='До закрытия вкладки'}
+}
+function read(proj){
+ const data=memory.get(proj.id);
+ try{return validateDoc(JSON.parse(data||localStorage.getItem(storage(proj.id))),proj)}catch{return null}
+}
+function validDesign(v,proj){
+ if(!v||typeof v!=='object')return false;
+ const textList=(list,n,max)=>Array.isArray(list)&&list.length===n&&list.every(s=>typeof s==='string'&&s.length<=max);
+ return Array.isArray(v.units)&&v.units.length===4&&v.units.every(i=>[-1,0,1,2,3].includes(i))&&
+ textList(v.names,4,36)&&textList(v.contracts,4,360)&&textList(v.notes,3,2000)&&
+ Array.isArray(v.links)&&v.links.length===2&&v.links.every(x=>typeof x==='boolean')&&[0,1,2,3].includes(v.delivery)&&
+ v.values&&Object.keys(v.values).length===proj.controls.length&&proj.controls.every(k=>{
+  const n=v.values[k.key];return Number.isInteger(n)&&(k.items?n>=0&&n<k.items.length:n>=k.min&&n<=k.max)
+ })
+}
+function validateDoc(x,proj){
+ if(x?.format!==1||x.project!==proj.id||!validDesign(x.design,proj)||x.baseline!==null&&!validDesign(x.baseline,proj))return null;
+ return x;
+}
+function toast(msg){
+ clearTimeout(toastClock);const el=$('#toast');el.hidden=false;el.textContent=msg;toastClock=setTimeout(()=>el.hidden=true,3500)
+}
+function remember(){
+ historyList.push(clone(doc()));if(historyList.length>30)historyList.shift()
+}
+function pause(){clearInterval(clock);clock=null}
+function stop(){pause();frame=-1}
+function changed(){
+ stop();receipt=null;revision++;save();render()
+}
+function jump(target){
+ const el=document.getElementById(target);
+ if(el)el.scrollIntoView({block:'start'})
+}
+function enter(){
+ stop();revision++;receipt=null;historyList=[];
+ const [id,part]=location.hash.slice(1).split('/');
+ c=cases.find(x=>x.id===id)||cases[0];
+ const previous=read(c);
+ d=previous?.design||start(c);baseline=previous?.baseline||null;showCompare=!!baseline;
+ view='build';node=0;edge=-1;pattern=patterns.findIndex(p=>p[6]===c.id);
+ $('#project').value=cases.indexOf(c);$('#story').textContent=c.story;$('#voice').textContent='Заявка · '+c.voice;$('#goal').textContent=c.goal;
+ $('#back').href=c.id==='delivery'?'../brokers/producer.html':'index.html#'+c.id;
+ $('#back').textContent=c.id==='delivery'?'← События в Kafka':'← Архитектура';
+ $('#question').textContent=c.ask;
+ $('#notes').innerHTML=reportLabels.map((s,i)=>`<label>${s}<textarea data-note="${i}" rows="4" maxlength="2000">${esc(d.notes[i])}</textarea></label>`).join('');
+ $('#saved').textContent=previous?'Проект восстановлен':'Новый проект';
+ document.title=c.title+' · Конструктор сервисов';render();
+ if(['defense','board','live','help'].includes(part))jump(part);else scrollTo(0,0)
+}
+function draw(){
+ const r=evaluate(c,d);
+ $('#goal').textContent=c.goal+(c.id==='pilot'?' Бюджет — '+d.values.budget+' чел.-дн.':c.id==='rush'?' Сейчас '+d.values.load+' запросов/с.':'');
+ $('#undo').disabled=!historyList.length;
+ $('#owners').innerHTML=d.names.map((name,i)=>{
+  const members=d.units.filter(k=>k===i).length;
+  return `<button data-unit="${i}" class="u${i}" aria-pressed="${d.units[node]===i}" title="Назначить модуль «${roles[node][0]}»"><b>${letter(i)}</b><span>${esc(label(d,i))}<small>${members?'Модулей · '+members:'+ Выделить сервис'}</small></span></button>`
+ }).join('');
+ const block=i=>{
+  const unit=d.units[i],r=roles[i],owner=unit<0?'Назначить владельца':letter(unit)+' · '+display(d,i);
+  return `<button draggable="true" data-node="${i}" aria-pressed="${edge<0&&node===i}" class="block b${i} u${unit}" aria-label="${r[0]}. ${esc(owner)}"><span class="unit">${esc(owner)}</span><strong>${icon(i)}${r[0]}</strong><span class="db">${r[1]}</span><i aria-hidden="true">⠿</i></button>`
+ };
+ const wire=i=>{
+  const broken=['Нет связи','Не собрана'].includes(r.route[i]);
+  return `<button class="wire w${i} ${broken?'broken':''}" aria-pressed="${edge===i}" data-wire="${i}" aria-label="${roles[i][0]} → ${roles[i+1][0]} · ${r.route[i]}"><span>${r.route[i]}</span><i></i><b>${broken?'×':i===1?'↓':i===2?'←':'→'}</b></button>`
+ };
+ $('#drawing').innerHTML='<div class="ends"><span>Анна · A42 ↓</span><span>Покупка · йога Y7</span></div>'+[0,1,2,3].map(block).join('')+[0,1,2].map(wire).join('')+'<div class="ends bottom"><span>↓ Турникет</span><span>↕ Внешний банк</span></div>';
+ $('#footprint').innerHTML=`<span>Сервисов · <b>${r.count}</b></span><span>Связей HTTP · <b>${r.calls}</b></span><span>Каналов Kafka · <b>${r.route[2].startsWith('Kafka')?1:0}</b></span>${c.id==='pilot'&&!d.units.includes(-1)?'<span class="'+(r.days<=Math.min(d.values.budget,80)?'good':'overbudget')+'">Трудоёмкость · <b>'+r.days+' чел.-дн.</b></span>':''}`;
+ $('#pin').textContent=baseline?'Обновить вариант А':'Запомнить вариант А';
+ highlight(r);
+}
+function highlight(r){
+ const s=r.steps[frame];
+ document.querySelectorAll('.block').forEach(b=>{b.classList.toggle('active',+b.dataset.node===s?.node);b.classList.toggle('fault',!!s?.bad&&+b.dataset.node===s.node)});
+ document.querySelectorAll('.wire').forEach(w=>w.classList.toggle('active',s?.node===+w.dataset.wire+1&&r.steps[frame-1]?.node===+w.dataset.wire))
+}
+function methodPicker(){
+ return '<label>Оплата → Билеты'+sel('id="transport"',delivery,d.delivery)+'</label><p class="small">'+[
+ 'Если обе части в одном сервисе, передаём управление функции. Для разных сервисов ждём HTTP-ответ от выдачи.',
+ 'Публикуем событие после сохранения оплаты. Если процесс остановится до публикации, событие потеряется.',
+ 'В одной транзакции с оплатой сохраняем задание на отправку. Фоновая доставка может повториться. Проверяем eventId.',
+ 'Платёж не дойдёт до выдачи. Соедини модули для проверки.'
+ ][d.delivery]+'</p>';
+}
+function inspect(){
+ if(edge>=0){
+  const from=roles[edge],to=roles[edge+1],chan=link(d,edge);
+  return `<div class="over">Связь ${edge+1} / 3</div><h2>${from[0]} → ${to[0]}</h2>
+  <p>${esc(display(d,edge))} → ${esc(display(d,edge+1))}</p>
+  <div class="fact"><b>${chan}</b><p>${esc(edge===2&&[1,2].includes(d.delivery)?'PaymentConfirmed · ключ R7 · P19 · E19':to[4])}</p></div>
+  ${edge===2?methodPicker():`<p>Вызываем соседний модуль напрямую. В общей программе это функция, между программами — запрос HTTP. Для смены способа измени границы сервисов.</p>${btn('toggle',d.links[edge]?'Разорвать связь':'Соединить модули')}`}
+  <p class="small">Что произойдёт, если следующий модуль ответит после тайм-аута? До повторения проверь результат прежней операции.</p>
+  ${btn('receiver','Открыть получателя →')}`;
+ }
+ const r=roles[node],u=d.units[node];
+ return `<div class="line"><div class="over">Модуль ${node+1} / 4</div><button data-act="nextNode">Следующий →</button></div>
+ <h2>${r[0]}</h2><p>${r[3]}</p>
+ <label>Какой сервис отвечает за модуль?${sel('id="assign"',['Не назначен',...d.names.map((n,i)=>letter(i)+' · '+label(d,i))],u+1)}</label>
+ ${u>=0?`<label>Название сервиса ${letter(u)}<input maxlength="36" id="rename" value="${esc(d.names[u])}"></label>`:''}
+ <div class="fact"><b>${r[1]} · ${r[2]}</b><span>Меняет только модуль «${r[0]}»</span><code>${node===3&&[1,2].includes(d.delivery)?'PaymentConfirmed · R7, P19, E19':r[4]}</code></div>
+ <label>Твой договор обмена<textarea id="contract" rows="2" maxlength="360" placeholder="Кто обращается, что передаёт, как узнаёт результат?">${esc(d.contracts[node])}</textarea></label>
+ <div class="buttons">${btn('conditions','Условия опыта →')}${btn('help','Как работать?')}</div>`
+}
+function controls(){
+ return (c.id==='delivery'?methodPicker():'')+c.controls.map(k=>{
+  const v=d.values[k.key];
+  return `<label>${k.label}${k.items?sel('data-option="'+k.key+'"',k.items,v):`<output id="out-${k.key}">${v}</output><input data-option="${k.key}" type="range" min="${k.min}" max="${k.max}" value="${v}">`}</label>`
+ }).join('');
+}
+function outcome(r){
+ const s=r.steps[frame];
+ return `<div class="outcome ${r.ok?'ok':'fail'}"><div class="over">${r.ok?'Сценарий пройден':'Есть риск'} · модель</div><h2>${esc(r.title)}</h2>
+ <div class="metrics">${r.metrics.map(([k,v])=>'<span>'+k+'<b>'+esc(v)+'</b></span>').join('')}</div>
+ <p>${esc(r.reason)}</p></div>
+ <div class="line stepbar"><button data-act="prev" ${frame<=0?'disabled':''}>←</button><button data-act="play">${clock?'Пауза':frame===r.steps.length-1?'Сначала':s?'Продолжить':'▶ По шагам'}</button><button data-act="step">Шаг →</button></div>
+ ${s?`<div class="step" role="status"><div class="over">Шаг ${frame+1} из ${r.steps.length} · ${roles[s.node][0]}</div><b>${esc(s.title)}</b><p>${esc(s.text)}</p></div>`:''}`
+}
+function resilience(){
+ if(c.id!=='delivery')return '';
+ const rows=['Без сбоя','До отправки','Потерян ответ'].map((name,incident)=>{
+  const x=evaluate(c,{...d,values:{...d.values,incident}});
+  return {name,ok:x.ok,line:x.metrics.find(([k])=>k==='Билеты')?.[1]??'—'}
+ });
+ const passed=rows.filter(x=>x.ok).length;
+ return '<div class="resilience"><b>Проверки доставки · '+passed+' из 3</b><div class="rowtests">'+rows.map((r,i)=>'<button data-incident="'+i+'" aria-pressed="'+(i===d.values.incident)+'" class="'+(r.ok?'ok':'fail')+'">'+r.name+'<strong>'+(r.ok?'✓ ':'× ')+'Билетов · '+r.line+'</strong></button>').join('')+'</div><small>Выбери сбой и пройди его по шагам. Для устойчивой выдачи пройди все три проверки.</small></div>';
+}
+function testPanel(){
+ const r=evaluate(c,d);
+ return '<div id="result">'+outcome(r)+'</div><div class="inputs">'+controls()+'</div>'+resilience()+'<details><summary>Откуда цифры и в чём компромисс?</summary><p>'+esc(c.why)+'</p><p>'+esc(r.price)+'</p></details><div class="buttons">'+btn('compare','Сравнить А и Б')+btn('patterns','Разобрать паттерн')+'</div>';
+}
+function lessons(){
+ const p=patterns[pattern];
+ return `<label>Изучи приём${sel('id="pattern"',patterns.map(x=>x[0]),pattern)}</label>
+ <h2>${p[0]}</h2><p>${p[1]}</p>
+ <div class="fact"><b>Когда помогает</b><span>${p[2]}</span></div>
+ <div class="fact risk"><b>Чем платим</b><span>${p[3]}</span></div>
+ <p>${p[4]}</p><div class="buttons">${btn('try','Проверить в проекте '+num(cases.findIndex(x=>x.id===p[6]))+' →','main')}
+ <a href="${p[5]}" target="_blank" rel="noopener">Источник ↗</a></div>`;
+}
+function inspector(){
+ document.querySelectorAll('[data-panel]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.panel===view)));
+ $('#inspector').innerHTML=view==='build'?inspect():view==='test'?testPanel():lessons();
+}
+function setupLines(v){
+ return c.controls.map(k=>[k.label,k.items?k.items[v.values[k.key]]:v.values[k.key]]);
+}
+function compare(){
+ const el=$('#comparison');el.hidden=!showCompare;
+ if(!showCompare)return;
+ if(!baseline){el.innerHTML='<h2>Сначала зафиксируй исходную схему</h2><p>Сохрани вариант А. Затем перенеси модуль, измени условие или способ доставки. Текущая схема станет вариантом Б.</p>'+btn('pin','Запомнить вариант А');return}
+ const a=evaluate(c,baseline),b=evaluate(c,d);
+ const rows=[
+  ...roles.map((x,i)=>[x[0],...[baseline,d].map(v=>letter(v.units[i])+' · '+display(v,i))]),
+  ['Путь',a.route.join(' → '),b.route.join(' → ')],
+  ['Сервисы / HTTP',a.count+' / '+a.calls,b.count+' / '+b.calls],
+  ...setupLines(d).map(([label,v],i)=>[label,setupLines(baseline)[i][1],v]),
+  ['Итог',a.title,b.title],['Показатели',...[a,b].map(r=>r.metrics.map(m=>m.join(' · ')).join(', '))],['Цена',a.price,b.price]
+ ];
+ const context={pilot:['budget'],rush:['load','loss'],bank:['age','down'],payment:['minute','paid'],migration:['share','errors'],recovery:['copy','lossMin'],delivery:['incident']}[c.id];
+ const equivalent=context.every(key=>baseline.values[key]===d.values[key]);
+ el.innerHTML='<div class="line"><h2>Сравни две схемы</h2>'+btn('swap','Поменять А и Б')+'</div><p>'+(equivalent?'Внешние условия совпадают. Что изменилось для Анны?':'Внешние условия различаются. Для честного сравнения верни одинаковый сценарий. Изменённые строки выделены.')+'</p><div class="table"><div><b>Критерий</b><b>А · сохранено</b><b>Б · сейчас</b></div>'+rows.map(([k,a,b])=>'<div class="'+(a!==b?'diff':'')+'"><strong>'+k+'</strong><span>'+esc(a)+'</span><span>'+esc(b)+'</span></div>').join('')+'</div>';
+}
+function liveView(){
+ const el=$('#live'),on=c.id==='delivery';
+ const href='http://127.0.0.1:18580/design/workshop.html#delivery';
+ const r=evaluate(c,d),complete=r.route.every(x=>!['Нет связи','Не собрана'].includes(x));
+ el.innerHTML=`<div class="line"><h2>Проверка на локальном стенде</h2><div class="over">Проект 07 · границы и доставка</div></div>
+ <p>Проверь, как меняется число настоящих HTTP-вызовов при переносе модулей. Для передачи через Kafka найди номер события в журнале.</p>
+ ${!on?btn('copy','Взять эту схему в проект 07 →'):local?`<button data-act="live" class="main" ${running||!complete?'disabled':''}>${running?'Выполняем…':'Проверить на стенде'}</button> <a href="http://127.0.0.1:18581/ui/clusters/festival/all-topics/club.architecture.v1/messages" target="_blank" rel="noopener">Открыть Kafka UI ↗</a>${complete?'':'<p>Сначала назначь все модули и соедини стрелки.</p>'}`:`<a class="btn" href="${href}">Локальная доска ↗</a> <a href="https://kkatyame-bit.github.io/nosql-trainer/Student.zip">Скачать Student.zip</a>`}
+ <div id="realLog"></div>
+ <details><summary>Как запустить и что здесь моделируется?</summary>
+ <p>Сохрани схему JSON, если меняешь браузер или сайт. Распакуй Student.zip, включи Docker Desktop и запусти Student/studio/full.cmd. На <a href="${href}">локальной доске</a> загрузи проект в разделе защиты. Выбери связь «Оплата → Билеты», настрой сбой в «Испытании» и нажми «Проверить на стенде».</p>
+ <p>На время опыта один процесс web создаёт отдельные локальные HTTP-обработчики по числу программ. Внутренние вызовы — функции. При выборе Kafka события идут через настоящий брокер в club.architecture.v1. Ищи ключ брони и eventId в Messages. У каждого прогона свежие ID. Темы может ещё не быть, если ни одно сообщение не отправлялось.</p>
+ <p>Банк, хранилища и сбой имитируются в памяти. Список для отправки показывает логику Outbox, он не переживёт настоящий перезапуск. В рабочем проекте его сохраняют в той же транзакции, что и платёж. Мы не разворачиваем выбранную схему как отдельные контейнеры. Числа мощности и сроки на доске — учебные оценки.</p></details>`;
+ if(receipt){
+  const area=$('#realLog');
+  area.innerHTML=receipt.error?'<p role="alert">'+esc(receipt.error)+'</p>':'<div class="fact"><b>Запуск · '+esc(receipt.event.eventId)+'</b><span>HTTP · '+receipt.calls+' / Записи Kafka · '+receipt.records.length+' / Получено · '+receipt.received+' / Билеты · '+receipt.tickets.length+'</span><pre>'+esc(receipt.log.join('\n'))+'</pre></div>'
+ }
+}
+async function liveRun(){
+ if(running||!local||c.id!=='delivery')return;
+ const mark=revision;running=true;receipt=null;liveView();
+ try{
+  const response=await fetch('/api/design/run',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({units:d.units,delivery:d.delivery,...d.values}),signal:AbortSignal.timeout(32000)});
+  const res=await response.json();if(mark===revision)receipt=response.ok?res:{error:res.error}
+ }catch{if(mark===revision)receipt={error:'Нет подтверждения стенда. Проверь full.cmd и журнал web.'}}
+ finally{running=false;liveView();if(mark!==revision)toast('Схема изменилась. Для неё нужен новый запуск.')}
+}
+function progress(){
+ const flags=[['Путь собран',evaluate(c,d).route.every(x=>!['Не собрана','Нет связи'].includes(x))],['Есть договор',d.contracts.some(x=>x.trim())],['Есть сравнение',baseline&&['units','links','delivery','values'].some(k=>JSON.stringify(d[k])!==JSON.stringify(baseline[k]))],['Решение записано',d.notes.every(n=>n.trim())]];
+ $('#progress').innerHTML=flags.map(([s,done])=>'<span class="'+(done?'good':'')+'">'+(done?'✓ ':'○ ')+s+'</span>').join('');
+}
+function render(){
+ draw();inspector();compare();liveView();progress();
+ document.querySelectorAll('[data-note]').forEach(x=>x.value=d.notes[+x.dataset.note])
+}
+function setFrame(n){
+ const r=evaluate(c,d);frame=n%r.steps.length;
+ if(frame===r.steps.length-1)pause();
+ highlight(r);$('#result').innerHTML=outcome(r);
+}
+function play(){
+ if(clock){pause();setFrame(frame);return}
+ view='test';inspector();clock=setInterval(()=>setFrame(frame+1),3300);
+ setFrame(frame<0||frame===evaluate(c,d).steps.length-1?0:frame+1)
+}
+function move(i,u){
+ if(d.units[i]===u&&i===node&&edge<0)return;
+ remember();node=i;edge=-1;d.units[i]=u;view='build';changed();
+}
+function selectPanel(v){
+ stop();view=v;inspector();highlight(evaluate(c,d));
+ if(matchMedia('(max-width:900px)').matches)jump('editor')
+}
+// Автономный SVG для защиты. В файле нет внешних ресурсов и сценариев.
+function exportDiagram(){
+ const r=evaluate(c,d);
+ const colors=['#096956','#2459a4','#68409b','#934729'];
+ const text=(x,y,s,size=21,fill='#163350',weight=500,anchor='start')=>
+  `<text x="${x}" y="${y}" text-anchor="${anchor}" font-family="Arial, sans-serif" font-size="${size}" font-weight="${weight}" fill="${fill}">${esc(s).replace(/[\x00-\x08\x0b\x0c\x0e-\x1f]/g,'')}</text>`;
+ const box=(x,y,w,h,fill)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="15" fill="${fill}"/>`;
+ const art=[box(0,0,1240,880,'#f1f5f9'),text(42,52,'Городской фестиваль   /   Проект '+num(cases.indexOf(c)),20,'#006451',700),
+  text(42,103,c.title,38,'#17324f',700),text(42,147,'Сервисов · '+r.count+'     /     Связей HTTP · '+r.calls+'     /     Одинаковые буквы означают одну программу.'),
+  box(32,176,1176,562,'#112c48'),text(74,219,'Анна · A42 ↓',22,'#ccedfa'),text(1166,219,'Покупка · йога Y7',22,'#ccedfa',600,'end')];
+ [[74,244],[744,244],[744,520],[74,520]].forEach(([x,y],i)=>{
+  const u=d.units[i],col=colors[u]||'#5e6f80';
+  art.push(box(x,y,422,146,'#ffffff'),text(x+20,y+35,u<0?'Укажи владельца':letter(u)+' · '+display(d,i),17,col,700),text(x+20,y+79,roles[i][0],32,'#172e47',700),text(x+20,y+117,roles[i][1]+' / '+roles[i][2]));
+ });
+ const arrows=['→','↓','←'];
+ r.route.forEach((s,i)=>{
+  const broken=['Не собрана','Нет связи'].includes(s),col=broken?'#ffbf90':'#94efcd';
+  const [x,y]=[[620,301],[955,446],[620,577]][i];
+  art.push(text(x,y,s,21,col,700,'middle'),text(x,y+47,broken?'×':arrows[i],44,col,700,'middle'))
+ });
+ art.push(text(74,711,'↓ Турникет',22,'#ccedfa'),text(1166,711,'↕ Внешний банк',22,'#ccedfa',600,'end'),text(42,795,'Модель · '+r.title,26,r.ok?'#006451':'#874520',700),text(42,840,r.metrics.map(m=>m.join(' · ')).join('     /     ')));
+ return '<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="880" viewBox="0 0 1240 880"><title>'+esc(c.title)+'</title>'+art.join('')+'</svg>'
+}
+
+function download(name,text){
+ const a=document.createElement('a');a.download='festival-'+c.id+name;a.href=URL.createObjectURL(new Blob([text],{type:name==='.svg'?'image/svg+xml;charset=utf-8':'text/plain;charset=utf-8'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)
+}
+function markdown(){
+ const safe=s=>String(s).replace(/[<>]/g,t=>t==='<'?'&lt;':'&gt;').replaceAll('`','ʼ');
+ const describe=(v,name)=>{
+  const r=evaluate(c,v),out=['## '+name,'','```mermaid','flowchart LR'];
+  for(const u of [...new Set(v.units)]){
+   const title=u<0?'Без сервиса':letter(u)+' '+label(v,u).replace(/[^a-zA-Zа-яА-ЯёЁ0-9 ._-]/g,' ');
+   out.push('  subgraph S'+(u+1)+'["'+title+'"]');
+   roles.forEach(([n,k],i)=>{if(v.units[i]===u)out.push('    M'+i+'["'+n+' / '+k+'"]')});
+   out.push('  end')
+  }
+  out.push('  Anna[Анна] --> M0','  M2 <--> Bank[Банк]','  M3 --> Gate[Вход]');
+  r.route.forEach((s,i)=>{if(!['Нет связи','Не собрана'].includes(s))out.push('  M'+i+' -->|'+s+'| M'+(i+1))});
+  out.push('```','',...roles.map(([role,,data],i)=>'- '+role+' · '+safe(display(v,i))+' · '+data+' · '+safe(v.contracts[i]||'Договор пока не записан')),'',...setupLines(v).map(x=>'- '+x.join(' · ')),'','Сервисов · '+r.count+'. HTTP на полном пути · '+r.calls+'. Связи · '+r.route.join(' → '),r.title+' · '+r.metrics.map(m=>m.join(' · ')).join(' / '),r.reason,r.price,'',...r.steps.map((s,i)=>(i+1)+'. '+s.title+'. '+safe(s.text)),'');
+  return out.join('\n')
+ };
+ return ['# '+c.title,c.story,c.goal,'Учебная модель. '+c.why,baseline?describe(baseline,'А · до изменения'):'Вариант А не сохранён.',describe(d,'Б · текущий проект'),receipt?.log?'## Локальный запуск\n\n'+receipt.log.join('\n\n'):'Локальный прогон не приложен.',...d.notes.map((s,i)=>'## '+reportLabels[i]+'\n\n'+safe(s||'Пока нет ответа'))].join('\n\n')
+}
+function install(x){
+ remember();d=clone(x.design);baseline=clone(x.baseline);showCompare=!!baseline;changed()
+}
+async function upload(file){
+ try{
+  if(!file||file.size>100000)throw Error();
+  const x=JSON.parse(await file.text()),proj=cases.find(k=>k.id===x.project);
+  if(!proj||!validateDoc(x,proj))throw Error();
+  if(proj!==c){history.pushState(null,'','#'+proj.id);enter()}
+  install(x);jump('board');toast('Проект загружен. Проверь схему и условия.')
+ }catch{toast('Не удалось прочитать проект. Нужен JSON, сохранённый из конструктора.')}
+ finally{$('#upload').value=''}
+}
+document.addEventListener('click',ev=>{
+ const b=ev.target.closest('button,[data-go]');if(!b)return;
+ const t=b.dataset,a=t.act;
+ if(t.incident!==undefined){remember();d.values.incident=+t.incident;changed();play();jump(matchMedia('(max-width:900px)').matches?'editor':'board');return}
+ if(t.go){ev.preventDefault();jump(t.go);return}
+ if(b.id==='next'){location.hash=cases[(cases.indexOf(c)+1)%cases.length].id;return}
+ if(t.node!==undefined){node=+t.node;edge=-1;draw();selectPanel('build');return}
+ if(t.wire!==undefined){edge=+t.wire;node=edge;draw();selectPanel('build');return}
+ if(t.unit!==undefined){move(node,+t.unit);return}
+ if(t.panel){selectPanel(t.panel);return}
+ if(t.kit){
+  remember();
+  if(t.kit==='one'&&d.names[0]==='Витрина')d.names[0]='Фестиваль';
+  if(t.kit==='all')d.names=d.names.map((n,i)=>n==='Фестиваль'||n==='Продажи'?['Витрина','Бронирование','Платежи','Доступ'][i]:n);
+  d.units=t.kit==='one'?[0,0,0,0]:t.kit==='all'?[0,1,2,3]:[-1,-1,-1,-1];
+  if(t.kit==='empty'){d.links=[true,true];d.delivery=0}
+  node=0;edge=-1;view='build';changed();return
+ }
+ switch(a){
+  case 'undo':if(historyList.length){const last=historyList.pop();d=last.design;baseline=last.baseline;showCompare=!!baseline;changed()}break;
+  case 'nextNode':node=(node+1)%4;draw();inspector();break;
+  case 'receiver':node=edge+1;edge=-1;draw();inspector();break;
+  case 'toggle':remember();d.links[edge]=!d.links[edge];changed();break;
+  case 'conditions':selectPanel('test');break;
+  case 'pin':remember();baseline=clone(d);showCompare=true;save();render();toast('А сохранён. Измени схему и открой «Два варианта».');break;
+  case 'compare':showCompare=true;compare();jump('comparison');break;
+  case 'swap':remember();[baseline,d]=[d,baseline];changed();break;
+  case 'simulate':stop();play();jump(matchMedia('(max-width:900px)').matches?'editor':'board');break;
+  case 'play':play();break;
+  case 'step':pause();setFrame(frame+1);break;
+  case 'prev':pause();setFrame(Math.max(0,frame-1));break;
+  case 'patterns':selectPanel('patterns');jump('editor');break;
+  case 'help':$('#help').open=true;jump('help');break;
+  case 'try':{
+   const i=pattern,target=patterns[i][6];if(c.id!==target){history.pushState(null,'','#'+target);enter();pattern=i}
+   view='test';render();jump('board');break
+  }
+  case 'copy':{
+   const old=clone(d);history.pushState(null,'','#delivery');enter();remember();
+   for(const k of ['units','names','links','delivery','contracts'])d[k]=old[k];
+   view='test';changed();jump('board');toast('Схема перенесена. Предыдущую версию можно вернуть.');break
+  }
+  case 'live':liveRun();break;
+  case 'svg':download('.svg',exportDiagram());break;
+  case 'json':download('.json',JSON.stringify(doc(),null,2));break;
+  case 'export':download('.md',markdown());break;
+  case 'print':pause();window.print();break
+ }
+});
+document.addEventListener('input',ev=>{
+ const t=ev.target;
+ if(t.dataset.note!==undefined){d.notes[+t.dataset.note]=t.value;save();progress()}
+ if(t.id==='contract'){d.contracts[node]=t.value;save();progress()}
+ if(t.id==='rename'){d.names[d.units[node]]=t.value;save();draw();compare();const option=$('#assign').options[d.units[node]+1];option.textContent=letter(d.units[node])+' · '+label(d,d.units[node])}
+ if(t.type==='range'){
+  const key=t.dataset.option;$('#out-'+key).value=t.value;
+  const next=clone(d);next.values[key]=+t.value;stop();const preview=evaluate(c,next);$('#result').innerHTML=outcome(preview);highlight(preview)
+ }
+});
+document.addEventListener('change',ev=>{
+ const t=ev.target;
+ if(t.id==='project')location.hash=cases[+t.value].id;
+ if(t.id==='upload'&&t.files.length)upload(t.files[0]);
+ if(t.id==='assign')move(node,+t.value-1);
+ if(t.id==='pattern'){pattern=+t.value;inspector();$('#pattern').focus({preventScroll:true})}
+ if(t.id==='transport'||t.dataset.option){
+  remember();const key=t.dataset.option;
+  if(key)d.values[key]=+t.value;else d.delivery=+t.value;
+  changed();$(key?'[data-option="'+key+'"]':'#transport')?.focus({preventScroll:true})
+ }
+});
+document.addEventListener('dragstart',ev=>{
+ const n=ev.target.closest('[data-node]');if(!n)return;
+ ev.dataTransfer.setData('text/plain','module-'+n.dataset.node);ev.dataTransfer.effectAllowed='move'
+});
+document.addEventListener('dragover',ev=>{if(ev.target.closest('[data-unit]'))ev.preventDefault()});
+document.addEventListener('drop',ev=>{
+ const target=ev.target.closest('[data-unit]');if(!target)return;
+ ev.preventDefault();const m=/^module-([0-3])$/.exec(ev.dataTransfer.getData('text/plain'));if(m)move(+m[1],+target.dataset.unit)
+});
+document.querySelector('[for="upload"]').onkeydown=ev=>{if(['Enter',' '].includes(ev.key)){ev.preventDefault();$('#upload').click()}};
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&clock){pause();inspector()}});
+window.addEventListener('hashchange',enter);
+window.addEventListener('popstate',()=>{if(location.hash.slice(1).split('/')[0]!==c.id)enter()});
+$('#project').innerHTML=cases.map((x,i)=>'<option value="'+i+'">'+num(i)+' · '+x.title+'</option>').join('');
+enter();</script></body></html>

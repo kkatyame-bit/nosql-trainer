@@ -2,6 +2,7 @@
 const http=require('node:http'),fs=require('node:fs'),crypto=require('node:crypto');
 const meeting=require('./meeting');
 const tickets=require('./tickets');
+const design=require('./design');
 const {WebSocketServer}=require('ws'),{buildSchema,graphql}=require('graphql');
 const {Kafka,logLevel}=require('kafkajs'),amqp=require('amqplib');
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
@@ -127,6 +128,7 @@ const server=http.createServer(async(req,res)=>{
   if(req.method==='GET'){
    if(p==='/'||p==='/studio/'||p==='/studio/index.html')return send(200,fs.readFileSync('index.html'),'text/html');
    if(p==='/api/tickets')return await tickets.handle(req,send,url);
+   if(p==='/design/workshop.html')return send(200,fs.readFileSync('/course'+p),'text/html');
    if(p==='/brokers/producer.html')return send(200,fs.readFileSync('/course'+p),'text/html');
    if(p==='/brokers/kafka.postman_collection.json'){
     res.setHeader('Content-Disposition','attachment; filename="kafka.postman_collection.json"');
@@ -155,6 +157,7 @@ const server=http.createServer(async(req,res)=>{
   let raw='';req.setEncoding('utf8');for await(const chunk of req){raw+=chunk;if(raw.length>4096)return send(413,{error:'Слишком большой запрос'})}
   let body;try{body=JSON.parse(raw)}catch{return send(400,{error:'Некорректный JSON'})}
   if(!body||typeof body!=='object')return send(400,{error:'Нужен объект'});
+  if(p==='/api/design/run')return await design.handle(req,send,body);
   if(p.startsWith('/api/tickets/'))return await tickets.handle(req,send,url,body);
   if(p==='/api/meeting'||p==='/meeting/kafka')return await meeting.handle(req,send,p,body);
   if(p==='/bookings'){
