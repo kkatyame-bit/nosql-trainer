@@ -217,17 +217,401 @@ button[data-k="guess"]{width:100%;text-align:left}
 .bar{background:#e5a159;margin:8px 0;height:12px;overflow:hidden;border-radius:12px}
 .bar i{display:block;background:#0b806b;height:100%}
 @media(max-width:640px){.simboxes,.joinflow{grid-template-columns:1fr}.joinflow span+span::before{content:'↓';top:-24px;left:50%}.blocks:has(>button:nth-child(24)) button{font-size:12px;padding:8px 0}.blocks small{font-size:12px}}
+
+.rlWrap,.rlDialog{--rlInk:#153451;--rlSea:#006957;color:var(--rlInk);line-height:1.42;text-align:left;overflow-wrap:anywhere;letter-spacing:normal}
+.rlWrap *,.rlDialog *{box-sizing:border-box;min-width:0}
+.rlWrap [hidden],.rlDialog [hidden]{display:none!important}
+.rlWrap{margin:14px 0;padding:12px 16px 16px;border:1px solid #c7dce5;border-radius:18px;background:#f4f9fc;container-type:inline-size}
+.rlWrap button,.rlDialog button,.rlDialog select{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:36px;padding:7px 12px;border:1px solid #c4d6e0;border-radius:11px;background:white;color:var(--rlInk);font:inherit;font-weight:650;font-size:14px;cursor:pointer;line-height:1.35;box-shadow:none;white-space:normal;overflow-wrap:anywhere;text-align:left;letter-spacing:normal}
+.rlWrap button:hover,.rlDialog button:hover,.rlWrap button[aria-expanded=true],.rlDialog button[aria-pressed=true]{background:#daf6ed;border-color:#148f7b;color:#105947;transform:none}
+.rlDialog button:disabled{opacity:.55;cursor:default}
+.rlDialog :focus-visible,.rlWrap :focus-visible{outline:3px solid #eb9a3e;outline-offset:2px}
+.rlWrap svg,.rlDialog svg{width:26px;height:26px;flex-shrink:0;color:var(--rlSea)}
+.rlHead,.rlBar,.rlTools,.rlHeading,.rlPeople,.rlGroup{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.rlFocus{font-size:14px;padding:0 0 10px;color:#245677;font-weight:650}
+.rlHead{margin-bottom:10px;font-size:16px}
+.rlHead span,.rlFine,.rlHeading span{color:#466078;font-size:14px}
+.rlHead button{margin-left:auto;color:var(--rlSea)}
+.rlLine{display:grid;grid-template-columns:1.6fr 1fr 1.6fr 1fr 1.6fr;gap:6px;align-items:stretch}
+.rlWrap .rlPart{padding:10px;justify-content:flex-start;gap:12px}
+.rlPart b,.rlPart small{display:block;color:inherit;line-height:1.35}
+.rlPart b{font-size:15px}
+.rlPart small{margin-top:3px;font-size:14px;font-weight:500;color:#3b5d77}
+.rlWrap .rlEdge{flex-direction:column;align-self:center;text-align:center;border-color:transparent;background:transparent;color:var(--rlSea);padding:6px;font-size:13px}
+.rlEdge i{width:100%;height:2px;background:currentColor;position:relative}
+.rlEdge i:after{content:"";position:absolute;right:0;top:-3px;width:7px;height:7px;border:solid currentColor;border-width:2px 2px 0 0;transform:rotate(45deg)}
+.rlNote,.rlProof,.rlGuide{padding:13px 15px;border-radius:12px;background:#def6ee;color:#12443b;font-size:15px;margin-top:12px}
+.rlNote b,.rlWrap code,.rlDialog code{display:block;white-space:normal;overflow-wrap:anywhere}
+.rlNote button{margin:6px 0 0 6px}
+.rlWrap code,.rlDialog code{font:600 14px/1.55 ui-monospace,Consolas,monospace;background:transparent;color:#075c55;padding:0;margin:6px 0}
+dialog.rlDialog{width:min(1120px,96vw);max-width:96vw;max-height:92dvh;margin:auto;padding:0;border:none;border-radius:20px;overflow:hidden;background:#f5f9fc;box-shadow:0 20px 70px #001c3d44;font-size:16px}
+dialog.rlDialog::backdrop{background:#071d37bb;backdrop-filter:blur(3px)}
+body:has(.rlDialog[open]){overflow:hidden}
+.rlBar{height:62px;background:white;justify-content:space-between;padding:0 20px;border-bottom:1px solid #d5e0e9}
+.rlBar h2{color:var(--rlInk);font-size:21px;margin:0}
+.rlScroll{max-height:calc(92dvh - 62px);overflow:auto;overscroll-behavior:contain;padding:16px 20px}
+.rlDialog p{color:inherit;line-height:1.48;margin:5px 0 0}
+.rlDialog .rlFine{margin:0 0 14px;color:#496479}
+.rlTools label{display:flex;align-items:center;flex-wrap:wrap;gap:8px;color:#395872;font-size:14px;flex:1}
+.rlDialog select{max-width:100%;flex:1;min-width:160px;width:0;color:#153451}
+.rlPeople{margin:10px 0}
+.rlGrid{margin:15px 0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.65fr);gap:14px;align-items:start}
+.rlOrigin{padding:20px;border-radius:16px;color:#fff;background:linear-gradient(130deg,#163d63,#102740)}
+.rlOrigin small{color:#96eed7;font-size:14px}
+.rlDialog .rlOrigin h3{display:flex;align-items:center;gap:8px;color:#fff;font-size:21px;margin:8px 0 16px}
+.rlOrigin svg{color:#96eed7}
+.rlOrigin dl{display:grid;margin:0 0 16px;gap:2px}
+.rlOrigin dl div{display:flex;gap:8px;justify-content:space-between;border-top:1px solid #ffffff36;padding:8px 0;font:15px/1.35 ui-monospace,Consolas,monospace}
+.rlOrigin dt{color:#b4d8ee}
+.rlOrigin dd{text-align:right;margin:0;color:#fff}
+.rlOrigin dl .rlMatched{padding:7px;background:#225764;border-radius:6px;border-color:#76dfc5}
+.rlMatched dd,.rlMatched dt{font-weight:bold;color:#a6fce3}
+.rlHistory button{min-height:32px;padding:4px 7px;margin:2px;color:#113e52;background:#daf6ed;border:0}
+.rlHistory{border-top:1px solid #ffffff36;padding-top:12px;margin-top:14px;color:#96eed7;font-size:14px}
+.rlLists{display:grid;gap:10px}
+.rlLists section{margin:0;background:white;border-radius:14px;border:1px solid #d4e4ee;padding:14px;text-align:left}
+.rlHeading{justify-content:space-between;margin-bottom:8px}
+.rlGroup .rlGo{padding:7px 9px;background:#f5fafa}
+.rlGroup .rlGo:hover{background:#daf6ed}
+.rlGroup .rlGo svg{width:20px;height:20px}
+.rlLists details{padding:0;margin:9px 0 0;border:none;background:transparent;color:#274861;font-size:14px}
+.rlLists summary{padding:0;color:var(--rlSea);font-size:14px;font-weight:600;cursor:pointer}
+@container(max-width:740px){
+ .rlHead{justify-content:space-between;gap:5px}
+ .rlHead span{order:3;flex-basis:100%}
+ .rlLine{grid-template-columns:1fr;gap:2px}
+ .rlWrap .rlPart{min-height:44px;padding:6px 12px}
+ .rlPart span{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+ .rlPart small{margin:0}
+ .rlWrap .rlEdge{justify-self:start;margin-left:10px;flex-direction:row-reverse;padding:3px 4px;gap:14px;min-height:32px}
+ .rlEdge i{width:22px;transform:rotate(90deg)}
+ .rlHead button{margin:0}
+}
+@media(max-width:740px){
+ .rlGrid{grid-template-columns:100%}
+ .rlBar,.rlScroll{padding:10px}
+ .rlBar h2{font-size:16px}
+ .rlBar button,.rlPeople button,.rlTools button{font-size:13px;padding:6px 8px}
+ .rlTools{align-items:flex-end}
+ .rlTools label{display:grid;grid-template-columns:1fr;gap:3px}
+ .rlTools select{width:100%;min-width:0}
+ .rlPeople{gap:4px}
+ .rlOrigin,.rlLists section,.rlWrap{padding:12px}
+ .rlDialog .rlFine,.rlGuide,.rlProof{font-size:14px}
+}
+
 </style></head>
  <body class="lab"><header><div class="wrap row">
  <a href="index.html" class="brand"><svg viewBox="0 0 42 42" width="36" height="36" aria-hidden="true"><rect width="42" height="42" rx="13" fill="#15355a"/><path d="M7 15l14-7 14 7-14 7z" fill="#7cf7d5"/><path d="M7 21l14 7 14-7m-28 6 14 7 14-7" stroke="#7cf7d5" stroke-width="3" fill="none"/></svg>Клуб данных</a>
- <nav class="buttons"><a href="index.html">Смена</a><a href="TZ.html">Задание</a><a href="engine.html">Внутри базы</a><a href="scale.html#shards">Шардинг и оптимизация</a><a href="workbook.html">Моя тетрадь →</a></nav></div></header>
+ <nav class="buttons"><a href="index.html">Смена</a><a href="inside.html#neo/links/A42">Карта связей клуба</a><a href="TZ.html">Задание</a><a href="engine.html">Внутри базы</a><a href="scale.html#shards">Шардинг и оптимизация</a><a href="workbook.html">Моя тетрадь →</a></nav></div></header>
  <noscript>Для интерактивных занятий включи JavaScript.</noscript>
  <main class="wrap dashboard"><nav id="tabs" aria-label="Задачи смены"></nav>
  <div class="row scorebar"><span id="score" role="status"></span><span id="trail" aria-hidden="true"></span><span>Учебная модель · установка не нужна</span></div>
- <div id="host"></div>
+ <div id="scaleLinks"></div><div id="host"></div>
  <div class="row tail"><a class="btn main" id="record">В тетрадь · перенести наблюдение ↗</a><a class="btn" href="speed.html#plans">Реальные планы PostgreSQL →</a></div>
  <section id="extra" class="card" hidden></section><div id="guide"></div><footer><span>Прогресс остаётся в этом браузере. В тетради нажми «Добавить в записи».</span><div id="sources"></div></footer>
- </main><script>'use strict';
+ </main><script>"use strict";
+// Из одних и тех же учебных записей строим обе стороны каждой связи.
+// Не связываем записи только по имени, дате, совпавшей сумме или похожему коду.
+const ClubLinks=(()=>{
+ const d={"ids":["A42","B07","L02","I03","D04","R05","Y06"],"names":["Анна","Борис","Лиза","Илья","Даша","Роман","Юля"],"links":[[0,1],[0,2],[1,2],[1,3],[2,4],[1,6],[2,6],[3,5],[4,5]],"equipment":[["B7","north"],["B8","north"],["B9","south"],["B10","north"]],"rides":[["R1","B7","A42","2026-03-01 10:00","2026-03-01 11:00"],["R2","B7","B07","2026-03-02 10:00",null],["R3","B8","A42","2026-03-03 10:00","2026-03-03 11:00"],["R4","B9","D04","2026-03-04 10:00",null]],"visits":[["A42","2026-03-01 09:00:00","V01","north","yoga"],["A42","2026-03-09 19:00:00","V02","south","pool"],["B07","2026-03-12 08:00:00","V03","north","pool"],["A42","2026-03-15 18:30:00","V04","north","bike"],["A42","2026-03-29 17:00:00","V05","south","pool"],["A42","2026-03-29 17:00:00","V06","north","yoga"],["L02","2026-03-29 20:00:00","V07","south","yoga"],["A42","2026-04-01 00:00:00","V08","north","yoga"],["B07","2026-03-10 09:00:00","V09","south","pool"],["B07","2026-03-15 12:00:00","V10","south","bike"],["D04","2026-03-15 14:30:00","V11","south","pool"],["D04","2026-02-28 23:59:59","V12","north","bike"]],"sales":[{"_id":"P17","client":"A42","day":"2026-03-02","tariff":"T8","paid":2400,"status":"paid","items":[{"sku":"YOGA","qty":8,"price":300}]},{"_id":"P18","client":"A42","day":"2026-03-11","tariff":"T1","paid":700,"status":"paid","items":[{"sku":"POOL","qty":1,"price":500},{"sku":"TOWEL","qty":1,"price":200}]},{"_id":"P19","client":"B07","day":"2026-03-11","tariff":"T8","paid":3000,"status":"paid","items":[{"sku":"YOGA","qty":8,"price":375}]},{"_id":"P20","client":"A42","day":"2026-03-15","tariff":"T8","paid":3000,"status":"refunded","items":[{"sku":"YOGA","qty":8,"price":375}]},{"_id":"P21","client":"A42","day":"2026-04-01","tariff":"T8","paid":3000,"status":"paid","items":[{"sku":"YOGA","qty":8,"price":375}]},{"_id":"P22","client":"A42","day":"2026-02-28","tariff":"T8","paid":2400,"status":"paid","items":[{"sku":"YOGA","qty":8,"price":300}]}],"tariffs":[{"_id":"T8","name":"Йога × 8","now":3000},{"_id":"T1","name":"Бассейн + полотенце","now":800}],"docs":[{"id":1,"title":"Йога для начинающих","info":"Мягкая йога для спины и растяжка","club":"north"},{"id":2,"title":"Пилатес","info":"Здоровая спина и растяжка","club":"north"},{"id":3,"title":"Йога на рассвете","info":"Йога и медитация","club":"south"},{"id":4,"title":"Интервальный велотренажёр","info":"Скорость и выносливость","club":"north"},{"id":5,"title":"Свободное плавание","info":"Восстановление в бассейне","club":"south"},{"id":6,"title":"Аквааэробика","info":"Мягкая нагрузка в воде","club":"north"},{"id":7,"title":"Вечерний стретчинг","info":"Йога и растяжка для опытных","club":"north"}],"vectors":[{"id":1,"vector":[1,0,0],"payload":{"title":"Йога для начинающих","club":"north"}},{"id":2,"vector":[0.9,0.2,0],"payload":{"title":"Пилатес","club":"north"}},{"id":3,"vector":[1,0.01,0],"payload":{"title":"Йога на рассвете","club":"south"}},{"id":4,"vector":[0,1,0],"payload":{"title":"Интервальный велотренажёр","club":"north"}},{"id":5,"vector":[0,0.1,1],"payload":{"title":"Свободное плавание","club":"south"}},{"id":6,"vector":[0.1,0.3,1],"payload":{"title":"Аквааэробика","club":"north"}},{"id":7,"vector":[0.72,0.45,0.12],"payload":{"title":"Вечерний стретчинг","club":"north"}}],"redis":["HSET ns8:class:Y17 seats 8 minutes 60","SET ns8:price:T8 3000","SET ns8:paid:P17 2400"]};
+ const esc=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const title=id=>d.names[d.ids.indexOf(id)]||id;
+ const side=id=>id==='north'?'Север':'Юг';
+ const date=s=>s.slice(0,10).split('-').reverse().join('.');
+ const money=n=>n.toLocaleString('ru-RU')+' ₽';
+ const activity={yoga:'Йога',pool:'Бассейн',bike:'Велотренировка',YOGA:'Йога',POOL:'Бассейн',TOWEL:'Полотенце'};
+ const nodes=new Map();
+ function add(id,kind,label,store,fields,note){
+  if(nodes.has(id))throw Error('Repeated object '+id);
+  nodes.set(id,{id,kind,label,store,fields,note,near:[]});
+ }
+ function tie(a,b,out,back,cardinality,proof,why){
+  const u=nodes.get(a),v=nodes.get(b);
+  if(!u||!v)throw Error('Unknown relation '+a+' / '+b);
+  u.near.push({id:b,verb:out,card:cardinality,proof,why});
+  v.near.push({id:a,verb:back,card:cardinality.split(':').reverse().join(':'),proof,why});
+ }
+ const labels={'1:N':'Один ко многим','N:1':'Многие к одному','1:1':'Один к одному','N:N':'Многие ко многим'};
+ const clientRule='Это договорённость приложения о едином коде участника. Между разными базами нет автоматической проверки внешнего ключа.';
+ for(const id of d.ids)add(id,'Участники',title(id)+' · '+id,'Neo4j · Club8',{id,name:title(id)},'Имя можно повторить или изменить. Проверяй код человека в каждой записи. Видны только связи, которые есть в учебном наборе.');
+ for(const [a,b] of d.links){
+  const x=d.ids[a],y=d.ids[b];
+  tie(x,y,'дружит с','дружит с','N:N',x+' — FRIEND → '+y,'В Neo4j знакомство записано одним ребром. В задаче дружба взаимна. До одного человека можно дойти несколькими путями.');
+ }
+ for(const t of d.tariffs)add(t._id,'Тарифы',t._id+' · '+t.name,'MongoDB · tariffs',t,'Цена now действует сейчас. Для истории покупки нужно смотреть paid в самом чеке.');
+ for(const s of d.sales){
+  add(s._id,'Чеки',s._id+' · '+money(s.paid)+(s.status==='refunded'?' · возврат':''),'MongoDB · sales',{_id:s._id,client:s.client,day:s.day,tariff:s.tariff,paid:s.paid,status:s.status},'Визит и чек одного человека могут быть в один день. Поля с номером оплаченного визита здесь нет. Нельзя приписать чеку конкретный проход.');
+  tie(s.client,s._id,'покупки','чей чек','1:N','Club8.id = sales.client = '+s.client,clientRule);
+  tie(s._id,s.tariff,'тариф покупки','чеки по тарифу','N:1','sales.tariff = tariffs._id = '+s.tariff,'Ссылка по коду тарифа. Изменение прайса не меняет историческую сумму в чеке.');
+  s.items.forEach((v,j)=>{
+   const key=s._id+'-'+j,field='items['+j+']';
+   add(key,'Позиции чека',s._id+' · '+activity[v.sku]+' × '+v.qty,'Внутри sales.'+field,v,'Сумма позиции — '+v.qty+' × '+v.price+' ₽ = '+money(v.qty*v.price)+'. По коду вида услуги нельзя установить конкретное занятие.');
+   tie(s._id,key,'содержит позиции','входит в чек','1:N',s._id+' → '+field+' → '+v.sku,'Вложенный объект хранится прямо в массиве чека. Нумерация позиций начинается с нуля.');
+  });
+ }
+ for(const club of ['north','south'])add(club,'Филиалы',side(club),'Код филиала в записях',{club},'Группируем записи по коду площадки. Это метка в данных клуба. Из совпадения филиала нельзя сделать вывод о покупке человеком какого-либо занятия.');
+ for(const [member,at,key,club,kind] of d.visits){
+  const ym=at.slice(0,7),partition=member+'/'+ym,copy='ch-'+key;
+  if(!nodes.has(partition)){
+   add(partition,'Разделы истории',partition,'Cassandra · ключ раздела',{member,ym},'В одном разделе собраны визиты одного человека за один месяц. Для двух месяцев выбирают два раздела.');
+   tie(member,partition,'история по месяцам','чья история','1:N','id = member = '+member+' · ym = '+ym,clientRule);
+  }
+  add(key,'Визиты',key+' · '+activity[kind]+' · '+date(at),'Cassandra · visits_by_member',{member,ym,at_local:at,visit_id:key,club,kind},'Проверь время и visit_id. Даже одновременные входы могут быть разными событиями. В этой строке нет номера чека и кода конкретной тренировки.');
+  tie(partition,key,'визиты раздела','лежит в разделе','1:N','(member, ym) = ('+member+', '+ym+')','Внутри раздела сортировка идёт по времени, потом по номеру визита.');
+  tie(member,key,'посещения','кто пришёл','1:N','Club8.id = visits_by_member.member = '+member,clientRule);
+  tie(key,club,'где прошёл визит','визиты филиала','N:1','club = '+club,'Здесь указан филиал посещения. Один клиент может ходить в оба филиала.');
+  add(copy,'Строки отчёта',key+' · '+side(club),'ClickHouse · ns8_visits',{member,at_local:at,visit_id:key,club,kind},'В отчёте считаем либо визиты, либо разных людей. Два визита с одинаковым member увеличат первый счётчик на два, второй только на одного человека.');
+  tie(member,copy,'строки отчёта по визитам','чей визит в отчёте','1:N','Club8.id = ns8_visits.member = '+member,'В отчёте сохраняется номер участника. Каждая строка представляет уже учтённый визит. Список посещений и отчёт нельзя складывать.');
+  tie(copy,club,'филиал в отчёте','строки отчёта филиала','N:1','ns8_visits.club = '+club,'Группировка по полю club собирает посещения одной площадки. Один человек может попасть в отчёты двух филиалов.');
+  tie(key,copy,'строка отчёта','исходный визит','1:1','visit_id = '+key+' · member = '+member+' · at_local = '+at,'В стенде оба набора создаются из одного списка. Совпадает одно учебное событие. Это не второй проход и не демонстрация живой репликации.');
+ }
+ for(const [bike,station] of d.equipment){
+  add(bike,'Велосипеды',bike+' · '+side(station),'PostgreSQL · ns8_equipment',{bike,station},d.rides.some(r=>r[1]===bike)?'Велосипед остаётся в парке после возврата. Смотри время возврата в каждой поездке.':'Велосипед есть в парке, поездок пока ноль. Связь «один ко многим» допускает и отсутствие поездок.');
+  tie(bike,station,'станция велосипеда','велосипеды станции','N:1','station = '+station,'В учебном парке станция обозначена кодом филиала. Это не доказывает посещение клуба арендатором.');
+ }
+ for(const [ride,bike,member,started,returned] of d.rides){
+  add(ride,'Поездки',ride+' · '+(returned?'возврат':'открыта'),'PostgreSQL · ns8_rides',{ride,bike,member,started,returned:returned||'NULL'},'Одна поездка связывает одного человека с одним велосипедом в определённое время. '+(returned?'Время возврата записано.':'Возврат ещё не зарегистрирован.'));
+  tie(member,ride,'поездки','кто взял','1:N','Club8.id = ns8_rides.member = '+member,clientRule);
+  tie(ride,bike,'на чём ехал','поездки на велосипеде','N:1','ns8_rides.bike = ns8_equipment.bike = '+bike,'Здесь PostgreSQL проверяет внешний ключ. В таблице парка должна существовать строка с таким bike.');
+ }
+ for(const doc of d.docs){
+  const pt=d.vectors.find(x=>x.id===doc.id),item='doc'+doc.id,v='vec'+doc.id;
+  add(item,'Каталог','№'+doc.id+' · '+doc.title,'OpenSearch · club8',doc,'В названии и описании разные слова. Номер связывает карточку с числовым описанием того же занятия.');
+  add(v,'Векторы','№'+pt.id+' · ['+pt.vector.join(', ')+']','Qdrant · club8',{id:pt.id,vector:pt.vector.join(', '),'payload.title':pt.payload.title,'payload.club':pt.payload.club},'Сходство с запросом вычисляется в момент поиска. По нему нельзя заключить, что человек уже ходил на это занятие.');
+  tie(item,v,'вектор занятия','карточка занятия','1:1','документ.id = точка.id = '+pt.id,'В учебном каталоге одно занятие представлено в двух системах. Соответствие поддерживает загрузчик по ID.');
+  tie(item,doc.club,'проходит в филиале','занятия филиала','N:1','club = payload.club = '+doc.club,'У карточки и вектора одного занятия одинаковый код площадки.');
+ }
+ for(const cmd of d.redis){
+  const [,key,value,n,field,m]=cmd.split(' '),id=key.split(':').at(-1);
+  if(field){
+   add(id,'Расписание','Занятие '+id,'Код из имени ключа Redis',{id},'В наборе указана вместимость. Продажи по тарифу T8 и рекомендации по йоге сами по себе не подтверждают запись на Y17.');
+   add(key,'Ключи Redis',key,'Redis · хеш',{[value]:n,[field]:m},'Число мест и длительность хранятся вместе. Временный ключ удержания возникает только в опыте бронирования.');
+  }else add(key,'Ключи Redis',key,'Redis · строка',{value},'В учебном наборе это значение задано при загрузке. Изменения в MongoDB автоматически сюда не передаются.');
+  tie(id,key,'значение в Redis','к чему относится','1:1',key+' → '+id,'Приложение включило код в имя ключа. Совпадение ID нужно проверять вместе с назначением ключа.');
+ }
+ const icon=who=>`<svg viewBox="0 0 32 32" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${who==='person'?'<circle cx="16" cy="10" r="6"/><path d="M5 28c0-12 22-12 22 0"/>':who==='place'?'<path d="M16 29S6 19 6 12a10 10 0 0 1 20 0c0 7-10 17-10 17"/><circle cx="16" cy="12" r="3"/>':who==='bike'?'<circle cx="7" cy="22" r="5"/><circle cx="25" cy="22" r="5"/><path d="M7 22l6-11 5 11H7m11 0 5-11h-9m-3-4h5m5 0h3l1 15"/>':'<path d="M7 3h12l6 6v20H7zM18 3v7h7M12 16h8m-8 6h6"/>'}</svg>`;
+ const styleFor=k=>d.ids.includes(k)?'person':['south','north'].includes(k)?'place':d.equipment.some(x=>x[0]===k)?'bike':'record';
+ let panel,trail=[];
+ const tag=id=>`<button type="button" data-rel-go="${esc(id)}" class="rlGo">${icon(styleFor(id))}<span>${esc(nodes.get(id).label)}</span></button>`;
+ function drawMap(){
+  const item=nodes.get(trail.at(-1)),prev=nodes.get(trail.at(-2)),edge=prev?.near.find(r=>r.id===item.id);
+  const groups=new Map();
+  const linked=value=>edge&&String(value).length>0&&edge.proof.includes(String(value))&&
+   (value===prev.id||value===item.id||Object.values(prev.fields).includes(value));
+  for(const e of item.near){
+   if(!groups.has(e.verb))groups.set(e.verb,[]);
+   groups.get(e.verb).push(e);
+  }
+  const sets=[...new Set([...nodes.values()].map(x=>x.kind))];
+  panel.innerHTML=`<div class="rlBar"><h2>Карта связей клуба</h2><button type="button" data-rel-close>Закрыть ×</button></div>
+   <div class="rlScroll"><p class="rlFine">Исходные данные практикума. Нажми на связанную запись, чтобы перейти по стрелке. Изменения из запущенных баз здесь не отображаются.</p>
+   <div class="rlTools"><button type="button" data-rel-back ${trail.length<2?'disabled':''}>← Назад</button>
+    <label>Перейти к объекту <select data-rel-jump>${sets.map(group=>`<optgroup label="${group}">${[...nodes.values()].filter(x=>x.kind===group).map(x=>`<option value="${esc(x.id)}" ${x===item?'selected':''}>${esc(x.label)}</option>`).join('')}</optgroup>`).join('')}</select></label></div>
+   <div class="rlPeople">${d.ids.map(id=>`<button type="button" data-rel-root="${id}" aria-pressed="${id===item.id}">${title(id)} · ${id}</button>`).join('')}</div>
+   ${edge?`<div class="rlProof"><b>${esc(prev.label)} → ${esc(edge.verb)} → ${esc(item.label)}</b><code>${esc(edge.proof)}</code><p>${esc(edge.why)}</p></div>`:'<div class="rlGuide">Попробуй пройти от Анны к чеку P17, затем к тарифу T8. Другой маршрут — от велосипеда B7 через поездку R2 к человеку.</div>'}
+   <div class="rlGrid"><div class="rlOrigin" tabindex="-1"><small>${esc(item.store)}</small><h3>${icon(styleFor(item.id))}${esc(item.label)}</h3>
+    <dl>${Object.entries(item.fields).map(([field,v])=>`<div${linked(v)?' class="rlMatched"':''}><dt>${esc(field)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl><p>${esc(item.note)}</p>
+    ${trail.length>1?`<div class="rlHistory">Маршрут · ${trail.map((k,j)=>j===trail.length-1?esc(k):'<button type="button" data-rel-history="'+j+'">'+esc(k)+'</button>').join(' → ')}</div>`:''}</div>
+   <div class="rlLists">${[...groups].map(([verb,links])=>`<section><div class="rlHeading"><b>→ ${esc(verb)} · ${links.length}</b><span>${labels[links[0].card]} · ${links[0].card}</span></div>
+   <div class="rlGroup">${links.map(v=>tag(v.id)).join('')}</div>
+   <details><summary>Чем подтверждается связь${links.length>1?' с первой записью':''}?</summary><code>${esc(links[0].proof)}</code><p>${esc(links[0].why)}</p></details></section>`).join('')}</div></div>
+   <p class="rlFine">Число у стрелки показывает связанные записи в наборе. 1:N означает, что у одного объекта может быть несколько связанных записей или ни одной. N:N означает, что с обеих сторон может быть несколько объектов.</p></div>`;
+  panel.querySelector('.rlScroll').scrollTop=0;
+  panel.querySelector('.rlOrigin').focus({preventScroll:true});
+ }
+ function openMap(id){
+  if(!panel){
+   panel=document.createElement('dialog');panel.className='rlDialog';panel.setAttribute('aria-label','Карта связей клуба');
+   document.body.append(panel);
+   panel.addEventListener('change',ev=>{if(ev.target.hasAttribute('data-rel-jump')){trail=[ev.target.value];drawMap()}});
+
+  }
+  trail=[nodes.has(id)?id:'A42'];
+  if(!panel.open)panel.showModal();
+  drawMap();panel.querySelector('[data-rel-close]').focus({preventScroll:true});
+ }
+
+ // В примерах с журналом, блокировками и сбоями объекты существуют только внутри сцен.
+ // Не приравниваем номер схемы к номеру из реального набора на стенде.
+ const local=(name,key,note,art='record')=>({name,key,note,art});
+ const ref=(key,name,detail)=>({id:key,name:name||nodes.get(key).label,key:detail||key,art:styleFor(key)});
+ const person=k=>ref(k,title(k));
+ const arrow=(name,proof,why)=>({name,proof,why});
+ const path=(x,v,y,w,z)=>({parts:[x,y,z],edges:[v,w].map((e,i)=>{
+  if(typeof e!=='string')return e;
+  const u=[x,y][i],end=[y,z][i],edge=nodes.get(u.id).near.find(r=>r.id===end.id);
+  if(!edge)throw Error('Missing link '+u.id+' → '+end.id);
+  return {...edge,name:e}
+ })});
+ const ride=r=>{
+  const [id,bike,client]=d.rides.find(x=>x[0]===r);
+  return path(person(client),'аренда',ref(id,'Поездка'),'на велосипеде',ref(bike,'Велосипед'))
+ };
+ function chain(id,{view='inside',t=0,b=0,key=null,stage=0,params=[]}={}){
+  const desk=view==='desk',story=view==='story',bike=view==='season',eng=view==='engine',why=view==='why',inside=view==='inside';
+  const num=Number(key),[a,m]=params;
+  if(why){
+   if(id==='pg')id=b?'cache':'lock';
+   if(id==='mongo'&&b)return path(local('Договор','выдача','В этом варианте все записи лежат в одной PostgreSQL.'),arrow('объединяет','договор → операция','Номер договора связывает выдачу с конкретной оплатой.'),local('Списание','баланс','Сумма меняется в той же транзакции.'),arrow('подтверждается','платёж → чек','Если не удалось сохранить чек, откатываем всю операцию.'),local('Чек','одна транзакция','Проверяем, что при ошибке не осталось одиночного списания.'));
+   if(id==='redis'&&b)return path(person('A42'),arrow('владелец','бронь → A42','Долговечное обязательство перед клиентом сохраняем в базе.'),local('Бронь','PostgreSQL','В строке вместе хранятся владелец, номер и срок.'),arrow('на место','занятие Y17 · место 8','Проверка одной и той же пары защищает от двойной выдачи.'),ref('Y17','Занятие','Y17'));
+   if(id==='neo'&&b)return path(person('A42'),arrow('участник','первый код = A42','Таблица знакомых хранит пару кодов.'),local('Знакомство','A42 ↔ B07','Записываем пару один раз, проверяем поиск с обеих сторон.'),arrow('друг','второй код = B07','Один шаг от Анны. Через Бориса дальше не идём.'),person('B07'));
+   if(id==='search'&&b)return path(local('Запрос','№8','Номер уже известен.'),arrow('по коду','id = 8','Находим карточку по её номеру у владельца каталога.'),local('Карточка','№8 в PostgreSQL','Это отдельный опыт с ценой в каталоге.'),arrow('читаем поле','карточка → цена','Читаем последнее подтверждённое значение у источника.'),local('Цена','после изменения','Задержка обновления поискового индекса на это чтение не влияет.'));
+   if(id==='mongo')t=0;
+   if(id==='vectors'&&b)id='search';
+   if(id==='cass'&&b)id='analytics';
+  }
+  switch(id){
+  case 'start':
+   return path(local('Браслет','A42','Считыватель получает код с браслета.'),arrow('содержит код','браслет → A42','Имя Анна может повториться. Найти нужную карточку помогает номер.'),person('A42'),'совершила',ref('V01','Визит','V01 · 1 марта'));
+  case 'mongo':{
+   const sale=d.sales.find(x=>x._id===key)||d.sales.find(x=>x._id===(story?'P17':t?'P20':'P19'));
+   return path(person(sale.client),'владеет чеком',ref(sale._id,'Чек '+sale._id,sale.status==='refunded'?'возврат':money(sale.paid)),'тариф в чеке',ref(sale.tariff,'Тариф '+sale.tariff,d.tariffs.find(x=>x._id===sale.tariff).name));
+  }
+  case 'redis':{
+   if(key==='price')return path(ref('P17','Чек','P17 · 2 400 ₽'),'тариф в чеке',ref('T8','Тариф'),'цена в Redis',ref('ns8:price:T8','Текущая цена','3 000 ₽'));
+   if(key==='paid')return path(person('A42'),'владеет чеком',ref('P17','Чек P17','2 400 ₽'),'сумма в Redis',ref('ns8:paid:P17','Ключ Redis'));
+   const applicant=story||eng?'B07':'L02',active=eng?!!(t||b):story?stage>=2:!!b;
+   const code=eng||story?'B2':'L';
+   const client=desk||key==='A'||key==='ttl'||(!active&&key!=='L')?'A42':applicant;
+   const attempt=client==='A42'?(story||eng?'A1':'A'):code;
+   return path(person(client),arrow('отправляет','код участника '+client+' → попытка '+attempt,'В этом опыте касса знает, кто отправил заявку. Значение ключа обозначает попытку и не заменяет профиль клиента.'),
+    local('Попытка '+attempt,desk?'пример удержания':'срок 15 с','Одна и та же заявка всегда узнаётся по её номеру. Попытка сама по себе не подтверждает продажу.'),
+    arrow('просит место','попытка '+attempt+' → занятие Y17','Один ключ удержания на одно место. Все желающие соперничают за него. В карте стенда показаны исходные параметры занятия, без временных заявок.'),
+    ref('Y17','Занятие','Y17 · 8 мест'));
+  }
+  case 'neo':{
+   if(desk)return path(person('A42'),'дружит с',person('B07'),'дружит с',person('I03'));
+   if(key==='R05')return path(person('B07'),'дружит с',person('I03'),'дружит с',person('R05'));
+   if(key==='friend1'||key==='friend2'||key==='A42'||eng&&t)return path(person('B07'),'дружит с',person('A42'),'дружит с',person('L02'));
+   const viaL=key?.startsWith('path2-')||(!key&&b);
+   return path(person('A42'),'дружит с',person(viaL?'L02':'B07'),'дружит с',person(key==='path1-3'?'I03':key==='path2-4'?'D04':'Y06'));
+  }
+  case 'cass':case 'analytics':{
+   const requested=desk?(id==='cass'?'V10':'V01'):id==='cass'?(eng?b?'V04':'V05':t?'V08':'V06'):eng&&b?'V06':'V01';
+   const [who,at,v,club]=d.visits.find(r=>r[2]===key)||d.visits.find(r=>r[2]===requested);
+   if(id==='cass')return path(person(who),'история за',ref(who+'/'+at.slice(0,7),'Раздел',at.slice(0,7)),'содержит',ref(v,'Визит '+v,at.slice(5,16)));
+   return path(person(who),'посещение',ref('ch-'+v,'Визит '+v,date(at)),'филиал',ref(club,side(club)));
+  }
+  case 'vectors':{
+   const axis=desk?2:eng?1-t:t,query=['[1, 0, 0]','[0, 1, 0]','[0, 0, 1]'][axis];
+   const pt=d.vectors.find(x=>x.id===num)||d.vectors.find(x=>x.id===(desk?5:axis?4:story&&b?2:1));
+   const score=pt.vector[axis]/Math.hypot(...pt.vector);
+   return path(local('Запрос',query,'Здесь три признака — гибкость, кардио и вода. Это данные запроса, у них нет постоянного владельца в каталоге.'),
+    arrow('сравнить','Сходство с №'+pt.id+' ≈ '+score.toFixed(5),'Для объяснения мы посчитали сходство отдельно. Быстрый обход может пропустить эту точку. Близость чисел не доказывает посещение занятия.'),
+    ref('vec'+pt.id,'Вектор №'+pt.id,'['+pt.vector.join(', ')+']'),'описывает',ref('doc'+pt.id,pt.payload.title,'№'+pt.id+' · '+side(pt.payload.club)));
+  }
+  case 'search':{
+   const n=num||(desk?2:why&&b?3:7),word=desk?'спина':t&&!eng&&!why?'растяжка':'йога',scope=(story&&!b||eng&&b||why&&b)?'title':story||eng?'title + info':'info';
+   const course=d.docs.find(x=>x.id===n)||{id:8,title:'Йога и растяжка',info:'Йога и растяжка'};
+   const has=scope.split(' + ').some(f=>course[f].toLowerCase().split(' ').includes(word));
+   const visible=!(eng&&n===7&&!t||inside&&n===8&&!b);
+   const desc=local('Описание №8','добавлено в опыте','Новинка существует только в схеме обновления. В исходном каталоге семь занятий.');
+   const doc=n===8?desc:ref('doc'+n,course.title,'№'+n+' · '+scope);
+   return path(local('Запрос','«'+word+'»','Ищем по полю '+scope+'. Сначала сравни слово с текстом карточки.'),arrow(!has?'нет слова':visible?'есть слово':'ещё скрыта',scope+' · '+word+' → №'+n,(!has?'В выбранных полях нет слова.':visible?'Карточка доступна поиску.':'Слово есть, но поисковый список ещё не обновлён.')+' Описание — «'+course.info+'».'),doc,n===8?arrow('видимость','№8 → список по слову','После refresh номер появляется в списке. Данных о филиале этой новинки в опыте нет.'):'филиал',n===8?local('В поиске',visible?'видна':'пока нет','До обновления поиск по словам может отставать от чтения по номеру.'):ref(course.club,side(course.club)));
+  }
+  case 'pg':{
+   if(desk)return ride('R2');
+   if(story)return chain('lock',{view:'story',b});
+   if(eng)return path(local('Условие',t===2?'id ≤ 16 000':'id = '+(t?15042:42),'Временная таблица для опыта с планировщиком. Эти ID не относятся к клиентам клуба.'),arrow('оценивает','условие → оценка строк','Планировщик оценивает число подходящих строк и стоимость путей.'),local('Планировщик',b?'без индекса':'индекс доступен','Доступный индекс может не использоваться, если подходит большая часть таблицы.'),arrow('выбирает путь','план → страницы таблицы','Сравни ожидаемые и фактические строки. Индекс указывает путь к строкам, а не определяет личность человека.'),local('Таблица','20 000 строк','Этот учебный набор создан для анализа плана.'));
+   const codes=[11,16,22,28,33,38,42,49,54,60,78,87],names=['Ира','Саша','Лев','Оля','Илья','Даша','Анна','Борис','Юля','Вера','Лиза','Роман'];
+   const i=codes.indexOf(codes.includes(num)?num:[42,16,87][t]),address='('+Math.floor(i/3)+', '+(i%3+1)+')';
+   return path(local(names[i],'карточка №'+codes[i],'В этой отдельной таблице 12 карточек. Номер '+codes[i]+' не разрешает автоматически считать человека участником с похожим кодом из другого набора.','person'),
+    arrow('код в строке','clients.id = '+codes[i],'Номер отличает карточки друг от друга. Для других систем понадобится явное соответствие ID.'),
+    local('Строка','id = '+codes[i],'Номер и имя хранятся вместе. Нажми другую карточку ниже и сравни адрес.'),
+    arrow('лежит в','блок и позиция = '+address,'Адрес указывает, где лежит строка в этом опыте. При переборе адреса заранее не берут из индекса. После перемещения строки адрес может измениться.'),
+    local('Страница',address,'Первое число обозначает блок таблицы, второе — строку внутри него.'));
+  }
+  case 'relations':{
+   if(stage===3)return path(local('Заявка','ошибка ввода','Кассир ошибся в номере.'),arrow('указывает','bike = B99','Этого кода нет в парке.'),local('Велосипед','B99 · нет в парке','Такой строки нет. Проверь список велосипедов в карте клуба.'),arrow('проверяем','B99 → нет совпадения','Внешний ключ отклонит запись без пары.'),local('Поездка',m?'запрещена':'без проверки','Без проверки можно сохранить ссылку в никуда.'));
+   const member=stage===2?'B07':'A42',bikeId=stage===1?'B8':'B7';
+   return path(person(member),arrow('берёт','member = '+member,'В этом опыте нумерация начинается заново. Поездки не переносятся в исходный журнал стенда.'),local('Выдача','шаг '+(stage+1),'Журнал сохраняет каждое событие. Одно поле на велосипеде сохраняет только последнего клиента.'),arrow('велосипед','bike = '+bikeId,'Брать один велосипед в разное время могут разные люди.'),ref(bikeId,'Велосипед'));
+  }
+  case 'join':return stage<2?ride('R1'):path(ref('B10','Велосипед'),arrow('ищем поездки','rides.bike = B10','Такой велосипед есть в парке, поездок у него нет.'),local('Совпадения','0 поездок','У пустой стороны LEFT JOIN поля поездки равны NULL.'),arrow('считаем',a?m?'COUNT(r.ride) = 0':'COUNT(*) = 1':'INNER JOIN → нет строки','COUNT(*) считает и сохранённую строку без поездки. COUNT(r.ride) пропускает пустой номер.'),local('Отчёт',a?m?'B10 · 0':'B10 · 1':'нет B10','Для показа нуля нужно сохранить велосипед и посчитать только непустые номера поездок.'));
+  case 'normal':return path(person('A42'),arrow('оформила','member = A42','У клиента может измениться телефон. Запись поездки оставляет прежний код клиента.'),local('Поездка','R1','Номер поездки указывает на одно оформление. Сравни, что покажет подстановка сегодняшнего прайса.'),arrow('цена при выдаче','R1 → 300 ₽','Сумму сохраняют в момент выдачи. Текущий тариф может измениться.'),local('При покупке','300 ₽','Это учебный пример из проката, отдельный от чеков фитнес-клуба.'));
+  case 'plan':return path(local('Участники',a?'100 карточек':'10 карточек','Список собран одним запросом.'),arrow('у каждого ID','профиль → код','Чтобы найти поездки, нужны коды участников из списка.'),local('Коды','member','Повторения кода относятся к тому же участнику.'),arrow('выборка','member → поездки','Одинаковую связь можно запросить для всех кодов сразу или выполнять отдельный запрос для каждого человека.'),local('Поездки','0 или больше','Пустой список поездок не означает, что человека нет.'));
+  case 'lock':case 'race':{
+   if(key==='B7')return ride('R2');
+   if(key==='B9')return ride('R4');
+   if(key==='R3')return ride('R3');
+   const who=bike?(a?'L02':'A42'):key==='lisa'||key==='wait'?'L02':key==='anna'?'A42':b&&!story?'L02':'A42';
+   return path(person(who),arrow('подаёт','заявка → '+who,'По номеру отличаем желающего получить велосипед. Сама заявка ещё не означает, что выдача подтверждена.'),local('Заявка','велосипед B8','Обе заявки ссылаются на один велосипед. Одновременно может действовать только один договор.'),arrow('на один и тот же','bike = B8','Проверяем действующие выдачи. Закрытая поездка R3 не мешает новой выдаче.'),ref('B8','Велосипед'));
+  }
+  case 'atomic':case 'wal':{
+   return path(local('Баланс','500 ₽ до','Сумма на счёте до операции.'),arrow('списание','500 − 300 = 200','Новое значение вычисляется при списании. Оно может быть ещё не подтверждено.'),local('Изменение','−300 ₽','Списание должно иметь известный итог.'),arrow('связано с',bike?'списание ↔ поездка':'запись 40 ↔ подтверждение 41',bike?'Списание и выдача принадлежат одной операции. При ошибке нужно откатить обе части.':'Одна запись журнала описывает изменение, другая подтверждает завершение. Проверяем, сохранилось ли подтверждение до сбоя.'),local(bike?'Договор':'Журнал',bike?'одна операция':b?'нет COMMIT':'есть COMMIT','По одному старому балансу нельзя восстановить весь исход.'));
+  }
+  case 'mvcc':return path(local('Касса А','сверка','Читает данные на определённый момент.'),arrow('использует',b?'общий снимок':'новый снимок','Снимок определяет, какие изменения уже видны кассе при чтении.'),local('Второе чтение',b?'тот же срез':'после записи Б','Между двумя запросами другая касса обновила цену.'),arrow('видит',b?'снимок А → v1':'новый снимок → v2','Одна услуга имеет две версии цены. Разные суммы не означают, что появилось две услуги.'),local('Цена',b?'v1 · 300 ₽':'v2 · 500 ₽','Новое чтение после окончания сверки увидит подтверждённую цену 500 ₽.'));
+  case 'cache':return path(person('A42'),arrow('взяла','Анна → выдача B8','Сценарий показывает новую выдачу. Касса проверяет договор в основной базе.'),ref('B8','Велосипед'),arrow('ключ копии','bike = B8 → кэш B8','Ключ кэша обозначает тот же велосипед, но значение может отставать. Карта не выдаёт новую поездку.'),local('Карта Лизы','копия B8','Доступность на карте проверяют отдельно от права на выдачу.'));
+  case 'replica':if(key==='40')return path(local('Чек','R4','Предыдущий чек в этом опыте.'),arrow('подтверждён','R4 → 40','Чек R4 сохранён раньше R5.'),local('Позиция','40','Это номер в журнале изменений.'),arrow('уже виден','40 < 41','Реплика ещё не дошла до нового чека R5.'),local('Реплика','R4','Наличие старого чека не доказывает актуальность копии.'));
+   return path(person('A42'),arrow('получила','Анна → R5','Номер операции позволяет найти ту же запись при повторном обращении.'),local('Основная БД','R5','Новая операция подтверждена в учебной сцене.'),arrow('передаёт','R5 → копия R5','Второй сервер применяет изменение позже. Отсутствие записи на нём ещё не означает потерю операции.'),local('Реплика','та же R5','Вторая копия не означает вторую оплату.'));
+  case 'outbox':if(key==='E4')return path(local('Другое событие','E4','Задание E4 было создано раньше.'),arrow('сравнить ID','E4 ≠ E5','Проверяем именно номер события.'),local('Текущее','E5','Текущая доставка касается события E5.'),arrow('относится к','E5 → R5','Учёт E4 не означает, что E5 уже исполнено.'),local('Поездка','R5','Проверяем связь по номеру поездки.'));
+   return path(local('Поездка','R5','Запись об одной выдаче в этом опыте.'),arrow('создаёт задание','E5.поездка → R5','В событии указывают, по какой поездке нужен талон. Номер поездки и номер события выполняют разные роли.'),local('Событие','E5','При повторной доставке сохраняем номер события.'),arrow('запрашивает','E5 → выпуск для R5','Сверка E5 защищает от повторного выпуска. Две доставки не создают новую поездку.'),local('Талон',bike?'для R5':b?'T1 и лишний T2':'T1','Талон содержит данные о той же выдаче, даже если его выпустили дважды.'));
+  case 'saga':return path(ref('B8','Велосипед'),arrow('в резерве','резерв B8 → заказ R5','В этом опыте заказ удерживает конкретный велосипед до решения по оплате.'),local('Заказ','R5','Касса сохраняет номер заказа и идентификатор попытки оплаты.'),arrow('оплачивается','заказ R5 → платёж P5','При потере ответа спрашиваем статус P5 у банка. Повторный платёж был бы другой операцией.'),local('Банк','P5','Один номер связывает попытку с ответом банка.'));
+  case 'view':return path(local('Поездки','R5 и R6','Два события в основной системе.'),arrow('входят в','R5 + R6 → v3','Это полный снимок одного отчёта. Ранняя версия v2 содержит только первую поездку.'),local('Сводка','v3 · 2 выдачи','Версия обозначает состояние сводки, а не номер поездки.'),arrow('сравнить с','v3 > v2','Если старая версия пришла позже, сравниваем номер для того же отчёта. Иначе вторая выдача исчезнет с экрана.'),local('Старая сводка','v2 · 1 выдача','В кассе обе поездки остаются на месте.'));
+  case 'backup':return path(local('Базовая копия','до сбоя','Исходное состояние для применения журнала.'),arrow('дополняется','копия + журнал','По порядку добавляем изменения, возникшие после создания копии.'),local('Журнал','события','В журнале есть и нужные записи, и последующее удаление.'),arrow('до момента','граница → до 10:04','Точка восстановления должна предшествовать ошибочному удалению.'),local('Восстановление','до удаления','После восстановления сверяем поездки с бизнес-журналом.'));
+  default:throw Error('No chain '+id);
+  }
+ }
+
+ function html(id,opts={},active=''){
+  const {parts,edges}=opts.flow?path(...opts.flow.map((x,j)=>j%2?arrow(...x):local(...x))):chain(id,opts);
+  const proof=(k,content)=>`<div class="rlNote" data-rel-note="${k}" ${active===k?'':'hidden'}>${content}</div>`;
+  const control=k=>`type="button" data-rel-part="${k}" aria-expanded="${active===k}"`;
+  const line=[],notes=[];
+  parts.forEach((v,j)=>{
+   const item=nodes.get(v.id);
+   line.push(`<button class="rlPart" ${control('p'+j)}>${icon(v.art)}<span><b>${esc(v.name)}</b><small>${esc(v.key)}</small></span></button>`);
+   const more=item?`<b>${esc(item.store)} · ${esc(item.label)}</b>
+    <code>${Object.entries(item.fields).map(([field,value])=>esc(field+' = '+value)).join(' · ')}</code>
+    ${esc(item.note)} <button type="button" data-rel-open="${esc(v.id)}">Все связи объекта ↗</button>`:
+    `<b>В этом опыте · ${esc(v.name)} · ${esc(v.key)}</b> ${esc(v.note)}`;
+   notes.push(proof('p'+j,more));
+   if(j===edges.length)return;
+   const e=edges[j];
+   line.push(`<button class="rlEdge" ${control('e'+j)}><span>${esc(e.name)}</span><i aria-hidden="true"></i></button>`);
+   notes.push(proof('e'+j,`<b>${esc(v.name)} → ${esc(parts[j+1].name)} · ${e.card?labels[e.card]+' ('+e.card+')':'Условие опыта'}</b><code>${esc(e.proof)}</code>${esc(e.why)}`));
+  });
+  const start=parts.find(x=>x.id&&(x.id===opts.key||x.id==='ch-'+opts.key))?.id||parts.find(x=>x.id)?.id||'A42';
+  return `<div class="rlWrap" data-rel-scene="${esc(id)}">
+   <div class="rlHead"><b>Как связаны данные</b><span>Нажми на объект или стрелку</span><button type="button" data-rel-open="${esc(start)}">Карта связей клуба ↗</button></div>
+   ${opts.focus?'<div class="rlFocus">'+esc(opts.focus)+'</div>':''}
+   <div class="rlLine">${line.join('')}</div>
+   <div aria-live="polite">${notes.join('')}</div></div>`;
+ }
+ function draw(el,id,opts){
+  const active=el.querySelector('[data-rel-part][aria-expanded=true]')?.dataset.relPart;
+  const same=el.querySelector('[data-rel-scene]')?.dataset.relScene===id;
+  el.innerHTML=html(id,opts,same?active:'');
+ }
+ const close=()=>{if(panel?.open)panel.close()};
+ window.addEventListener('hashchange',close);
+ document.addEventListener('click',ev=>{
+  const btn=ev.target.closest('button');
+  if(!btn||(!btn.closest('.rlDialog,.rlWrap')&&!btn.hasAttribute('data-rel-open')))return;
+  ev.stopPropagation();
+  document.dispatchEvent(new CustomEvent('rel-inspect'));
+  const {relGo,relRoot,relHistory,relPart,relOpen,relClose,relBack}=btn.dataset;
+  if(relOpen)return openMap(relOpen);
+  if(relClose!==undefined)return close();
+  if(relPart){
+   const el=btn.closest('.rlWrap'),show=btn.getAttribute('aria-expanded')!=='true';
+   el.querySelectorAll('[data-rel-part]').forEach(x=>x.setAttribute('aria-expanded',x===btn&&show));
+   el.querySelectorAll('[data-rel-note]').forEach(x=>x.hidden=!show||x.dataset.relNote!==relPart);
+   const detail=el.querySelector('[data-rel-note]:not([hidden])');
+   if(detail&&detail.getBoundingClientRect().bottom>innerHeight)detail.scrollIntoView({block:'nearest'});
+   return;
+  }
+  if(relBack!==undefined&&trail.length>1)trail.pop();
+  else if(relHistory!==undefined&&trail[+relHistory])trail=trail.slice(0,+relHistory+1);
+  else if(relRoot&&nodes.has(relRoot))trail=[relRoot];
+  else if(relGo&&nodes.get(trail.at(-1)).near.some(e=>e.id===relGo))trail.push(relGo);
+  else return;
+  drawMap();
+ },true);
+ return {html,draw,open:openMap,close,nodes,chain};
+})();
+
+</script><script>'use strict';
 // Конечные наборы данных и проверяемые условия. Все числа относятся только к модели.
 const layouts=['Одна таблица','RANGE · месяц','LIST · клуб','HASH · клиент','Месяц → клуб'];
 const queries=['Март по всем клубам','Клуб Б за полгода','Клиент 42 за полгода','Клуб Б в марте'];
@@ -575,11 +959,56 @@ const sources=[
  ['Microsoft · шардинг','https://learn.microsoft.com/en-us/azure/architecture/patterns/sharding'],
  ['PostgreSQL · планы',pgDocs+'using-explain.html']
 ];
+function scaleRelations(p){
+ const {layout,q,block,mode,key,read,step,job,trial}=state;
+ if(p===0){
+  const model=partitionModel(layout,q),chosen=model.blocks[block];
+  const open=model.blocks.filter(x=>x.possible).map(x=>x.name);
+  return [
+   ['Условие',queries[q],'Это отдельный журнал. В нём 600 номеров участников и четыре клуба. Имена к номерам не привязаны.'],
+   ['сверяем ключ',layouts[layout],definitions[layout][1]],
+   ['Откроем секций',model.n+' из '+model.blocks.length,open.join(', ')],
+   ['фильтруем',num(model.rows)+' проверок',chosen?'Секция «'+chosen.name+'»'+(chosen.possible?' содержит '+chosen.hits+' подходящих строк.':' исключена по условию.'):'По ключу можно отсечь секцию целиком. Внутри открытых секций проверяем строки.'],
+   ['Подходит визитов',num(model.hits),'Изменение раскладки меняет объём проверки. При том же условии состав результата должен сохраниться.']
+  ];
+ }
+ if(p===1){
+  const m=shardModel(mode,key,read),route=m.dest.map(i=>names[i]).join(', ');
+  return [
+   ['Ищем',routeNames[read],'На запись узел выбирался по правилу «'+keys[key]+'». Чтобы найти событие, надо воспроизвести это правило или проверить все возможные места.'],
+   ['определяем адрес',keys[key],key===3&&read===0?'В этой модели остаток от деления 42 на 4 равен 2. Серверы нумеруются с нуля, поэтому нужен C.':key===2&&read===1?'Для клуба Б задан узел B.':key===0?'Весь поток на A.':'По этому условию нельзя исключить другие узлы.'],
+   ['Запрос к узлам',route,'Поиск направляется только на перечисленные узлы. Проверь распределение записей на вкладке записи.'],
+   ['собираем',m.dest.map(i=>names[i]+' · '+m.hits[i]).join(' + '),'Считаем совпадения на каждом узле назначения. Очередь на запись оценивается отдельно.'],
+   ['Совпадений',m.dest.reduce((sum,i)=>sum+m.hits[i],0),'Это число событий в модельном наборе. Одна история может быть разбросана по нескольким узлам.']
+  ];
+ }
+ if(p===2){
+  const [title,detail,a,d,owner]=phases[step];
+  return [['События','корзина №7','Чтобы сменить узел, переносим все события одной корзины.'],['копируем','A → D',detail],['Копии','A · '+a+' / D · '+d,title],['проверяем','разница · '+Math.abs(a-d),'Одного равенства счётчиков недостаточно. Проверяем номера, содержимое и право записи.'],['Владелец',owner,'Номер корзины остаётся прежним. Маршрут указывает на ответственный сервер.']];
+ }
+ const [db,title,story,,unit,before,goal,options]=incidents[job],picked=options[trial];
+ const [source,via,field,result]=[
+  ['Последний визит','задаёт границу','время + ID','следующие 20'],
+  ['Клиент','показать в списке','имя + номер карты','100 карточек'],
+  ['60 ключей','объединить','до 20 ответов','одно табло'],
+  ['Событие','пишет турникет','устройство + день','визиты за день'],
+  ['Анна','через FRIEND','1 или 2 шага','знакомые'],
+  ['Тренировка','занятие в клубе','филиал Б','5 ближайших'],
+  ['Документ','порядок в снимке','ключ сортировки','следующие 100'],
+  ['События','один поток','12 000 за секунду','все события'],
+  ['100 клиентов','одно расписание','общий ключ','свежая версия'],
+  ['Чек клиента','когда читать','сразу или позже','чек или архив'],
+  ['Визит','относится к дню','дата входа','30 итогов'],
+  ['Абонемент','после изменения','старая версия','место для записи']
+ ][job];
+ return [[source,db,story],[via,title,story],['Связь',field,'Нужно сохранить смысл ответа даже при сокращении затрат.'],['проверяем',unit+' · '+num(before)+(picked?' → '+num(picked[1]):''),picked?picked[2]:'Для сравнения зафиксируй исходный объём работы.'],['Цель',result,unit+' — не больше '+num(goal)+'. Сверь и количество, и содержание ответа.']];
+}
 function render(){
  const p=page(),s=tabs[p];
  const content=[partitions,shards,migration,operations][p]();
  $('#tabs').innerHTML=titles.map((t,i)=>`<a href="#${tabs[i]}" ${p===i?'aria-current="page"':''}>0${i+1} · ${t}</a>`).join('');
  $('#host').innerHTML=content;extra();
+ ClubLinks.draw($('#scaleLinks'),s,{flow:scaleRelations(p)});
  $('#score').textContent=`${progress.size===20?'Смена завершена! ':''}Решено ${progress.size} из 20${temp?' · до закрытия страницы':''}`;
  $('#trail').innerHTML=Array.from({length:20},(_,i)=>`<i class="${progress.has(i)?'done':''}"></i>`).join('');
  $('#record').href='workbook.html#'+s+'~'+encodeURIComponent((pin?'До · '+pin+'\n':'')+'Модель · '+note);

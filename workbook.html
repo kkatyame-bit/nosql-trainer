@@ -154,7 +154,7 @@ button[data-k="guess"]{width:100%;text-align:left}
 </style></head>
  <body class="book"><header><div class="wrap row">
  <a href="index.html" class="brand"><svg viewBox="0 0 42 42" width="36" height="36" aria-hidden="true"><rect width="42" height="42" rx="13" fill="#15355a"/><path d="M7 15l14-7 14 7-14 7z" fill="#7cf7d5"/><path d="M7 21l14 7 14-7m-28 6 14 7 14-7" stroke="#7cf7d5" stroke-width="3" fill="none"/></svg>Клуб данных</a>
- <nav class="buttons"><a href="index.html">Смена</a><a href="TZ.html">Задание</a><a href="engine.html">Внутри базы</a><a href="scale.html#shards">Шардинг и оптимизация</a><a href="speed.html">Почему медленно? →</a></nav></div></header>
+ <nav class="buttons"><a href="index.html">Смена</a><a href="inside.html#neo/links/A42">Карта связей клуба</a><a href="TZ.html">Задание</a><a href="engine.html">Внутри базы</a><a href="scale.html#shards">Шардинг и оптимизация</a><a href="speed.html">Почему медленно? →</a></nav></div></header>
  <noscript>Для интерактивных занятий включи JavaScript.</noscript>
  <main class="wrap">
  <section class="bookbar">
@@ -203,6 +203,12 @@ function meter(){
  const s=sheets[cur];
  $('#state').textContent=done(s)?'Лист готов':count(s)===s.items.length?'Проверь себя и поставь отметку':'Заполнено полей · '+count(s)+' из '+s.items.length;
 }
+const mapTargets={
+ start:'neo/links/A42',mongo:'mongo/links/P17',neo:'neo/links/Y06',redis:'redis/links/Y17',cass:'cass/links/V06',
+ connect:'mongo/links/P19','lab-mongo':'mongo/links/P19','lab-redis':'redis/links/Y17','lab-neo':'neo/links/B07',
+ 'lab-cass':'cass/links/V10','lab-vectors':'vectors/links/vec5','lab-search':'search/links/doc2',
+ 'lab-analytics':'analytics/links/ch-V01','lab-pg':'pg/links/B7',bike:'lock/links/B8'
+};
 const dest=url=>local&&url.startsWith('START.html')?url.replace('START.html','./'):url;
 function show(){
  const [id,part]=location.hash.slice(1).split('~');
@@ -214,7 +220,7 @@ function show(){
  $('#intro').hidden=cur!==0;
  $('#page').innerHTML=`<div class="row"><span class="over">Лист ${String(cur+1).padStart(2,'0')} · ${e(s.group.slice(5))}</span><span id="state"></span></div>
  <h1>${e(s.title)}</h1><blockquote>${e(s.context)}</blockquote><p>${e(s.task)}</p>
- <div class="buttons">${s.links.map(([n,u])=>`<a class="btn" href="${dest(u)}" target="_blank" rel="noopener">${e(n)} ↗</a>`).join('')}</div>
+ <div class="buttons">${(mapTargets[s.id]?[...s.links,['Проследить связи','inside.html#'+mapTargets[s.id]]]:s.links).map(([n,u])=>`<a class="btn" href="${dest(u)}" target="_blank" rel="noopener">${e(n)} ↗</a>`).join('')}</div>
  <div id="importObservation" hidden><b>Наблюдение из практики</b><p id="snippet"></p><button id="append">Добавить в записи</button> <button id="dismiss">Пропустить</button></div>
  ${cur>=17?`<label class="field">Мои замеры и наблюдения<textarea data-field="${s.id}-log" maxlength="12000" rows="2" placeholder="Впиши вручную или нажми «В тетрадь» в практике">${e(get(s.id+'-log'))}</textarea></label>`:''}
  ${s.items.map((q,j)=>`<label class="field"><b>${j+1}</b> ${e(q)}<textarea data-field="${s.id}-${j}" rows="3" maxlength="12000" placeholder="Запиши своими словами…">${e(get(s.id+'-'+j))}</textarea></label>`).join('')}
