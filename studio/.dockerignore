@@ -1,4 +1,5 @@
 *
 !package*.json
 !lab.js
+!meeting.js
 !index.html

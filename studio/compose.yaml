@@ -36,3 +36,15 @@ services:
       KAFKA_LOG_RETENTION_HOURS: 1
       KAFKA_HEAP_OPTS: '-Xms256m -Xmx512m'
     mem_limit: 1400m
+  kafka-ui:
+    image: ghcr.io/kafbat/kafka-ui:v1.5.1
+    profiles: ['full']
+    ports: ['127.0.0.1:18581:8080']
+    depends_on: [kafka]
+    environment:
+      KAFKA_CLUSTERS_0_NAME: festival
+      KAFKA_CLUSTERS_0_BOOTSTRAPSERVERS: 'kafka:9092'
+      KAFKA_CLUSTERS_0_READONLY: 'true'
+      DYNAMIC_CONFIG_ENABLED: 'false'
+      JAVA_TOOL_OPTIONS: '-Xms64m -Xmx360m'
+    mem_limit: 720m

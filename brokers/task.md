@@ -409,3 +409,7 @@ Retention определяет доступное окно журнала с у�
 Какие метаданные добавить и в каких случаях потребуется новая версия контракта?
 
 [Изнутри](https://kkatyame-bit.github.io/nosql-trainer/brokers/index.html#contract/inside) · [Сравнить решения](https://kkatyame-bit.github.io/nosql-trainer/brokers/index.html#contract/choice) · [Открыть опыт](https://kkatyame-bit.github.io/nosql-trainer/brokers/index.html#contract/lab) · [Материал для углубления](https://www.asyncapi.com/docs/reference/specification/latest)
+
+## Дополнительный кейс · Kafka UI
+
+[Открой экран встречи](https://kkatyame-bit.github.io/nosql-trainer/integrations/meeting.html#kafka). Запусти полный стенд, отправь один выбор Анны и дважды прочитай его до Commit. Найди ключ, событие и раздел в Kafbat UI. После Commit сверь позицию группы и объясни, что изменилось.

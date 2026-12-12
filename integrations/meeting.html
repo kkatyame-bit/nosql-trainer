@@ -1,0 +1,343 @@
+<!doctype html><html lang="ru"><head>
+ <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="referrer" content="no-referrer">
+ <title>Встреча перед фестивалем · 2ГИС и Kafka</title><style>*{box-sizing:border-box}body{margin:0;background:#f3f6f9;color:#142e45;font:16px/1.53 'Segoe UI',system-ui,sans-serif}
+[hidden]{display:none!important}.wrap{width:min(1160px,94%);margin:auto}header{background:#fff;border-bottom:1px solid #dfe6ea}header nav,.hero,.foot,.url,.tabs,.raw,#steps a{display:flex;align-items:center;gap:14px}header nav{min-height:60px;font-size:.92rem;font-weight:650}header nav span{margin:auto;color:#536879}
+h1,h2,h3,p{margin:0}h1,h2,h3{letter-spacing:-.03em;line-height:1.15}h1{font-size:clamp(1.7rem,3vw,2.4rem)}h2{font-size:clamp(1.4rem,2.6vw,1.94rem)}h3{margin:20px 0 9px}p{margin:12px 0}li{margin:8px 0}ol{padding-left:23px}
+a{color:#155694;text-underline-offset:3px}button,a,summary{cursor:pointer}button,.btn{font:650 .91rem/1.28 'Segoe UI',system-ui,sans-serif;text-decoration:none;background:white;color:#184a71;padding:9px 13px;border:1px solid #bdceda;border-radius:10px;display:inline-block}button:hover,.btn:hover{filter:brightness(.93)}.btn{background:#006b5d;color:white;border:0;padding:12px 16px}
+:focus-visible{outline:3px solid #ff9445;outline-offset:3px}
+.hero{margin:20px 0 18px;padding:27px 32px;background:#102e47;color:white;border-radius:22px;gap:30px;justify-content:space-between}
+.hero svg{width:28%;min-width:215px}.hero p{margin:12px 0 19px;max-width:680px;color:#e0edf5}.hero .btn{background:#91f5d6;color:#12383a}.light{color:white;margin-left:20px;font-size:.94rem}
+.over{font-size:.77rem;letter-spacing:.085em;text-transform:uppercase;font-weight:740;color:#006c5f;margin-bottom:8px}.hero .over{color:#90f3d9}
+.layout{display:grid;grid-template-columns:255px minmax(0,1fr);align-items:start;gap:19px}
+aside,article,#help{background:white;border:1px solid #d7e2e8;border-radius:18px;padding:24px;min-width:0;overflow-wrap:anywhere}
+aside{padding:18px 14px;position:sticky;top:10px}aside p,aside .over{margin:6px 9px 12px}aside p,small,footer{font-size:.87rem;color:#4c657a}aside p{margin-top:16px}
+#steps a{color:#24435e;text-decoration:none;font-size:.91rem;padding:8px;border-radius:11px;gap:9px;font-weight:600}#steps a:hover{background:#eef3f6}#steps a span{display:inline-grid;place-items:center;background:#e8eff5;width:29px;height:29px;border-radius:9px;font-size:.8rem}#steps [aria-current=step]{background:#e2f6ee;color:#00685b}#steps [aria-current=step] span{background:#006d5c;color:white}
+.note,.warn{background:#e7f7f2;border-left:4px solid #28947a;padding:14px 18px;margin:17px 0;border-radius:8px}.warn{background:#fff3df;border-color:#e98a4a}.note p{margin:5px 0 0}
+#work,#help{scroll-margin:14px}.foot{justify-content:space-between;margin:16px 3px;flex-wrap:wrap}#next{margin-left:auto}
+.kv{display:grid;grid-template-columns:minmax(105px,1fr) 3fr;gap:12px}
+code,pre{font: .92em/1.5 Consolas,monospace;color:#144a6b;white-space:pre-wrap;overflow-wrap:anywhere}
+.kv code,p code,li code,summary code{background:#edf3f7;padding:2px 4px;border-radius:4px}
+.request{border:1px solid #ccdae4;border-radius:13px;margin:16px 0 6px;overflow:hidden}
+.url{background:#102e47;color:white;padding:13px;gap:10px}.url code{color:white;flex:1}.url button{background:#254b67;border-color:#55748d;color:white;font-size:.84rem}
+.verb{color:#86eec7}.verb.POST{color:#ffd196}
+.tabs{gap:4px;border-bottom:1px solid #dde7ed}.tabs button{border:0;border-bottom:3px solid transparent;border-radius:0;color:#41596b;padding:12px 14px}.tabs [aria-pressed=true]{border-color:#e97337;color:#142e45}
+.param,.mapping>div{display:grid;grid-template-columns:15% 39% minmax(0,1fr);gap:10px;padding:11px 14px;font-size:.92rem;border-bottom:1px solid #e1eaef;align-items:start}
+.param code{color:#006255;font-size:.97em}.param span{color:#3f596d}.param:last-child{border:0}.head{background:#f1f5f8}
+#sample p,.raw{margin:12px 15px}.raw{justify-content:space-between}pre{padding:14px;background:#f3f7fb;margin:0}
+.mapping>div{grid-template-columns:minmax(0,1fr) 22px minmax(0,1fr);align-items:center}.mapping i{color:#0b8d72;font-size:1.3rem}
+details{margin-top:15px}summary{font-weight:680;color:#18527e}
+#sheet{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}label{font-weight:650;font-size:.93rem}input{display:block;width:100%;margin-top:5px;border:1px solid #b5c8d6;padding:10px;font:inherit;border-radius:10px}
+#calc{color:#006957;font-weight:650}footer.wrap{padding:18px 0 32px}
+@media(max-width:850px){.layout{grid-template-columns:1fr;gap:12px}aside{position:static;padding:11px}aside p{margin:6px 9px}#steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}#steps a{padding:6px;gap:5px}.hero{padding:20px}.hero svg{min-width:160px}.url{flex-wrap:wrap}}
+@media(max-width:620px){header nav{justify-content:space-between}header nav span{display:none}.hero{margin:10px 0;display:block;padding:18px}.hero svg{display:none}.hero .btn{display:block;text-align:center}.light{display:inline-block;margin:12px 0 0}#steps{grid-template-columns:repeat(2,minmax(0,1fr))}#steps a{font-size:.8rem;padding:4px}#steps a span{flex:none;width:24px;height:24px}article,#help{padding:16px}.tabs button{font-size:.82rem;padding:10px 8px}.url code{min-width:65%;font-size:.81rem}.url button{padding:7px}.param{grid-template-columns:30% minmax(0,1fr);gap:5px;padding:9px 11px}.head b:last-child{display:none}.param span{grid-column:span 2;font-size:.84rem}.mapping>div{grid-template-columns:1fr;gap:3px}.mapping i{display:none}.kv{grid-template-columns:1fr;gap:5px}#sheet{grid-template-columns:1fr}.foot{font-size:.86rem}.foot .btn{padding:10px}.note,.warn{padding:11px 13px}}
+body{background:#f1f5f8}
+.intro{margin:23px 0 17px}.intro p{margin:8px 0;color:#446079}
+.desktop{display:grid;grid-template-columns:1.55fr 1fr;gap:18px;align-items:start}
+.tools,.preview,#kafka{padding:24px;border-radius:22px;border:1px solid #d5e0e9;background:white;min-width:0;overflow-wrap:anywhere}
+.modes,.switches,.between,.actions,.links,.appHead{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.modes{background:#ebf1f5;border-radius:13px;padding:4px;gap:4px;margin-bottom:20px}
+.modes button{flex:1;background:none;border:0;padding:11px 6px}
+.modes [aria-pressed=true]{background:white;box-shadow:0 2px 6px #031b3517;color:#006756}
+.switches{margin:14px 0;gap:6px}.switches button{padding:9px;font-size:.86rem}
+.switches [aria-pressed=true]{color:white;background:#163854;border-color:#163854}
+.tools h2{font-size:1.45rem}
+.tools h3{margin:0}
+.tools p,.tools li{font-size:.94rem}
+.tools textarea{display:block;width:100%;height:88px;margin:6px 0 11px;padding:9px 12px;border:1px solid #afc8d9;background:#f6fafc;border-radius:10px;font:14px/1.4 Consolas,monospace;resize:vertical}
+.tools small{display:block;margin:7px 0}
+#state{background:#e5f6ef;color:#006555;font-size:.9rem;padding:10px 13px;border-radius:11px;margin:13px 0}
+.between,.appHead{justify-content:space-between}
+#restore{font-size:.8rem;padding:7px 10px}
+.mappingRow{display:grid;grid-template-columns:minmax(0,1.3fr) 24px minmax(0,1fr);align-items:center;gap:10px;padding:6px 2px 10px;border-bottom:1px solid #dee7ee}
+.mappingRow small{font-weight:500;margin:0 0 4px;font-size:.79rem}
+.mappingRow strong{display:block;font-size:.98rem}
+.mappingRow i{font-style:normal;font-size:1.25rem;color:#008369}
+.mappingRow select{width:100%;max-width:225px;padding:5px 8px;color:#0d5069;border:1px solid #c0d2df;background:#f4f8fc;border-radius:8px;font:600 .92rem/1.4 Consolas,monospace;cursor:pointer}
+.mistake{background:#ffeddb;border-left:3px solid #cb5725;padding-left:9px}
+#feedback{font-size:.87rem;color:#475f72}
+.preview{display:flex;align-items:center;flex-direction:column;justify-content:center;align-self:stretch;background:radial-gradient(#a6d7ef25 .8px,transparent 1px) 0 0/19px 19px,#122e46;padding:30px}
+.preview>small{max-width:332px;color:#c0d4e5;margin-top:22px;text-align:center}
+.device{width:min(100%,341px);overflow:hidden;background:#fff;border-radius:31px;border:6px solid #081c2e;outline:2px solid #6f879d;box-shadow:0 15px 40px #0312224a}
+.appHead{padding:16px 19px;color:#152f4c}.appHead span{font-size:.82rem;color:#426079}
+#cafe{display:block;width:100%}.appText{padding:20px}.appText h2{font-size:1.6rem}
+.appText p{color:#4d6275;font-size:.95rem;margin:6px 0 14px}
+.appText .btn{width:100%;padding:14px}
+#source{font-size:.69rem}
+.meters{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}
+.meters div{background:#eef6f5;padding:11px;border-radius:12px}
+.meters strong{display:block;color:#036b5d;font-size:1.21rem}
+#routeNote{font-size:.82rem}#selection:not(:empty){display:block;font-size:.8rem;margin-top:10px}
+#kafka{margin-top:19px;scroll-margin-top:10px}
+#connection{color:#184976;background:#e6f4ff;padding:7px 11px;font-size:.87rem;font-weight:650;border-radius:10px}
+#offline{padding:14px;background:#fff1dd;border-radius:12px;margin:13px 0}#offline p{margin-top:0}
+button:disabled{opacity:.55;cursor:default}
+#failure:not(:empty){color:#9e3717;font-weight:600}
+.trace{display:grid;grid-template-columns:1fr auto 1fr auto 1fr auto 1fr;background:#132e47;gap:12px;align-items:center;padding:18px 22px;border-radius:15px}
+.trace small,.trace b{display:block;color:#9ebcd7}.trace b{color:#fafcff;font-size:1.18rem;margin-top:3px}.trace i{font-size:1.5rem;color:#78edc6}
+.parts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:10px 0}.parts div{background:#f0f5f9;border-radius:12px;padding:12px}.parts span{display:block;font-size:.88rem}.parts .hit{background:#dbf5e9;color:#075749;box-shadow:inset 0 0 0 1px #16977a}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:22px}
+.split pre{border-radius:11px}.split p{margin:10px 0 0}
+#log{font: .84rem/1.45 Consolas,monospace;border-radius:12px;background:#122b43;color:#eef6ff;padding:12px 15px}
+#log div+div{margin-top:7px;border-top:1px solid #2a4964;padding-top:7px}
+#log b{color:#8cf0cd}#log time{color:#a7c7df}
+.links{margin-top:19px;gap:10px 22px;font-weight:600}
+@media(max-width:900px){.desktop{grid-template-columns:1fr 330px;gap:10px}.tools,.preview,#kafka{padding:15px}.mappingRow{gap:4px}.appText{padding:16px}.modes button{font-size:.8rem}.parts span{font-size:.81rem}}
+@media(max-width:735px){.desktop,.split{grid-template-columns:minmax(0,1fr)}.mappingRow{grid-template-columns:minmax(0,1.22fr) 16px minmax(0,1fr)}.modes button{padding:7px 3px}.intro{margin:15px 0}.switches button{font-size:.8rem}.preview{padding:22px 15px}.trace{grid-template-columns:1fr 1fr;gap:12px}.trace i{display:none}.parts{grid-template-columns:1fr}.parts div{padding:8px}.actions button{flex:1;font-size:.8rem;padding:10px 6px}.links{display:grid}.mappingRow select{font-size:.82rem;padding:6px 4px}}</style></head>
+ <body><header><nav class="wrap"><a href="2gis.html">← 2ГИС в Postman</a><span>Городской фестиваль</span><a href="#kafka">Kafka и журнал ↓</a></nav></header>
+ <main class="wrap">
+ <div class="intro"><div class="over">Интеграции · практикум 06</div><h1>Анна выбирает место встречи</h1>
+ <p>Передай ответ 2ГИС на экран приложения. Проверь, как меняется карточка кафе. Затем проследи выбор Анны в Kafka.</p></div>
+ <div class="desktop">
+ <div class="tools">
+ <div class="modes" role="group" aria-label="Источник данных"><button data-mode="demo">Пример</button><button data-mode="manual">Вставить JSON</button><button data-mode="postman">Из Postman</button></div>
+ <section id="demo">
+ <div class="over">Учебные данные</div><h2>Поменяй ответ сервиса</h2>
+ <div class="switches"><button data-demo="0">Кафе у сада</button><button data-demo="1">Лимон</button><button data-demo="2">Без маршрута</button><button data-demo="3">Нет результатов</button></div>
+ <p>В каждой строке выбери поле, которое попадёт на телефон. Попробуй вывести адрес вместо названия.</p></section>
+ <section id="manual" hidden><div class="over">Твой ответ 2ГИС · без Docker</div><h2>Скопируй ответ из Postman</h2>
+ <p>В запросе 04 выбери нижнюю панель <b>Body → JSON</b>. Скопируй ответ целиком. Вставь его сюда. Второе поле необязательно. Не вставляй ключ, адрес запроса, заголовки или историю.</p>
+ <label>04 · филиал из Places API<textarea id="placeJSON" autocomplete="off" spellcheck="false" placeholder='{"meta": …, "result": {"items": […]}}'></textarea></label>
+ <label>05 · маршрут для этого же филиала<textarea id="routeJSON" autocomplete="off" spellcheck="false" placeholder='{"type":"result","status":"OK","result":[…]}'></textarea></label>
+ <button id="apply" class="btn">Применить к экрану →</button> <button id="clear">Очистить</button>
+ <small>Разбор выполняется в этой вкладке. Если передать выбор в локальную Kafka, в событие попадёт только ID филиала и учебные идентификаторы.</small>
+ </section>
+ <section id="postman" hidden><div class="over">Локальная интеграция</div><h2>Обнови экран запросом 06</h2>
+ <ol><li>Запусти <b>Student/studio/full.cmd</b>. Открой <a href="http://127.0.0.1:18580/integrations/meeting.html#postman">локальный экран</a>.</li><li>В <a href="2gis.html#screen" target="_blank">обновлённой коллекции</a> после 04 нажми Send у 06. Появится карточка без времени в пути.</li>
+ <li>Запусти 05 и ещё раз 06. Сверь revision и появившиеся минуты. Этот экран запрашивает изменения каждые две секунды.</li></ol>
+ <p><code>POST /api/meeting</code> получает только поля места и маршрута. Текущая карточка живёт в памяти веб-сервиса до замены или перезапуска.</p>
+ </section>
+ <div id="state" role="status"></div>
+ <section id="mapping"><div class="between"><h3>От JSON к экрану</h3><button id="restore">Восстановить</button></div>
+ <div id="rows"></div><p id="feedback"></p>
+ <details><summary>Посмотреть данные для экрана</summary><pre id="payload"></pre><small>Показаны только используемые поля. Имя и адрес приходят из карточки, время и расстояние — из расчёта маршрута.</small></details></section>
+ </div>
+ <div class="preview"><div class="device"><div class="appHead"><b>Фестиваль</b><span>Анна · A42</span></div>
+ <svg id="cafe" viewBox="0 0 360 172" aria-hidden="true">
+<rect width="360" height="172" fill="#ffdbad"/>
+<circle cx="298" cy="38" r="29" fill="#ffedba"/>
+<path d="M0 85V16h46v42h27v98H0M308 135V60l14-11 38 16v70" fill="#e69f82"/>
+<path d="M9 34h25m-25 16h26m287 31h30" stroke="#ad6c67" stroke-width="8" stroke-dasharray="9 6"/>
+<path d="M47 148V13H285V148" fill="#bf695a"/><path d="M54 144V25h221v119" fill="#ffd7a0"/>
+<path d="M77 149V69h78v80M170 125V72h87v53z" fill="#17445a" stroke="#f8f2d3" stroke-width="6"/>
+<path d="M116 71v77m55-48h86m-45-30v56" stroke="#f8f2d3" stroke-width="4"/>
+<path d="M87 129l16-34m91 15 13-27m25 31 16-32" stroke="#628b91" stroke-width="4"/>
+<path d="M48 30h236l16 35H29Z" fill="#f2f0c7"/><path d="M31 65q14 29 30 0 15 29 30 0 15 29 30 0 15 29 30 0 15 29 30 0 15 29 30 0 15 29 30 0 15 29 30 0 15 29 30 0z" fill="#f2f0c7"/>
+<path d="m48 30-18 35q15 29 30 0l13-35zm52 0L90 65q15 29 30 0l6-35zm52 0-2 35q15 29 30 0l-2-35zm52 0 6 35q15 29 30 0l-10-35zm52 0 14 35q15 29 30 0l-17-35z" fill="var(--awning,#df6646)"/>
+<rect y="148" width="360" height="24" fill="#92545a"/>
+<g fill="#205348"><circle cx="12" cy="109" r="31"/><circle cx="37" cy="126" r="21"/><circle cx="320" cy="101" r="37"/><circle cx="353" cy="113" r="30"/></g><path d="M22 124v35m299-71v72m0-45 21-22" stroke="#473c46" stroke-width="6"/>
+<path d="M185 128h63m-33 0v30m-16 0h32" stroke="#442b35" stroke-width="5"/><path d="M202 116h17v10h-17z" fill="#fff5c7"/><path d="M217 117h6q3 7-5 7m-13-12q-4-3 0-8" stroke="#fff5c7" fill="none" stroke-width="2"/>
+</svg>
+ <div class="appText"><div class="over" id="source"></div><h2 id="name"></h2><p id="address"></p>
+ <div class="meters"><div><small>На машине</small><strong id="minutes"></strong></div><div><small>Расстояние</small><strong id="distance"></strong></div></div>
+ <p id="routeNote"></p><p id="visit" hidden><a target="_blank" rel="noopener noreferrer" id="firm">Сверить филиал в 2ГИС ↗</a></p><button class="btn" id="choose">Встретимся здесь →</button><small id="selection" aria-live="polite"></small></div></div>
+ <small>Демонстрационный интерфейс. Настоящее бронирование и отправка приглашений не выполняются.</small></div></div>
+ <section id="kafka">
+ <div class="between"><div><div class="over">От выбора к событию</div><h2>Что увидела Kafka?</h2></div><span id="connection"></span></div>
+ <div id="offline"><p>Брокер работает на твоём компьютере. Скачай <a href="https://kkatyame-bit.github.io/nosql-trainer/Student.zip">Student.zip</a>, распакуй целиком, включи Docker Desktop. Открой Student → studio и запусти <b>full.cmd</b>. В терминале из studio подойдёт <code>docker compose --profile full up -d --build</code>.</p>
+ <a class="btn" href="http://127.0.0.1:18580/integrations/meeting.html#kafka">Перейти на локальный стенд →</a></div>
+ <p>Один клик на телефоне создаёт одно событие с ключом <b>A42</b> в теме <code>club.meetings.v1</code>. Можно использовать учебный пример без ключа 2ГИС. Для каждого нового выбора создаётся отдельная группа чтения.</p>
+ <div class="actions"><button id="send" class="btn">1. Отправить выбор</button><button id="read">2. Прочитать</button><button id="commit">3. Commit</button></div>
+ <p id="failure" role="alert"></p><p id="explain" aria-live="polite"></p>
+ <div class="trace">
+ <div><small>Ключ · участник</small><b id="member"></b></div><i>→</i>
+ <div><small>Раздел / offset</small><b id="offset"></b></div><i>→</i>
+ <div><small>Прочитано раз</small><b id="reads"></b></div><i>→</i>
+ <div><small>Позиция группы</small><b id="position"></b></div></div>
+ <div class="parts" id="parts"></div>
+ <div class="split">
+ <div><h3>Сообщение</h3><pre id="event"></pre><p>Группа чтения</p><code id="group"></code></div>
+ <div><h3>Журнал приложения · местное время</h3><div id="log"></div></div></div>
+ <div class="links"><a target="_blank" rel="noopener" href="http://127.0.0.1:18581/">Открыть Kafbat UI ↗</a>
+ <a href="http://127.0.0.1:18581/ui/clusters/festival/all-topics/club.meetings.v1/messages" target="_blank" rel="noopener">Сообщения темы ↗</a>
+ <a href="http://127.0.0.1:18581/ui/clusters/festival/consumer-groups" id="consumers" target="_blank" rel="noopener">Группы чтения ↗</a></div>
+ <details open><summary>Что проверять в Kafbat UI</summary>
+ <ol><li>В полном стенде открой <b>festival → Topics → club.meetings.v1 → Messages</b>. После первой отправки обнови список тем. Найди сообщение по разделу, offset и eventId. Раскрой значение и сопоставь <code>placeId</code> с экраном Анны.</li>
+ <li>Вернись сюда и дважды нажми «Прочитать» без Commit. Группа переподключается без сохранённой позиции. Она снова читает свою запись. Одному событию соответствуют две доставки. Приложение отбирает свой eventId из общей темы.</li>
+ <li>Нажми Commit. В <b>Consumers</b> найди имя группы с этой страницы и обнови данные. Сравни сохранённую позицию с offset сообщения плюс один. Commit не удаляет сообщение. После отключения читателя группа может быть пустой.</li>
+ <li>Позиция — следующий offset для группы. Lag — разница между концом раздела и позицией группы. Прочерк означает, что ещё нет сохранённой позиции. В опыте фиксируется только раздел выбранной записи.</li></ol>
+ <p>Журнал выше пишет учебное приложение по фактическим ответам Kafka. Номер раздела и позиция группы обновляются при действиях на стенде. Если пять минут ничего не делать, перед Commit понадобится повторное чтение. Для системных логов в папке Student/studio выполни <code>docker compose --profile full logs --tail 60 web kafka kafka-ui</code>. Если интерфейс пока недоступен, проверь <code>docker compose --profile full ps</code>. Адрес интерфейса — 127.0.0.1:18581, режим чтения.</p></details>
+ </section>
+ <footer>Для защиты запиши путь двух полей, eventId, раздел, offset и позицию группы после Commit. <a href="2gis.html#finish">Открыть лист результатов →</a></footer>
+ </main><script>'use strict';
+const $=q=>document.querySelector(q);
+const local=location.protocol==='http:'&&['127.0.0.1:18580','localhost:18580'].includes(location.host);
+const examples=[
+ {place:{name:'Кафе у сада',address:'Каретный Ряд, 3',id:'DEMO-17',lon:37.6095,lat:55.7707},route:{meters:1650,seconds:301}},
+ {place:{name:'Лимон',address:'Улица Петровка, 23',id:'DEMO-18',lon:37.615,lat:55.769},route:{meters:3120,seconds:803}},
+ {place:{name:'Лимон',address:'Улица Петровка, 23',id:'DEMO-18',lon:37.615,lat:55.769},route:null},null
+];
+const fields=[
+ ['Название','place.name','place.address','04 · result.items[i].name'],
+ ['Адрес','place.address','place.name','04 · result.items[i].address_name'],
+ ['Время','route.seconds','route.meters','05 · result[0].total_duration'],
+ ['Расстояние','route.meters','route.seconds','05 · result[0].total_distance']
+];
+const esc=v=>String(v).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+const write=(q,text)=>{if($(q).textContent!==String(text))$(q).textContent=text};
+let mode='demo',choice=0,manual=null,manualNote='',latest=null,online=false,pending=false,polling=false,run=null,previous='';
+const card=()=>mode==='demo'?examples[choice]:mode==='manual'?manual:online?latest:null;
+const validNumber=x=>Number.isFinite(x)&&x>=0;
+const defaults=()=>fields.map(f=>f[1]);
+let mapping=defaults();
+const basic=()=>mapping.every((v,i)=>v===fields[i][1]);
+const label={demo:'Учебный пример',manual:'Из твоего JSON',postman:'Локальный сервер'};
+const fmt=v=>new Intl.NumberFormat('ru-RU',{maximumFractionDigits:2}).format(v);
+function buttons(){
+ const blocked=pending||!card()||!basic();
+ $('#choose').disabled=blocked;
+ $('#send').disabled=!local||!online||blocked;
+ $('#read').disabled=!local||!online||pending||!run?.offset||run.committed;
+ $('#commit').disabled=!local||!online||pending||!run?.ready||run.committed;
+ write('#read',run?.reads&&!run.committed?'2. Прочитать ещё раз':'2. Прочитать')
+}
+function render(){
+ for(const b of document.querySelectorAll('[data-mode]'))b.setAttribute('aria-pressed',mode===b.dataset.mode);
+ for(const id of ['demo','manual','postman'])$('#'+id).hidden=id!==mode;
+ for(const b of document.querySelectorAll('[data-demo]'))b.setAttribute('aria-pressed',choice===Number(b.dataset.demo));
+ const item=card();
+ const note=mode==='demo'?(item?'Условный ответ для тренировки. Выбери другую карточку и сравни значения.':'В ответе нет филиалов.')
+  :mode==='manual'?manualNote||'Жду ответ 04. Сначала можно применить только его.'
+  :!local?'Публичная страница не читает твой компьютер. Перейди по ссылке на локальный экран.':!online?'Нет ответа от стенда. Проверь запуск.':item?'Получено через 06 · revision '+item.revision:'Ожидаю запрос 06 из Postman.';
+ write('#state',note);
+ write('#source',label[mode]+(item?' · '+item.place.id:''));
+ const firm=mode!=='demo'&&item?.place?.id.match(/^(\d+)(?:_[a-z0-9]+)?$/i);
+ $('#visit').hidden=!firm;
+ if(firm)$('#firm').href='https://2gis.ru/firm/'+firm[1];else $('#firm').removeAttribute('href');
+ write('#selection','');
+ $('#mapping').hidden=!item;
+ $('#cafe').style.setProperty('--awning',choice===1&&mode==='demo'?'#d69812':mode==='postman'?'#138b7d':'#df6646');
+ const values=mapping.map(path=>{const [key,field]=path.split('.');return item?.[key]?.[field]});
+ const [name,address,seconds,meters]=values;
+ write('#name',item?name||'Нет названия':mode==='demo'?'Ничего не найдено':'Кафе не выбрано');
+ write('#address',item?address||'Адрес не указан':mode==='demo'?'Увеличь радиус поиска.':'Жду данные о месте встречи.');
+ write('#minutes',validNumber(seconds)?Math.ceil(seconds/60)+' мин':'—');
+ write('#distance',validNumber(meters)?fmt(meters/1000)+' км':'—');
+ write('#routeNote',item?.route?'Время от учебной точки старта.':item?'Маршрут пока не рассчитан.':'');
+ if(item){
+  $('#rows').innerHTML=fields.map(([title,path,other,src],i)=>{
+   const correct=mapping[i]===path;
+   const source=fields.find(f=>mapping[i]===f[1])[3];
+   const shown=[name,address,$('#minutes').textContent,$('#distance').textContent][i];
+   return `<label class="mappingRow ${correct?'':'mistake'}">
+    <span><small>${source}</small><select data-slot="${i}" aria-label="Поле для экрана · ${title}">${[path,other].map(p=>`<option ${p===mapping[i]?'selected':''}>${p}</option>`).join('')}</select></span>
+    <i>→</i><span><small>${title}${i===2?' · секунды ÷ 60':i===3?' · метры ÷ 1000':''}</small><strong>${esc(shown||'—')}</strong></span></label>`
+  }).join('');
+  write('#feedback',basic()?'Поля связаны. Время в минутах округляем вверх.':'Поля перепутаны. Экран показывает результат твоего выбора. Исправь выделенные строки перед отправкой.');
+  write('#payload',JSON.stringify({place:item.place,route:item.route},null,2))
+ }
+ buttons()
+}
+function apply(){
+ manual=null;
+ try{
+  const parse=selector=>{
+   const value=$(selector).value.trim();
+   if(value.length>3000000)throw Error('Большой ответ. Оставь первый вариант маршрута.');
+   if(/"key"\s*:|vault:|[?&]key=|authorization\s*:/i.test(value))throw Error('Удали секреты и URL. Нужен только JSON ответа.');
+   try{return JSON.parse(value)}catch{throw Error('Не удалось прочитать JSON. Скопируй Body целиком, включая фигурные скобки.')}
+  };
+  const doc=parse('#placeJSON'),items=doc?.result?.items;
+  if(doc?.meta?.code!==200)throw Error('В 04 нет успеха. Проверь meta.code, доступ и параметры.');
+  if(!Array.isArray(items)||!items.length)throw Error('Нет филиалов. Вернись к поиску, измени радиус и повтори 04.');
+  const p=items[0];
+  if(typeof p?.name!=='string'||!p.name.trim()||typeof p.id!=='string'||!/^[\w.-]{1,120}$/.test(p.id))throw Error('У выбранного места нужны name и строковый id из 04.');
+  const place={id:p.id,name:p.name.slice(0,250),address:String(p.address_name||p.full_address_name||'').slice(0,250),lon:p.point?.lon,lat:p.point?.lat};
+  manual={place,route:null};
+  manualNote='Показан первый объект ответа. Маршрут можно добавить позже.';
+  if($('#routeJSON').value.trim()){
+   const answer=parse('#routeJSON'),r=answer?.result?.[0];
+   if(answer?.type!=='result'||answer.status!=='OK'||!validNumber(r?.total_distance)||!validNumber(r.total_duration))throw Error('Карточка загружена. В 05 нет успешного маршрута с расстоянием и временем.');
+   const end=Array.isArray(answer.query?.points)?answer.query.points.at(-1):null;
+   if(end&&Number.isFinite(place.lon)&&Number.isFinite(place.lat)&&(!Number.isFinite(end.lon)||!Number.isFinite(end.lat)||Math.abs(end.lon-place.lon)>0.0001||Math.abs(end.lat-place.lat)>0.0001))throw Error('Карточка загружена. Конечная точка маршрута отличается от координат кафе. Повтори 05.');
+   manual.route={meters:r.total_distance,seconds:r.total_duration};
+   manualNote=end&&Number.isFinite(place.lon)&&Number.isFinite(place.lat)?'Координаты кафе и точки назначения совпали.':'Маршрут загружен. Сверь самостоятельно, что 05 рассчитан для выбранного кафе.'
+  }
+ }catch(err){manualNote=err.message}
+ render()
+}
+function showState(state){
+ const stamp=JSON.stringify(state);
+ if(online&&stamp===previous)return;
+ previous=stamp;
+ const runChanged=run?.event.eventId!==state.run?.event.eventId;
+ const changed=latest?.revision!==state.card?.revision||!online;
+ online=true;latest=state.card;run=state.run;
+ if(mode==='postman'&&changed)render();
+ write('#connection','Стенд подключён');
+ const r=run,rows=r?.partitions||[],current=rows.find(p=>p.partition===r?.partition);
+ write('#member',r?.event.member||'—');
+ write('#offset',r?.offset?'P'+r.partition+' / '+r.offset:'—');
+ write('#reads',r?.reads??'—');
+ write('#position',current?.position??'Не сохранена');
+ write('#group',r?.group||'Будет создана при отправке');
+ write('#event',r?JSON.stringify(r.received||r.event,null,2):'Пока ничего не отправлено.');
+ $('#parts').innerHTML=rows.map(p=>`<div class="${p===current?'hit':''}"><b>P${p.partition}${p===current?' · выбор Анны':''}</b><span>Конец ${p.end} · позиция ${p.position??'—'} · lag ${p.lag??'—'}</span></div>`).join('');
+ if(!pending){
+  write('#explain',!r?'Выбери кафе и нажми «Встретимся здесь».':r.committed?'Позиция подтверждена. Событие осталось в теме. Начни новый опыт или найди группу в Kafbat UI.':r.ready?'Прочитай ещё раз с тем же идентификатором или зафиксируй следующую позицию.':r.offset?'Брокер подтвердил запись. Прочитай её без сохранения позиции.':'Нет подтверждения записи. Проверь журнал.');
+  if(runChanged&&r)write('#selection','Последнее событие · '+r.event.eventId);
+ }
+ $('#log').innerHTML=state.logs.filter(v=>v.eventId===r?.event.eventId).map(v=>`<div><time>${new Date(v.at).toLocaleTimeString('ru-RU')}</time> <b>${esc(v.who)}</b><br>${esc(v.message)}</div>`).join('')||'Жду первый ответ брокера.';
+ buttons()
+}
+let version=0;
+async function sync(){
+ if(!local||polling||pending||document.hidden)return;
+ polling=true;const index=version;
+ try{
+  const res=await fetch('/meeting/state',{cache:'no-store',signal:AbortSignal.timeout(4500)});
+  if(!res.ok)throw Error('status');
+  const state=await res.json();
+  if(index===version)showState(state)
+ }catch{
+  if(index===version){
+   online=false;write('#connection','Стенд недоступен');
+   if(mode==='postman')render();
+   buttons()
+  }
+ }finally{polling=false}
+}
+async function act(action){
+ if(pending)return;
+ if(!local){
+  write('#selection','Выбран филиал '+card().place.id+'. Для отправки в Kafka открой локальный стенд.');
+  $('#kafka').scrollIntoView();return
+ }
+ const body=action==='send'?{action,placeId:card().place.id,source:mode,revision:card().revision}:{action,eventId:run.event.eventId};
+ pending=true;previous='';version++;buttons();write('#failure','');
+ write('#explain','Выполняется запрос к Kafka…');
+ $('#kafka').scrollIntoView({block:'start'});
+ try{
+  const res=await fetch('/meeting/kafka',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),signal:AbortSignal.timeout(40000)});
+  const state=await res.json();if(!res.ok)throw Error(state.error||'Ошибка подключения.');
+  pending=false;showState(state)
+ }catch(err){
+  write('#failure',err.message+' Проверь полный стенд, затем сверь событие перед повторной отправкой.');
+  write('#explain','Ответ не подтверждён.');
+ }finally{pending=false;buttons()}
+}
+function changeMode(key){
+ mode=key;mapping=defaults();render()
+}
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.mode){changeMode(b.dataset.mode);return}
+ if(b.dataset.demo!==undefined){choice=+b.dataset.demo;render();return}
+ switch(b.id){
+  case 'apply':apply();break;
+  case 'clear':$('#placeJSON').value='';$('#routeJSON').value='';manual=null;manualNote='';render();break;
+  case 'restore':mapping=defaults();render();break;
+  case 'choose':case 'send':act('send');break;
+  case 'read':case 'commit':act(b.id);break
+ }
+});
+$('#rows').onchange=e=>{
+ const i=+e.target.dataset.slot;mapping[i]=e.target.value;render();$('[data-slot="'+i+'"]').focus({preventScroll:true})
+};
+$('#placeJSON').oninput=()=>{manual=null;manualNote='Новая карточка. При необходимости добавь новый маршрут.';$('#routeJSON').value='';render()};
+$('#routeJSON').oninput=()=>{if(manual){manual.route=null;manualNote='Проверь данные и нажми «Применить к экрану».';render()}};
+$('#offline').hidden=local;
+write('#connection',local?'Подключение…':'Требуется Docker');
+write('#explain',local?'Проверяю состояние стенда.':'На сайте можно менять карточку. Для просмотра живого журнала перейди на свой локальный стенд.');
+write('#event','Нет записи');write('#log','Нет событий');
+changeMode(location.hash==='#postman'?'postman':location.hash==='#manual'?'manual':'demo');
+if(local){sync();setInterval(sync,2000);document.addEventListener('visibilitychange',sync)}</script></body></html>

@@ -2,7 +2,7 @@
   "info": {
     "name": "Фестиваль · 2ГИС в Postman",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
-    "description": "Сначала отправь 00 без ключа. Для 01–05 добавь dgis-key в Postman Local Vault. Отправляй по одному в порядке номеров. Учебный адрес в Москве. Данные переменных перезаписываются. Не публикуй историю и секреты."
+    "description": "Сначала отправь 00 без ключа. Для 01–05 добавь dgis-key в Postman Local Vault. Отправляй по одному в порядке номеров. Шаг 06 отправляет карточку на локальный учебный экран. Учебный адрес в Москве. Данные переменных перезаписываются. Не публикуй историю и секреты."
   },
   "variable": [
     {
@@ -27,6 +27,16 @@
     },
     {
       "key": "fest_to_lat",
+      "type": "string",
+      "value": ""
+    },
+    {
+      "key": "fest_card",
+      "type": "string",
+      "value": ""
+    },
+    {
+      "key": "fest_trip",
       "type": "string",
       "value": ""
     }
@@ -131,7 +141,7 @@
           "script": {
             "type": "text/javascript",
             "exec": [
-              "[\"fest_lon\",\"fest_lat\",\"fest_place_id\",\"fest_to_lon\",\"fest_to_lat\"].forEach(k => pm.collectionVariables.set(k, \"\"));"
+              "[\"fest_lon\",\"fest_lat\",\"fest_place_id\",\"fest_to_lon\",\"fest_to_lat\",\"fest_card\",\"fest_trip\"].forEach(k => pm.collectionVariables.set(k, \"\"));"
             ]
           }
         },
@@ -307,7 +317,7 @@
           "script": {
             "type": "text/javascript",
             "exec": [
-              "[\"fest_place_id\",\"fest_to_lon\",\"fest_to_lat\"].forEach(k => pm.collectionVariables.set(k, \"\"));",
+              "[\"fest_place_id\",\"fest_to_lon\",\"fest_to_lat\",\"fest_card\",\"fest_trip\"].forEach(k => pm.collectionVariables.set(k, \"\"));",
               "const required = [\"fest_lon\",\"fest_lat\"];",
               "if (required.some(k => !pm.collectionVariables.get(k))) {",
               "  console.warn(\"Пропуск. Сначала выполни запрос 01 из этой коллекции.\");",
@@ -387,7 +397,7 @@
           "script": {
             "type": "text/javascript",
             "exec": [
-              "[\"fest_to_lon\",\"fest_to_lat\"].forEach(k => pm.collectionVariables.set(k, \"\"));",
+              "[\"fest_to_lon\",\"fest_to_lat\",\"fest_card\",\"fest_trip\"].forEach(k => pm.collectionVariables.set(k, \"\"));",
               "const required = [\"fest_place_id\"];",
               "if (required.some(k => !pm.collectionVariables.get(k))) {",
               "  console.warn(\"Пропуск. Сначала выполни запрос 03 из этой коллекции.\");",
@@ -414,7 +424,8 @@
               "function savePoint(p, prefix) { [\"lon\", \"lat\"].forEach(k => pm.collectionVariables.set(prefix + k, String(p[k]))); }",
               "const place = items.find(x => x.id === pm.collectionVariables.get(\"fest_place_id\") && valid(x.point));",
               "pm.test(\"Совпадают ID и есть точка кафе\", () => pm.expect(!!place).to.be.true);",
-              "if (place) savePoint(place.point, \"fest_to_\");"
+              "if (place) savePoint(place.point, \"fest_to_\");",
+              "if(place && typeof place.name===\"string\"){ const card={id:place.id,name:place.name,address:place.address_name || place.full_address_name || \"\",lon:place.point.lon,lat:place.point.lat}; pm.collectionVariables.set(\"fest_card\",JSON.stringify(card)); }"
             ]
           }
         }
@@ -474,6 +485,7 @@
           "script": {
             "type": "text/javascript",
             "exec": [
+              "[\"fest_trip\"].forEach(k => pm.collectionVariables.set(k, \"\"));",
               "const required = [\"fest_to_lon\",\"fest_to_lat\"];",
               "if (required.some(k => !pm.collectionVariables.get(k))) {",
               "  console.warn(\"Пропуск. Сначала выполни запрос 04 из этой коллекции.\");",
@@ -493,7 +505,83 @@
               "const ok = pm.response.code === 200;",
               "pm.test(\"HTTP 200\", () => pm.expect(ok).to.be.true);",
               "const route = body.type === \"result\" && body.status === \"OK\" && Array.isArray(body.result) && body.result[0];",
-              "pm.test(\"Есть длина и время поездки\", () => pm.expect(ok && !!route && Number.isFinite(route.total_distance) && route.total_distance >= 0 && Number.isFinite(route.total_duration) && route.total_duration >= 0).to.be.true);"
+              "pm.test(\"Есть длина и время поездки\", () => pm.expect(ok && !!route && Number.isFinite(route.total_distance) && route.total_distance >= 0 && Number.isFinite(route.total_duration) && route.total_duration >= 0).to.be.true);",
+              "if(ok && route && Number.isFinite(route.total_distance) && route.total_distance>=0 && Number.isFinite(route.total_duration) && route.total_duration>=0)pm.collectionVariables.set(\"fest_trip\",JSON.stringify({meters:route.total_distance,seconds:route.total_duration}));"
+            ]
+          }
+        }
+      ],
+      "response": []
+    },
+    {
+      "name": "06 · Показать кафе на телефоне Анны",
+      "request": {
+        "method": "POST",
+        "auth": {
+          "type": "noauth"
+        },
+        "url": {
+          "raw": "http://127.0.0.1:18580/api/meeting",
+          "protocol": "http",
+          "host": [
+            "127",
+            "0",
+            "0",
+            "1"
+          ],
+          "port": "18580",
+          "path": [
+            "api",
+            "meeting"
+          ],
+          "query": []
+        },
+        "description": "Локальный стенд фестиваля. Сначала выполни 04, затем по желанию 05. Отправляются только карточка общественного места и числа маршрута. Вызов 06 не обращается в 2ГИС.",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{{meeting_payload}}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const vars=pm.collectionVariables;",
+              "const info=vars.get('fest_card');",
+              "if(!info){",
+              " console.warn(\"Сначала выполни запрос 04 из обновлённой коллекции.\");",
+              " pm.execution.skipRequest();",
+              "}else{",
+              " const place=JSON.parse(info);",
+              " const route=JSON.parse(vars.get('fest_trip') || \"null\");",
+              " if(place.id!==vars.get('fest_place_id'))pm.execution.skipRequest();",
+              " else pm.variables.set(\"meeting_payload\",JSON.stringify({place,route}));",
+              "}"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const body=pm.response.json();",
+              "pm.test(\"Экран получил тот же филиал\",()=>pm.expect(pm.response.code===200 && body.placeId===pm.collectionVariables.get('fest_place_id') && !!body.revision).to.be.true);",
+              "pm.test(\"Маршрут соответствует текущей карточке\",()=>pm.expect(body.hasRoute===!!pm.collectionVariables.get('fest_trip')).to.be.true);"
             ]
           }
         }
