@@ -200,6 +200,94 @@ body.focusPlan{overflow:hidden}
  .quickPaths b{display:none}.flow .numbers>div{padding:6px 0}.quickPaths{padding-top:0}
 }
 @media(prefers-reduced-motion:reduce){.flow .net .trace path:first-child{animation:none}}
+.ixTitle h1,.ixGrid h2{margin:0}
+.ixTitle{margin-bottom:13px}
+.ixNav label{font-weight:650;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.ixTicket,.ixOutcome,.ixMethods{display:flex;gap:18px;justify-content:space-between;align-items:center}
+.ixTicket{background:#fff5e3;border:1px solid #f3deba;border-radius:16px;padding:15px 20px;margin:16px 0}
+.ixTicket .buttons{flex-shrink:0}
+.ixTicket strong{display:block;color:#714319;margin-top:4px}
+.ixGrid{display:grid;grid-template-columns:1.12fr 1fr;gap:16px}
+.ixGrid .card{padding:18px 20px}
+.ixGrid h2{font-size:21px}
+.ixRows{display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));gap:7px;margin:16px 0 11px}
+.ixCell{text-align:left;padding:7px 9px;min-width:0;font-size:14px;line-height:1.3}
+.ixCell span{font-size:12px;display:flex;justify-content:space-between;gap:2px;align-items:center;margin-bottom:4px}
+.ixCell i{font-style:normal;font-size:15px}
+.ixCell:hover,.ixCell[aria-pressed=true]{outline:2px solid #245693;outline-offset:1px}
+.ixCell:focus-visible{outline:3px solid #bc6724}
+.ixGrid .skip{color:#50627a;border-color:#cddbe7;background:#f0f4f8}
+.ixGrid .hit{color:#005a48;border-color:#83cbbc;background:#d9f6ec}
+.ixGrid .miss{color:#88420a;border-color:#e6af71;background:#fff0d9}
+.ixGrid .leaf{color:#3f4594;border-color:#a2aade;background:#e8eaff}
+.ixLegend,.ixLegend span,.ixLane>div{display:flex;align-items:center;gap:6px}
+.ixLegend{font-size:13px;gap:7px 14px;flex-wrap:wrap;margin:15px 0 12px}
+.ixLegend i{width:13px;height:13px;border:1px solid;border-radius:4px}
+.ixDetail{background:#f3f7fc;padding:12px 15px;border-radius:11px;font-size:15px;min-height:91px}
+.ixDetail b{display:block;margin-bottom:4px}
+.ixGrid .ixCompare{background:#132f4d;color:#fff;border-color:#213d5c}
+.ixCompare button{color:#c3e9ff;border-color:#6687a5;background:transparent;font-size:13px;padding:5px 10px}
+.ixCompare button:hover{background:#274e76}
+.ixLane{margin-top:11px}
+.ixLane>div{justify-content:space-between;font-size:15px}
+.ixTrack{margin-top:5px}
+.ixCaption{color:#c4d9ea;font-size:13px;margin:6px 0}
+.ixTrack i{height:22px;text-align:center;font-style:normal;color:#132f4d;font-size:14px;font-weight:700;flex:1;background:#37536c;border-radius:4px}
+.ixTrack i.bar{background:#ffcf80}
+.ixLane+.ixLane .bar{background:#65dec4}
+.ixCount{color:#9df4dd;font-size:16px;margin:15px 0 10px}
+.ixKey{padding:10px 12px;border-radius:9px;background:#224665;font-weight:600;font-size:15px}
+.ixCompare p{color:#e1eeff;font-size:15px;margin-bottom:0}
+.ixOutcome{background:#ddf6ed;padding:14px 20px;border:1px solid #bbe6d7;border-radius:14px;margin:14px 0 0}
+.ixOutcome a{flex-shrink:0}
+.ixLimit{font-size:14px;color:var(--muted)}
+.ixInside{margin:20px auto}
+.ixMethods{align-items:flex-start;flex-wrap:wrap;margin-bottom:16px}
+.ixProof{margin-bottom:18px}
+.ixPlans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.ixPlans button{display:grid;text-align:left;gap:6px;grid-template-rows:auto auto auto 1fr auto;padding:16px}
+.ixPlans b{font-size:24px;color:var(--green)}
+.ixPlans small{font-weight:400}
+.ixPlans em{font-style:normal;color:var(--green)}
+@media(prefers-reduced-motion:no-preference){
+ .ixRaceOn .bar{animation:ixStep .24s ease-out backwards;animation-delay:calc(.12s * var(--step))}
+ @keyframes ixStep{from{transform:scaleX(.2);background:#37536c}}
+}
+@media(max-width:980px){
+ .ixTicket{align-items:flex-start;flex-direction:column;gap:10px}
+ .ixGrid{grid-template-columns:1fr}
+ .ixGrid .ixCompare{grid-row:1}
+ .ixDetail{min-height:0}
+}
+@media(max-width:690px){
+ .ixGrid .card,.ixTicket,.ixOutcome{padding:14px}
+ .ixPlans{grid-template-columns:1fr}
+ .ixOutcome{align-items:flex-start;flex-direction:column;gap:9px}
+ .ixRows{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .ixRows:has(>:nth-child(4):last-child),.ixRows:has(>:nth-child(8):last-child){grid-template-columns:repeat(2,minmax(0,1fr))}
+ .ixNav label{gap:4px;width:100%}
+ .ixNav select{width:100%}
+ .ixGrid h2{font-size:18px}
+ .ixTicket button,.ixNav button{font-size:14px;padding:7px 9px}
+ .ixGrid .row{gap:5px}
+ .ixTrack{gap:3px}
+ .ixCompare button{padding:4px 7px}
+}
+
+.ixGrid .ixAllNow{box-shadow:inset 0 -4px 0 #f6aa41}
+.ixGrid .ixViaNow{box-shadow:inset 0 4px 0 #00ad95}
+.ixGrid .ixViaNow.ixAllNow{box-shadow:inset 0 -4px 0 #f6aa41,inset 0 4px 0 #00ad95}
+.ixTrack i.ixFuture{opacity:.22}
+#ixWalk{border-block:1px solid #456780;margin-top:18px;padding:13px 0;font-size:14px}
+#ixWalk p:first-child b{color:#ffcf80}
+#ixWalk p:last-child b{color:#65dec4}
+#ixWalk button:disabled{cursor:default}
+.ixIntro{color:#374d66}
+@media(max-width:440px){#ixWalk button{padding:4px 5px}#ixWalk .row{justify-content:flex-start}}
+.serviceStatus{margin:12px 0 18px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr) auto;align-items:center;gap:14px;border:1px solid #afdbcf;border-radius:14px;background:#e6f7f1;padding:13px 18px}
+.serviceStatus b{color:#0a5847}
+.serviceStatus b:last-child{max-width:290px}
+@media(max-width:850px){.serviceStatus{grid-template-columns:1fr;gap:7px}.serviceStatus b:last-child{max-width:none}}
 
 .rlWrap,.rlDialog{--rlInk:#153451;--rlSea:#006957;color:var(--rlInk);line-height:1.42;text-align:left;overflow-wrap:anywhere;letter-spacing:normal}
 .rlWrap *,.rlDialog *{box-sizing:border-box;min-width:0}
@@ -695,7 +783,7 @@ const challenges=[
  ['Нужно вернуть десять записей. LIMIT 1 меняет задачу.','Имя не задаёт границы секций.','Оставляем 1 марта включительно и исключаем 1 апреля. Планировщик может сопоставить этот интервал с границами секций.'],'Партиции','parts'],
  ['Выбери индекс','Клиент 42 хочет последние десять визитов за март. При равном времени первым должен идти больший ID. Важны фильтр и готовый порядок. Что проверить?',
  ['B-tree (member, visited_at DESC, id DESC)','B-tree (member)','Hash (member)'],0,
- ['После равенства по клиенту ключи уже идут в порядке времени и ID. Сверь выдачу и размер индекса.','Поиск клиента ускорится, но его визиты ещё нужно упорядочить.','Хеш даёт поиск по равенству. По нему нельзя прочитать результаты в нужном порядке.'],'Индексы','indexes'],
+ ['После равенства по клиенту ключи уже идут в порядке времени и ID. Сверь выдачу и размер индекса.','Поиск клиента ускорится, но его визиты ещё нужно упорядочить.','Хеш даёт поиск по равенству. По нему нельзя прочитать результаты в нужном порядке.'],'Индексы','indexes/5'],
  ['Проверь выигрыш','Получены результаты по одному запросу без индекса и с составным индексом. Какой вывод можно передать команде?',
  ['Пользователь точно уложится в 250 мс','Проверить под нагрузкой чтение, запись и те же десять ID','Удалить все остальные индексы'],1,
  ['Мы не измеряли сеть, очередь и пиковую конкуренцию.','Ускорение одной операции — гипотеза для проверки на всём пути. Сравни p95 на одной смеси запросов и предусмотренный запас диска.','Другие запросы могут зависеть от этих индексов. Изучи их использование.'],'Планы и замеры','plans'],
@@ -713,7 +801,7 @@ function investigation(){
   ()=>`<p>Модель 100 ответов · среднее ${units(f.avg)} · p95 ${units(f.p95)}. p95 — время 95-го ответа после сортировки по длительности.</p>
    ${[6,7].map(i=>`<h3>№ ${i+1} · ${units(f.rows[i].total)}</h3><div class="stack">${f.rows[i].parts.map((v,k)=>`<span style="background:${colors[k]};width:${100*v/f.rows[i].total}%"></span>`).join('')}</div><div class="legend">${phases.map((p,j)=>`<span><i style="background:${colors[j]}"></i>${p} · ${units(f.rows[i].parts[j])}</span>`).join('')}</div>`).join('')}`,
   ()=>`<pre>${e(tests[7].sql)}</pre><div class="diagram"><b>Открытые секции в плане PostgreSQL</b><div class="cells months">${months.map((s,i)=>`<div class="${!ok||i===2?'on':''}">${s}<br>${!ok||i===2?'10 000':'пропуск'}</div>`).join('')}</div></div>${ok?`<pre>${e(old.sql)}</pre>`:''}`,
-  ()=>`<pre>${e(old.sql)}</pre><h3>Путь без индекса</h3><p>${flow(old)}</p><p>Seq Scan просматривает строки, Sort упорядочивает, Limit отдаёт первые 10.</p>${ok?`<h3>После изменения</h3><p>${flow(fresh)}</p><p>Index Scan забирает нужные записи по порядку.</p>`:''}`,
+  ()=>`<pre>${e(old.sql)}</pre><h3>Путь без индекса</h3><p>Оля проверила 10 000 записей мартовской секции. У клиента 42 нашлось 25 визитов. Нужно выбрать 10 последних.</p><p>${flow(old)}</p><p>Seq Scan просматривает строки, Sort упорядочивает, Limit отдаёт первые 10.</p>${ok?`<h3>После изменения</h3><p>${flow(fresh)}</p><p>Index Scan читает по порядку только 10 строк таблицы вместо 10 000. Оле вернулись те же номера визитов. Отдельная сортировка исчезла.</p>`:''}`,
   ()=>`<p>Запись PostgreSQL 16 · одна мартовская секция из шести. В обоих вариантах вернулись те же десять ID.</p>${[old,fresh].map((t,j)=>`<h3>${j?'Составной индекс':'Без индекса'}</h3><div class="stats">${metric('Медиана',units(medianRun(t)))}${metric('Индексы',kib(t))}${metric('Повторов',7)}${metric('В ответе',10)}</div>`).join('')}<small>Только время выполнения внутри сервера. Размер индексов суммарный по всем секциям.</small>`,
   ()=>`<div class="diagram"><b>Принцип клуба · минимум один на смене</b><div class="twocash"><div>Касса А<br>Видит 2<br>Уходит А</div><div>Касса Б<br>Видит 2<br>Уходит Б</div></div><b>${answer<0?'Что будет после COMMIT?':'Запись PostgreSQL · осталось '+PAIR.cases[answer].left}</b></div><p>Смена дежурных — отдельная заявка. Быстрый запрос и правильный результат нужно проверять отдельно.</p>`
  ];
@@ -753,13 +841,13 @@ function traces(k,action){
  return {rows,avg:Math.round(sorted.reduce((s,v)=>s+v,0)/100),med:sorted[49],p95:sorted[94],max:sorted[99],fixed};
 }
 const methods=[
- ['B-tree','Найти походы за неделю','visited_at >= $1 AND visited_at < $2','CREATE INDEX ix_time ON visits(visited_at)','Дерево хранит ключи в порядке. Найди первый подходящий лист, переходи к соседним и остановись на верхней границе. Подходит для равенства, диапазона и упорядоченного чтения.','Если нужна почти вся таблица, переходы по ссылкам могут быть дороже прохода по ней.','Дерево','01–07|08–14|15–21|22–28','1'],
+ ['B-tree','Найти визиты по датам','visited_at >= $1 AND visited_at < $2','CREATE INDEX ix_time ON visits(visited_at)','В B-tree ключи упорядочены. Ключ здесь — дата входа. На нижнем уровне дерева лежат страницы с датами и ссылками на записи журнала. Найди первую подходящую дату и читай до конца диапазона. Подходит для равенства, диапазона и упорядоченного чтения.','Если нужна почти вся таблица, переходы по ссылкам могут быть дороже прохода по ней.','Дерево','01–07|08–14|15–21|22–28','1'],
  ['Hash','Проверить точное совпадение кода','ticket_code = $1','CREATE INDEX ix_code ON tickets USING hash(ticket_code)','Хеш приводит в корзину кандидатов. При совпадении хешей всё равно проверяем ключ. В PostgreSQL этот способ поддерживает равенство.','Диапазон и порядок не поддерживаются. Для уникальности и сортировки сравни с обычным B-tree.','Корзины','h0|h1|h2|h3','2'],
- ['GIN','Найти занятия по набору тегов',"tags @> ARRAY['йога','утро']::text[]",'CREATE INDEX ix_tags ON classes USING gin(tags)','Перевёрнутый индекс связывает элемент с перечнем строк. Пересекаем списки для двух нужных тегов. Здесь № 1 относится к обоим.','Изменение большого массива затрагивает много ключей. Для поиска подстроки нужны другие операторы и класс операторов.','Два списка','йога → 1, 3|утро → 1, 7|оба → 1','2'],
- ['GiST','Проверить пересечение броней','slot && $1::tsrange','CREATE INDEX ix_slot ON room_bookings USING gist(slot)','Для диапазонов дерево объединяет интервалы в охватывающие диапазоны. Пропускаем непересекающиеся ветки. Проверяем кандидатов для окна [10, 12).','Сам индекс ускоряет поиск. Чтобы запретить пересечения, сформулируй отдельное ограничение с учётом зала.','Границы по часу','[8, 10)|[9, 11)|[11, 13)|[14, 16)','12'],
+ ['GIN','Найти занятия по набору тегов',"tags @> ARRAY['йога','утро']::text[]",'CREATE INDEX ix_tags ON classes USING gin(tags)','Перевёрнутый индекс связывает элемент с перечнем строк. Пересекаем списки для двух нужных тегов. Для условия «или» объединяем списки. Здесь № 1 относится к обоим.','Изменение большого массива затрагивает много ключей. Для поиска подстроки нужны другие операторы и класс операторов.','Два списка','йога → 1, 3|утро → 1, 7|оба → 1','2'],
+ ['GiST','Проверить пересечение броней','slot && $1::tsrange','CREATE INDEX ix_slot ON room_bookings USING gist(slot)','Для диапазонов дерево объединяет интервалы в охватывающие диапазоны. Пропускаем непересекающиеся ветки. Уточняем пересечение с выбранным окном.','Сам индекс ускоряет поиск. Чтобы запретить пересечения, сформулируй отдельное ограничение с учётом зала.','Границы по часу','[8, 10)|[9, 11)|[11, 13)|[14, 16)','12'],
  ['SP-GiST','Найти клубы на карте',"location <@ box '((10,10),(2,2))'",'CREATE INDEX ix_point ON clubs USING spgist(location)','Столбец типа point. Класс quad_point_ops делит плоскость на области. Для прямоугольника отбора можно отсечь квадранты, которые он не затрагивает.','Поддержка операций зависит от типа и класса операторов. Для произвольной географии проверь систему координат.','Квадранты','СЗ|СВ|ЮЗ|ЮВ','1'],
  ['BRIN','Отсечь старые куски большого журнала','visited_at >= $1 AND visited_at < $2','CREATE INDEX ix_period ON visits USING brin(visited_at)','В упорядоченном по времени файле диапазон страниц имеет минимум и максимум. Для марта можно пропустить диапазоны, целиком лежащие вне него. Кандидатов перепроверяем.','При перемешанных датах диапазоны сильно пересекаются. Тогда экономия чтения уменьшается.','Сводки блоков','янв–фев|фев–мар|мар–апр|май–июн','12'],
- ['Составной','Взять последние 10 визитов участника','WHERE member=42 ORDER BY visited_at DESC, id DESC LIMIT 10','CREATE INDEX ix_user_time ON visits(member, visited_at DESC, id DESC)','Сначала равенство по клиенту, затем порядок по времени и ID. Можно читать с начала нужной группы и остановиться после десяти результатов.','Запрос всех клиентов за период не задаёт первый ключ. Тот же индекс может оказаться невыгодным.','B-tree · ключи','41 → …|42 → 18:00|42 → 17:00|43 → …','12'],
+ ['Составной','Взять последние два визита участника','WHERE member=42 ORDER BY visited_at DESC, id DESC LIMIT 2','CREATE INDEX ix_user_time ON visits(member, visited_at DESC, id DESC)','Сначала равенство по клиенту, затем порядок по времени и ID. Можно читать с начала нужной группы и остановиться после нужного числа результатов.','Запрос всех клиентов за период не задаёт первый ключ. Тот же индекс может оказаться невыгодным.','B-tree · ключи','41 → …|42 → 18:00|42 → 17:00|43 → …','12'],
  ['Частичный','Найти ещё не закрытые выдачи','bike_id = 8 AND returned_at IS NULL','CREATE INDEX ix_open ON rides(bike_id) WHERE returned_at IS NULL','В индекс попадают только активные выдачи. Предикат запроса должен позволить планировщику доказать, что все нужные строки внутри.','История завершённых выдач сюда не попала. Для запрета дубля нужен UNIQUE с подходящим условием.','B-tree · подмножество','закрыта|открыта|закрыта|открыта','13'],
  ['Покрывающий','Получить клуб без чтения остальных полей','SELECT club FROM visits WHERE member=42','CREATE INDEX ix_cover ON visits(member) INCLUDE (club)','Ключ ищет клиента. Поле club лежит в листе дополнительной нагрузкой. Если карта видимости позволяет, Index Only Scan не обращается к странице таблицы.','Проверь Heap Fetches. После свежих изменений обращения к таблице возможны. INCLUDE увеличивает индекс, но не задаёт порядок по club.','B-tree · лист','member 42|club north|адрес TID','01'],
  ['По выражению','Искать код без различия регистра','lower(code) = lower($1)','CREATE INDEX ix_lower ON passes(lower(code))','Индекс хранит уже вычисленное значение lower(code). При поиске сравниваем с той же формой выражения.','На записи выражение приходится вычислять. Для обычного поиска с учётом регистра нужен другой путь.','B-tree · вычисление','AbC|lower()|abc','2']
@@ -769,7 +857,7 @@ const examples=[
  ['Поддержка ищет сразу два тега в массиве занятий.','Элемент → список строк',2],
  ['Проверяем, накладываются ли две брони одного помещения.','Пересечение временных диапазонов',3],
  ['Миллиарды событий приходят почти по времени. Нужен небольшой индекс грубого отбора старых блоков.','Сводки по физическим диапазонам',5],
- ['Покажи 10 последних визитов одного человека. Два визита могут совпасть по времени.','Равенство и два поля сортировки',6],
+ ['Покажи два последних визита одного человека. При равном времени первым нужен больший ID.','Равенство и два поля сортировки',6],
  ['Из миллиона выдач не завершены только 300. Экран всегда фильтрует открытые записи.','Индекс только подмножества строк',7],
  ['Во время чтения хочется получить club прямо из индекса по member, без сортировки по club.','Дополнительные поля в листе',8],
  ['В фильтре написано lower(code). Нужен указатель на результат вычисления.','Вычисление при записи',9],
@@ -803,6 +891,175 @@ function schedule(kind,level,flip){
  return s;
 }
 if(typeof module!=='undefined')module.exports={incidents,remedies,traces,methods,examples,schedule};
+
+'use strict';
+// Ключ совпадает с номером метода. Номера записей в обеих дорожках одинаковы.
+const indexStories=[
+ ['Входы через турникет','Администратор Лена','«Счётчик на входе сбился. Сколько раз за эти дни открывался турникет? Дайте даты по порядку».','Дата в журнале','Ищем начало периода в отсортированном списке дат и идём до первой даты после конца периода.','При каждом входе придётся добавлять в указатель дату и адрес записи.'],
+ ['Разовый билет','Охранник Игорь','«Сканер сломался. Гость называет код билета. Как убедиться, что мы пропускаем именно его?»','Билет','В учебном примере делим число из кода на четыре. Остаток даёт номер корзины. Из неё берём кандидатов и сверяем весь код.','При продаже билета заполняем корзину. Для поиска всех кодов от K2 до K6 такой порядок бесполезен.'],
+ ['Йога до работы','Анна, клиент клуба','«Я могу прийти только до работы. Покажите утреннюю йогу. В прошлый раз мне предложили вечернюю».','Занятие','У каждого тега свой список номеров занятий. Списки можно пересечь или объединить до загрузки карточек.','Одна новая тренировка с пятью тегами требует обновить сразу несколько списков.'],
+ ['Свободен ли зал?','Тренер Саша','«Хочу поставить мастер-класс в синем зале. Какие занятия придётся перенести, если занять это время?»','Брони одного зала','Сначала сравниваем окно со временем целой группы броней. Внутри подходящей ветки проверяем отдельные интервалы. Конец встречи не входит в её время.','При переносе занятия могут измениться границы целой ветки. Для запрета двойной брони нужно отдельное ограничение.'],
+ ['Клубы на карте','Анна, клиент клуба','«Двигаю карту. Покажите филиалы внутри рамки. Те, что за краем экрана, мне сейчас не нужны».','Филиал на условной карте','Разделим карту осями на четыре области. Ищем только в затронутой области и уточняем координаты. Здесь единицы условные.','Для нового клуба определяем область. Если отдалить карту до границ города, придётся посетить больше веток.'],
+ ['Мартовский отчёт','Бухгалтер Нина','«Нужно сверить посещения за март. В журнале несколько лет. Можно пропустить старые страницы?»','Журнал в порядке записи','Для каждой группы страниц запоминаем самую раннюю и самую позднюю дату. Если март лежит вне этих границ, группу пропускаем целиком.','Сводки занимают место и требуют обновления. Перемешай даты и посмотри, сколько групп останется за пределами марта.'],
+ ['Последние визиты','Оператор поддержки Оля','«Клиент 42 оспаривает последнее списание. Покажите два последних прохода. При одинаковом времени первым нужен больший номер».','Визиты за день','Список разбит по клиентам. Внутри каждой группы сначала идут свежие визиты, при равном времени — больший номер. Для одного клиента можно остановиться на второй записи.','На каждый проход храним сразу три значения. Для общего рейтинга по времени порядок групп уже мешает.'],
+ ['Велосипед № 8','Прокатчик Костя','«Восьмого велосипеда нет на стойке. Кто ещё не вернул его? В архиве тысячи старых выдач».','Выдачи велосипедов','В коротком списке незавершённых выдач ищем номер велосипеда. При возврате запись перестаёт подходить под условие списка.','Список короче полной истории, но при выдаче и возврате меняется его состав. Сданные велосипеды здесь не найти.'],
+ ['Филиалы клиента','Марина, поддержка','«Человек с номером 42 забыл форму. В какие филиалы он заходил? Остальные сведения о визитах не нужны».','Визиты и филиалы','Рядом с номером клиента храним название филиала. Если все версии на странице видны читателям, PostgreSQL может взять ответ из указателя, сверившись с картой видимости.','Более широкие записи занимают место. Изменение филиала затрагивает и указатель. После записи может понадобиться проверка версии в таблице.'],
+ ['Регистр в коде','Оператор поддержки Оля','«На бейдже написано AbC. Посетитель мог перепутать заглавные и строчные буквы. Какие пропуска нужно сверить?»','Пропуска','При выдаче пропуска сохраняем копию кода строчными буквами. Во время поиска приводим ввод к такой же форме и сразу находим группу.','Нужно вычислять и хранить результат lower при записи. Одинаковая форма может быть у разных пропусков. Проверяем владельца.']
+];
+
+// Кандидат — запись, к которой дошли после навигации. Полный поиск даёт эталон независимо от кандидатов.
+function indexTrial(m,a){
+ const [title,who,story,table,how,price]=indexStories[m];
+ let rows,match,candidate,explain,order,limit,task,key,sql,out,extra='',fromLeaf=()=>false;
+ const march=d=>'2026-03-'+String(d).padStart(2,'0');
+ const build=(values,label)=>values.map((v,i)=>({id:i+1,v,label:label(v,i)}));
+ switch(m){
+ case 0:{
+  const [lo,hi]=a?[20,24]:[8,15];
+  rows=build([22,3,14,20,7,9,24,1,16,8,28,21],d=>d+' мар');
+  task='Входы с '+lo+' по '+(hi-1)+' марта включительно';
+  key='Дата → номер записи · '+rows.filter(r=>r.v>=lo&&r.v<hi).sort((x,y)=>x.v-y.v).map(r=>r.v+' мар → № '+r.id).join('  /  ');
+  match=({v})=>v>=lo&&v<hi;
+  candidate=({v})=>v>=lo&&v<hi;
+  order=(x,y)=>x.v-y.v;
+  explain=({v})=>v<lo?'Дата раньше начала. По указателю сразу переходим к '+lo+' марта.':v>=hi?'Эта дата уже за правой границей. Чтение строк остановилось раньше.':'Дата входит в период. Берём визит по адресу из списка дат.';
+  sql="SELECT id, visited_at FROM visits WHERE visited_at >= '"+march(lo)+"' AND visited_at < '"+march(hi)+"' ORDER BY visited_at";
+  out=list=>'Лена сверит '+list.length+' входа по порядку — '+list.map(r=>r.label).join(', ')+'.';
+  break;
+ }
+ case 1:{
+  const code=a?6:2;
+  rows=build([8,1,6,3,5,2,7,4],n=>'K'+n);
+  task='Найти билет K'+code;
+  key='K'+code+' → остаток 2 → корзина h2 · K6, K2';
+  match=({v})=>v===code;candidate=({v})=>v%4===code%4;
+  explain=r=>'Остаток '+r.v%4+'. '+(!candidate(r)?'Эта корзина не нужна.':match(r)?'Корзина и весь код совпали.':'Корзина верная, но код другой. Одного совпадения хешей мало.');
+  sql="SELECT id FROM tickets WHERE ticket_code = 'K"+code+"'";
+  out=list=>'Игорь сверит билет № '+list[0].id+'. В той же корзине лежит ещё один код, его отбросили.';
+  break;
+ }
+ case 2:{
+  rows=build([['йога','утро'],['бокс','день'],['йога','вечер'],['танцы','день'],['бег','вечер'],['шаг','день'],['бег','утро'],['зал','вечер']],v=>v.join(' · '));
+  const tags=['йога','утро'],lists=tags.map(t=>rows.filter(r=>r.v.includes(t)).map(r=>r.id));
+  task=a?'Анна расширила поиск. Подойдёт йога или любое утреннее занятие':'Нужна именно йога утром';
+  key='йога → № 1, 3  ·  утро → № 1, 7  ·  '+(a?'соединяем без повторов':'берём общие номера');
+  match=r=>tags[a?'some':'every'](t=>r.v.includes(t));
+  candidate=r=>lists[a?'some':'every'](l=>l.includes(r.id));
+  explain=r=>{const n=lists.filter(l=>l.includes(r.id)).length;return ['Ни одного нужного тега. Номер отсутствует в обоих списках.',a?'Есть один нужный тег. Для «или» этого достаточно.':'Есть лишь один из двух тегов. При пересечении списков этот номер исчезает.','Оба тега есть. Номер встретился дважды, карточку выдаём один раз.'][n]};
+  sql="SELECT id FROM classes WHERE tags "+(a?'&&':'@>')+" ARRAY['йога','утро']::text[]";
+  out=list=>a?'У Анны три варианта, включая вечернюю йогу и утренний бег.':'Анна видит одно занятие — утреннюю йогу. Бег утром и йога вечером не подходят.';
+  break;
+ }
+ case 3:{
+  const [lo,hi]=a?[13,15]:[10,12];
+  rows=build([[8,10],[9,11],[11,13],[14,16]],v=>v.join('–')+' ч');
+  task='Проверить занятость с '+lo+':00 до '+hi+':00';
+  key='Две ветки по времени · № 1–2 с 8 до 11 ч  ·  № 3–4 с 11 до 16 ч';
+  match=({v:[x,y]})=>x<hi&&y>lo;
+  candidate=({id})=>id<=2?lo<11&&hi>8:lo<16&&hi>11;
+  explain=r=>!candidate(r)?'Вся ветка заканчивается до начала мастер-класса.':match(r)?'Интервалы пересекаются. Саша должен договориться о переносе.':r.v[1]===lo?'Занятие заканчивается ровно к началу встречи. Конфликта нет.':'Занятие вне окна. Проверка отдельной брони исключила его.';
+  sql="SELECT id FROM room_bookings WHERE slot && tsrange('2026-03-08 "+lo+":00', '2026-03-08 "+hi+":00', '[)')";
+  extra='Считаем проверки отдельных интервалов в ветках. Сам индекс может исключить лишние брони ещё до обращения к таблице. В примере все брони одного зала.';
+  out=list=>'Зал занят. Согласовать перенос нужно по '+(list.length===1?'одной брони':'двум броням')+'.';
+  break;
+ }
+ case 4:{
+  const sign=a?-1:1;
+  rows=build([[-9,6],[-5,-4],[-8,-7],[4,4],[9,3],[8,9],[5,-6],[11,4],[-1,-9]],v=>v.join(', '));
+  task='Видимая рамка · обе координаты от '+(a?'−10 до −2':'2 до 10');
+  key='Центр (0, 0) → '+(a?'юго-запад · № 2, 3, 9':'северо-восток · № 4, 5, 6, 8');
+  match=r=>r.v.every(x=>x*sign>=2&&x*sign<=10);
+  candidate=r=>r.v.every(x=>x*sign>0);
+  explain=r=>!candidate(r)?'Филиал в другой области. Туда рамка не заходит.':match(r)?'Обе координаты в границах рамки. Рисуем филиал.':'Область та же, но одна координата за краем рамки. Уточнение исключает эту точку.';
+  sql="SELECT id FROM clubs WHERE location <@ box '"+(a?'((-2,-2),(-10,-10))':'((10,10),(2,2))')+"'";
+  extra='Считаем проверки точек внутри области. Это условная сетка с одним разделением, глубина настоящего дерева зависит от данных.';
+  out=list=>'На карте '+list.length+' филиала. Ещё одна точка в этой области оказалась за рамкой.';
+  break;
+ }
+ case 5:{
+  const months=['','янв','фев','мар','апр','май','июн'];
+  const values=a?[1,6,2,5,1,4,3,6]:[1,1,2,3,4,5,6,6];
+  rows=build(values,(v,i)=>months[v]+' · гр. '+(1+(i>>1)));
+  const spans=rows.filter((_,i)=>!(i%2)).map((r,j)=>values.slice(j*2,j*2+2));
+  task='Март 2026 · '+(a?'те же даты перемешаны':'данные по времени');
+  key='Сводки четырёх групп · '+spans.map(([x,y])=>months[x]+'–'+months[y]).join(' / ');
+  match=({v})=>v===3;
+  candidate=({id})=>{const [x,y]=spans[(id-1)>>1];return x<=3&&y>=3};
+  explain=r=>!candidate(r)?'Март вне границ этой группы. Пропускаем обе записи.':match(r)?'Март попал в сводку. Дата в самой записи подтверждает совпадение.':'Март возможен по сводке, поэтому пришлось прочитать и эту запись. Дата не подходит.';
+  sql="SELECT visited_at FROM visits WHERE visited_at >= '2026-03-01' AND visited_at < '2026-04-01'";
+  extra='Номер здесь обозначает место в файле. Перемешивание меняет места, набор дат остаётся прежним. В настоящей группе страниц могут быть тысячи записей.';
+  out=list=>'В отчёт попадает один мартовский визит. '+(a?'Все четыре сводки допускают март. Экономии нет.':'Из четырёх групп нужно открыть только вторую.');
+  break;
+ }
+ case 6:{
+  rows=build([[41,19],[42,18],[42,17],[43,20],[42,18],[41,11],[43,16],[42,9]],v=>v[0]+' · '+v[1]+':00');
+  task=a?'Два последних визита по всему клубу':'Два последних визита клиента 42';
+  key='В группе 42 · № 5 и 2 в 18:00 → № 3 в 17:00 → № 8 в 09:00';
+  match=r=>a||r.v[0]===42;
+  order=(x,y)=>y.v[1]-x.v[1]||y.id-x.id;limit=2;
+  const first=rows.filter(r=>r.v[0]===42).sort(order).slice(0,limit);
+  candidate=r=>a||first.includes(r);
+  explain=r=>a?'Нужны все клиенты. В этом плане сравниваем все визиты по времени, затем по номеру.':!match(r)?'Другой клиент. Переходим сразу к группе 42.':candidate(r)?'Один из двух свежих проходов. При одинаковом времени больший номер идёт первым.':'Клиент подходит, но уже есть два более свежих визита. Ограничение LIMIT позволяет остановиться.';
+  sql='SELECT id, visited_at, club FROM visits '+(a?'':'WHERE member = 42 ')+'ORDER BY visited_at DESC, id DESC LIMIT 2';
+  out=list=>a?'Последними зашли клиенты 43 и 41. Список по клиентам не даёт общего порядка по времени.':'Оба прохода в 18:00. Оля сверит сначала № 5, затем № 2. Сами визиты ещё не доказывают двойное списание.';
+  break;
+ }
+ case 7:{
+  rows=build([[8,0],[8,1],[9,0],[9,1],[8,0],[6,0],[3,0],[8,0]],([v,open])=>'№'+v+' · '+(open?'на руках':'сдан'));
+  task=a?'Вся история велосипеда № 8':'Кому выдан велосипед № 8 сейчас?';
+  key='На руках · велосипед 8 → выдача № 2 (Илья)  ·  велосипед 9 → выдача № 4 (Инна)';
+  match=({v:[bike,open]})=>bike===8&&(a||open);
+  candidate=r=>a||r.v[0]===8&&r.v[1]===1;
+  explain=r=>a?'Открываем весь журнал. Из списка активных выдач нельзя восстановить историю возвратов.':!r.v[1]?'Поездка завершена. Такой записи в списке активных выдач нет.':r.v[0]===8?'Номер совпал, возврата нет. Видим выдачу Илье.':'Выдача активна, но ключ указывает на другой велосипед.';
+  sql='SELECT id, rider FROM rides WHERE bike_id = 8'+(a?'':' AND returned_at IS NULL');
+  out=list=>a?'Костя видит четыре выдачи восьмого велосипеда, включая три завершённые.':'Костя нашёл открытую выдачу № 2. Можно позвонить Илье.';
+  break;
+ }
+ case 8:{
+  rows=build([[41,'Центр'],[42,'Север'],[46,'Юг'],[43,'Центр'],[44,'Юг'],[42,'Запад'],[47,'Восток'],[49,'Юг']],v=>v.join(' · '));
+  task=a?'Обе страницы недавно менялись':'Обе страницы видны всем читателям';
+  key='Клиент 42 → № 2 · Север  +  № 6 · Запад';
+  match=r=>r.v[0]===42;candidate=r=>r.v[0]===42;fromLeaf=r=>!a&&candidate(r);
+  explain=r=>!candidate(r)?'Другой номер клиента. Сведения о его визите не нужны.':a?'В указателе уже есть филиал. У страницы нет отметки о видимости всех строк, поэтому проверяем версию в таблице.':'Филиал записан рядом с ключом 42. Видимость подтверждена, за строкой в таблицу идти не нужно.';
+  sql='SELECT club FROM visits WHERE member = 42';
+  extra='Считаем именно обращения за строками таблицы. В обоих случаях просматриваем две записи индекса и сверяем карту видимости.';
+  out=list=>'Марина позвонит в филиалы «Север» и «Запад». '+(a?'Потребовались две проверки в таблице.':'Ответ удалось собрать прямо из индекса.');
+  break;
+ }
+ case 9:{
+  rows=build(['AbC','M12','XyZ','abc','k44','S80','L17','Q2'],v=>v);
+  task=a?'Найти точное написание AbC':'Найти AbC с любым регистром';
+  key='После lower · AbC → abc  ·  abc → abc  ·  XyZ → xyz';
+  match=r=>a?r.v==='AbC':r.v.toLowerCase()==='abc';candidate=r=>a||r.v.toLowerCase()==='abc';
+  explain=r=>a?'В запросе используется исходный код. Для этой модели сверяем точное написание в каждой строке.':'Строчными буквами получается '+r.v.toLowerCase()+'. '+(match(r)?'Такое же значение ищет Оля.':'Ключ другой, карточку не открываем.');
+  sql="SELECT id FROM passes WHERE "+(a?"code = 'AbC'":"lower(code) = lower('AbC')");
+  out=list=>a?'На бейдже точно AbC. Подходит только пропуск № 1.':'Оля видит два возможных пропуска. До восстановления доступа нужно сверить владельца.';
+  break;
+ }
+ default:throw Error('Неизвестный метод');
+ }
+ const pick=list=>{
+  const hits=list.filter(match);
+  if(order)hits.sort(order);
+  return limit?hits.slice(0,limit):hits;
+ };
+ const ids=list=>list.map(r=>r.id).join(', ');
+ const full=pick(rows),candidates=rows.filter(candidate),answer=pick(candidates);
+ if(ids(full)!==ids(answer))throw Error('Путь через индекс изменил ответ');
+ const visits=candidates.filter(r=>!fromLeaf(r));
+ if(m===0||(m===6&&!a))visits.sort(order);
+ const checked=visits.length,saved=rows.length-checked;
+ for(const r of rows){
+  r.hit=answer.includes(r);
+  r.state=fromLeaf(r)?'leaf':!candidate(r)?'skip':r.hit?'hit':'miss';
+  r.why=explain(r);
+ }
+ const unit=m===8?'строк таблицы':m===3?'броней':m===4?'точек':'записей';
+ const fallback=!!a&&[6,7,9].includes(m);
+ const summary='Проверено '+unit+' · '+rows.length+' → '+checked+'. '+(saved?'Пропустили при проверке '+saved+'.':'Экономии нет.')+' Ответ в обоих случаях · № '+ids(answer)+'.';
+ return {title,who,story,table,how,price,rows,visits,task,key,sql,out:out(answer),extra,checked,saved,answer:ids(answer),unit,summary,fallback};
+}
+if(typeof module!=='undefined')module.exports={indexStories,indexTrial};
 
 'use strict';
 // Небольшие числовые примеры. Меняем вход, сохраняя один и тот же индекс.
@@ -845,11 +1102,11 @@ function indexVisual(m){
   out='Пересечений · '+count;
  }else if(m===4){
   rect(111,4,330,160);
-  const x=alt?139:298,y=alt?96:18;
-  rect(x,y,115,52,true);
+  const x=alt?161:299,y=alt?95:19;
+  rect(x,y,92,52,true);
   g+='<path d="M276 4V164 M111 84H441" stroke="#6989a8" stroke-width="2"/>';
-  [[152,50],[198,109],[151,121],[326,49],[408,60],[400,22],[358,120],[426,42],[262,139]].forEach(([a,b])=>{
-    g+=`<circle cx="${a}" cy="${b}" r="5" fill="${a>x&&a<x+115&&b>y&&b<y+52?sand:dim}"/>`;
+  [[173,46],[219,107],[184,126],[322,57],[379,63],[368,27],[333,120],[402,57],[265,140]].forEach(([a,b])=>{
+    g+=`<circle cx="${a}" cy="${b}" r="5" fill="${a>x&&a<x+92&&b>y&&b<y+52?sand:dim}"/>`;
   });
   text(60,40,'СЗ',dim);text(490,40,'СВ',alt?dim:mint);text(60,131,'ЮЗ',alt?mint:dim);text(490,131,'ЮВ',dim);
   out='Подходят точки · '+(alt?2:3);
@@ -862,9 +1119,9 @@ function indexVisual(m){
   const variants={
    0:['Ветка по дате',['01–07','08–14','15–21','22–28'],alt?[2,3]:[1],alt?'Открываем две группы':'Открываем одну группу'],
    1:[alt?'K6 → h2':'K2 → h2',['h0','h1','h2 · K2 K6','h3'],[2],alt?'Совпадает только K6':'Совпадает только K2'],
-   5:['Сводки по блокам',alt?['янв–июн','фев–май','янв–апр','мар–июн']:['янв–фев','фев–мар','мар–апр','май–июн'],alt?[0,1,2,3]:[1,2],alt?'Проверить все четыре блока':'Проверить два блока из четырёх'],
-   6:['Клиент → время',['41 / 19:00','42 / 18:00','42 / 17:00','43 / 20:00'],alt?[0,1,2,3]:[1,2],alt?'Общий порядок требует дополнительной работы':'Первый визит в группе · 18:00'],
-   7:['Какие строки нужны?',['закрыта','открыта','закрыта','открыта'],alt?[0,1,2,3]:[1,3],alt?'В индексе не хватает двух закрытых строк':'Обе нужные строки есть в индексе'],
+   5:['Сводки по блокам',alt?['янв–июн','фев–май','янв–апр','мар–июн']:['янв','фев–мар','апр–май','июн'],alt?[0,1,2,3]:[1],alt?'Проверить все четыре группы':'Проверить вторую группу'],
+   6:['Фрагмент списка',['41 / 19:00','42 / № 5','42 / № 2','43 / 20:00'],alt?[0,1,2,3]:[1,2],alt?'Общий порядок требует дополнительной работы':'Два входа в 18:00 · сначала № 5'],
+   7:['Велосипед 8',['выдача 1','выдача 2','выдача 5','выдача 8'],alt?[0,1,2,3]:[1],alt?'В индексе нет трёх закрытых выдач':'В индексе есть открытая выдача № 2'],
    8:['Ключ member = 42',['club в листе','карта видимости','таблица'],alt?[0,1,2]:[0,1],alt?'Проверяем версию по адресу строки':'Достаточно листа и карты видимости'],
    9:[alt?'code = AbC':'lower(code) = abc',['AbC → abc','abc → abc','XYZ → xyz'],alt?[0]:[0,1],alt?'Проверяем исходный регистр':'Оба значения подходят']
   };
@@ -875,6 +1132,122 @@ function indexVisual(m){
  text(w/2,190,out,sand,17);
  const [opts,why]=puzzles[m];
  return `<div class="diagram">${tag('Условная схема · поменяй вход')}${choice('alternate',opts,alt)}<svg class="idxmap" viewBox="0 0 552 205" role="img" aria-label="${e(out)}">${g}</svg><p>${e(why)}</p></div>`;
+}
+
+'use strict';
+let inspectId=0,quiz=false,guess=-1;
+const stateNames={hit:'В ответе',miss:'Проверили и исключили',skip:'Пропустили',leaf:'Ответ из индекса'};
+function startIndexCase(i){
+ challenge=i;
+ method=examples[i][2];
+ alternative=0;inspectId=0;guess=-1;tried=false;
+}
+function indexFlow(){
+ const t=indexTrial(method,alternative);
+ return [[t.who,t.title,t.story],['задача',t.task,t.sql],[methods[method][0],t.fallback?'Вернулись к полному просмотру':t.key,t.how],['проверили',t.rows.length+' → '+t.checked,t.summary],['Ответ','№ '+t.answer,t.out]];
+}
+function indexNav(){
+ return `<div class="ixNav row"><label>Ситуация в клубе ${select('challenge',examples.map(x=>indexStories[x[2]][0]),challenge)}</label>
+ <div class="buttons"><button id="nextCase">Следующий кейс →</button><button id="quizMode" class="main">${quiz?'К разбору':'Проверить себя'}</button></div></div>`;
+}
+function indexButtons(n){
+ return `<div class="ixMethods"><div>${tag('Как устроен поиск')}${choice('method',methods.slice(0,6).map(m=>m[0]),n)}</div>
+ <div>${tag('Варианты B-tree')}${choice('style',methods.slice(6).map(m=>m[0]),n>=6?n-6:-1)}</div></div>`;
+}
+function indexRow(t){
+ const r=t.rows.find(r=>r.id===inspectId)||t.rows.find(r=>r.state==='miss')||t.rows.find(r=>r.state==='skip')||t.rows[0];
+ return `<div class="ixDetail" role="status"><b>Запись № ${r.id} · ${e(r.label)} · ${stateNames[r.state]}</b> ${e(r.why)}</div>`;
+}
+function indexBoard(t,label){
+ const count=t.rows.length,cols=count===12?6:count===9?3:4;
+ const lane=(name,path)=>`<div class="ixLane"><div><b>${e(name)}</b><strong>${path.length} из ${count}</strong></div><div class="ixTrack" aria-hidden="true">${t.rows.map((r,i)=>`<i class="${path[i]?'bar':''}" style="--step:${i}">${path[i]?.id||''}</i>`).join('')}</div></div>`;
+ const mode=t.fallback?'Снова вся таблица':label;
+ return `<div class="ixGrid">
+ <section class="ixTable card">
+ <div class="row"><h2>${e(t.table)}</h2><small>Нажми на запись для разбора</small></div>
+ <div class="ixRows" style="--cols:${cols}">${t.rows.map(r=>`<button data-k="inspectId" data-n="${r.id}" class="ixCell ${r.state}" aria-pressed="${inspectId===r.id}" aria-label="Запись ${r.id} · ${e(r.label)} · ${stateNames[r.state]}"><span>№ ${r.id} <i>${{hit:'✓',miss:'×',skip:'−',leaf:'◆'}[r.state]}</i></span><b>${e(r.label)}</b></button>`).join('')}</div>
+ <div class="ixLegend">${Object.entries(stateNames).filter(([id])=>t.rows.some(r=>r.state===id)).map(([id,name])=>`<span><i class="${id}"></i>${name}</span>`).join('')}</div>
+ ${indexRow(t)}</section>
+ <section class="ixCompare card" aria-live="polite">
+ <div class="row"><h2>Проверено ${t.unit}</h2><button id="ixPlay" aria-controls="ixWalk" aria-expanded="false">▷ По шагам</button></div>
+ <div class="ixCaption">В ячейках — номера записей по ходу проверки</div>
+ <div id="ixRace">${lane('Без индекса',t.rows)}${lane(mode,t.visits)}</div>
+ <div id="ixWalk" hidden>
+ <div class="row"><button id="ixBack">← Шаг</button><b id="ixStep"></b><button id="ixNext">Шаг →</button><button id="ixEnd">Итог</button></div>
+ <div id="ixReading" role="status"></div>
+ </div>
+ <div class="ixCount"><b>${t.saved?'Пропущено '+t.saved+' из '+count:'Проверили всё'}</b> · ${t.fallback?'этот индекс не решает новую задачу':t.saved?'ответ совпал':'выигрыша по числу проверок нет'}</div>
+ <div class="ixKey">${e(t.key)}</div>
+ <p>${e(t.fallback?t.rows[0].why:t.how)}</p></section></div>
+ <div class="ixOutcome"><div><b>В обоих ответах · № ${t.answer}</b><div>${e(t.out)}</div></div><a id="ixTransfer" class="btn" href="#">Записать в тетрадь ↗</a></div>
+ <p class="ixLimit">${e(t.extra)} Учебная модель. Сравниваем число проверок. Поиск по самому индексу тоже требует работы. По этим числам нельзя вычислить время ответа.</p>`;
+}
+function indexQuestion(t,winning){
+ const [ask,hint]=examples[challenge],ok=guess===winning;
+ note=t.title+' · '+ask+(guess<0?'':' Мой выбор · '+methods[guess][0]);
+ return `<div class="ticket"><h2>${e(t.who)}</h2><p>${e(t.story)}</p><p><b>${e(ask)}</b></p></div><section class="card">
+ <h2>Какой механизм подходит под это условие?</h2>${indexButtons(guess)}
+ <button id="checkMethod" class="main" ${guess<0?'disabled':''}>Проверить мой выбор</button>
+ <div role="status" class="result ${tried&&!ok?'warn':''}">${!tried?'Выбери вариант и попробуй предсказать, какие записи получится пропустить.':ok?'Подходит. '+e(t.how)+' '+e(t.summary):e(methods[guess][0])+' в разборе используется для другой задачи. '+e(indexStories[guess][0])+'. Здесь нужен другой признак — '+e(hint.toLowerCase())+'.'}</div>
+ <p>Один запрос иногда можно ускорить разными способами. Здесь подбери показанный в разборе механизм. Затем проверь его границы.</p>
+ <button id="ixReveal">Открыть подробный разбор →</button></section>`;
+}
+function indexLesson(){
+ const t=indexTrial(method,alternative),[label,,,ddl,why,cost]=methods[method];
+ const top=`<div class="ixTitle row"><h1>Какой индекс поможет?</h1>${tag(quiz?'Самопроверка · '+(challenge+1)+' / 10':'Разбор · '+(challenge+1)+' / 10')}</div>${indexNav()}`;
+ if(quiz)return top+indexQuestion(t,method);
+ if(!inspectId)inspectId=(t.rows.find(r=>r.state==='miss')||t.rows.find(r=>r.state==='skip')||t.rows[0]).id;
+ note=t.title+' · '+t.task+'\n'+label+' · '+puzzles[method][0][alternative]+'\nМодель. '+t.summary+' '+t.out+'\n'+t.price+'\n'+ddl;
+ return top+`<div class="ixTicket"><div><b>${e(t.who)}</b> ${e(t.story)}<strong>${e(t.task)}</strong></div>${choice('alternate',puzzles[method][0],alternative)}</div>
+ <p class="ixIntro"><b>Индекс — отдельный указатель.</b> В этом опыте без него проверяем записи подряд. С ним можно найти нужные записи по ключу, как страницы по оглавлению.</p>
+ ${indexBoard(t,label)}
+ <div class="split ixInside"><section class="card">${tag('Разобрать устройство')}<h2>${label} · ${t.fallback?'почему меняем план':'как нашли ответ'}</h2>
+ ${indexVisual(method)}
+ <p>${e(why)}</p></section>
+ <aside class="card"><h2>За что платим при записи?</h2><p>${e(t.price)}</p><p>${e(cost)}</p>
+ <details><summary>Посмотреть запрос и создание индекса</summary><p>Запрос для выбранного условия</p><pre>${e(t.sql)}</pre><p>Индекс для основного случая</p><pre>${e(ddl)}</pre><small>Это примеры для чтения. Вводить команды не нужно.</small></details>
+ <p>На маленькой таблице PostgreSQL может выбрать обычный просмотр. Сравни оба пути на реальном объёме данных.</p>
+ <button class="main" id="ixQuiz">Проверить себя на другом кейсе →</button></aside></div>
+ ${indexProof()}
+ <section class="card"><h2>Разобрать другой индекс</h2><p>Выбери механизм. Вместе с ним поменяются задание, записи и запрос.</p>${indexButtons(method)}</section>`;
+}
+let ixStep=0;
+function walkIndex(step){
+ const t=indexTrial(method,alternative),box=$('#ixWalk');
+ ixStep=Math.min(Math.max(0,step),t.rows.length);
+ box.hidden=ixStep===0;
+ $('#ixPlay').setAttribute('aria-expanded',!box.hidden);
+ $('#ixPlay').textContent=box.hidden?'▷ По шагам':'Сначала';
+ $('#ixRace').classList.remove('ixRaceOn');
+ const full=t.rows[ixStep-1],via=t.visits[ixStep-1];
+ for(const cell of document.querySelectorAll('.ixCell')){
+  cell.classList.toggle('ixAllNow',+cell.dataset.n===full?.id);
+  cell.classList.toggle('ixViaNow',+cell.dataset.n===via?.id);
+ }
+ for(const lane of document.querySelectorAll('.ixTrack')){
+  [...lane.children].forEach((el,i)=>el.classList.toggle('ixFuture',ixStep>0&&i>=ixStep));
+ }
+ if(!ixStep)return;
+ $('#ixStep').textContent='Шаг '+ixStep+' / '+t.rows.length;
+ $('#ixBack').disabled=ixStep===1;
+ $('#ixNext').disabled=ixStep===t.rows.length;
+ const next=via?'№ '+via.id+' · '+via.label+'. '+via.why:t.checked?'Проверки завершены. Больше записей открывать не нужно.':'Филиалы взяли из указателя. К строкам таблицы не обращаемся.';
+ $('#ixReading').innerHTML='<p><b>Без индекса</b> · № '+full.id+' · '+e(full.label)+'. '+(full.hit?'В финальном ответе.':'В итог не попадёт.')+'</p><p><b>'+e(t.fallback?'Полный просмотр':methods[method][0])+'</b> · '+e(next)+'</p>';
+}
+// Для большого опыта берём только одну и ту же таблицу и диапазон в трёх сохранённых планах.
+function indexProof(){
+ const tests=[0,2,4].map(i=>SNAP.tests[i]);
+ const proof=tests.map(t=>{
+  const root=t.operators[0],scan=t.operators.find(n=>n.relation);
+  return {count:(scan.actual+scan.removed)*scan.loops,buf:root.hits+root.reads,sort:t.operators.some(n=>n.op==='Sort')};
+ });
+ return `<section class="card ixProof">${tag('Проверка на данных PostgreSQL 16 · сохранённые планы')}
+ <h2>А если визитов 60 000?</h2>
+ <p>Новый запрос. Клиент 42 просит десять последних входов за март. Оля запускает один запрос трижды. Меняется только индекс. Сравни работу с таблицей и порядок выдачи.</p>
+ <div class="ixPlans">${proof.map((p,i)=>`<button data-k="ixPlan" data-n="${i}"><strong>${indexTitles[i]}</strong><b>${num(p.count)} строк</b><span>${p.buf} обращений к буферам · ${p.sort?'есть сортировка':'без сортировки'}</span><small>${['Проверили весь журнал. Из мартовских визитов клиента выбрали десять последних.','Нашли клиента за все месяцы. Оставили март и выбрали десять последних.','В группе клиента нашли март в нужном порядке. Остановились на десятой записи.'][i]}</small><em>Открыть этот план →</em></button>`).join('')}</div>
+ <p>Во всех трёх ответах одни и те же номера визитов в одном порядке — ${tests[0].ids.join(', ')}.</p>
+ <small>Здесь считаем строки на шаге чтения таблицы до фильтрации. Обращения к буферам включают повторные обращения и работу с индексом. Для сравнения времени открой план и серию из семи запусков.</small>
+ </section>`;
 }
 
 'use strict';
@@ -1106,12 +1479,25 @@ const tag=t=>`<span class="over">${e(t)}</span>`;
 const select=(key,values,v)=>`<select id="${key}" data-select="${key}">${values.map((s,j)=>`<option value="${j}" ${j===v?'selected':''}>${j+1} · ${e(s)}</option>`).join('')}</select>`;
 const metric=(label,v)=>`<div><small>${e(label)}</small><b>${e(v)}</b></div>`;
 const colors=['#2662ad','#c47914','#087561','#9452a4'];
+const incidentEffects=[
+  ['Анна ждёт у стойки','Оля открывает историю и ищет последние десять проходов.','База может остановиться на десятом проходе, если находит визиты в нужном порядке.','Проверь, что у Оли те же десять визитов.'],
+  ['Одно место на йоге','Анна ждёт оплаты. В это время Борис пытается забронировать то же место у другой кассы.','Вместо долгого удержания записи сохраняем короткую бронь и сразу сообщаем Борису, что место занято.','При задержке банка нельзя продать последнее место дважды.'],
+  ['Начало вечерней смены','Анна прикладывает пропуск. Все соединения приложения заняты, запрос ещё не попал в базу.','После проверки пропуска приложение возвращает соединение. Следующему посетителю не приходится ждать завершения остальных действий.','Соединение должно вернуться даже при ошибке сканера.'],
+  ['Кого выбрать тренером?','Анна листает 30 карточек. Сначала приходят имена, потом по одной догружаются подписи.','Запрашиваем все подписи одним списком. Вместо 31 обращения останется два.','Сверь порядок тренеров и карточку без фотографии.'],
+  ['Сколько клуб заработал?','Нина выгружает выручку. Вместе с суммами на сортировку попали длинные комментарии к каждому чеку.','Сначала сортируем нужные номера и суммы. Меньше данных нужно переносить во временные файлы.','Проверь сумму и порядок, затем сравни объём временных файлов.'],
+  ['Открыли филиал на Юге','Оля ищет клиентов нового филиала сразу после переноса архива. В плане ожидали 12 человек, пришли 18 000.','Обновляем сведения о распределении клиентов. Планировщик сможет точнее оценить объём работы.','Проверь прогноз и реальное число строк в новом плане.']
+];
 function diagnostic(){
  const [name,prompt,tip,solve,warning,reason]=incidents[caseNo],old=traces(caseNo,-1),sample=traces(caseNo,action),r=sample.rows[request];
  const changed=action>=0,win=sample.fixed;
+ const [story,scene,impact,verify]=incidentEffects[caseNo];
+ const onTime=data=>data.rows.filter(r=>r.total<=250).length;
  note=`${name} · модель 100 ответов. Медиана ${old.med} мс, p95 ${old.p95} мс. ${changed?remedies[action]+' → p95 '+sample.p95+' мс.':''} Запрос № ${r.id} · ${r.total} мс. ${phases.map((p,j)=>p+' '+r.parts[j]).join(' / ')}.`;
  return `<div class="row heading"><div>${tag('Модель · 100 ответов приложения')}<h1>Почему клиент ждёт?</h1></div><label>Заявка поддержки ${select('incident',incidents.map(v=>v[0]),caseNo)}</label></div>
- <div class="ticket">${e(prompt)} <b>Цель клуба — p95 до 250 мс. Хотя бы 95 из 100 ответов должны уложиться в это время.</b></div>
+ <div class="ticket"><b>${e(story)}</b> · ${e(scene)} <p>Цель клуба — p95 до 250 мс. Хотя бы 95 из 100 ответов должны уложиться в это время.</p></div>
+ <div class="serviceStatus" role="status"><b>Успели за 250 мс · ${onTime(old)}${changed?' → '+onTime(sample):''} из 100</b>
+ <span>${win?e(impact)+' '+e(verify):changed?'Эта мера не сократила ожидание. Выбери ответ № 8 и проверь, где он задержался.':'Заявка поддержки · '+e(prompt)}</span>
+ ${caseNo===0?'<a class="btn" href="#indexes/5">Как найти последние визиты →</a>':''}</div>
  <div class="split"><div class="card">
  <div class="stats">${metric('Медиана',units(sample.med))}${metric('Среднее',units(sample.avg))}${metric('p95',units(sample.p95))}${metric('Максимум',units(sample.max))}</div>
  <h2>Каждый столбик — один ответ</h2><p>Пунктир — цель 250 мс. Меняй номер ответа ползунком или нажми на график. Сравни № 7 и № 8.</p>
@@ -1146,11 +1532,7 @@ function speedRelations(){
    ['Весь ответ',units(v.total),'По одному ответу нельзя найти p95. Для этого нужны все замеры.']
   ];
  }
- if(page===1){
-  const [name,goal,pred,ddl,why,cost]=methods[method];
-  const [subject,rows]=[['Неделя','визиты'],['Код','билеты'],['Теги','занятия'],['Время','брони'],['Область','клубы'],['Период','части журнала'],['Клиент 42','последние визиты'],['Велосипед 8','открытая выдача'],['Клиент 42','филиалы визитов'],['Код пропуска','пропуска']][method];
-  return [[subject,'условие отбора',goal],['ищем по',pred,why],['Индекс',name,ddl],['проверяем','кандидаты → ответ',cost],['Ищем в данных',rows,goal+'. Проверь, подходит ли выбранный индекс под условие задания.']];
- }
+ if(page===1)return indexFlow();
  if(page===4){
   const {who,sql,detail,state}=schedule(kind,level,flip)[turn];
   return [['Касса '+who,isolation[level],'Два сеанса изменяют или читают общее состояние.'],['шаг '+(turn+1),sql,detail],[kind?'Смена':'Цена',kind?'два сотрудника':'одна услуга',kind?'Две разные строки сотрудников влияют на один общий итог.':'Одна строка цены может иметь несколько версий.'],['состояние',state,detail],['После шага',state,'Отличай значение, которое видит читающая касса, от уже подтверждённого состояния.']];
@@ -1168,6 +1550,11 @@ function speedRelations(){
  ];
 }
 function showSpeedLinks(){
+ const links=$('#speedLinks');
+ links.hidden=page===1&&quiz;
+ if(page===1)$('#host').after(links);
+ else $('#host').before(links);
+ if(links.hidden){links.innerHTML='';return}
  ClubLinks.draw($('#speedLinks'),tags[page],{flow:speedRelations()});
 }
 document.addEventListener('rel-inspect',()=>{stop();stopFlow()});
@@ -1178,24 +1565,6 @@ function inspect(){
  $('#partsOfTime').innerHTML=`<div class="stack">${v.parts.map((ms,j)=>`<span style="background:${colors[j]};width:${100*ms/v.total}%"></span>`).join('')}</div><div class="legend">${phases.map((p,j)=>`<span><i style="background:${colors[j]}"></i>${p} · <b>${v.parts[j]} мс</b></span>`).join('')}</div>`;
  note=note.split(' Запрос №')[0]+' Запрос № '+v.id+' · '+v.total+' мс. '+phases.map((p,j)=>p+' '+v.parts[j]).join(' / ')+'.';
  keepLink();chart.draw();
-}
-function indexes(){
- const [label,goal,pred,ddl,why,cost]=methods[method];
- const [ask,hint,target]=examples[challenge];
- const won=tried&&method===target;
- note=`Кейс · ${ask}\nВариант · ${label} · ${puzzles[method][0][alternative]}\n${ddl}\n${tried?(won?'Подходит под условия опыта':'Нужна повторная проверка'):'Гипотеза не проверена'}.`;
- return `${tag('Мастерская · 6 методов и 4 варианта устройства')}<h1>Какой индекс поможет?</h1>
- <div class="ticket"><label>Запрос команды ${select('challenge',examples.map(x=>x[1]),challenge)}</label><p>${ask}</p></div>
- <div class="split"><section class="card"><h2>Метод доступа</h2>${choice('method',methods.slice(0,6).map(m=>m[0]),method)}
- <h3>Варианты на примере B-tree</h3>${choice('style',methods.slice(6).map(m=>m[0]),method-6)}
- <h3>${goal}</h3>${indexVisual(method)}<b>Пример условия и определения индекса</b><pre>${e(pred)}</pre>
- <pre>${e(ddl)}</pre><small>Условная схема · SQL для примера. В редактор его вводить не нужно.</small></section>
- <aside class="card">${tag(label)}<h2>Что происходит при поиске</h2><p>${why}</p><h3>Цена и ограничения</h3><p>${cost}</p>
- <button class="main" id="checkMethod">Проверить мой выбор</button>
- <div role="status" class="result ${tried&&!won?'warn':''}">${!tried?'Выбери подходящий вариант слева и объясни свой выбор.':won?'Подходит для условия. Теперь объясни, что придётся обновлять при записи и чем проверишь выигрыш.':'Сравни с запросом команды. Нужный признак — '+hint.toLowerCase()+'. Попробуй другую структуру.'}</div>
- <button id="nextCase">Следующий запрос →</button>
- <details><summary>Может ли подойти другой индекс?</summary><p>Здесь проверяется характерный механизм. На практике несколько путей могут решать задачу. Порядок ключей, распределение данных и частота записи влияют на выбор. Сравни планы и замерь нагрузку. У одного индекса могут одновременно быть несколько ключей, условие и дополнительные поля.</p></details>
- </aside></div>`;
 }
 const indexTitles=['Без индекса','Только клиент','Клиент + время + ID'];
 const months=['Январь','Февраль','Март','Апрель','Май','Июнь'];
@@ -1211,6 +1580,10 @@ function report(){
  const gone=ops.reduce((s,n)=>s+n.removed*n.loops,0),buf=root.reads+root.hits;
  const desc=[part?'6 секций':'Одна таблица',indexTitles[idx],fn?'date_trunc':'диапазон'].join(' · ');
  const summary=`${source}. ${desc}. Открыто таблиц ${files.length} (${files.join(', ')}), фильтр отбросил ${gone}, буферы ${buf}, время ${units(t.execution)}, сортировка ${ops.some(v=>v.op==='Sort')?'есть':'не нужна'}. ID ответа ${t.ids.join(', ')}.`;
+ const scans=ops.filter(n=>n.relation&&n.loops);
+ const looked=scans.reduce((sum,n)=>sum+(n.actual+n.removed)*n.loops,0);
+ const sorted=ops.some(n=>n.op==='Sort');
+ const explainCount=sorted?'Отобранные визиты нужно упорядочить. В ответ идут десять самых свежих.':'Порядок уже подходит. После десятой строки чтение можно остановить.';
  if(page===2&&op<0)op=0;
  const x=ops[op]||root;
  note=(baseline?'До · '+baseline.summary+'\nПосле · ':'')+summary+' Медиана 7 запусков · '+units(medianRun(t))+'. Индексы · '+kib(t)+'.';
@@ -1219,8 +1592,9 @@ function report(){
  return `<div class="row heading"><div>${tag(source+' · 60 000 визитов')}<h1>${page===2?'Какие месяцы можно пропустить?':'Почему десять строк стоят по-разному?'}</h1></div>
  <div class="buttons">${local?`<button id="live" ${busy?'disabled':''}>${busy?'Выполняем…':'Повторить в PostgreSQL'}</button>`:'<a class="btn" href="http://127.0.0.1:18480/speed.html#'+tags[page]+'">Свой стенд ↗</a>'}${session!==SNAP?'<button id="snapshot">Вернуть пример</button>':''}</div></div>
  <div role="status">${e(err)}</div>
- <div class="ticket">Найди десять последних входов клиента 42 за март. В каждом месяце 10 000 событий. ${page===2?'Выбери шесть секций, затем сравни две формы условия при одном индексе.':'Сохрани исходный план. Не меняя таблицу и условие, переключи индекс. Сравни сортировку и проверь десять ID.'}</div>
+ <div class="ticket"><b>Звонок в поддержку</b> · Клиент 42 считает, что в марте турникет записал один проход дважды. Оле нужны последние десять входов за март в порядке от новых к старым. В каждом месяце 10 000 событий.<p> ${page===2?'Выбери шесть секций, затем сравни две формы условия при одном индексе.':'Сохрани исходный план. Не меняя таблицу и условие, переключи индекс. Сравни сортировку и проверь десять ID.'}</p></div>
  <div class="choices"><div>${tag('Хранение') }${choice('part',['Одна таблица','6 секций'],part)}</div><div>${tag('Время') }${choice('fn',['Диапазон','date_trunc'],fn)}</div><div>${tag('Индекс') }${choice('idx',indexTitles,idx)}</div></div>
+ <div class="serviceStatus" role="status"><b>Проверено строк таблицы · ${num(looked)} из 60 000</b><span>${part?'Открыто секций · '+files.length+' из 6. ':'Открыт весь журнал как одна таблица. '}${explainCount}</span><b>Оля получила ${t.ids.length} визитов. ${t.ids.join()===session.tests[0].ids.join()?'Номера и порядок совпали с исходным запросом.':'Сверь расхождения с исходным запросом.'}</b></div>
  ${page===3?flowHTML(t):'<p><a class="btn" href="#plans">Проследить путь строк на дереве плана →</a></p>'}
  <div class="split"><section class="card">
  <pre>${e(t.sql)}</pre>
@@ -1255,7 +1629,9 @@ function concurrent(){
  const events=schedule(kind,level,flip),s=events[turn],end=turn===events.length-1;
  note=`${isolation[level]} · ${kind?'Два дежурных':'Повторное чтение'} · сначала касса ${events[0].who}. Шаг ${turn+1} из ${events.length}. ${s.sql}. Подтверждено · ${s.state}.`;
  return `${tag('Модель PostgreSQL · два сеанса')}<h1>Что видит соседняя касса?</h1>
- <div class="ticket">${kind?'На смене должен остаться хотя бы один сотрудник. Оба увидели двух дежурных и попросили снять себя со смены.':'Касса читает цену дважды в одной транзакции. Между чтениями вторая касса поднимает цену.'} Предскажи итог до запуска.</div>
+ <div class="ticket">${kind?'Лена и Игорь одновременно нажимают «Закончить смену» на разных кассах. Если уйдут оба, следующий посетитель останется у закрытой двери. Правило клуба — хотя бы один должен остаться.':'Анне показали цену абонемента 2 400 ₽. До повторного чтения другая касса публикует цену 3 000 ₽. Какую сумму увидит первая касса при повторном чтении в той же транзакции?'} Предскажи итог до запуска.</div>
+ <div class="serviceStatus" role="status"><b>${kind?'Кто на смене после подтверждения?':'Цена, подтверждённая в базе'} · ${e(s.state)}</b>
+ <span>${kind?(end?(level===2?'После повтора один сотрудник остаётся. Клуб открыт.':'Общий итог нарушает правило. Обе кассы по отдельности разрешили уход.'):'Каждая касса меняет только свою запись. Следи за общим числом дежурных после каждого COMMIT.'):turn>=4?'При повторном чтении касса увидела '+(level?'2 400':'3 000')+' ₽. Чтобы гарантировать Анне цену на момент заказа, сохрани её в заказе.':'Сравни две суммы после подтверждения новой цены и повторного чтения.'}</span></div>
  ${comparePairs()}
  <div class="row heading">${choice('kind',['Повторное чтение','Два дежурных'],kind)}${choice('level',isolation,level)}</div>
  <div class="split"><section class="card">
@@ -1281,10 +1657,13 @@ function render(){
  if($('.series'))openRuns=$('.series').open;
  if(chart){chart.destroy();chart=null}
  $('#tabs').innerHTML=[5,0,1,2,3,4].map(j=>`<a href="#${tags[j]}" ${j===page?'aria-current="page"':''}>${j===5?'Начать · 5 решений':'0'+(j+1)+' · '+names[j]}</a>`).join('');
- $('#host').innerHTML=[diagnostic,indexes,report,report,concurrent,investigation][page]();
+ $('#host').innerHTML=[diagnostic,indexLesson,report,report,concurrent,investigation][page]();
  if(!page)paintSample();else showSpeedLinks();
  if(page===3)initFlow();
- keepLink();$('#moreJoin')?.remove();if(page===3)$('#continue').insertAdjacentHTML('beforebegin','<a class="btn" id="moreJoin" href="scale.html#ops/join">Как работает JOIN →</a>');$('#continue').href=page===5?'#latency':page===4?'workbook.html#report':'#'+tags[page+1];
+ keepLink();
+ if($('#ixTransfer'))$('#ixTransfer').href=$('#transfer').href;
+ if($('#ixRace'))$('#ixRace').classList.add('ixRaceOn');
+ $('#moreJoin')?.remove();if(page===3)$('#continue').insertAdjacentHTML('beforebegin','<a class="btn" id="moreJoin" href="scale.html#ops/join">Как работает JOIN →</a>');$('#continue').href=page===5?'#latency':page===4?'workbook.html#report':'#'+tags[page+1];
  $('#continue').textContent=page===5?'К графику задержек →':page===4?'Написать ответ поддержке →':'Дальше · '+names[page+1]+' →';
  $('#docs').innerHTML=docs[page===5?3:page].map(([label,url])=>`<a href="${pg+url}.html" target="_blank" rel="noopener">${label} ↗</a>`).join('');
  document.title=names[page]+' · Диагностика';
@@ -1292,7 +1671,9 @@ function render(){
 function route(){
  stop();
  if(location.hash==='#tree'){page=3;part=1;idx=0;fn=1}
- else page=Math.max(0,tags.indexOf(location.hash.slice(1)));
+ else if(/^#indexes\/[1-9]0?$/.test(location.hash)&&Number(location.hash.split('/')[1])<=examples.length){
+  page=1;quiz=false;startIndexCase(Number(location.hash.split('/')[1])-1);
+ }else page=Math.max(0,tags.indexOf(location.hash.slice(1)));
  if(page===3)op=-1;
  render();
  if(location.hash==='#tree')$('#flow').scrollIntoView({block:'start'});else scrollTo(0,0);
@@ -1302,6 +1683,10 @@ function tick(){
  turn=Math.min(last,turn+1);
  if(turn===last)stop();
  render()
+}
+function syncIndexAddress(){
+ const hash='#indexes/'+(challenge+1);
+ if(location.hash!==hash)history.replaceState(null,'',hash);
 }
 function rerender(selector){
  const y=window.scrollY;
@@ -1313,7 +1698,7 @@ function rerender(selector){
 document.addEventListener('change',ev=>{
  const t=ev.target;
  if(t.id==='incident'){caseNo=+t.value;action=-1;request=7;rerender('#incident')}
- if(t.id==='challenge'){challenge=+t.value;tried=false;rerender('#challenge')}
+ if(t.id==='challenge'){startIndexCase(+t.value);syncIndexAddress();rerender('#challenge')}
 });
 document.addEventListener('input',ev=>{if(ev.target.id==='request'){request=+ev.target.value;inspect()}});
 async function queryReal(){
@@ -1345,10 +1730,28 @@ document.addEventListener('click',ev=>{
   case 'newCase':round=0;answer=-1;solved.clear();break;
   case 'action':action=v;break;
   case 'resetDemo':action=-1;break;
-  case 'alternate':alternative=v;break;
-  case 'method':case 'style':alternative=0;method=k==='style'?v+6:v;tried=false;break;
+  case 'alternate':alternative=v;inspectId=0;break;
+  case 'inspectId':{
+   inspectId=v;
+   for(const cell of document.querySelectorAll('.ixCell'))cell.setAttribute('aria-pressed',+cell.dataset.n===v);
+   $('.ixDetail').outerHTML=indexRow(indexTrial(method,alternative));return;
+  }
+  case 'ixPlay':walkIndex(1);return;
+  case 'ixNext':walkIndex(ixStep+1);return;
+  case 'ixBack':walkIndex(ixStep-1);return;
+  case 'ixEnd':walkIndex(0);$('#ixPlay').focus({preventScroll:true});return;
+  case 'ixPlan':part=0;fn=0;idx=v;session=SNAP;err='';op=-1;baseline=null;location.hash='plans';return;
+  case 'quizMode':case 'ixReveal':case 'ixQuiz':
+   quiz=b.id==='ixQuiz'||b.id==='quizMode'&&!quiz;
+   startIndexCase(b.id==='ixQuiz'?(challenge+1)%examples.length:challenge);
+   syncIndexAddress();render();$('#quizMode').focus({preventScroll:true});scrollTo(0,0);return;
+  case 'method':case 'style':{
+   const m=k==='style'?v+6:v;
+   if(quiz){guess=m;tried=false;break}
+   startIndexCase(examples.findIndex(x=>x[2]===m));syncIndexAddress();render();scrollTo(0,0);$('#challenge').focus({preventScroll:true});return;
+  }
   case 'checkMethod':tried=true;break;
-  case 'nextCase':challenge=(challenge+1)%examples.length;tried=false;break;
+  case 'nextCase':startIndexCase((challenge+1)%examples.length);syncIndexAddress();break;
   case 'part':part=v;op=-1;break;
   case 'idx':idx=v;op=-1;break;
   case 'fn':fn=v;op=-1;break;
