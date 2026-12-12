@@ -104,13 +104,378 @@ header .wrap{gap:6px;padding:11px 0}#saved{font-size:12px}.logo{font-size:17px}
 .bar{margin:15px 0}.bar>div:last-child{height:12px;border-radius:5px;background:#d9e3ea;margin:6px 0;position:relative}.bar i{display:block;background:#238168;border-radius:5px;height:100%}.bar.high i{background:#c0562a}.bar em{position:absolute;height:20px;top:-4px;width:3px;background:#172e42}
 .replicas{display:flex;flex-wrap:wrap;gap:8px}.replicas div{display:grid;place-items:center;gap:4px;padding:12px;background:#daefe9;color:#155947;flex:1;min-width:106px;border-radius:12px}.replicas div.off{background:#f9e1d4;color:#883616}.replicas span{font-size:14px}
 .faults{margin:8px 0}
+.band{border:1px solid var(--border);background:white;border-radius:17px;padding:14px 18px;margin:14px 0;container-type:inline-size}
+.sequence{padding-top:15px}
+.seqHeads{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
+.board .seqHeads button,.board .event{background:#1b4055;color:#d7eaff;border:1px solid #5b889b;min-width:0;white-space:normal;overflow-wrap:anywhere}
+.board .seqHeads button[aria-pressed=true],.board .event[aria-pressed=true],.board .sequence button:hover{background:#ffdf9a;color:#15304a;border-color:#ffc35f}
+.lanes{position:relative;display:grid;gap:12px;padding:12px 0}
+.lanes i{position:absolute;top:0;bottom:0;border-left:1px dashed #7ba8bc}
+.board .event{position:relative;width:50%;padding:8px 4px 14px;min-height:46px;background:#173248}
+.board .event.sent:not([aria-pressed=true]){color:#92eacc;background:#104849}
+.event em{position:absolute;bottom:7px;left:25%;width:50%;height:2px;background:currentColor}
+.event em:after{content:'';position:absolute;right:0;width:6px;height:6px;top:-3px;border:solid currentColor;border-width:2px 2px 0 0;transform:rotate(45deg)}
+.event[aria-pressed=true] em span{position:absolute;top:-3px;left:0;width:8px;height:8px;border-radius:50%;background:#c4510f;animation:passTicket 1.4s linear infinite}
+@keyframes passTicket{to{left:98%}}
+.evidence{padding:10px 15px;background:#15334a;border-radius:13px;font:15px/1.6 Consolas,monospace;color:#e3effd}
+.evidence small{color:#8ce8d1;margin-right:10px}
+.chain .reverse i{transform:rotate(180deg)}
+@container(max-width:735px){.chain .reverse i{transform:rotate(-90deg)}}
+@media(max-width:620px){
+ .board .seqHeads button{font-size:12px;padding:6px 2px}
+ .board .event{font-size:13px}
+}
+@media(prefers-reduced-motion:reduce){.event em span{animation:none!important}}
+.chain{display:grid;grid-template-columns:1.55fr 1fr 1.55fr 1fr 1.55fr;gap:6px;align-items:stretch;margin:12px 0}
+.chain button,.packet button,.wire button,.trip button{min-width:0;white-space:normal;overflow-wrap:anywhere;line-height:1.35}
+.entity{display:flex;align-items:center;text-align:left;gap:9px;padding:9px;font-size:13px;font-weight:600;background:#f7fafc}
+.entity strong{font-size:15px;display:block;margin-top:3px;color:var(--ink)}
+.entity svg{width:26px;height:26px;flex-shrink:0}
+.chain .arrow{display:flex;flex-direction:column;justify-content:center;text-align:center;align-items:center;border-color:transparent;font-size:13px;padding:5px;gap:6px}
+.arrow i{position:relative;background:currentColor;height:2px;width:95%}
+.arrow i:after{content:'';position:absolute;width:7px;height:7px;top:-3px;right:0;border:2px solid currentColor;border-width:2px 2px 0 0;transform:rotate(45deg)}
+.chain button[aria-expanded=true]{background:var(--wash);border-color:var(--brand);box-shadow:inset 0 0 0 1px var(--brand)}
+.explain{color:var(--soft);font-size:14px}
+.explain p,.term p,.pair p,.datum p{margin:6px 0 2px}
+.explain code,.datum code{display:inline-block;background:var(--wash);color:var(--brand);font-weight:bold;padding:3px 6px;border-radius:6px}
+.term,.change,.datum{padding:14px;background:var(--wash);border-radius:12px;margin:12px 0;line-height:1.45}
+.term[hidden],.band[hidden]{display:none}
+.tech,.pros,.pair{display:grid;grid-template-columns:1.2fr 1fr;gap:14px;margin:16px 0}
+.tech>div,.pros>div,.pair>div{min-width:0;border:1px solid var(--border);padding:16px;border-radius:16px}
+.tech h3{margin:6px 0 12px}
+.datum>b:first-child{display:block;color:var(--brand);font-size:14px;margin-bottom:9px}
+.packet button,.comparisonPaths button{display:block;text-align:left;width:100%;margin:6px 0}
+.comparisonPaths button{display:grid;grid-template-columns:1fr 1.3fr;gap:10px}
+.pros>div:first-child{background:#e5f7f0;color:#145545}
+.pros>div:last-child{background:#fff1d8;color:#674113}
+.trip{padding:16px;border-radius:18px;background:#112f48;color:white}
+.stops{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:16px 0}
+.stops button{display:flex;flex-direction:column;align-items:flex-start;gap:5px;text-align:left;background:#1a435e;border-color:#48708a;color:#fff;padding:12px}
+.stops button small,.stops button svg{color:#93e5d1}
+.stops button:hover:not(:disabled),.stops button[aria-pressed=true]:hover:not(:disabled),.stops button[aria-pressed=true]{background:#ffdfa3;color:#173451;border-color:#ffdfa3}
+.stops button[aria-pressed=true] small,.stops button[aria-pressed=true] svg,.stops button:hover small,.stops button:hover svg{color:#143858}
+.stops button.visited{border-color:#82ebce}
+.stops code{font-size:14px;max-width:100%}
+.pair{background:#fff;color:var(--ink);border-radius:12px;gap:0}
+.pair>div{border:0}
+.trip>.buttons>a{color:#a7f9e3}
+.wire{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:14px}
+.wire button{position:relative}
+.wire button:not(:last-child):after{position:absolute;content:'→';right:-18px;color:var(--brand)}
+#labFact{background:#eff7fa;color:var(--ink);padding:15px;border-radius:14px;line-height:1.5;margin:12px 0}
+#labFact:empty{display:none}
+#labFact .buttons{margin:9px 0}
+.board button.token{padding:5px 8px;cursor:pointer}
+.board button.token:hover{background:#fff}
+.board button.station{cursor:pointer}
+.board button.station:hover{color:#193849}
+.stepsNote{font-size:14px;color:var(--soft)}
+@container(max-width:735px){
+ .chain{grid-template-columns:1fr;gap:0}
+ .chain .entity{min-height:44px;padding:6px 12px}
+ .entity strong{display:inline;font-size:14px;margin-left:8px}
+ .chain .arrow{flex-direction:row-reverse;justify-self:start;margin-left:9px;padding:6px;min-height:34px;gap:14px}
+ .arrow i{width:23px;transform:rotate(90deg)}
+}
+@media(max-width:800px){
+ .band,.trip{padding:12px}
+ .tech,.pros,.pair{grid-template-columns:100%;gap:8px}
+ .stops{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+ .stops button{font-size:14px;padding:9px;gap:3px}
+ .stops button svg{width:24px;height:24px}
+ .stops button small{font-size:11px}
+ .wire{grid-template-columns:100%;gap:15px}
+ .wire button:not(:last-child):after{content:'↓';bottom:-18px;left:48%;right:auto}
+ .comparisonPaths button{grid-template-columns:1fr}
+ .comparisonPaths button span+span{font-weight:400}
+ .pair>div,.tech>div{padding:12px}
+}
 :root{--brand:#076955}</style></head>
 <body><header><div class="wrap"><a class="logo" href="../studio/index.html"><i><svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><path d="M3 19H9L14 7L19 25L23 14H29" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></i>Городской фестиваль</a><a href="../studio/index.html">← Все практикумы</a><span id="saved"></span></div></header>
   <nav class="wrap" aria-label="Разделы" id="tabs"></nav>
   <main class="wrap columns"><aside><div class="row"><b>Заполнено</b><span id="total"></span></div><select id="choose" aria-label="Практика"></select><nav aria-label="Практики" id="lessons"></nav></aside><div id="main"></div></main>
   <div id="toast" role="status" hidden></div><pre id="paper"></pre><script>
 'use strict';
-const track='integrations',data={"title":"Интеграции","tag":"Договориться о данных","lead":"Клубы объединяют расписания. Анна хочет записаться через партнёра и получить один билет. Ты отвечаешь за договор между системами.","color":"#076955","lessons":[{"id":"http","title":"Куда отправить запрос?","story":"На экране йоги Y7 не хватает названия и числа мест. Покажи одну карточку, ничего не меняя.","lesson":"API описывает договор между программами. В REST у ресурса есть адрес. GET читает, POST передаёт данные на обработку. Path называет ресурс, query уточняет выборку, заголовок передаёт служебную информацию.","nodes":["Экран","HTTP API","Каталог","Экран"],"packet":"GET /sessions/Y7 HTTP/1.1\nAccept: application/json\n\n200 OK\n{\"id\":\"Y7\",\"name\":\"Йога\",\"seats\":1}","variants":[{"label":"POST /bookings","hops":["Создать бронь","Меняется состояние","201 · новая запись"],"why":"Просмотр стал побочным действием. Пользователь ещё не подтверждал запись.","win":false},{"label":"GET /sessions/Y7","hops":["Запрос карточки","Найден Y7","200 · одно место"],"why":"Сервис вернул представление нужной карточки. Если такой сессии нет, договоримся о 404.","win":true},{"label":"GET /sessions","hops":["Список занятий","Несколько карточек","200 · список"],"why":"Клиенту придётся отбирать занятие самому и передавать лишние данные.","win":false}],"question":"Что передашь для списка занятий клуба Б на конкретную дату? Как отличишь неизвестный ID от пустого списка?","reference":"https://www.rfc-editor.org/rfc/rfc9110.html"},{"id":"contract","title":"Что сломалось в JSON?","story":"Мобильная команда передаёт код участника 0042. Нули важны. Зафиксируй договор так, чтобы клиент не терял их.","lesson":"OpenAPI задаёт операции, параметры и ответы. Схема описывает типы и обязательность. Строка \"0042\" отличается от числа 42. Пропущенное поле отличается от null.","nodes":["Приложение","Схема","Обработчик","Карточка"],"packet":"type: object\nrequired: [member, lesson]\nproperties:\n  member: {type: string, pattern: \"^[0-9]{4}$\"}\n  lesson: {type: string}\nadditionalProperties: false","variants":[{"label":"member = 42","hops":["Число 42","Ошибка типа","422 · не сохранено"],"why":"Договор ждёт строку. Повтор того же тела бессмыслен.","win":false},{"label":"member = null","hops":["Нет кода","Проверка типа","422 · не сохранено"],"why":"Ключ на месте, но значение недопустимо.","win":false},{"label":"member = \"0042\"","hops":["Четыре символа","Проверка пройдена","0042 · нули на месте"],"why":"Строка проходит схему. Это отдельный договор партнёра, в локальной лаборатории используются коды A42 и B07.","win":true}],"question":"Опиши три отрицательных теста и ответ с указанием проблемного поля.","reference":"https://spec.openapis.org/oas/v3.1.1.html"},{"id":"repeat","title":"Зависла кнопка оплаты","story":"После отправки брони пропал ответ. Клиент нажал ещё раз. Не создай второй билет.","lesson":"Тайм-аут говорит только о том, что ответ не пришёл вовремя. Идемпотентность сохраняет эффект одного намерения при повторе. Сервер сопоставляет ключ, клиента и содержимое операции с результатом.","nodes":["Анна","API брони","Записи","Повтор"],"packet":"POST /bookings\nIdempotency-Key: fest-42\nContent-Type: application/json\n\n{\"member\":\"A42\",\"lesson\":\"Y7\"}","variants":[{"label":"Тот же ключ и тело","hops":["Создан R7","Ответ потерян","200 · снова R7"],"why":"По договору первый запрос создал R7, повтор вернул ту же бронь. Уникальность нужно обеспечивать и при гонке.","win":true},{"label":"Новый ключ","hops":["Создан R7","Ответ потерян","201 · ещё R8"],"why":"Это другое намерение с точки зрения механизма ключей.","win":false},{"label":"Тот же ключ, другой участник","hops":["Создан R7","Тело изменилось","409 · конфликт"],"why":"Нельзя отдавать чужой результат. Исправь запрос.","win":false}],"question":"Что хранить рядом с ключом, сколько времени и как проверить две одновременные попытки?","reference":"https://www.rfc-editor.org/rfc/rfc9110.html"},{"id":"rights","title":"Кого пускают в кабинет?","story":"У партнёра есть доступ к расписанию. Он пытается изменить чужую бронь. Укажи ожидаемый результат при действительном токене без нужного права.","lesson":"OAuth 2.0 описывает делегирование доступа. Access token даёт разрешения в определённом контексте. Сервер проверяет также принадлежность объекта. В журнале сохраняй идентификатор запроса без секретов.","nodes":["Партнёр","Шлюз","Проверка прав","Бронь"],"packet":"PATCH /bookings/R7\nAuthorization: Bearer \u003cучебный токен>\nРазрешено только sessions:read","variants":[{"label":"Достаточно токена","hops":["Токен принят","Пропуск проверки","Изменена чужая бронь"],"why":"Подтверждённый доступ к расписанию не даёт прав на объект.","win":false},{"label":"Проверить права и объект","hops":["Токен действителен","Изменение запрещено","403 · без изменений"],"why":"Для этого договора — 403. Доступ ограничивают и по действию, и по объекту.","win":true},{"label":"Всегда вернуть 401","hops":["Токен действителен","Неверный диагноз","Бесполезный повтор"],"why":"Обновление такого же токена не добавляет право.","win":false}],"question":"Чем отличаются 401 и 403? Какие поля нужны в журнале поддержки?","reference":"https://www.rfc-editor.org/rfc/rfc6749"},{"id":"later","title":"Отчёт за пять минут","story":"Отчёт строится 5 минут, соединение клиента живёт 15 секунд. У мобильного приложения нет адреса для входящих уведомлений.","lesson":"При опросе клиент сам спрашивает о состоянии операции. 202 Accepted означает, что запрос принят. Ссылка на статус и рекомендуемая пауза позволяют дождаться готовности.","nodes":["Экран","Отчёты","Задание J7","Экран"],"packet":"POST /exports → 202\nLocation: /jobs/J7\nRetry-After: 10\nGET /jobs/J7 → {\"state\":\"running\"}","variants":[{"label":"Держать соединение","hops":["Запрос","15 секунд","Обрыв"],"why":"Работа ещё идёт. Срок соединения короче задачи.","win":false},{"label":"Каждый раз POST","hops":["Создать J7","Создать J8","Две работы"],"why":"Вместо проверки статуса заказали вторую выгрузку.","win":false},{"label":"202 и опрос по J7","hops":["202 · адрес статуса","running → done","Ссылка на файл"],"why":"Клиент повторяет GET с паузой и прекращает опрос в конечном состоянии.","win":true}],"question":"Нарисуй автомат состояний. Когда клиент перестаёт опрашивать и как показывает ошибку?","reference":"https://learn.microsoft.com/en-us/azure/architecture/patterns/asynchronous-request-reply"},{"id":"hook","title":"Платёж пришёл дважды","story":"Партнёр вызывает наш адрес после оплаты. Уведомление e7 повторилось после потери подтверждения. Начисли один абонемент.","lesson":"Webhook — входящий HTTP-запрос от партнёра при событии. Контракт задаёт проверку подлинности, ID, повторы и срок ответа. Подтверждай после надёжного приёма.","nodes":["Платёжный сервис","Наш URL","Учёт оплат","Абонемент"],"packet":"POST /payment-events\n{\"eventId\":\"e7\",\"payment\":\"P19\",\"state\":\"paid\"}","variants":[{"label":"Проверить и учесть один раз","hops":["Проверка источника","e7 уже сохранён","204 · один абонемент"],"why":"Дубль получает успешное подтверждение без повторного начисления. Проверь и бизнес-ключ платежа.","win":true},{"label":"Довериться любому POST","hops":["Подтверждение","Повтор e7","Два начисления"],"why":"Доставка по HTTP сама по себе не даёт доверия и уникальности.","win":false},{"label":"Ждать следующий вызов","hops":["Ответ потерян","Нет сверки","Статус неизвестен"],"why":"Периодическая сверка с партнёром нужна при пропуске события.","win":false}],"question":"Как обработать опоздавшее pending после paid? Что сверять при пропуске уведомления?","reference":"https://docs.github.com/en/webhooks/using-webhooks/best-practices-for-using-webhooks"},{"id":"sse","title":"Табло у входа","story":"Браузер показывает остаток мест. События приходят только с сервера. Нужен один HTTP-поток и восстановление после разрыва без ежесекундного опроса.","lesson":"SSE передаёт текстовые события по HTTP от сервера к клиенту. EventSource умеет переподключаться. Для восстановления сервер должен понимать последнюю позицию или отдавать свежий снимок.","nodes":["Табло","Подписка","Обновления","Табло"],"packet":"Content-Type: text/event-stream\n\nid: 18\ndata: {\"free\":3}\n\nid: 19\ndata: {\"free\":2}","variants":[{"label":"GET каждую секунду","hops":["Опрос","Много пустых ответов","Лишняя работа"],"why":"Это polling, нарушает условие.","win":false},{"label":"SSE с ID событий","hops":["Открыт поток","18 → 19","На экране 2"],"why":"После разрыва договорись о восстановлении по Last-Event-ID. При разрыве истории запрашивай снимок.","win":true},{"label":"Входящий webhook в браузер","hops":["Ищем URL клиента","Нет публичного адреса","Событие не дошло"],"why":"Браузер может открыть исходящее соединение сам.","win":false}],"question":"Чем отличается короткий опрос от long polling? Как восстановить экран после пропуска трёх событий?","reference":"https://developer.mozilla.org/en-US/docs/Web/API/Server-sent_events/Using_server-sent_events"},{"id":"ws","title":"Диспетчеры меняют зал","story":"Два диспетчера одновременно отправляют команды и получают подтверждения по одному постоянному каналу.","lesson":"WebSocket открывает двусторонний канал. Формат сообщений, подтверждения команд, восстановление и защита от устаревших правок — часть вашего договора.","nodes":["Диспетчер","Канал","Координатор","Оба экрана"],"packet":"{\"commandId\":\"c8\",\"room\":\"B\",\"expectedVersion\":4}\n{\"commandId\":\"c8\",\"state\":\"ok\",\"version\":5}","variants":[{"label":"Один SSE-поток","hops":["Поток открыт","Нет обратной команды","Зал не изменён"],"why":"Для отправки команды понадобился бы отдельный запрос.","win":false},{"label":"Отправлять без версии","hops":["Команда 1","Поздняя команда 2","Перезаписан зал"],"why":"Соединение не решает конфликт двух пользователей.","win":false},{"label":"WebSocket и проверка версии","hops":["Команда c8","Версия 4 → 5","Оба видят B"],"why":"Устаревшую правку надо отклонить с актуальным состоянием или предложить слияние.","win":true}],"question":"Как узнать об исполнении после разрыва до подтверждения?","reference":"https://developer.mozilla.org/en-US/docs/Web/API/WebSocket"},{"id":"soap","title":"Старая система бассейна","story":"Бассейн прислал WSDL и XSD. Обмен требует SOAP 1.2 с операцией CheckPass. Клиент клуба работает с JSON.","lesson":"WSDL описывает интерфейс, XSD — форму XML. Адаптер преобразует поля. SOAP Envelope содержит Body с операцией или Fault. Важны пространства имён и версия.","nodes":["Клуб","Адаптер","Бассейн","Клуб"],"packet":"\u003cs:Envelope xmlns:s=\"http://www.w3.org/2003/05/soap-envelope\" xmlns:p=\"urn:pool\">\n \u003cs:Body>\u003cp:CheckPass>\u003cp:id>0042\u003c/p:id>\u003c/p:CheckPass>\u003c/s:Body>\n\u003c/s:Envelope>","variants":[{"label":"Передать исходный JSON","hops":["JSON","Ждут Envelope","Ошибка формата"],"why":"Нужен перевод протокола.","win":false},{"label":"SOAP-адаптер по WSDL","hops":["Код строкой","Проверка XML","Результат прохода"],"why":"Раздели транспортный сбой, SOAP Fault и бизнес-отказ в доступе.","win":true},{"label":"Любой XML","hops":["XML без namespace","Неизвестная операция","Fault"],"why":"Одинаковое название элемента в другом пространстве имён имеет другой смысл.","win":false}],"question":"Сопоставь id, allowed и причину отказа. Как отличить просроченный билет от недоступного бассейна?","reference":"https://www.w3.org/TR/soap12-part1/"},{"id":"graphql","title":"Мобильная афиша","story":"Приложению нужно выбрать только название и свободные места из типизированной схемы. Новый экран не должен требовать отдельного метода.","lesson":"В GraphQL клиент выбирает поля из схемы. Резолвер получает данные для поля. Проверь errors даже при HTTP 200 и задай предел трудоёмкости.","nodes":["Экран","Схема","Резолвер","Ответ"],"packet":"query { session { name seats } }\n{\"data\":{\"session\":{\"name\":\"Йога\",\"seats\":1}}}","variants":[{"label":"Выбрать name и seats","hops":["Два поля","Данные занятия","Только нужные поля"],"why":"Сервер проверяет выборку по схеме. Количество запросов к источнику измеряется отдельно.","win":true},{"label":"Запросить freeSeats","hops":["Поля нет","Ошибка схемы","errors"],"why":"Если схема публикует только seats, новое имя требует согласования.","win":false},{"label":"Получить всё и удалить поля","hops":["Большой ответ","Передали лишнее","Лишний трафик"],"why":"Удаление данных на клиенте не уменьшило передачу.","win":false}],"question":"Почему один GraphQL-запрос может вызвать N+1 обращений к базе?","reference":"https://graphql.org/learn/queries/"},{"id":"grpc","title":"Проверка пропуска","story":"Два внутренних сервиса используют сгенерированные клиенты. Заверши вызов в бюджете 300 мс и сохрани совместимость старых клиентов.","lesson":"gRPC вызывает операцию сервиса по контракту. В Protobuf поля имеют номера. Unary — один запрос и один ответ, поток может идти от клиента, сервера или с обеих сторон. Deadline ограничивает ожидание.","nodes":["Турникет","Клиент RPC","PassService","Турникет"],"packet":"service PassService { rpc Check(Pass) returns (Verdict); }\nmessage Pass { string id = 1; string gate = 2; }","variants":[{"label":"Переиспользовать поле 1","hops":["id = 1","Старый клиент ждёт ID","Неверный пропуск"],"why":"После удаления поля резервируй его номер.","win":false},{"label":"Добавить поле 2 и deadline","hops":["Check · 300 мс","Сервис за 130 мс","Разрешение"],"why":"Новое поле необязательно для старых клиентов. Сервер должен сохранять прежнее поведение при его отсутствии.","win":true},{"label":"Ждать без ограничения","hops":["Вызов","Сервис за 2 с","Очередь у входа"],"why":"Срок ответа наружу нарушен.","win":false}],"question":"Что делать при DEADLINE_EXCEEDED и почему нельзя обещать отмену уже совершённой операции?","reference":"https://grpc.io/docs/what-is-grpc/core-concepts/"},{"id":"file","title":"Ночная сверка","story":"У партнёра нет API. В 02:00 он кладёт CSV на SFTP. В 02:01 файл ещё пишется. Загрузи пакет один раз.","lesson":"Файловый обмен — договор о расписании, формате, признаке завершённости и сверке. SFTP переносит файл, но не гарантирует завершённую бизнес-загрузку.","nodes":["Партнёр","SFTP","Импорт","Сверка"],"packet":"visits-08.csv.part → visits-08.csv\nbatchId=08 · UTF-8 · rows=2\nid;amountKop\n0042;12500\n0043;3500","variants":[{"label":"Читать .part","hops":["Одна строка","Импорт","Не хватает 3 500"],"why":"Частичный файл нельзя считать готовым.","win":false},{"label":"Добавлять при каждом чтении","hops":["Повтор файла","Четыре строки","Двойной итог"],"why":"Нужны ключ партии и проверка повторов.","win":false},{"label":"Дождаться готовности и сверить","hops":["Партия 08","2 строки · 16 000","160 ₽"],"why":"Сверь манифест, контрольную сумму и итоги до публикации. Ошибочную партию изолируй.","win":true}],"question":"Как сохранить ведущие нули, обработать неверную сумму и повтор файла с новым содержимым?","reference":"https://www.rfc-editor.org/rfc/rfc4180"},{"id":"version","title":"Партнёр меняет валюту","story":"В старой версии price=150 означает рубли. Новый поставщик прислал 15000 копеек. Старые клиенты ещё работают.","lesson":"Маппинг описывает источник, целевое поле, тип, единицы и правило преобразования. Смена единиц под прежним именем ломает смысл даже при том же типе.","nodes":["Поставщик","Адаптер","API v1 и v2","Экран"],"packet":"{ \"amountMinor\": 15000, \"currency\": \"RUB\" }\nv1.price = 150\nv2.amountMinor = 15000","variants":[{"label":"Версионировать и проверить","hops":["Копейки","Явное преобразование","150 ₽ в обеих версиях"],"why":"Зафиксируй точность, округление, срок поддержки v1 и тесты обеих версий.","win":true},{"label":"Передать число как есть","hops":["15000","Старое поле","15 000 ₽"],"why":"Договор сломан без ошибки типа.","win":false},{"label":"Прочитать таблицу поставщика","hops":["Доступ к БД","Смена колонки","Импорт упал"],"why":"Общая таблица связывает релизы. Для чтения можно согласовать стабильное представление и права вместо доступа к внутренним таблицам.","win":false}],"question":"Как проверить 15001 копейку, неизвестную валюту и отсутствие цены?","reference":"https://spec.openapis.org/oas/v3.1.1.html"},{"id":"limits","title":"Партнёр перегружен","story":"Провайдер вернул 429 с Retry-After 3 секунды. Пользователь готов ждать 2 секунды. Сохрани бюджет и не вызови шквал повторов.","lesson":"Тайм-аут ограничивает один вызов, общий бюджет включает повторы и паузы. Retry с растущей задержкой и случайным разбросом помогает при временных ошибках. Один trace ID связывает этапы.","nodes":["Экран","Шлюз","Партнёр","Экран"],"packet":"GET /sessions/Y7\nX-Request-ID: t42\n429 Too Many Requests\nRetry-After: 3","variants":[{"label":"Повторить немедленно","hops":["429","Ещё 429","Дополнительная нагрузка"],"why":"Нарушена просьба подождать.","win":false},{"label":"Ограничить ожидание","hops":["429","Бюджет меньше паузы","Показать время повтора"],"why":"Заверши ожидание и разреши повтор не раньше согласованного срока.","win":true},{"label":"Ждать в запросе 3 с","hops":["429","Пауза 3 с","Экран уже ушёл"],"why":"Общий бюджет превышен.","win":false}],"question":"Какие этапы и измерения передать поддержке? Как отличить 429, 422 и 503?","reference":"https://www.rfc-editor.org/rfc/rfc9110.html"},{"id":"exchange","title":"Шесть партнёров, три формата","story":"Пять клубов и бассейн отдают одни и те же посещения в трёх форматах. Нужен ночной отчёт. Онлайн-кассу менять нельзя.","lesson":"Адаптер переводит договор одного участника. ESB или интеграционная платформа может централизовать маршруты и преобразования. В пакетной ETL данные извлекают, преобразуют и загружают, а CDC фиксирует изменения источника.","nodes":["Партнёры","Адаптеры","Общая модель","Отчёт"],"packet":"source=pool · externalId=42 · at=12:00+03:00\nsource=gym · externalId=42 · at=09:00Z","variants":[{"label":"Общий ID без источника","hops":["Два события","Один ключ 42","Одна запись"],"why":"Номера у разных поставщиков могут совпадать.","win":false},{"label":"Шесть записей прямо в кассу","hops":["Совместный доступ","Смена схемы","Риск для продаж"],"why":"Для ночного отчёта достаточно согласованной выгрузки или отдельной витрины.","win":false},{"label":"Адаптеры и пакетная сверка","hops":["Разбор форматов","Источник + ID","Две записи"],"why":"Согласуй модель посещения, границы ответственности и правила обработки исправлений. Выделенная платформа оправдана при достаточном числе связей и команде сопровождения.","win":true}],"question":"Как перейти к обновлению за минуту и обработать удаление записи?","reference":"https://learn.microsoft.com/en-us/azure/architecture/patterns/anti-corruption-layer"}],"deliverable":"Передай договор обмена. Укажи инициатора и получателя, способ передачи, путь или имя файла, поля и типы, пример успешного обмена, поведение при повторе и ошибке.","words":["API — способ вызвать действие другой системы. Контракт описывает допустимые запросы, ответы и ошибки.","HTTP — обмен запросом и ответом. Метод задаёт действие, путь называет ресурс, заголовки передают служебные поля, тело несёт данные. 2xx означает успех на данном этапе, 4xx — проблему с запросом, 5xx — сбой на стороне сервера или его зависимостей.","JSON передаёт объекты и списки. \"0042\" — текст, 42 — число. Повтор идемпотентной операции сохраняет тот же ожидаемый эффект.","При опросе клиент сам спрашивает о готовности. Webhook — обращение к адресу получателя при событии. SSE передаёт поток с сервера, WebSocket позволяет обеим сторонам отправлять сообщения.","WSDL описывает веб-сервис, XSD задаёт структуру XML. Схема GraphQL перечисляет доступные поля. В gRPC клиент вызывает удалённую функцию по определению сервиса. SFTP используется для защищённого обмена файлами."],"hint":"В тренажёре попробуй повторить одну бронь. Быстрый старт на стенде — GET и два одинаковых POST. Здесь и далее вымышленные значения для разных партнёров могут иметь разные форматы."};
+const track='integrations',data={"title":"Интеграции","tag":"Договориться о данных","lead":"Клубы объединяют расписания. Анна хочет записаться через партнёра и получить один билет. Ты отвечаешь за договор между системами.","color":"#076955","lessons":[{"id":"http","title":"Куда отправить запрос?","story":"На экране йоги Y7 не хватает названия и числа мест. Покажи одну карточку, ничего не меняя.","lesson":"API описывает договор между программами. В REST у ресурса есть адрес. GET читает, POST передаёт данные на обработку. Path называет ресурс, query уточняет выборку, заголовок передаёт служебную информацию.","nodes":["Экран","HTTP API","Каталог","Экран"],"packet":"GET /sessions/Y7 HTTP/1.1\nAccept: application/json\n\n200 OK\n{\"id\":\"Y7\",\"name\":\"Йога\",\"seats\":1}","variants":[{"label":"POST /bookings","hops":["Создать бронь","Меняется состояние","201 · новая запись"],"why":"Просмотр стал побочным действием. Пользователь ещё не подтверждал запись.","win":false},{"label":"GET /sessions/Y7","hops":["Запрос карточки","Найден Y7","200 · одно место"],"why":"Сервис вернул представление нужной карточки. Если такой сессии нет, договоримся о 404.","win":true},{"label":"GET /sessions","hops":["Список занятий","Несколько карточек","200 · список"],"why":"Клиенту придётся отбирать занятие самому и передавать лишние данные.","win":false}],"question":"Что передашь для списка занятий клуба Б на конкретную дату? Как отличишь неизвестный ID от пустого списка?","reference":"https://www.rfc-editor.org/rfc/rfc9110.html","whyHere":{"term":"Ресурс","plain":"Карточка занятия доступна по адресу. Метод перед адресом говорит, что с ней сделать.","path":[["Экран","Йога · Y7","Человек выбрал одно занятие. Чтение расписания не должно занимать место."],["запрашивает","GET /sessions/Y7","Сегмент Y7 указывает на одну карточку. Без него получим коллекцию."],["Каталог","id = Y7","Каталог отвечает за расписание. Имя может быть одинаковым у разных тренировок."],["возвращает","200 · seats = 1","Сверь id в ответе с концом адреса. Число мест верно на момент чтения."],["Карточка","1 место","Пока посетитель читает экран, другой может занять место."]],"change":"Клиент нажал «Забронировать» и ждёт подтверждения.","choice":"Команда POST с участником и занятием даёт серверу возможность проверить остаток и создать бронь.","cost":"При потерянном ответе нужен безопасный повтор. Одна карточка с остатком не доказывает выдачу."}},{"id":"contract","title":"Что сломалось в JSON?","story":"Мобильная команда передаёт код участника 0042. Нули важны. Зафиксируй договор так, чтобы клиент не терял их.","lesson":"OpenAPI задаёт операции, параметры и ответы. Схема описывает типы и обязательность. Строка \"0042\" отличается от числа 42. Пропущенное поле отличается от null.","nodes":["Приложение","Схема","Обработчик","Карточка"],"packet":"type: object\nrequired: [member, lesson]\nproperties:\n  member: {type: string, pattern: \"^[0-9]{4}$\"}\n  lesson: {type: string}\nadditionalProperties: false","variants":[{"label":"member = 42","hops":["Число 42","Ошибка типа","422 · не сохранено"],"why":"Договор ждёт строку. Повтор того же тела бессмыслен.","win":false},{"label":"member = null","hops":["Нет кода","Проверка типа","422 · не сохранено"],"why":"Ключ на месте, но значение недопустимо.","win":false},{"label":"member = \"0042\"","hops":["Четыре символа","Проверка пройдена","0042 · нули на месте"],"why":"Строка проходит схему. Это отдельный договор партнёра, в локальной лаборатории используются коды A42 и B07.","win":true}],"question":"Опиши три отрицательных теста и ответ с указанием проблемного поля.","reference":"https://spec.openapis.org/oas/v3.1.1.html","whyHere":{"term":"Схема","plain":"Инструкция для приёмки данных. Описывает обязательные поля, допустимые типы и формат.","path":[["Код партнёра","0042","Нули входят в код. Никакой связи с внутренним A42 договор пока не задаёт."],["записать в JSON","member = \"0042\"","Кавычки сохраняют четыре знака. После преобразования в число останется 42."],["Правило","string · 4 цифры","Сначала проверяем тип строки. Затем сравниваем со знакомыми цифрами от 0 до 9."],["проверить","^[0-9]{4}$","Между началом и концом строки должно быть ровно четыре цифры. Наличие lesson проверяем отдельно."],["Карточка","member · 0042","Успешная проверка формы ещё не доказывает, что участник существует."]],"change":"Второй партнёр присылает A42.","choice":"Для второго формата задай отдельную схему и таблицу соответствий с внутренним номером.","cost":"Придётся поддерживать две версии. Отбрасывание нулей и букв может объединить разных людей."}},{"id":"repeat","title":"Зависла кнопка оплаты","story":"После отправки брони пропал ответ. Клиент нажал ещё раз. Не создай второй билет.","lesson":"Тайм-аут говорит только о том, что ответ не пришёл вовремя. Идемпотентность сохраняет эффект одного намерения при повторе. Сервер сопоставляет ключ, клиента и содержимое операции с результатом.","nodes":["Анна","API брони","Записи","Повтор"],"packet":"POST /bookings\nIdempotency-Key: fest-42\nContent-Type: application/json\n\n{\"member\":\"A42\",\"lesson\":\"Y7\"}","variants":[{"label":"Тот же ключ и тело","hops":["Создан R7","Ответ потерян","200 · снова R7"],"why":"По договору первый запрос создал R7, повтор вернул ту же бронь. Уникальность нужно обеспечивать и при гонке.","win":true},{"label":"Новый ключ","hops":["Создан R7","Ответ потерян","201 · ещё R8"],"why":"Это другое намерение с точки зрения механизма ключей.","win":false},{"label":"Тот же ключ, другой участник","hops":["Создан R7","Тело изменилось","409 · конфликт"],"why":"Нельзя отдавать чужой результат. Исправь запрос.","win":false}],"question":"Что хранить рядом с ключом, сколько времени и как проверить две одновременные попытки?","reference":"https://www.rfc-editor.org/rfc/rfc9110.html","whyHere":{"term":"Идемпотентность","plain":"Повтор одной команды даёт один бизнес-результат. Как номер заказа на квитанции, ключ надо сохранить до повтора.","path":[["Анна","member = A42","A42 отличает Анну от Бориса B07. Анна может совершить много разных покупок."],["записывается","member = A42 · lesson = Y7","Эти поля определяют содержание просьбы. Они не отличают повтор от следующей самостоятельной команды."],["Попытка","ключ fest-42","Клиент создал ключ до первого запроса и сохранил для всех его повторов."],["находит бронь","fest-42 → R7","При успешной обработке сохраняем ключ, содержание и результат согласованно. При повторе сверяем тело. Для другого участника возвращаем конфликт."],["Бронь","R7 · Y7","В истории бронь называется R7. В песочнице номера создаются заново. 201 и последующий 200 могут указывать на одну бронь."]],"change":"Анна хочет совершить ещё одну самостоятельную покупку.","choice":"Выдай новый ключ и заново проверь лимит мест и правила повторной покупки.","cost":"Старый ключ вернул бы прежнюю бронь. Новый ключ сам по себе не защищает от двойной продажи места."}},{"id":"rights","title":"Кого пускают в кабинет?","story":"У партнёра есть доступ к расписанию. Он пытается изменить чужую бронь. Укажи ожидаемый результат при действительном токене без нужного права.","lesson":"OAuth 2.0 описывает делегирование доступа. Access token даёт разрешения в определённом контексте. Сервер проверяет также принадлежность объекта. В журнале сохраняй идентификатор запроса без секретов.","nodes":["Партнёр","Шлюз","Проверка прав","Бронь"],"packet":"PATCH /bookings/R7\nAuthorization: Bearer \u003cучебный токен>\nРазрешено только sessions:read","variants":[{"label":"Достаточно токена","hops":["Токен принят","Пропуск проверки","Изменена чужая бронь"],"why":"Подтверждённый доступ к расписанию не даёт прав на объект.","win":false},{"label":"Проверить права и объект","hops":["Токен действителен","Изменение запрещено","403 · без изменений"],"why":"Для этого договора — 403. Доступ ограничивают и по действию, и по объекту.","win":true},{"label":"Всегда вернуть 401","hops":["Токен действителен","Неверный диагноз","Бесполезный повтор"],"why":"Обновление такого же токена не добавляет право.","win":false}],"question":"Чем отличаются 401 и 403? Какие поля нужны в журнале поддержки?","reference":"https://www.rfc-editor.org/rfc/rfc6749","whyHere":{"term":"Полномочие","plain":"Пропуск в здание и право открыть конкретный кабинет проверяют по отдельности.","path":[["Партнёр","токен действителен","Сервис распознаёт, от чьего имени пришёл запрос. В учебной схеме настоящих секретов нет."],["имеет право","scope = sessions:read","Договор разрешает чтение расписания. Изменение брони в этот список не входит."],["Операция","PATCH","Метод просит изменить существующий объект. Проверяем разрешение на действие."],["над объектом","/bookings/R7","Даже при праве записи проверяем доступ именно к R7. Номер сам по себе не даёт разрешения."],["Чужая бронь","R7 · без изменений","В данном контракте отвечаем 403 и оставляем запись без изменений."]],"change":"Тот же партнёр только читает доступную ему карточку расписания.","choice":"Проверь действительность токена, право чтения и доступ к занятию. Разрешённый GET может вернуть 200.","cost":"Права на другой ресурс проверяются отдельно. Без действительной аутентификации для защищённого метода нужен 401."}},{"id":"later","title":"Отчёт за пять минут","story":"Отчёт строится 5 минут, соединение клиента живёт 15 секунд. У мобильного приложения нет адреса для входящих уведомлений.","lesson":"При опросе клиент сам спрашивает о состоянии операции. 202 Accepted означает, что запрос принят. Ссылка на статус и рекомендуемая пауза позволяют дождаться готовности.","nodes":["Экран","Отчёты","Задание J7","Экран"],"packet":"POST /exports → 202\nLocation: /jobs/J7\nRetry-After: 10\nGET /jobs/J7 → {\"state\":\"running\"}","variants":[{"label":"Держать соединение","hops":["Запрос","15 секунд","Обрыв"],"why":"Работа ещё идёт. Срок соединения короче задачи.","win":false},{"label":"Каждый раз POST","hops":["Создать J7","Создать J8","Две работы"],"why":"Вместо проверки статуса заказали вторую выгрузку.","win":false},{"label":"202 и опрос по J7","hops":["202 · адрес статуса","running → done","Ссылка на файл"],"why":"Клиент повторяет GET с паузой и прекращает опрос в конечном состоянии.","win":true}],"question":"Нарисуй автомат состояний. Когда клиент перестаёт опрашивать и как показывает ошибку?","reference":"https://learn.microsoft.com/en-us/azure/architecture/patterns/asynchronous-request-reply","whyHere":{"term":"Опрос статуса","plain":"Вместо ожидания у стойки получаем номер готовящегося отчёта и периодически проверяем его.","path":[["Заявка","POST /exports","Формирование займёт 300 секунд. Связь с экраном живёт только 15."],["получает номер","202 · Location = /jobs/J7","202 подтверждает приём заявки. Файла пока может не быть."],["Задание","J7 · running","Сервис отчётов хранит состояние операции независимо от экрана."],["узнать статус","GET /jobs/J7","После указанной паузы повторяем GET с прежним номером. Дополнительный POST может создать второе задание."],["Файл","J7 · done","Покажи ссылку при готовности. Отдельно опиши завершение с ошибкой."]],"change":"Получатель — сервер партнёра с постоянным входящим адресом.","choice":"Можно отправить webhook о готовности с тем же J7. Клиенту не надо всё время спрашивать.","cost":"Понадобятся проверка отправителя, повторы уведомления и способ проверить пропущенную доставку."}},{"id":"hook","title":"Платёж пришёл дважды","story":"Партнёр вызывает наш адрес после оплаты. Уведомление e7 повторилось после потери подтверждения. Начисли один абонемент.","lesson":"Webhook — входящий HTTP-запрос от партнёра при событии. Контракт задаёт проверку подлинности, ID, повторы и срок ответа. Подтверждай после надёжного приёма.","nodes":["Платёжный сервис","Наш URL","Учёт оплат","Абонемент"],"packet":"POST /payment-events\n{\"eventId\":\"e7\",\"payment\":\"P19\",\"state\":\"paid\"}","variants":[{"label":"Проверить и учесть один раз","hops":["Проверка источника","e7 уже сохранён","204 · один абонемент"],"why":"Дубль получает успешное подтверждение без повторного начисления. Проверь и бизнес-ключ платежа.","win":true},{"label":"Довериться любому POST","hops":["Подтверждение","Повтор e7","Два начисления"],"why":"Доставка по HTTP сама по себе не даёт доверия и уникальности.","win":false},{"label":"Ждать следующий вызов","hops":["Ответ потерян","Нет сверки","Статус неизвестен"],"why":"Периодическая сверка с партнёром нужна при пропуске события.","win":false}],"question":"Как обработать опоздавшее pending после paid? Что сверять при пропуске уведомления?","reference":"https://docs.github.com/en/webhooks/using-webhooks/best-practices-for-using-webhooks","whyHere":{"term":"Webhook","plain":"Обратный вызов. Сервис, где произошло изменение, сам отправляет уведомление на заранее согласованный адрес.","path":[["Платёж","P19 · paid","У платежа может быть несколько событий, например оплата и возврат."],["порождает","payment = P19","Входящий обработчик проверяет источник и право изменить состояние платежа."],["Уведомление","eventId = e7","Строчная e важна. В этой задаче две доставки одного e7 обозначают один факт."],["учитывается","e7 → одна выдача","Сохранение номера обработанного события и начисление согласуем в одной операции. Затем отвечаем отправителю."],["Абонемент","выдан один раз","Ответ 204 мог потеряться в пути. Повторный вызов должен найти сохранённый результат."]],"change":"Партнёр не принимает входящих запросов.","choice":"Предложи запрашивать статус по P19 с ограниченной частотой и сверять зависшие операции.","cost":"Статус приходит с задержкой, а лишние опросы расходуют лимит API."}},{"id":"sse","title":"Табло у входа","story":"Браузер показывает остаток мест. События приходят только с сервера. Нужен один HTTP-поток и восстановление после разрыва без ежесекундного опроса.","lesson":"SSE передаёт текстовые события по HTTP от сервера к клиенту. EventSource умеет переподключаться. Для восстановления сервер должен понимать последнюю позицию или отдавать свежий снимок.","nodes":["Табло","Подписка","Обновления","Табло"],"packet":"Content-Type: text/event-stream\n\nid: 18\ndata: {\"free\":3}\n\nid: 19\ndata: {\"free\":2}","variants":[{"label":"GET каждую секунду","hops":["Опрос","Много пустых ответов","Лишняя работа"],"why":"Это polling, нарушает условие.","win":false},{"label":"SSE с ID событий","hops":["Открыт поток","18 → 19","На экране 2"],"why":"После разрыва договорись о восстановлении по Last-Event-ID. При разрыве истории запрашивай снимок.","win":true},{"label":"Входящий webhook в браузер","hops":["Ищем URL клиента","Нет публичного адреса","Событие не дошло"],"why":"Браузер может открыть исходящее соединение сам.","win":false}],"question":"Чем отличается короткий опрос от long polling? Как восстановить экран после пропуска трёх событий?","reference":"https://developer.mozilla.org/en-US/docs/Web/API/Server-sent_events/Using_server-sent_events","whyHere":{"term":"SSE","plain":"Один HTTP-ответ остаётся открытым. Сервер посылает в него новые данные по мере изменений.","path":[["Табло","последний ID · 18","Табло запомнило последнее применённое сообщение о трёх местах."],["подключается","Last-Event-ID = 18","Серверу сообщают, до какого места поток уже прочитан."],["Поток","события 18 и 19","Для восстановления сервис хранит небольшой журнал. Если его уже нет, нужен свежий снимок."],["досылает","id = 19 · free = 2","Номер нужен для возобновления. Значение free содержит готовый остаток."],["Экран","2 места","Показываем последнее значение. Складывать 3 и 2 нельзя."]],"change":"Оператор обязан отправлять команды и получать ответы по этому же каналу.","choice":"Выбери двусторонний WebSocket и опиши номера команд и подтверждения.","cost":"Придётся согласовать восстановление после разрыва. Для одних обновлений хватало SSE."}},{"id":"ws","title":"Диспетчеры меняют зал","story":"Два диспетчера одновременно отправляют команды и получают подтверждения по одному постоянному каналу.","lesson":"WebSocket открывает двусторонний канал. Формат сообщений, подтверждения команд, восстановление и защита от устаревших правок — часть вашего договора.","nodes":["Диспетчер","Канал","Координатор","Оба экрана"],"packet":"{\"commandId\":\"c8\",\"room\":\"B\",\"expectedVersion\":4}\n{\"commandId\":\"c8\",\"state\":\"ok\",\"version\":5}","variants":[{"label":"Один SSE-поток","hops":["Поток открыт","Нет обратной команды","Зал не изменён"],"why":"Для отправки команды понадобился бы отдельный запрос.","win":false},{"label":"Отправлять без версии","hops":["Команда 1","Поздняя команда 2","Перезаписан зал"],"why":"Соединение не решает конфликт двух пользователей.","win":false},{"label":"WebSocket и проверка версии","hops":["Команда c8","Версия 4 → 5","Оба видят B"],"why":"Устаревшую правку надо отклонить с актуальным состоянием или предложить слияние.","win":true}],"question":"Как узнать об исполнении после разрыва до подтверждения?","reference":"https://developer.mozilla.org/en-US/docs/Web/API/WebSocket","whyHere":{"term":"Версия","plain":"Номер редакции состояния. Перед записью сервер проверяет, совпадает ли прочитанная редакция с текущей.","path":[["Команда","c8 · зал B","Диспетчер видел зал в версии 4 и хочет изменить его на B."],["ожидает","expectedVersion = 4","Условие и запись проверяем как одно действие. Иначе параллельная команда может затереть результат."],["Состояние","4 → 5","При совпадении меняем зал и увеличиваем номер. При расхождении нужно запросить текущее состояние."],["подтверждает","commandId = c8 · version = 5","Номер команды связывает ответ с отправителем. Версия указывает новое состояние для обоих экранов."],["Экраны","зал B · v5","Потерянный ответ проверяем по номеру команды. Канал сам не разрешает конфликты."]],"change":"Табло только показывает изменения. Команды вводятся в другой программе.","choice":"SSE передаёт поток с сервера на экран без двустороннего протокола команд.","cost":"Сохрани номер последнего события и определи поведение при пропуске истории."}},{"id":"soap","title":"Старая система бассейна","story":"Бассейн прислал WSDL и XSD. Обмен требует SOAP 1.2 с операцией CheckPass. Клиент клуба работает с JSON.","lesson":"WSDL описывает интерфейс, XSD — форму XML. Адаптер преобразует поля. SOAP Envelope содержит Body с операцией или Fault. Важны пространства имён и версия.","nodes":["Клуб","Адаптер","Бассейн","Клуб"],"packet":"\u003cs:Envelope xmlns:s=\"http://www.w3.org/2003/05/soap-envelope\" xmlns:p=\"urn:pool\">\n \u003cs:Body>\u003cp:CheckPass>\u003cp:id>0042\u003c/p:id>\u003c/p:CheckPass>\u003c/s:Body>\n\u003c/s:Envelope>","variants":[{"label":"Передать исходный JSON","hops":["JSON","Ждут Envelope","Ошибка формата"],"why":"Нужен перевод протокола.","win":false},{"label":"SOAP-адаптер по WSDL","hops":["Код строкой","Проверка XML","Результат прохода"],"why":"Раздели транспортный сбой, SOAP Fault и бизнес-отказ в доступе.","win":true},{"label":"Любой XML","hops":["XML без namespace","Неизвестная операция","Fault"],"why":"Одинаковое название элемента в другом пространстве имён имеет другой смысл.","win":false}],"question":"Сопоставь id, allowed и причину отказа. Как отличить просроченный билет от недоступного бассейна?","reference":"https://www.w3.org/TR/soap12-part1/","whyHere":{"term":"Адаптер","plain":"Переводчик между форматами. WSDL описывает вызовы сервиса, XSD задаёт форму XML.","path":[["Клуб","id = \"0042\"","Внутри клуба код передают строкой. Нули имеют смысл."],["переводит","JSON id → p:id","Сопоставляем поля по договору. Простая смена заголовка не превратит JSON в XML."],["Операция","CheckPass","Envelope — конверт SOAP. Внутри Body лежит операция в пространстве имён бассейна."],["проверяет","p:CheckPass / p:id = 0042","Сверяем имя операции, пространство имён и значение кода с договором."],["Бассейн","решение о проходе","Отказ из-за срока пропуска и отсутствие ответа сервера требуют разных действий."]],"change":"Бассейн начал принимать тот же JSON, что и приложение.","choice":"Проверь совпадение смыслов полей и ошибок, затем можно вызвать API напрямую.","cost":"Зависимость от изменений партнёра перейдёт к вызывающему сервису. Нужны проверки договора."}},{"id":"graphql","title":"Мобильная афиша","story":"Приложению нужно выбрать только название и свободные места из типизированной схемы. Новый экран не должен требовать отдельного метода.","lesson":"В GraphQL клиент выбирает поля из схемы. Резолвер получает данные для поля. Проверь errors даже при HTTP 200 и задай предел трудоёмкости.","nodes":["Экран","Схема","Резолвер","Ответ"],"packet":"query { session { name seats } }\n{\"data\":{\"session\":{\"name\":\"Йога\",\"seats\":1}}}","variants":[{"label":"Выбрать name и seats","hops":["Два поля","Данные занятия","Только нужные поля"],"why":"Сервер проверяет выборку по схеме. Количество запросов к источнику измеряется отдельно.","win":true},{"label":"Запросить freeSeats","hops":["Поля нет","Ошибка схемы","errors"],"why":"Если схема публикует только seats, новое имя требует согласования.","win":false},{"label":"Получить всё и удалить поля","hops":["Большой ответ","Передали лишнее","Лишний трафик"],"why":"Удаление данных на клиенте не уменьшило передачу.","win":false}],"question":"Почему один GraphQL-запрос может вызвать N+1 обращений к базе?","reference":"https://graphql.org/learn/queries/","whyHere":{"term":"Резолвер","plain":"Функция, которая добывает значение поля, запрошенного клиентом.","path":[["Экран","name · seats","Клиент перечисляет только те поля карточки, которые рисует."],["выбирает","session { name seats }","Схема проверяет, существуют ли запрошенные поля. freeSeats в ней нет."],["Запрос","session","Сервер решает, как получить данные занятия. Один запрос с телефона может создать много чтений внутри."],["собирает","data.session → name, seats","Сопоставь список полей с ответом. Проверь также errors, даже если транспорт вернул 200."],["Ответ","Йога · 1 место","Для списка измерь количество внутренних обращений и попробуй загрузить данные пакетом."]],"change":"У всех клиентов одна стабильная публичная карточка.","choice":"Можно начать с GET по постоянному адресу и повторно использовать сохранённые ответы с проверкой свежести.","cost":"Новые варианты экранов потребуют расширить договор или загружать лишние поля."}},{"id":"grpc","title":"Проверка пропуска","story":"Два внутренних сервиса используют сгенерированные клиенты. Заверши вызов в бюджете 300 мс и сохрани совместимость старых клиентов.","lesson":"gRPC вызывает операцию сервиса по контракту. В Protobuf поля имеют номера. Unary — один запрос и один ответ, поток может идти от клиента, сервера или с обеих сторон. Deadline ограничивает ожидание.","nodes":["Турникет","Клиент RPC","PassService","Турникет"],"packet":"service PassService { rpc Check(Pass) returns (Verdict); }\nmessage Pass { string id = 1; string gate = 2; }","variants":[{"label":"Переиспользовать поле 1","hops":["id = 1","Старый клиент ждёт ID","Неверный пропуск"],"why":"После удаления поля резервируй его номер.","win":false},{"label":"Добавить поле 2 и deadline","hops":["Check · 300 мс","Сервис за 130 мс","Разрешение"],"why":"Новое поле необязательно для старых клиентов. Сервер должен сохранять прежнее поведение при его отсутствии.","win":true},{"label":"Ждать без ограничения","hops":["Вызов","Сервис за 2 с","Очередь у входа"],"why":"Срок ответа наружу нарушен.","win":false}],"question":"Что делать при DEADLINE_EXCEEDED и почему нельзя обещать отмену уже совершённой операции?","reference":"https://grpc.io/docs/what-is-grpc/core-concepts/","whyHere":{"term":"Дедлайн","plain":"Предельный срок, к которому клиент готов принять результат. Сеть и преобразование данных тоже тратят время.","path":[["Турникет","Pass.id · поле 1","Номер 1 задаёт место поля в двоичном договоре. Это не номер пропуска."],["вызывает","PassService.Check(Pass)","Клиент создан по описанию сервиса. Старый клиент по-прежнему передаёт id в поле 1."],["Сервис","gate · поле 2","Для нового признака берём новый номер. Предусмотри отсутствие gate у прежних клиентов."],["отвечает","130 + 60 = 190 мс","В этом примере из 300 мс остаётся 110. При истечении времени клиент не знает, успел ли сервер выполнить действие."],["Решение","Verdict","Перед повтором изменяющей команды выясни состояние первой попытки."]],"change":"Обмен нужен внешнему сайту без сгенерированного клиента.","choice":"Для простой проверки подойдёт HTTP API с JSON и описанием полей.","cost":"Понадобится поддерживать сопоставление кодов ошибок, форматов и общего бюджета времени."}},{"id":"file","title":"Ночная сверка","story":"У партнёра нет API. В 02:00 он кладёт CSV на SFTP. В 02:01 файл ещё пишется. Загрузи пакет один раз.","lesson":"Файловый обмен — договор о расписании, формате, признаке завершённости и сверке. SFTP переносит файл, но не гарантирует завершённую бизнес-загрузку.","nodes":["Партнёр","SFTP","Импорт","Сверка"],"packet":"visits-08.csv.part → visits-08.csv\nbatchId=08 · UTF-8 · rows=2\nid;amountKop\n0042;12500\n0043;3500","variants":[{"label":"Читать .part","hops":["Одна строка","Импорт","Не хватает 3 500"],"why":"Частичный файл нельзя считать готовым.","win":false},{"label":"Добавлять при каждом чтении","hops":["Повтор файла","Четыре строки","Двойной итог"],"why":"Нужны ключ партии и проверка повторов.","win":false},{"label":"Дождаться готовности и сверить","hops":["Партия 08","2 строки · 16 000","160 ₽"],"why":"Сверь манифест, контрольную сумму и итоги до публикации. Ошибочную партию изолируй.","win":true}],"question":"Как сохранить ведущие нули, обработать неверную сумму и повтор файла с новым содержимым?","reference":"https://www.rfc-editor.org/rfc/rfc4180","whyHere":{"term":"Партия","plain":"Набор строк, который обрабатывают как одно поступление. Расширение .part предупреждает, что запись ещё идёт.","path":[["Файл","visits-08.csv","По этому договору готовность отмечают переименованием. Имя временного файла заканчивается на .part."],["опознаём","batchId = 08","В журнале хранится номер партии и контрольная сумма. Одинаковый номер с другим содержимым требует сверки."],["Импорт","0042 и 0043","Сохраняем коды строками. Считаем число строк и суммы до публикации."],["сверяем","12 500 + 3 500 = 16 000 коп.","Сверь две строки с итогом. При недостаче изолируй пакет до выяснения причин."],["Отчёт","160 ₽","Успешный повтор не удваивает итог. Сохраняем отметку о завершённой партии."]],"change":"Турникету нужно решение за доли секунды.","choice":"Подготовь синхронный API проверки с ограничением времени или заранее обновляемый локальный список.","cost":"Ночной файл подходит для сверки. Для быстрого решения придётся согласовать свежесть и поведение без связи."}},{"id":"version","title":"Партнёр меняет валюту","story":"В старой версии price=150 означает рубли. Новый поставщик прислал 15000 копеек. Старые клиенты ещё работают.","lesson":"Маппинг описывает источник, целевое поле, тип, единицы и правило преобразования. Смена единиц под прежним именем ломает смысл даже при том же типе.","nodes":["Поставщик","Адаптер","API v1 и v2","Экран"],"packet":"{ \"amountMinor\": 15000, \"currency\": \"RUB\" }\nv1.price = 150\nv2.amountMinor = 15000","variants":[{"label":"Версионировать и проверить","hops":["Копейки","Явное преобразование","150 ₽ в обеих версиях"],"why":"Зафиксируй точность, округление, срок поддержки v1 и тесты обеих версий.","win":true},{"label":"Передать число как есть","hops":["15000","Старое поле","15 000 ₽"],"why":"Договор сломан без ошибки типа.","win":false},{"label":"Прочитать таблицу поставщика","hops":["Доступ к БД","Смена колонки","Импорт упал"],"why":"Общая таблица связывает релизы. Для чтения можно согласовать стабильное представление и права вместо доступа к внутренним таблицам.","win":false}],"question":"Как проверить 15001 копейку, неизвестную валюту и отсутствие цены?","reference":"https://spec.openapis.org/oas/v3.1.1.html","whyHere":{"term":"Версия договора","plain":"Две версии могут хранить одну цену в разных единицах. Запиши единицу измерения рядом с полем.","path":[["Поставщик","15 000 · RUB","amountMinor содержит сумму в минимальных единицах указанной валюты."],["передаёт","amountMinor = 15000","Для RUB это копейки. Проверяем валюту до пересчёта."],["Адаптер","100 коп. за 1 ₽","Для старого формата делим на 100. Для нового сохраняем исходное число и код валюты."],["преобразует","v1.price = 150","Проверь крайний случай 15001. Старая целочисленная цена не выразит точную сумму."],["Экраны","150 ₽","Оба клиента должны показать одно и то же значение."]],"change":"Всем клиентам теперь доступны копейки.","choice":"Переведи их на единый договор v2 после проверки расчётов и наблюдения за обращениями к v1.","cost":"Раннее отключение v1 сломает забытые клиенты. Отдельно проверь старые сохранённые заказы."}},{"id":"limits","title":"Партнёр перегружен","story":"Провайдер вернул 429 с Retry-After 3 секунды. Пользователь готов ждать 2 секунды. Сохрани бюджет и не вызови шквал повторов.","lesson":"Тайм-аут ограничивает один вызов, общий бюджет включает повторы и паузы. Retry с растущей задержкой и случайным разбросом помогает при временных ошибках. Один trace ID связывает этапы.","nodes":["Экран","Шлюз","Партнёр","Экран"],"packet":"GET /sessions/Y7\nX-Request-ID: t42\n429 Too Many Requests\nRetry-After: 3","variants":[{"label":"Повторить немедленно","hops":["429","Ещё 429","Дополнительная нагрузка"],"why":"Нарушена просьба подождать.","win":false},{"label":"Ограничить ожидание","hops":["429","Бюджет меньше паузы","Показать время повтора"],"why":"Заверши ожидание и разреши повтор не раньше согласованного срока.","win":true},{"label":"Ждать в запросе 3 с","hops":["429","Пауза 3 с","Экран уже ушёл"],"why":"Общий бюджет превышен.","win":false}],"question":"Какие этапы и измерения передать поддержке? Как отличить 429, 422 и 503?","reference":"https://www.rfc-editor.org/rfc/rfc9110.html","whyHere":{"term":"Бюджет времени","plain":"Всё время от нажатия до ответа. Ожидание повтора входит в этот же срок.","path":[["Запрос","t42 · Y7","t42 нужен для поиска вызова в журналах. Он сам по себе не защищает от повторной покупки."],["получает","429 · Retry-After = 3","Партнёр просит снизить частоту и подождать три секунды."],["Пауза","3 секунды","Не начинай повтор, пока не проверишь оставшееся время."],["сравнить","3 с > 2 с","Даже пауза превышает срок ожидания. Покажи, когда можно повторить."],["Экран","бюджет 2 с","Пользователь должен получить понятный ответ в пределах двух секунд."]],"change":"Фоновая задача может ждать десять секунд.","choice":"Допусти ограниченный повтор после паузы и добавь небольшой случайный сдвиг между клиентами.","cost":"Вычти уже потраченное время. Бесконечные повторы увеличат перегрузку."}},{"id":"exchange","title":"Шесть партнёров, три формата","story":"Пять клубов и бассейн отдают одни и те же посещения в трёх форматах. Нужен ночной отчёт. Онлайн-кассу менять нельзя.","lesson":"Адаптер переводит договор одного участника. ESB или интеграционная платформа может централизовать маршруты и преобразования. В пакетной ETL данные извлекают, преобразуют и загружают, а CDC фиксирует изменения источника.","nodes":["Партнёры","Адаптеры","Общая модель","Отчёт"],"packet":"source=pool · externalId=42 · at=12:00+03:00\nsource=gym · externalId=42 · at=09:00Z","variants":[{"label":"Общий ID без источника","hops":["Два события","Один ключ 42","Одна запись"],"why":"Номера у разных поставщиков могут совпадать.","win":false},{"label":"Шесть записей прямо в кассу","hops":["Совместный доступ","Смена схемы","Риск для продаж"],"why":"Для ночного отчёта достаточно согласованной выгрузки или отдельной витрины.","win":false},{"label":"Адаптеры и пакетная сверка","hops":["Разбор форматов","Источник + ID","Две записи"],"why":"Согласуй модель посещения, границы ответственности и правила обработки исправлений. Выделенная платформа оправдана при достаточном числе связей и команде сопровождения.","win":true}],"question":"Как перейти к обновлению за минуту и обработать удаление записи?","reference":"https://learn.microsoft.com/en-us/azure/architecture/patterns/anti-corruption-layer","whyHere":{"term":"Составной ключ","plain":"Номер вместе с источником играет роль полного адреса. В разных клубах нумерация начинается заново.","path":[["Бассейн","pool · 42","Первый источник передал событие в 12:00 по Москве."],["нормализуем","pool/42 · 09:00 UTC","Приводим время к одной зоне, но сохраняем код источника и исходный номер."],["Отчёт","два визита","Одинаковый момент и номер сами по себе не доказывают, что речь идёт об одном событии."],["сравнить с","gym/42 · 09:00 UTC","Вторая строка пришла из другого клуба. У неё независимый номер."],["Спортзал","gym · 42","В журнале повторов проверяем оба поля и при необходимости версию события."]],"change":"Появился общий реестр, который выдаёт глобальный ID до рассылки во все клубы.","choice":"Используй этот ID для сверки одинакового события из нескольких источников.","cost":"Нужны правила перехода для старых записей без глобального номера и разбор противоречивых копий.","reverse":3}}],"deliverable":"Передай договор обмена. Укажи инициатора и получателя, способ передачи, путь или имя файла, поля и типы, пример успешного обмена, поведение при повторе и ошибке.","words":["API — способ вызвать действие другой системы. Контракт описывает допустимые запросы, ответы и ошибки.","HTTP — обмен запросом и ответом. Метод задаёт действие, путь называет ресурс, заголовки передают служебные поля, тело несёт данные. 2xx означает успех на данном этапе, 4xx — проблему с запросом, 5xx — сбой на стороне сервера или его зависимостей.","JSON передаёт объекты и списки. \"0042\" — текст, 42 — число. Повтор идемпотентной операции сохраняет тот же ожидаемый эффект.","При опросе клиент сам спрашивает о готовности. Webhook — обращение к адресу получателя при событии. SSE передаёт поток с сервера, WebSocket позволяет обеим сторонам отправлять сообщения.","WSDL описывает веб-сервис, XSD задаёт структуру XML. Схема GraphQL перечисляет доступные поля. В gRPC клиент вызывает удалённую функцию по определению сервиса. SFTP используется для защищённого обмена файлами."],"hint":"В тренажёре попробуй повторить одну бронь. Быстрый старт на стенде — GET и два одинаковых POST. Здесь и далее вымышленные значения для разных партнёров могут иметь разные форматы."};
+// В каждой истории поля, стрелки и разбор выбора строятся из одной модели.
+// Техническая диаграмма использует ту же ветку и тот же шаг, что и история.
+function sequence(x,v){
+ return `<div class="sequence"><div class="seqHeads">${x.nodes.map((name,j)=>`<button data-do="step-${j}" ${pressed(step===j)}>${esc(name)}</button>`).join('')}</div>
+ <div class="lanes">${x.nodes.map((_,j)=>`<i style="left:${12.5+j*25}%"></i>`).join('')}
+ ${v.hops.map((msg,j)=>`<button data-do="step-${j+1}" class="event ${step>j?'sent':''}" style="margin-left:${j*25}%" ${pressed(step===j+1)}><b>${j+1} · ${esc(step>j?msg:'Открыть шаг')}</b><em><span></span></em></button>`).join('')}</div></div>`
+}
+const investigations=[
+ ['Две брони после одного клика','Анна хотела занять одно место. Первая отправка прошла, но приложение не дождалось ответа.',
+ ['member=A42 · lesson=Y7 · key=fest-42','201 · booking=R7','повтор A42, Y7 · key=fest-43','201 · booking=R8'],
+ ['Имя участника','Ключ повтора','Номер зала'],1,'При повторе сменился ключ. Сервис получил новую команду. Найди обе брони до отмены лишней и согласуй повтор с исходным ключом.','integrations','repeat'],
+ ['Куда делись деньги?','Выписка подтверждает списание, касса показывает ожидание. У покупателя есть ещё одна вчерашняя оплата.',
+ ['бронь R7 · ref=R7-1','касса · timeout','банк · P18 · ref=R6-1 · paid','банк · P19 · ref=R7-1 · paid'],
+ ['Оплата P18','Оплата P19','Повторить списание'],1,'Связь доказывает R7-1. Тот же клиент мог заплатить за другой заказ. Проверь срок резерва до выдачи или возврата.','design','payment'],
+ ['Два листа на принтере','Получатель повторил работу после разрыва связи. Докажи, что на входе была повторная доставка.',
+ ['eventId=E19 · ticket=T7','печать T7 · разрыв до ACK','eventId=E19 · redelivered=true','печать T7 · ACK'],
+ ['Тот же E19 и отметка повтора','Тот же принтер','Вторая бумажная копия'],0,'Событие E19 доставлено снова. Для проверки печати отдельно сопоставь T7 с надёжным журналом принтера. Один факт доставки ещё не доказывает печать.','brokers','ack'],
+ ['Посещение пропало из отчёта','Входы лежат в P1. Сверь события со стартом читателя после перезапуска.',
+ ['P1 · 17 и 18 учтены','P1 · 19 ещё не обработан','группа stats · commit=20','после сбоя чтение с 20'],
+ ['Начать с 20','Начать с 18','Проверить и вернуть 19'],2,'Позиция 19 оказалась за сохранённой границей. Сверь фактический эффект и повторно обработай пропуск, предусмотрев защиту от дублей.','brokers','offset']
+];
+let incident=0,suspect=-1;
+function investigation(){
+ const [name,story,rows,choices,correct,why,m,id]=investigations[incident];
+ return `<span class="over">Практика поддержки · 4 случая</span><h2>Где оборвалась связь?</h2>
+ <div class="buttons">${investigations.map(([label],j)=>`<button data-ticket="${j}" ${pressed(incident===j)}>${j+1} · ${esc(label)}</button>`).join('')}</div>
+ <p>${esc(story)}</p><div class="evidence">${rows.map((row,j)=>`<div><small>${zero(j)}</small> ${esc(row)}</div>`).join('')}</div>
+ <div class="buttons">${choices.map((option,j)=>`<button data-clue="${j}" ${pressed(suspect===j)}>${esc(option)}</button>`).join('')}</div>
+ <div aria-live="polite">${suspect<0?'<p>Сравни строки журнала и выбери ответ. У каждого случая свой набор данных.</p>':`<div class="feedback ${suspect===correct?'':'warn'}"><b>${suspect===correct?'Связь найдена':'Проверь ещё раз'}</b><p>${suspect===correct?esc(why):['Сравни, что изменилось между первой отправкой и третьей строкой.','Сверь ссылку R7-1 с обеими строками банка.','Ищи номер события и признак повторной доставки.','Commit задаёт следующую позицию. Найди первую незавершённую запись.'][incident]}</p>${suspect===correct?click('Сохранить вывод','saveClue'):''} <a href="${hrefCase(m,id,'inside')}">К разбору →</a></div>`}</div>`;
+}
+document.addEventListener('click',ev=>{
+ const btn=ev.target.closest('button');
+ if(!btn||mode!=='links')return;
+ const d=btn.dataset;
+ if(d.ticket!==undefined){incident=+d.ticket;suspect=-1}
+ else if(d.clue!==undefined)suspect=+d.clue;
+ else if(d.do==='saveClue'){
+  const [name,,rows,,correct,why]=investigations[incident];
+  if(suspect===correct)saveEntry(name+'\n'+rows.join('\n')+'\n'+why);
+  return;
+ }else return;
+ $('#audit').innerHTML=investigation();
+ keepFocus(d.ticket!==undefined?'[data-ticket="'+incident+'"]':'[data-clue="'+suspect+'"]');
+});
+let selected=-1,changed=false,guess=-1,traceIndex=0,liveResult=null;
+const whyHere=()=>items[current].whyHere;
+const titleOf=['Интеграции','Брокеры','Архитектура'];
+function band(x){
+ const {path}=x.whyHere;
+ return `<section class="band" aria-label="Связи в примере"><div class="row"><b>Как связаны данные</b><a href="${url('links')}">От Анны до турникета ↗</a></div>
+ <div class="chain">${path.map(([name,value],i)=>`<button data-part="${i}" class="${i%2?'arrow':'entity'}${x.whyHere.reverse===i?' reverse':''}" aria-expanded="${selected===i}">${i%2?`<span>${esc(name)}</span><i></i>`:`${icon((track==='brokers'?[4,5,3]:track==='design'?[1,5,2]:[0,2,3])[i/2])}<span>${esc(name)}<strong>${esc(value)}</strong></span>`}</button>`).join('')}</div>
+ <div class="explain" aria-live="polite">${selected<0?'Нажми на карточку, чтобы увидеть поля, или на стрелку, чтобы проверить связь.':explain(x,selected)}</div></section>`
+}
+function explain(x,i){
+ const p=x.whyHere.path,[label,code,note]=p[i];
+ return `<b>${esc(i%2?p[i-1][0]+(x.whyHere.reverse===i?' ← ':' → ')+p[i+1][0]:label)}</b> <code>${esc(code)}</code><p>${esc(note)}</p>`;
+}
+function term(x){
+ return `<div class="term"><b>${esc(x.whyHere.term)}</b> · ${esc(x.whyHere.plain)}</div>`
+}
+const focusKey=()=>[0,1,3,4][step];
+function inspectStep(x){
+ const v=x.variants[variant],k=focusKey(),p=x.whyHere.path;
+ const caption=step?x.nodes[step-1]+' → '+x.nodes[step]:x.nodes[0];
+ return `<div class="tech"><div class="stageInfo"><span class="over">${step?'Передача '+step:'На входе'} · ${esc(caption)}</span>
+ <h3>${esc(step?v.hops[step-1]:'Что известно до первого действия?')}</h3>
+ <div class="term"><b>Выбрано · ${esc(v.label)}</b><p>${esc(step?v.hops.slice(0,step).join(' → '):'Сравни выбранное действие с тем, что просит клиент.')}</p>${step===3?esc(v.why):''}</div>
+ <div class="datum"><b>Контрольный пример · ${esc(x.variants.find(r=>r.win).label)}</b>${explain(x,k)}</div>
+ <p class="fine">${step===0?'Перед запуском проверь исходные значения. Одна и та же заявка пойдёт разными путями.':step<3?'Строки ниже показывают тот же шаг при других решениях. Нажми на одну из них, чтобы поменять путь.':'Сравни итог с контрольным примером.'}</p></div>
+ <div class="packet"><b>Данные задачи</b><pre>${esc(x.packet)}</pre>
+ <b>Три объекта</b>${[0,2,4].map(i=>`<button data-focus="${i}" ${pressed(i===selected)}>${esc(p[i][0])} · ${esc(p[i][1])}</button>`).join('')}
+ <p>${esc(p[selected>=0?selected:2][2])}</p></div></div>
+ <div class="comparisonPaths"><b>Сравни на одном шаге</b>
+ ${x.variants.map((item,j)=>`<button data-switch-path="${j}" ${pressed(variant===j)}><span>${esc(item.label)}</span><span>${esc(step?item.hops[step-1]:x.nodes[0])}</span></button>`).join('')}</div>
+ <div class="buttons">${click('Сохранить шаг','saveTrace')}<a class="btn" href="${url('choice')}">Когда это применять →</a></div>`
+}
+function inside(x){
+ if(variant<0)variant=0;
+ return `<article class="card">${term(x)}<h2>Что происходит внутри</h2>
+ <p>Нажми «Пуск». Читай сверху вниз. Столбцы обозначают этапы, стрелки показывают передачи. Открой любую строку и выбери другой вариант на том же шаге.</p>
+ <div class="buttons choices">${x.variants.map((v,j)=>`<button data-switch-path="${j}" ${pressed(j===variant)}>${esc(v.label)}</button>`).join('')}</div>
+ <div id="screen">${screen(x)}</div><div id="inspect">${inspectStep(x)}</div></article>`
+}
+function decision(x){
+ const d=x.whyHere,v=x.variants[guess];
+ return `<article class="card">${term(x)}<h2>Как выбрать решение</h2>
+ <div class="buttons">${['Исходное условие','Изменить требование'].map((l,i)=>`<button data-change="${i}" ${pressed(Number(changed)===i)}>${l}</button>`).join('')}</div>
+ <div class="change"><span class="over">${changed?'Новое требование':'Задача'}</span><p>${esc(changed?d.change:x.story)}</p></div>
+ ${changed?`<div class="pros"><div><b>Что теперь подойдёт</b><p>${esc(d.choice)}</p></div><div><b>Что придётся учесть</b><p>${esc(d.cost)}</p></div></div>
+ <p>Вернись к исходному условию. Объясни, какое требование повлияло на решение.</p>`:
+ `<div class="buttons">${x.variants.map((r,j)=>`<button data-guess="${j}" ${pressed(j===guess)}>${esc(r.label)}</button>`).join('')}</div>
+ ${v?`<div class="feedback ${v.win?'':'warn'}"><b>${v.win?'Правило соблюдено':'Где возникнет проблема'}</b><p>${esc(v.hops.join(' → '))}</p>${esc(v.why)}</div>`:'<p>Выбери вариант и проверь, что изменится для клиента.</p>'}
+ <details><summary>Сравнить последствия всех решений</summary>${x.variants.map(r=>`<p><b>${esc(r.label)}</b> · ${esc(r.why)}</p>`).join('')}</details>`}
+ <div class="buttons">${v||changed?click('Сохранить сравнение','saveDecision'):''}<a href="${url('inside')}">Посмотреть изнутри</a><a href="${url('lab')}">Изменить данные →</a></div>
+ <p class="fine">${esc(x.question)}</p><a href="${x.reference}" target="_blank" rel="noopener">Документация по теме ↗</a></article>`
+}
+function resetDeep(){
+ selected=-1;guess=-1;changed=false;traceIndex=0;
+}
+function refreshInside(){
+ if(mode==='inside'&&$('#inspect'))$('#inspect').innerHTML=inspectStep(items[current]);
+}
+function keepFocus(selector){
+ const el=$(selector);
+ if(el)el.focus({preventScroll:true});
+}
+document.addEventListener('click',ev=>{
+ const btn=ev.target.closest('button');
+ if(!btn)return;
+ const d=btn.dataset,x=items[current];
+ if(d.part!==undefined){
+  if(timer){stop();advance(step)}
+  selected=selected===+d.part?-1:+d.part;
+  const panel=btn.closest('.band');
+  panel.querySelectorAll('[data-part]').forEach((el,j)=>el.setAttribute('aria-expanded',j===selected));
+  panel.querySelector('.explain').innerHTML=selected<0?'Нажми на стрелку или объект, чтобы открыть подробности.':explain(x,selected);
+  refreshInside();
+ }else if(d.switchPath!==undefined){
+  stop();variant=+d.switchPath;advance(step);
+  document.querySelectorAll('[data-switch-path]').forEach(el=>el.setAttribute('aria-pressed',+el.dataset.switchPath===variant));
+ }else if(d.focus!==undefined){
+  stop();selected=+d.focus;advance(step);keepFocus('[data-focus="'+selected+'"]');
+ }else if(d.change!==undefined||d.guess!==undefined){
+  changed=d.change==='1';
+  if(d.guess!==undefined){guess=+d.guess;variant=guess}
+  render();keepFocus(d.change!==undefined?'[data-change="'+d.change+'"]':'[data-guess="'+guess+'"]');
+ }else if(d.do==='saveTrace'){
+  const v=x.variants[variant],r=x.whyHere.path[focusKey()];
+  saveEntry('Шаг '+step+' · '+v.label+' · '+(step?v.hops[step-1]:x.nodes[0])+'\nКонтрольный пример · '+r[1]+' · '+r[2]);
+ }else if(d.do==='saveDecision'){
+  const p=x.whyHere,v=x.variants[guess];
+  saveEntry(changed?[p.change,p.choice,p.cost].join('\n'):[v.label,v.hops.join(' → '),v.why].join('\n'));
+ }
+});
+
+const demoSale={member:'A42',lesson:'Y7',booking:'R7',ref:'R7-1',payment:'P19',eventId:'E19',ticket:'T7'};
+const tours=[
+ ['integrations','repeat','Анна','member','Человек может сделать несколько заказов. В заявке клиента определяет member.','Номер клиента нельзя использовать вместо ключа повтора, иначе следующая покупка вернёт старую.'],
+ ['integrations','http','Йога','lesson','В каталоге выбран конкретный сеанс. В запросе брони это поле lesson.','Имя занятия может повториться. У одного клиента может быть несколько занятий.'],
+ ['integrations','repeat','Бронь','booking','Сохраняем номер брони вместе с участником и сеансом. Повторяем POST с тем же ключом и тем же телом.','Сверь номера в первом и втором ответах. После изменения тела прежний ключ должен дать конфликт.'],
+ ['design','payment','Попытка оплаты','ref','Координатор записал внешнюю ссылку перед вызовом банка. По ней он запросит статус после тайм-аута.','Молчание банка не означает отказа. Уточни судьбу этой попытки перед следующей.'],
+ ['design','payment','Платёж','payment','По внешней ссылке банк вернул идентификатор платежа. В этом маршруте оплата подтверждена до истечения резерва.','Банк сообщает факт оплаты. Действительность удержания места проверяется в сервисе брони.'],
+ ['brokers','outbox','Событие','eventId','Продажи связывают уведомление с операцией. Это пример поручения на выпуск билета.','Сравни eventId при повторной доставке. Разные события одного платежа могут иметь разные номера.'],
+ ['brokers','ack','Билет','ticket','Обработчик получает задание на билет. Обе доставки одного поручения должны указывать на тот же билет.','Подтверждение брокеру не доказывает проход. Нужна запись, что именно этот билет считали на входе.'],
+ ['brokers','offset','Вход','visit','В журнале проходов ключом служит номер билета, значением в этом примере служит номер брони. Это отдельное событие.','Проверь ключ и значение вместе. Позиция в журнале нужна для продолжения чтения, сама по себе она не определяет человека.']
+];
+const hrefCase=(course,id,part)=>'../'+course+'/index.html#'+id+'/'+part;
+function tourInfo(){
+ const r=liveResult?.record,s=liveResult?.sale||demoSale;
+ return {...s,visit:r?'P'+r.partition+' · '+r.offset:'вход 01',token:liveResult?.token||'fest-42'};
+}
+function tourView(){
+ const i=traceIndex,s=tourInfo(),[course,id,name,field,note,warn]=tours[i];
+ const proof=[
+  'member = '+s.member,
+  'member = '+s.member+' · lesson = '+s.lesson,
+  s.booking+' = {member: '+s.member+', lesson: '+s.lesson+'} · ключ '+s.token,
+  'reservation = '+s.booking+' · partnerReference = '+s.ref,
+  'partnerReference = '+s.ref+' · payment = '+s.payment,
+  'payment = '+s.payment+' · eventId = '+s.eventId,
+  'eventId = '+s.eventId+' · ticket = '+s.ticket,
+  'key = '+s.ticket+' · value = '+s.booking+' · '+s.visit
+ ];
+ return `<div class="trip"><div class="row"><b>${liveResult?'Проверено на стенде':'Учебный пример'} · ${i+1} / 8</b>
+ <div>${click('←','tourPrev',i?'aria-label="Предыдущая запись"':'disabled aria-label="Предыдущая запись"')} ${click('Дальше →','tourNext',i<7?'':'disabled')}</div></div>
+ <div class="stops">${tours.map(([m,,label,k],j)=>`<button data-tour="${j}" ${pressed(i===j)} class="${j<i?'visited':''}"><small>${zero(j)} · ${titleOf[['integrations','brokers','design'].indexOf(m)]}</small>${icon([0,1,2,5,3,4,2,5][j])}<b>${esc(label)}</b><code>${esc(s[k])}</code></button>`).join('')}</div>
+ <div class="pair" aria-live="polite"><div><span class="over">${i?esc(tours[i-1][2])+' → ':''}${esc(name)}</span>
+ <pre>${esc(proof[i])}</pre>${esc(note)}</div><div><b>Что проверить</b><p>${esc(warn)}</p><a href="${hrefCase(course,id,'inside')}">Открыть связанный кейс →</a></div></div>
+ <div class="buttons">${click('Записать в тетрадь','saveJourney')}<a href="${url('story')}">Вернуться к истории</a></div></div>`
+}
+function links(){
+ return `<article class="card"><span class="over">Общее дело трёх команд</span><h2>От Анны до турникета</h2>
+ <p>Анна говорит, что заплатила, а на входе её не нашли. Открой любую запись и проследи, как связаны бронь, оплата и билет в успешном проходе. Найди, какие подтверждения запросить у поддержки.</p>
+ <div id="tour">${tourView()}</div>
+ <p class="fine">Маршрут объединяет данные в одном учебном примере. Остальные упражнения независимы. Нельзя склеивать события разных задач только из-за похожих кодов.</p>
+ <section id="audit" class="term">${investigation()}</section>
+ <h3>Повторить на настоящих сервисах</h3>
+ ${live?`<p>Один прогон создаёт новую бронь, повторяет HTTP-запрос, передаёт задание через RabbitMQ и читает запись в Kafka. Выбери, вернуть ли первую доставку в очередь. Дождись обновления номеров на карте.</p><div class="buttons" id="tourRun">${click('Одна доставка','once','class="main"')}${click('Вернуть и доставить снова','twice')}</div>`:`<p>Распакуй архив, запусти Docker Desktop, затем <code>Student → studio → full.cmd</code>. Дождись запуска трёх контейнеров. Открой тот же маршрут на своём компьютере.</p>
+ <div class="buttons">${location.protocol==='file:'?'':'<a class="btn" href="../Student.zip" download>Архив для стенда ↓</a>'}<a class="btn main" href="http://127.0.0.1:18580/${track}/index.html${url('links')}" target="_blank" rel="noopener">Открыть на стенде ↗</a></div>`}
+ <p class="fine">Банк, выпуск билета и турникет смоделированы. Деньги и места не списываются. В опыте нет постоянной таблицы outbox. Временная очередь и группа создаются для одного запуска.</p>
+ <div id="tourOutput" role="status">${liveResult?tourReport(liveResult):''}</div></article>`
+}
+function tourReport(result){
+ return `<div class="feedback"><b>${result.repeat?'Две доставки одного события':'Одна доставка'} · одна бронь · один проход</b><p>На карте уже показаны номера этого запуска. Открой шаги 3, 6 и 8 и проверь их в журнале.</p>
+ ${result.logs.map((lines,i)=>`<b>${['HTTP · одинаковый ключ','RabbitMQ · доставка','Kafka · прочитано и сохранено'][i]}</b><pre>${esc(lines.join('\n'))}</pre>`).join('')}<small>Группа · ${esc(result.group)}</small></div>`;
+}
+async function runTour(retry){
+ const el=$('#tourOutput'),tour=$('#tour'),buttons=$('#tourRun').querySelectorAll('button');
+ buttons.forEach(b=>b.disabled=true);
+ el.textContent='Ждём повторный ответ HTTP, подтверждение очереди и чтение из Kafka…';
+ try{
+  const r=await fetch('/demo',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({type:'tour',action:retry?'retry':'ack'}),signal:AbortSignal.timeout(30000)});
+  if(!r.ok)throw Error(String(r.status));
+  const result=await r.json();if(!el.isConnected)return;
+  liveResult=result;traceIndex=retry?5:2;tour.innerHTML=tourView();el.innerHTML=tourReport(result);
+ }catch(e){el.textContent=(e.message==='409'?'Предыдущий опыт ещё идёт. Дождись завершения.':'Не удалось проверить весь маршрут. Запусти full.cmd, дождись готовности Kafka и RabbitMQ и повтори.')+' Карта осталась прежней.'}
+ finally{buttons.forEach(b=>b.disabled=false)}
+}
+document.addEventListener('click',ev=>{
+ if(mode!=='links')return;
+ const b=ev.target.closest('button');if(!b)return;
+ const {tour,do:op}=b.dataset;
+ if(op==='once'||op==='twice')return runTour(op==='twice');
+ if(op==='saveJourney'){
+  const s=tourInfo();
+  return saveEntry((liveResult?'Стенд':'Модель')+' · '+tours.map((row,j)=>row[2]+' '+s[row[3]]).join(' → ')+'\n'+tours[traceIndex][2]+' · '+tours[traceIndex][5]+(liveResult?'\n'+liveResult.logs.flat().join('\n'):''));
+ }
+ if(tour!==undefined)traceIndex=+tour;
+ else if(op==='tourPrev'||op==='tourNext')traceIndex=Math.max(0,Math.min(7,traceIndex+(op==='tourNext'?1:-1)));
+ else return;
+ $('#tour').innerHTML=tourView();keepFocus('[data-tour="'+traceIndex+'"]');
+});
+
+const trialValues=new Map();
+let labPick='',traceField=0;
+function labFact(){
+ if(track==='integrations'){
+  if(!orders.size)return '';
+  const pick=orders.has(labPick)?labPick:[...orders.keys()].at(-1),order=orders.get(pick);
+  return `<b>Журнал созданных броней</b><div class="buttons">${[...orders].map(([k,o])=>`<button data-order="${esc(k)}" ${pressed(k===pick)}>${esc(o.id)} · ${esc(k)}</button>`).join('')}</div>
+  <p>${esc(order.member==='A42'?'Анна':'Борис')} · ${esc(order.member)} → Y7 → ${esc(order.id)}</p>Ключ ${esc(pick)} связан с этой бронью. При том же ключе сравниваем участника и занятие до выдачи результата. Номера этого тренажёра и стенда независимы.`
+ }
+ if(track==='design'){
+  const {path,metrics,why,fault}=calc(current),k=traceField;
+  return `<b>${esc(items[current].nodes[k])} · ${esc(path[k])}</b><p>${esc(['Задаёт вход и ограничения.','Определяет, куда и на каких условиях пойдёт работа.','Здесь проверяем, сколько работы можно выполнить и что получилось.','Сверь итог с требованием заказчика.'][k])}
+  ${k===fault?'На этом участке нарушено условие опыта. ':''}${esc(why)}</p>${esc(metrics.map(row=>row.join(' · ')).join(' / '))}`;
+ }
+ if(kind==='rabbit'){
+  const q=qState,v=['T7','T8','T9'].includes(labPick)?labPick:q.flight||'T7',copies=q.effects.filter(x=>x===v).length;
+  return `<b>${v} · ${q.ready.includes(v)?'в очереди':q.flight===v?'у принтера':q.done.includes(v)?'подтверждено':'в очереди ошибок'}</b>
+  <p>Напечатано экземпляров · ${copies}. ${copies>1?'Обнаружен лишний экземпляр.':q.done.includes(v)&&!copies?'Брокер получил ACK без печати. Автоматического повтора уже не будет.':q.flight===v&&copies?'Бумага уже вышла, но сообщение может вернуться при сбое до ACK.':q.dead.includes(v)?'Проверь причину отказа перед возвратом в работу.':'Нажми на билет в любой колонке и сравни состояние доставки с фактом печати.'}</p>`;
+ }
+ const s=logState,[p,o]=labPick.split('/').map(Number);
+ if(!Number.isInteger(o)||s.part[p]?.[o]===undefined)return 'Отправь событие и нажми на него, чтобы проверить позицию в каждой группе.';
+ return `<b>Ключ ${s.part[p][o]} → P${p} → позиция ${o}</b>${s.saved.map((g,j)=>`<p>${j?'Контроль':'Статистика'} · ${o<g[p]?'прогресс сохранён':o<s.pos[j][p]?'прочитано, после сбоя возможен повтор':'ещё не прочитано'}. После перезапуска начнём с ${g[p]}.</p>`).join('')}`;
+}
+function showLabFact(){
+ const el=$('#labFact');if(!el)return;
+ el.innerHTML=labFact();el.hidden=!el.innerHTML;
+}
+document.addEventListener('click',ev=>{
+ const btn=ev.target.closest('button');
+ if(!btn||mode!=='lab')return;
+ const d=btn.dataset;
+ if(d.order!==undefined||d.record!==undefined||d.partRecord!==undefined){
+  labPick=d.order??d.record??d.partRecord;showLabFact();
+  if(d.order)keepFocus('[data-order="'+labPick+'"]');
+ }else if(d.station!==undefined){traceField=+d.station;showLabFact()}
+ else return;
+ if($('#labFact').getBoundingClientRect().bottom>innerHeight)$('#labFact').scrollIntoView({block:'nearest'});
+});
+const liveHints={
+ integrations:['Запрос из браузера','web · HTTP 8080','Обработчик API','Ответ на экране'],
+ brokers:['Кнопка опыта','web · HTTP 8080','RabbitMQ или Kafka','Журнал доставки'],
+ design:['Пять обращений','Витрина · 8080','Каталог · 8090','Сравнение ответов']
+};
+function liveWalk(){
+ const isQueue=track==='brokers',isArch=track==='design',b=prefix(),kind=isQueue&&['partition','offset','groups','lag','retention'].includes(b);
+ const steps=isQueue?kind?['Kafka · прочитать','Найди две записи A42. Сравни партицию и позиции.','Kafka · commit','На этот раз в новой группе найди следующую позицию после последней записи каждой партиции.']:['RabbitMQ · NACK','Сверь два eventId и найди redelivered=true при повторе.','RabbitMQ · DLQ','В новом опыте отказ отправляет сообщение в отдельную очередь. Сравни ID в пределах одного запуска.']:
+ isArch?['Каталог отвечает','Сосчитай пять ответов 200. Затем нажми «Каталог недоступен» и найди пять ошибок 503.','Включить ограничитель','Сравни две ошибки и три пропуска. Эксперимент проверяет отказ каталога для любого проекта. Остальные расчёты выполняй в тренажёре.']:
+ ({graphql:['GraphQL','Оставь готовый запрос, запусти и найди seats.','GraphQL','Удали seats внутри фигурных скобок и повтори. Убедись, что поле исчезло.'],
+ hook:['Webhook','Найди ответ 204 от второго обработчика.','Webhook','Здесь проверяем передачу между обработчиками. Защиту от дублей проверяй в тренажёре.'],
+ sse:['SSE','Дождись трёх строк вплоть до ready.','SSE','Здесь поток статусов. Историю мест и восстановление по ID проверь в тренажёре.'],
+ ws:['WebSocket','Проверь, что сервер вернул текст про зал Б.','WebSocket','Стенд показывает двустороннюю связь. Конфликты версий разбери в модели.']})[b]||['GET карточки','Найди id Y7. Нажми «POST брони» и запомни выданный номер.','POST брони','Оставь ключ как есть. Второй вызов вернёт ту же бронь. Затем нажми «Изменить тело» и проверь конфликт 409.'];
+ const notes=['Запускай на том же компьютере, где работает Docker. Браузер отправляет запрос на 127.0.0.1:18580. На публичном сайте эта кнопка сервер не запускает.',
+ 'Docker передаёт запрос с порта 18580 в контейнер web на порт 8080. Приложение уже знает внутренние адреса. Вводить их в браузер не нужно.',
+ isQueue?'Внутри сети Docker приложение связывается с rabbit:5672 или kafka:9092. Для запуска обоих нужен full.cmd. Отдельно создавать очереди и темы не нужно.':isArch?'Учебный каталог работает во втором обработчике в том же контейнере. Сбой включается кнопкой.':'Сервис уже содержит занятие Y7. Данные брони хранятся в памяти. После перезапуска начни опыт заново.',
+ 'Сверь запрос и результат, затем нажми «В журнал». Отдельные запуски брокеров создают новые ID. Перенос между сайтом и локальным стендом — через JSON-копию.'];
+ return `<article class="card"><span class="over">Подключение по шагам</span><h2>Куда уходит запрос</h2>
+ <div class="wire">${liveHints[track].map((v,j)=>`<button data-wire="${j}" ${pressed(!j)}>${j+1} · ${esc(v)}</button>`).join('')}</div>
+ ${notes.map((v,j)=>`<p class="term" data-port="${j}" ${j?'hidden':''}>${esc(v)}</p>`).join('')}
+ <h3>Что нажать после запуска</h3><ol><li><b>${steps[0]}.</b> ${steps[1]}</li><li><b>${steps[2]}.</b> ${steps[3]}</li></ol>
+ <p class="fine">${track==='integrations'&&!['http','repeat','hook','graphql','sse','ws'].includes(b)?'Для этой темы стенд даёт базовый опыт HTTP. Специальный протокол или условие текущего задания показаны в браузерной модели. ':''}Вводить адреса и устанавливать библиотеки в тренажёре не требуется.</p></article>`;
+}
+document.addEventListener('click',e=>{
+ const b=e.target.closest('[data-wire]');if(!b)return;
+ document.querySelectorAll('[data-wire]').forEach(x=>x.setAttribute('aria-pressed',x===b));
+ document.querySelectorAll('[data-port]').forEach(x=>x.hidden=x.dataset.port!==b.dataset.wire);
+});
 // Небольшие опыты с одним изменяемым условием. Значения и формулы относятся к истории.
 const trials=track==='integrations'?{
  http:['Ответ карточки','Идентификатор ресурса','Y7',v=>v==='Y7'?'GET /sessions/Y7 → 200 · Йога, 1 место':'GET /sessions/'+encodeURIComponent(v)+' → 404 · в модели известна только Y7. Список без совпадений вернул бы 200 и [].'],
@@ -154,7 +519,7 @@ let trialText='';
 function preview(){
  const input=$('#param');if(!input)return;
  const [title,label,opts,compute]=trials[prefix()],v=typeof opts==='string'?input.value.trim():Number(input.value);
- const result=compute(v);
+ const result=compute(v);trialValues.set(prefix(),input.value);
  $('#val').textContent=input.type==='range'?' · '+v:'';
  $('#trialResult').textContent=result;
  trialText=title+' · '+label+' · '+(input.tagName==='SELECT'?opts[v]:v)+'\n'+result;
@@ -190,13 +555,13 @@ const click=(s,id,extra='')=>`<button type="button" data-do="${id}" ${extra}>${s
 const pressed=on=>'aria-pressed="'+on+'"';
 const strips=(labels,attr,picked)=>labels.map((v,i)=>click(esc(v),attr+'-'+i,pressed(i===picked))).join('');
 const url=(m,i=current)=>'#'+items[i].id+(m==='story'?'':'/'+m);
-const noteFields=x=>['Мой прогноз. Какое правило важно сохранить?',x.question,'Сравнение двух вариантов. Что измерил, что может пойти не так и как проверю исправление?'];
+const noteFields=x=>['Мой прогноз. Какое правило важно сохранить?',x.question,'Сопоставь два опыта по полям или измерениям. Что сломалось и как это проверить? '+x.whyHere.change+' Как изменится решение?'];
 function route(){
  stop();const [id,m]=location.hash.slice(1).split('/');
  const pick=items.findIndex(x=>x.id===id);
  const j=pick<0?0:pick;
- if(j!==current){current=j;step=0;variant=-1}
- mode=['book','brief','lab','live'].includes(m)?m:'story';
+ if(j!==current){current=j;step=0;variant=-1;resetDeep();traceField=0}
+ mode=['book','brief','lab','live','links','inside','choice'].includes(m)?m:'story';
  if(track==='brokers'&&mode==='lab')kind=[5,6,7,8,10].includes(current)?'kafka':'rabbit';
  lastLive='';
  render();scrollTo(0,0);
@@ -205,51 +570,56 @@ function stop(){clearInterval(timer);timer=null}
 function nav(){
  $('#lessons').innerHTML=items.map((x,i)=>`<a data-lesson href="${url(mode,i)}" ${current===i?'aria-current="page"':''}><i>${zero(i)}</i>${esc(x.title)}</a>`).join('');
  $('#choose').innerHTML=items.map((x,i)=>`<option value="${i}" ${i===current?'selected':''}>${zero(i)} · ${esc(x.title)}</option>`).join('');
- $('#tabs').innerHTML=Object.entries({brief:'Задание',story:'История',lab:'Тренажёр',live:'Реальный стенд',book:'Тетрадь'}).map(([m,title])=>`<a href="${url(m)}" ${mode===m?'aria-current="page"':''}>${title}</a>`).join('');
+ $('#tabs').innerHTML=Object.entries({brief:'Задание',story:'История',inside:'Изнутри',choice:'Когда выбирать',lab:'Тренажёр',links:'Путь билета',live:'Реальный стенд',book:'Тетрадь'}).map(([m,title])=>`<a href="${url(m)}" ${mode===m?'aria-current="page"':''}>${title}</a>`).join('');
 }
 function render(){
  nav();const x=items[current];document.title=x.title+' · '+data.title;
- $('#main').innerHTML=`<div class="over">${data.title} / Практика ${zero(current)}</div><h1>${esc(x.title)}</h1>
- <div class="ticket">${esc(x.story)}</div>
- ${({story,lab,book,brief,liveBoard})[mode==='live'?'liveBoard':mode](x)}
+ $('#main').innerHTML=`<div class="over">${data.title} / Практика ${zero(current)}</div><h1>${mode==='links'?'Путь билета':esc(x.title)}</h1>
+ ${mode==='links'?'':`<div class="ticket">${esc(x.story)}</div>`}
+ ${['story','brief','inside'].includes(mode)?band(x):''}
+ ${mode==='live'?liveWalk():''}
+ ${({story,lab,book,brief,liveBoard,links,inside,decision})[mode==='live'?'liveBoard':mode==='choice'?'decision':mode](x)}
  <div class="row end"><a href="${url('brief')}">Условия задания</a><a href="${url('book')}" class="btn">Открыть лист ${zero(current)} →</a>
  ${current+1<items.length?`<a class="btn main" href="${url('story',current+1)}">Следующая практика →</a>`:`<a class="btn main" href="../studio/index.html">Все практикумы →</a>`}</div>`;
  meter();
- if(mode==='lab'){drawLab();preview()}
+ if(mode==='lab'){drawLab();if($('#param')&&trialValues.has(prefix()))$('#param').value=trialValues.get(prefix());preview()}
  if(mode==='lab'&&track==='integrations'&&res)labNote='POST /bookings · '+key+' · '+res+' · всего '+orders.size;
 }
 function brief(x){
  return `<article class="card"><span class="over">Техническое задание</span><h2>${esc(data.tag)}</h2><p>${esc(data.lead)}</p>
+ ${term(x)}<p>Открой <a href="${url('inside')}">техническую схему</a>. Найди поля на каждой стрелке. В разделе <a href="${url('choice')}">«Когда выбирать»</a> поменяй условие и объясни, какой риск появился.</p>
  <details><summary>Словарь для старта</summary><ul>${data.words.map(s=>'<li>'+esc(s)+'</li>').join('')}</ul></details><ol>${actions.map(a=>`<li>${a}</li>`).join('')}<li>${esc(x.question)}</li></ol><h3>Входные данные</h3><pre>${esc(x.packet)}</pre>
  <h3>Что сдавать</h3><p>${esc(data.deliverable)} Критерий приёмки — два сравнимых опыта, явное бизнес-правило, подтверждение результата и проверка сбоя. Назови допущения.</p>
  <div class="buttons"><a class="btn main" href="${url('story')}">Начать →</a><a class="btn" href="task.md" download>Все ТЗ · текст</a><a class="btn" href="workbook.pdf" target="_blank">Бланк с QR-кодами ↗</a></div></article>`
 }
 function story(x){
  return `<article class="card"><details open><summary>Как это устроено</summary><p>${esc(x.lesson)}</p></details>
- <details><summary>Разобрать термины</summary><ul>${data.words.map(s=>'<li>'+esc(s)+'</li>').join('')}</ul></details>
+ ${term(x)}<details><summary>Разобрать термины</summary><ul>${data.words.map(s=>'<li>'+esc(s)+'</li>').join('')}</ul></details>
  <div class="row"><b>Как поступишь?</b><a href="${url('book')}">Записать прогноз ↗</a></div>
  <div class="buttons choices">${strips(x.variants.map(v=>v.label),'variant',variant)}</div><div id="screen">${screen(x)}</div>
+ <div class="buttons"><a href="${url('inside')}" class="btn">Открыть этот шаг изнутри →</a><a href="${url('choice')}">Сравнить решения</a></div>
  <details><summary>Посмотреть данные</summary><pre>${esc(x.packet)}</pre></details>
  <p><b>Для защиты.</b> ${esc(x.question)}</p><div class="buttons"><a class="btn main" href="${url('lab')}">Проверить в тренажёре →</a><a href="${x.reference}" target="_blank" rel="noopener">Первоисточник ↗</a></div></article>`;
 }
 function screen(x){
  const v=x.variants[variant],last=step===3;
- return `<div class="board"><div class="row"><span>Путь обмена · модель</span><b>${step} / 3</b></div>
- <div class="route">${x.nodes.map((s,i)=>`<button data-do="step-${i}" class="station ${i===step?'current':i<step?'past':''}" ${!v?'disabled':''}>${icon((track==='brokers'?[4,5,2,3]:track==='design'?[0,1,5,2]:[0,1,2,3])[i])}<b>${esc(s)}</b></button>${i<3?`<span class="pipe ${i+1===step?'send':''}"></span>`:''}`).join('')}</div>
+ return `<div class="board"><div class="row"><span>${mode==='inside'?'Последовательность действий':'Путь обмена'} · модель</span><b>${step} / 3</b></div>
+ ${mode==='inside'?sequence(x,v):`<div class="route">${x.nodes.map((s,i)=>`<button data-do="step-${i}" class="station ${i===step?'current':i<step?'past':''}" ${!v?'disabled':''}>${icon((track==='brokers'?[4,5,2,3]:track==='design'?[0,1,5,2]:[0,1,2,3])[i])}<b>${esc(s)}</b></button>${i<3?`<span class="pipe ${i+1===step?'send':''}"></span>`:''}`).join('')}</div>`}
  <div class="receipt">${v?step?esc(v.hops[step-1]):'Нажми «Шаг» или «Пуск».':'Выбери вариант выше, чтобы проследить передачу.'}</div>
  <div class="buttons">${click('↺','step-0') + click('←','back',step?'':'disabled')+click(timer?'Пауза':'▶ Пуск','play',v?'':'disabled')+click('Шаг →','next',!v||last?'disabled':'')}<label>Темп <select id="delay">${[1600,3200,5800].map(d=>`<option value="${d}" ${delay===d?'selected':''}>${n(d/1000)} с</option>`).join('')}</select></label></div></div>
- <div class="feed" aria-live="polite">${v?v.hops.slice(0,step).map((hop,i)=>`<div><b>${i+1} · ${esc(x.nodes[i])} → ${esc(x.nodes[i+1])}</b> ${esc(hop)}</div>`).join(''):''}</div>
+ <div class="feed" aria-live="polite">${mode!=='inside'&&v?v.hops.slice(0,step).map((hop,i)=>`<div><b>${i+1} · ${esc(x.nodes[i])} → ${esc(x.nodes[i+1])}</b> ${esc(hop)}</div>`).join(''):''}</div>
  ${last&&v?`<div class="feedback ${v.win?'':'warn'}"><b>${v.win?'Условие выполнено':'Есть риск'}</b><p>${esc(v.why)}</p>${click('Добавить наблюдение','saveStep')}</div>`:''}`
 }
 let delay=3200;
 function advance(next){
  if(variant<0)return;
  step=Math.max(0,Math.min(3,next));if(step===3)stop();
- $('#screen').innerHTML=screen(items[current]);
+ $('#screen').innerHTML=screen(items[current]);refreshInside();
 }
 function book(x){
  const r=rec();
  return `<article class="card"><div class="row"><b>Рабочий лист ${zero(current)}</b><a href="workbook.pdf" target="_blank">Бланк для печати ↗</a></div>
+ <div class="term"><b>Разбери связь</b> · ${esc(x.whyHere.path.map((v,j)=>j%2===0?v[1]:x.whyHere.reverse===j?' ← ':' → ').join(''))}<p>${esc(x.whyHere.change)} Объясни, что изменишь в решении и чем придётся за это заплатить.</p><a href="${url('inside')}">Схема</a> · <a href="${url('choice')}">Смена условий</a></div>
  <p>Пиши своими словами. Галочка появится после заполнения трёх полей и добавления наблюдения. Оценку выставляет преподаватель.</p>
  ${noteFields(x).map((s,i)=>`<label class="field">${esc(s)}<textarea data-field="${i}" maxlength="5000" rows="3">${esc(r[i])}</textarea></label>`).join('')}
  <label class="field">Журнал опытов · сюда попадают наблюдения с кнопки в практике<textarea data-field="log" maxlength="12000" rows="5">${esc(r.log)}</textarea></label>
@@ -315,7 +685,8 @@ window.addEventListener('hashchange',route);
 let labNote='',kind='rabbit',qState,logState;
 function lab(x){
  return `<article class="card"><span class="over">Модель в браузере · ${data.title}</span><p>${esc(x.lesson)}</p><details><summary>Данные текущей истории</summary><pre>${esc(x.packet)}</pre></details>
- ${trial()}<div id="lab"></div><div class="buttons bottom">${click('Добавить наблюдение','add','class="main"')}<a class="btn" href="${url('live')}">К настоящему стенду →</a></div>
+ ${trial()}<p class="stepsNote">${track==='design'?'Нажми на узел схемы, чтобы проверить расчёт.':track==='brokers'?'Дополнительная песочница. Открой билет или запись в партиции, чтобы проследить её судьбу.':'Песочница бронирования. После отправки нажми на запись в журнале, чтобы увидеть владельца и ключ.'}</p><div id="lab"></div><div id="labFact"></div><div class="buttons bottom">${click('Добавить наблюдение','add','class="main"')}<a class="btn" href="${url('live')}">К настоящему стенду →</a></div>
+ <div class="buttons"><a href="${url('inside')}">Проверить поля и связи →</a><a href="${url('choice')}">Сравнить решения</a></div>
  <p class="fine">Измени одно условие и сравни. ${esc(data.hint)} В журнал попадёт результат текущего опыта.</p></article>`
 }
 const tiles=(pairs)=>`<div class="tiles">${pairs.map(([label,value])=>`<div><small>${esc(label)}</small><b>${esc(value)}</b></div>`).join('')}</div>`;
@@ -324,7 +695,7 @@ function resetQ(){
  logState={part:[[],[],[]],group:0,sel:0,pos:[[0,0,0],[0,0,0]],saved:[[0,0,0],[0,0,0]],msg:'Выбери ключ события. Для наглядности в модели ключ делим по остатку на 3.'};
 }
 resetQ();
-function stamps(a){return a.map(s=>`<i class="token">${s}</i>`).join('')||'—'}
+function stamps(a){return a.map(s=>`<button class="token" data-record="${s}">${s}</button>`).join('')||'—'}
 function rabbit(op){
  const q=qState,f=q.flight;
  if(op==='take'&&!f&&q.ready.length){q.flight=q.ready.shift();q.msg=q.flight+' в работе. Ждём ACK.'}
@@ -358,7 +729,7 @@ function kafka(op,k){
  const lag=s.part.reduce((sum,v,i)=>sum+v.length-c[i],0);
  labNote=`Kafka · группа ${s.group+1}, размер журналов ${s.part.map(a=>a.length)}, позиция ${pos}, commit ${c}, lag ${lag}. ${s.msg}`;
  return `<h2>Журнал проходов</h2><p>Отправь два события с одним ключом. Прочитай первое и перезапусти читателя до commit. Теперь повтори с commit и переключись на другую группу.</p>
- <div class="buttons">${strips(['Отправить 42','Отправить 7','Отправить 8'],'publish',-1)}</div><div class="board shelves">${s.part.map((arr,i)=>`<div><b>P${i}</b><span>${arr.map((key,o)=>`<i class="token ${o<c[i]?'paid':o<pos[i]?'taken':''}">${key} · #${o}</i>`).join('')||'Пусто'}</span><small>commit ${c[i]}</small></div>`).join('')}<p>Ключ · #offset. Жёлтый — прочитано, зелёный — сохранена позиция.</p></div>
+ <div class="buttons">${strips(['Отправить 42','Отправить 7','Отправить 8'],'publish',-1)}</div><div class="board shelves">${s.part.map((arr,i)=>`<div><b>P${i}</b><span>${arr.map((key,o)=>`<button data-part-record="${i}/${o}" class="token ${o<c[i]?'paid':o<pos[i]?'taken':''}">${key} · #${o}</button>`).join('')||'Пусто'}</span><small>commit ${c[i]}</small></div>`).join('')}<p>Ключ · #offset. Жёлтый — прочитано, зелёный — сохранена позиция.</p></div>
  <div class="buttons">${strips(['Статистика','Контроль'],'group',s.group)} ${strips(['P0','P1','P2'],'part',s.sel)}</div>
  ${tiles([['Позиция',pos[j]],['Commit',c[j]],['Lag группы',lag]])}
  <div class="buttons">${click('Прочитать','read',pos[j]<a.length?'':'disabled')+click('Commit','commit')+click('Сбой читателя','reboot')+click('Сначала','reset')}</div><div class="feedback" role="status">${esc(s.msg)}</div>`;
@@ -440,12 +811,12 @@ function comparison(j){
 function picture(){
  const {status,path,metrics,pass,why,fault}=calc(current),d=designs[current],ex=experiments[current];
  labNote=ex[5][d[2]]+' · '+ex[1].map((s,i)=>s+' '+d[i]).join(', ')+'\n'+path.join(' → ')+'\n'+metrics.map(v=>v.join(' ')).join(', ')+' · '+status;
- $('#picture').innerHTML=`<div class="board"><div class="row"><b>Модель решения</b><span>${esc(ex[5][d[2]])}</span></div><div class="route">${path.map((v,j)=>`<div class="station ${j===fault?'fault':'past'}">${icon([0,1,5,2][j])}<b>${esc(v)}</b></div>${j<3?'<span class="pipe send"></span>':''}`).join('')}</div></div>
+ $('#picture').innerHTML=`<div class="board"><div class="row"><b>Модель решения</b><span>${esc(ex[5][d[2]])}</span></div><div class="route">${path.map((v,j)=>`<button data-station="${j}" class="station ${j===fault?'fault':'past'}">${icon([0,1,5,2][j])}<b>${esc(v)}</b></button>${j<3?'<span class="pipe send"></span>':''}`).join('')}</div></div>
  ${tiles(metrics)}${comparison(current)}<div class="feedback ${pass?'':'warn'}" role="status"><b>${status}</b><p>${why}</p></div>`;
 }
 document.addEventListener('input',ev=>{
  const key=ev.target.dataset.range;if(key===undefined)return;
- designs[current][+key]=+ev.target.value;$('#val'+key).textContent=ev.target.value;picture()
+ designs[current][+key]=+ev.target.value;$('#val'+key).textContent=ev.target.value;picture();showLabFact()
 });
 let member='A42',key='test-1',res='',orders=new Map();
 function builder(){
@@ -472,11 +843,13 @@ function drawLab(op,k){
   $('#lab').innerHTML=`<div class="buttons">${strips(['RabbitMQ','Kafka'],'switch',Number(kind==='kafka'))}</div>${kind==='rabbit'?rabbit(op):kafka(op,k)}`
  }
  if(track==='design'){$('#lab').innerHTML=design();picture()}
+ showLabFact();
 }
 function operate(op,k){
  if(op==='recordTrial'){saveEntry('Опыт · '+trialText);return}
  if(op==='add'){if(!labNote)return notify('Сначала выполни опыт.');saveEntry('Тренажёр · '+labNote);return}
  if(op==='reset'){
+  labPick='';traceField=0;
   if(track==='integrations'){orders.clear();res='';key='test-1';member='A42'}
   if(track==='design')designs[current]=[...experiments[current][2],0];
   if(track==='brokers')resetQ()
@@ -486,7 +859,7 @@ function operate(op,k){
  if(['simulate','swap','break'].includes(op)){
   const body=$('#body').value;
   key=$('#key').value;
-  if(op==='simulate')res=simulate();else res='';
+  if(op==='simulate'){res=simulate();labPick=key}else res='';
   member=op==='swap'?(body.includes('A42')?'B07':'A42'):op==='break'?'{ "member":':body;
   drawLab();if(op==='simulate'){$('#body').value=body;labNote='POST /bookings · '+key+' · '+res+' · всего '+orders.size}return
  }

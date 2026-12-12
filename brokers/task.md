@@ -7,9 +7,9 @@ RabbitMQ и Apache Kafka · маршруты, повторы, очередь о�
 ## Порядок работы
 
 1. Открой [первую историю](https://kkatyame-bit.github.io/nosql-trainer/brokers/index.html#role) и запиши в тетрадь прогноз. Можно [распечатать бланк](https://kkatyame-bit.github.io/nosql-trainer/brokers/workbook.pdf).
-2. Пройди две ветки по шагам и сохрани наблюдения. Восстанови схему из названий четырёх узлов и подпиши стрелки.
+2. Открой «Изнутри», нажми на стрелку, объясни связь по значениям полей. Пройди две ветки по шагам и сохрани наблюдения. Восстанови схему из названий четырёх узлов и подпиши стрелки.
 3. В тренажёре сломай принтер до ACK или перезапусти читателя до commit. На стенде сравни доставку и повтор. Тренажёр упрощает распределение ключей и порядок возврата.
-4. Ответь на вопрос для защиты. В тетради скачай работу в TXT. Для переноса записей сохрани копию JSON. Прикрепи рисунки отдельно.
+4. В разделе «Когда выбирать» измени требование. Ответь на вопрос для защиты. В тетради скачай работу в TXT. Для переноса записей сохрани копию JSON. Прикрепи рисунки отдельно.
 5. Нарисуй путь сообщения от издателя до эффекта. Укажи ID, ключ или маршрут, момент подтверждения, проверку дублей и восстановление. Приложи состояние до и после сбоя.
 
 Проверяем правило бизнеса, путь данных, два сопоставимых опыта, обработку сбоя и обоснование выбора. По два балла за каждый пункт.
@@ -26,6 +26,12 @@ RabbitMQ и Apache Kafka · маршруты, повторы, очередь о�
 Один билет печатается один раз. Факт оплаты независимо нужен аналитике и программе лояльности. Что получит каждая служба?
 
 Отправитель публикует команду или факт. Брокер хранит и доставляет сообщения. Обработчик выполняет работу. Команда адресует задачу, событие сообщает о свершившемся факте.
+
+**Что проследить**
+
+Оплата (payment = P19) → Событие (E7) → Получатели (два результата)
+
+Команда и событие — Команда просит выполнить работу. Событие сообщает о свершившемся факте. К одному факту могут независимо прислушиваться разные отделы.
 
 **Участники и порядок передачи**
 
@@ -45,13 +51,19 @@ RabbitMQ и Apache Kafka · маршруты, повторы, очередь о�
 
 Что произойдёт при падении одного подписчика? Где хранить прогресс?
 
-[Открыть опыт](https://kkatyame-bit.github.io/nosql-trainer/brokers/index.html#role/lab) · [Материал для углубления](https://www.rabbitmq.com/docs/queues)
+[Изнутри](https://kkatyame-bit.github.io/nosql-trainer/brokers/index.html#role/inside) · [Сравнить решения](https://kkatyame-bit.github.io/nosql-trainer/brokers/index.html#role/choice) · [Открыть опыт](https://kkatyame-bit.github.io/nosql-trainer/brokers/index.html#role/lab) · [Материал для углубления](https://www.rabbitmq.com/docs/queues)
 
 ## 02 · [Почему типография молчит?](https://kkatyame-bit.github.io/nosql-trainer/brokers/index.html#route)
 
 RabbitMQ получил команду с ключом print.vip. Очередь для VIP пуста. Выбери точное правило без захвата обычных билетов.
 
 В RabbitMQ издатель отправляет сообщение в exchange. Binding связывает обменник с очередью. Direct требует совпадения ключа, topic поддерживает шаблоны, fanout рассылает всем связанным очередям.
+
+**Что проследить**
+
+Команда (routingKey = print.vip) → Правило (direct · print.vip) → Очередь (VIP)
+
+Привязка — Exchange распределяет входящие сообщения. Binding задаёт правило, по которому сообщение попадает в очередь.
 
 **Участники и порядок передачи**
 
@@ -72,13 +84,19 @@ RabbitMQ получил команду с ключом print.vip. Очередь
 
 Что поменяется для topic с print.* и print.# для ключа print.vip.gate?
 
-[Открыть опыт](https://kkatyame-bit.github.io/nosql-trainer/brokers/index.html#route/lab) · [Материал для углубления](https://www.rabbitmq.com/docs/exchanges)
+[Изнутри](https://kkatyame-bit.github.io/nosql-trainer/brokers/index.html#route/inside) · [Сравнить решения](https://kkatyame-bit.github.io/nosql-trainer/brokers/index.html#route/choice) · [Открыть опыт](https://kkatyame-bit.github.io/nosql-trainer/brokers/index.html#route/lab) · [Материал для углубления](https://www.rabbitmq.com/docs/exchanges)
 
 ## 03 · [Сообщение исчезло](https://kkatyame-bit.github.io/nosql-trainer/brokers/index.html#ack)
 
 Принтер получил T7. Приложение упало между доставкой и сохранением результата. Сделай задачу доступной для повтора.
 
 Publisher confirm относится к публикации. Consumer ACK подтверждает обработку со стороны получателя. В ручном режиме сообщение ждёт подтверждения. При потере канала неподтверждённая доставка может вернуться.
+
+**Что проследить**
+
+Доставка (eventId = E7) → Принтер (ticketId = T7) → Очередь (unacked → 0)
+
+ACK — Подтверждение обработчика для одной доставки. Подтверждение публикации издателю отвечает на другой вопрос.
 
 **Участники и порядок передачи**
 
@@ -99,13 +117,19 @@ Publisher confirm относится к публикации. Consumer ACK по�
 
 Что сверить, если печать прошла, но ACK потерялся?
 
-[Открыть опыт](https://kkatyame-bit.github.io/nosql-trainer/brokers/index.html#ack/lab) · [Материал для углубления](https://www.rabbitmq.com/docs/confirms)
+[Изнутри](https://kkatyame-bit.github.io/nosql-trainer/brokers/index.html#ack/inside) · [Сравнить решения](https://kkatyame-bit.github.io/nosql-trainer/brokers/index.html#ack/choice) · [Открыть опыт](https://kkatyame-bit.github.io/nosql-trainer/brokers/index.html#ack/lab) · [Материал для углубления](https://www.rabbitmq.com/docs/confirms)
 
 ## 04 · [Плохое сообщение мешает всем](https://kkatyame-bit.github.io/nosql-trainer/brokers/index.html#dead)
 
 Партнёр прислал ticketId=null. После 20 повторов ничего не изменилось. Пусть корректные билеты идут дальше.
 
 Повтор предназначен для временного сбоя. Некорректное сообщение можно направить через dead-letter exchange в отдельную очередь ошибок. Для этого нужны заранее настроенный маршрут и получатель.
+
+**Что проследить**
+
+Сообщение (E8) → Отказ (requeue = false) → Разбор (E8 · причина)
+
+DLX и DLQ — DLX маршрутизирует отклонённое сообщение. DLQ — очередь, куда его направляют для разбора.
 
 **Участники и порядок передачи**
 
@@ -126,13 +150,19 @@ Publisher confirm относится к публикации. Consumer ACK по�
 
 Какие ошибки повторять? Кто возвращает исправленные события?
 
-[Открыть опыт](https://kkatyame-bit.github.io/nosql-trainer/brokers/index.html#dead/lab) · [Материал для углубления](https://www.rabbitmq.com/docs/dlx)
+[Изнутри](https://kkatyame-bit.github.io/nosql-trainer/brokers/index.html#dead/inside) · [Сравнить решения](https://kkatyame-bit.github.io/nosql-trainer/brokers/index.html#dead/choice) · [Открыть опыт](https://kkatyame-bit.github.io/nosql-trainer/brokers/index.html#dead/lab) · [Материал для углубления](https://www.rabbitmq.com/docs/dlx)
 
 ## 05 · [Кому досталась вся очередь?](https://kkatyame-bit.github.io/nosql-trainer/brokers/index.html#load)
 
 Два одинаковых принтера. Один заранее забрал все 12 заданий и завис. Второй простаивает. Ограничь незавершённые доставки.
 
 Prefetch ограничивает число неподтверждённых доставок для подписки. Малое значение помогает равномерности, большое может скрыть задержку сети. Здесь два отдельных потребителя с ручным ACK.
+
+**Что проследить**
+
+Очередь (12 заданий) → Принтеры (1 + 1 в работе) → Резерв (10 готовы)
+
+Prefetch — Верхняя граница неподтверждённых доставок для потребителя в этом опыте. Представь стопку уже выданных заданий.
 
 **Участники и порядок передачи**
 
@@ -152,13 +182,19 @@ Prefetch ограничивает число неподтверждённых д
 
 Если приходит 5 задач в секунду, как изменится очередь за минуту при двух работающих принтерах?
 
-[Открыть опыт](https://kkatyame-bit.github.io/nosql-trainer/brokers/index.html#load/lab) · [Материал для углубления](https://www.rabbitmq.com/docs/consumer-prefetch)
+[Изнутри](https://kkatyame-bit.github.io/nosql-trainer/brokers/index.html#load/inside) · [Сравнить решения](https://kkatyame-bit.github.io/nosql-trainer/brokers/index.html#load/choice) · [Открыть опыт](https://kkatyame-bit.github.io/nosql-trainer/brokers/index.html#load/lab) · [Материал для углубления](https://www.rabbitmq.com/docs/consumer-prefetch)
 
 ## 06 · [Вход раньше покупки](https://kkatyame-bit.github.io/nosql-trainer/brokers/index.html#partition)
 
 Билет T7 купили, затем отсканировали. Оба события должны попасть в одну упорядоченную последовательность. В топике три партиции.
 
 В Kafka топик состоит из журналов-партиций. Offset — позиция внутри одного журнала. При стабильном числе партиций и одинаковом алгоритме ключ задаёт маршрут. Порядок записи гарантируется внутри партиции.
+
+**Что проследить**
+
+Продажа (T7 · sold v1) → Журнал (одна партиция) → Вход (тот же T7)
+
+Партиция — Отдельный упорядоченный журнал внутри темы Kafka. Номер позиции имеет смысл только в своей партиции.
 
 **Участники и порядок передачи**
 
@@ -179,13 +215,19 @@ Prefetch ограничивает число неподтверждённых д
 
 Чем опасно увеличение числа партиций? Что делать с запоздалой версией?
 
-[Открыть опыт](https://kkatyame-bit.github.io/nosql-trainer/brokers/index.html#partition/lab) · [Материал для углубления](https://kafka.apache.org/39/design/design/)
+[Изнутри](https://kkatyame-bit.github.io/nosql-trainer/brokers/index.html#partition/inside) · [Сравнить решения](https://kkatyame-bit.github.io/nosql-trainer/brokers/index.html#partition/choice) · [Открыть опыт](https://kkatyame-bit.github.io/nosql-trainer/brokers/index.html#partition/lab) · [Материал для углубления](https://kafka.apache.org/39/design/design/)
 
 ## 07 · [Четвёртый работник отдыхает](https://kkatyame-bit.github.io/nosql-trainer/brokers/index.html#groups)
 
 Три партиции. В группе статистики четыре потребителя. Отдел безопасности должен независимо прочитать тот же поток.
 
 В обычной группе Kafka одна партиция назначена максимум одному участнику группы в каждый момент. У другой группы свой прогресс. Изменение состава может запустить перераспределение.
+
+**Что проследить**
+
+Статистика (3 заняты · 1 ждёт) ← Тема visits (P0 · P1 · P2) → Контроль (1 читает 3)
+
+Группа потребителей — У каждой группы своя закладка в каждой партиции. Внутри обычной группы работники делят партиции между собой.
 
 **Участники и порядок передачи**
 
@@ -205,13 +247,19 @@ Prefetch ограничивает число неподтверждённых д
 
 Что проверить при перераспределении партиций и как нарастить параллелизм?
 
-[Открыть опыт](https://kkatyame-bit.github.io/nosql-trainer/brokers/index.html#groups/lab) · [Материал для углубления](https://kafka.apache.org/39/design/design/)
+[Изнутри](https://kkatyame-bit.github.io/nosql-trainer/brokers/index.html#groups/inside) · [Сравнить решения](https://kkatyame-bit.github.io/nosql-trainer/brokers/index.html#groups/choice) · [Открыть опыт](https://kkatyame-bit.github.io/nosql-trainer/brokers/index.html#groups/lab) · [Материал для углубления](https://kafka.apache.org/39/design/design/)
 
 ## 08 · [Вернуться после сбоя](https://kkatyame-bit.github.io/nosql-trainer/brokers/index.html#offset)
 
 Обработаны записи 17 и 18. Запись 19 ещё не обработана. Нужна следующая позиция для восстановления без пропуска.
 
 В Kafka сохранённый offset группы — позиция следующего чтения, а не номер последнего обработанного сообщения. Фиксация группы не удаляет запись из журнала.
+
+**Что проследить**
+
+Обработано (P1 · 17 и 18) → Закладка (commit P1 = 19) → Продолжение (19 · ещё в работе)
+
+Смещение — Offset — адрес записи в партиции. Сохранённая позиция группы указывает, с какого адреса продолжать чтение.
 
 **Участники и порядок передачи**
 
@@ -231,13 +279,19 @@ Prefetch ограничивает число неподтверждённых д
 
 Что произойдёт при сбое после записи результата, но до commit?
 
-[Открыть опыт](https://kkatyame-bit.github.io/nosql-trainer/brokers/index.html#offset/lab) · [Материал для углубления](https://kafka.js.org/docs/consuming)
+[Изнутри](https://kkatyame-bit.github.io/nosql-trainer/brokers/index.html#offset/inside) · [Сравнить решения](https://kkatyame-bit.github.io/nosql-trainer/brokers/index.html#offset/choice) · [Открыть опыт](https://kkatyame-bit.github.io/nosql-trainer/brokers/index.html#offset/lab) · [Материал для углубления](https://kafka.js.org/docs/consuming)
 
 ## 09 · [Очередь растёт каждый час](https://kkatyame-bit.github.io/nosql-trainer/brokers/index.html#lag)
 
 Продюсер добавляет 120 записей в секунду. Три одинаково загруженные партиции читают два потребителя по 45 записей в секунду. Как остановить рост при одном читателе на партицию?
 
 Lag измеряет отставание позиции группы от конца журнала. В модели нет пропусков. Время задержки также зависит от возраста событий и текущей скорости. Разделяй общий lag и максимум по партиции.
+
+**Что проследить**
+
+Вход (120 записей/с) → Чтение (45 + 40 в секунду) → Через минуту (+2 100)
+
+Отставание — Сколько позиций отделяет сохранённый прогресс группы от конца журнала. В примере записи идут без пропусков.
 
 **Участники и порядок передачи**
 
@@ -257,13 +311,19 @@ Lag измеряет отставание позиции группы от ко�
 
 Если на P0 приходит 80 в секунду, помогут ли ещё три читателя этой группы?
 
-[Открыть опыт](https://kkatyame-bit.github.io/nosql-trainer/brokers/index.html#lag/lab) · [Материал для углубления](https://kafka.apache.org/39/design/design/)
+[Изнутри](https://kkatyame-bit.github.io/nosql-trainer/brokers/index.html#lag/inside) · [Сравнить решения](https://kkatyame-bit.github.io/nosql-trainer/brokers/index.html#lag/choice) · [Открыть опыт](https://kkatyame-bit.github.io/nosql-trainer/brokers/index.html#lag/lab) · [Материал для углубления](https://kafka.apache.org/39/design/design/)
 
 ## 10 · [Оплата есть, события нет](https://kkatyame-bit.github.io/nosql-trainer/brokers/index.html#outbox)
 
 Продажа сохранена, затем процесс упал до отправки события. Исключи молчаливую потерю между базой и отправителем.
 
 Transactional Outbox хранит состояние продажи и намерение опубликовать событие в одной локальной транзакции. Отдельный процесс отправляет записи. Inbox помогает получателю распознать повтор.
+
+**Что проследить**
+
+Продажа (P19) → Поручение (E19) → Получатель (один эффект)
+
+Outbox — Таблица поручений на отправку рядом с продажами. Отдельный процесс забирает из неё подготовленные события.
 
 **Участники и порядок передачи**
 
@@ -284,13 +344,19 @@ Transactional Outbox хранит состояние продажи и наме�
 
 Где граница exactly-once при вызове внешней типографии?
 
-[Открыть опыт](https://kkatyame-bit.github.io/nosql-trainer/brokers/index.html#outbox/lab) · [Материал для углубления](https://microservices.io/patterns/data/transactional-outbox.html)
+[Изнутри](https://kkatyame-bit.github.io/nosql-trainer/brokers/index.html#outbox/inside) · [Сравнить решения](https://kkatyame-bit.github.io/nosql-trainer/brokers/index.html#outbox/choice) · [Открыть опыт](https://kkatyame-bit.github.io/nosql-trainer/brokers/index.html#outbox/lab) · [Материал для углубления](https://microservices.io/patterns/data/transactional-outbox.html)
 
 ## 11 · [Вернуть вчерашний отчёт](https://kkatyame-bit.github.io/nosql-trainer/brokers/index.html#retention)
 
 Потребитель сломался на 30 часов. Историю нужно перечитать в течение 72 часов после события. Объём ограничен.
 
 Retention определяет доступное окно журнала с учётом времени, размера и удаления сегментов. Compaction со временем сохраняет последние значения ключей, историю изменений полностью она не гарантирует.
+
+**Что проследить**
+
+Запись (1 ГБ/ч) → История (72 часа) → Отчёт (повторное чтение)
+
+Срок хранения — Период, пока журнал должен оставаться доступен для повторного чтения. Ограничение объёма также может сократить историю.
 
 **Участники и порядок передачи**
 
@@ -311,13 +377,19 @@ Retention определяет доступное окно журнала с у�
 
 Сколько места нужно минимум для 72 часов без репликации и с тремя копиями?
 
-[Открыть опыт](https://kkatyame-bit.github.io/nosql-trainer/brokers/index.html#retention/lab) · [Материал для углубления](https://kafka.apache.org/39/configuration/topic-level-configs/)
+[Изнутри](https://kkatyame-bit.github.io/nosql-trainer/brokers/index.html#retention/inside) · [Сравнить решения](https://kkatyame-bit.github.io/nosql-trainer/brokers/index.html#retention/choice) · [Открыть опыт](https://kkatyame-bit.github.io/nosql-trainer/brokers/index.html#retention/lab) · [Материал для углубления](https://kafka.apache.org/39/configuration/topic-level-configs/)
 
 ## 12 · [Новая версия события](https://kkatyame-bit.github.io/nosql-trainer/brokers/index.html#contract)
 
 Старые подписчики ожидают amountKop. Новая команда хочет добавить валюту, а все прежние события выражены в рублях.
 
 Контракт события определяет поля, единицы, ключ, версию, владельца и повторы. Совместимость проверяют на реальных парах старых и новых читателей и сообщений.
+
+**Что проследить**
+
+Событие (E5 · версия 1) → Сумма (250 ₽) → Читатели (одинаковый итог)
+
+Совместимость — Прежний читатель должен понять новые данные, а новый — уметь перечитать старые записи.
 
 **Участники и порядок передачи**
 
@@ -336,4 +408,4 @@ Retention определяет доступное окно журнала с у�
 
 Какие метаданные добавить и в каких случаях потребуется новая версия контракта?
 
-[Открыть опыт](https://kkatyame-bit.github.io/nosql-trainer/brokers/index.html#contract/lab) · [Материал для углубления](https://www.asyncapi.com/docs/reference/specification/latest)
+[Изнутри](https://kkatyame-bit.github.io/nosql-trainer/brokers/index.html#contract/inside) · [Сравнить решения](https://kkatyame-bit.github.io/nosql-trainer/brokers/index.html#contract/choice) · [Открыть опыт](https://kkatyame-bit.github.io/nosql-trainer/brokers/index.html#contract/lab) · [Материал для углубления](https://www.asyncapi.com/docs/reference/specification/latest)

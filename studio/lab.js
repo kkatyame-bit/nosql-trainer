@@ -8,22 +8,25 @@ const store=new Map(),api='http://127.0.0.1:8080';
 const schema=buildSchema('type Session { id: ID!, name: String!, seats: Int! } type Query { session: Session! }');
 const sample={session:{id:'Y7',name:'Йога',seats:1}};
 const active=new Set();
-async function rabbit(action){
+async function rabbit(action,sale){
  const conn=await amqp.connect('amqp://studio:local_studio_only@rabbit:5672',{timeout:3500});
  conn.on('error',()=>{});
  try{
   const c=await conn.createConfirmChannel();c.on('error',()=>{});
   const dead=(await c.assertQueue('',{exclusive:true})).queue;
   const q=(await c.assertQueue('',{exclusive:true,deadLetterExchange:'',deadLetterRoutingKey:dead})).queue;
-  const pass={eventId:'ticket-'+id(),member:'A42',lesson:'Y7'};
+  const pass=sale||{eventId:'ticket-'+id(),member:'A42',lesson:'Y7'};
   c.sendToQueue(q,Buffer.from(JSON.stringify(pass)));await c.waitForConfirms();
   const log=['Подтверждена публикация '+pass.eventId];
   const msg=await c.get(q,{noAck:false});
   log.push('Получили '+JSON.parse(msg.content).eventId+' · redelivered='+msg.fields.redelivered);
+  let payload=JSON.parse(msg.content),repeat=false;
   if(action==='retry'){
    c.nack(msg,false,true);const second=await c.get(q,{noAck:false});
    log.push('NACK с возвратом → '+JSON.parse(second.content).eventId+' · redelivered='+second.fields.redelivered);
-   c.ack(second);
+   const next=JSON.parse(second.content);
+   repeat=second.fields.redelivered&&next.eventId===payload.eventId;
+   payload=next;c.ack(second);
   }else if(action==='dead'){
    c.reject(msg,false);log.push('Отказ без возврата. Проверяем отдельную очередь ошибок.');
    let bad;
@@ -33,41 +36,43 @@ async function rabbit(action){
    c.ack(bad);
   }else c.ack(msg);
   log.push('После ACK в рабочей очереди готово сообщений · '+(await c.checkQueue(q)).messageCount);
-  return {source:'RabbitMQ · AMQP',log};
+  return {source:'RabbitMQ · AMQP',log,payload,repeat};
  }finally{await conn.close()}
 }
-async function kafkaRun(action){
+async function kafkaRun(action,sale){
  const kafka=new Kafka({brokers:['kafka:9092'],clientId:'club',logLevel:logLevel.NOTHING,retry:{retries:2},requestTimeout:6000});
- const topic='club.visits.v1',admin=kafka.admin(),producer=kafka.producer(),stamp=id();
+ const topic=sale?'club.tour.v1':'club.visits.v1',admin=kafka.admin(),producer=kafka.producer(),stamp=id();
  const groupId='club-training-'+stamp;
  const consumer=kafka.consumer({groupId,maxWaitTimeInMs:250});
  try{
   await admin.connect();
   await admin.createTopics({topics:[{topic,numPartitions:3,replicationFactor:1}],waitForLeaders:true});
   await producer.connect();
-  const messages=['A42','B07','A42'].map((key,i)=>({key,value:stamp+'-'+(i+1)}));
+  const messages=sale?[{key:sale.ticket,value:sale.booking}]:['A42','B07','A42'].map((key,i)=>({key,value:stamp+'-'+(i+1)}));
   await producer.send({topic,messages,acks:-1});
   await consumer.connect();await consumer.subscribe({topic,fromBeginning:true});
   const found=[];let resolve;
   const done=new Promise(r=>{resolve=r});
   await consumer.run({autoCommit:false,eachMessage:async({partition,message})=>{
    const value=message.value.toString();
-   if(value.startsWith(stamp)){
+   if(sale?value===sale.booking:value.startsWith(stamp)){
     found.push({key:message.key.toString(),partition,offset:message.offset,value});
-    if(found.length===3)resolve();
+    if(found.length===messages.length)resolve();
    }
   }});
   await Promise.race([done,wait(10000)]);
-  if(found.length!==3)throw Error('timeout');
+  if(found.length!==messages.length)throw Error('timeout');
   const offsets=new Map();
   for(const row of found)offsets.set(row.partition,String(BigInt(row.offset)+1n));
   const log=found.map(x=>x.key+' · '+x.value+' · P'+x.partition+' / offset '+x.offset);
+  let checked=false;
   if(action==='commit'){
    await consumer.commitOffsets([...offsets].map(([partition,offset])=>({topic,partition,offset})));
    const saved=(await admin.fetchOffsets({groupId,topics:[topic]}))[0].partitions;
+   checked=[...offsets].every(([partition,v])=>saved.some(p=>p.partition===partition&&String(p.offset)===v));
    for(const p of saved)if(offsets.has(p.partition))log.push('Зафиксирована следующая позиция P'+p.partition+' → '+p.offset);
   }else log.push('Группа не фиксировала позиции. При повторном запуске без сохранённого смещения возможен повтор.');
-  return {source:'Apache Kafka · '+topic,groupId,log,records:found};
+  return {source:'Apache Kafka · '+topic,groupId,log,records:found,checked};
  }finally{
   await Promise.allSettled([consumer.disconnect(),producer.disconnect(),admin.disconnect()]);
  }
@@ -78,7 +83,22 @@ const internal=http.createServer((req,res)=>{
  res.setHeader('content-type','application/json');res.end(JSON.stringify(sample.session))
 });
 internal.listen(8090,'127.0.0.1');
+// Учебный прогон имеет собственные номера. Успех фиксируем только после чтения из брокеров.
+async function walkthrough(retry){
+ const token='tour-'+id();
+ const reserve=()=>fetch(api+'/bookings',{method:'POST',headers:{'Content-Type':'application/json','Idempotency-Key':token},body:JSON.stringify({member:'A42',lesson:'Y7'}),signal:AbortSignal.timeout(3000)});
+ const first=await reserve(),booking=await first.json();
+ const second=await reserve(),again=await second.json();
+ if(first.status!==201||second.status!==200||!again.replay||again.id!==booking.id)throw Error('replay');
+ const sale={member:booking.member,lesson:booking.lesson,booking:booking.id,ref:booking.id+'-1',payment:'P-'+id(),eventId:'E-'+id(),ticket:'T-'+id()};
+ const delivery=await rabbit(retry?'retry':'ack',sale);
+ if(delivery.payload?.booking!==sale.booking||delivery.payload.eventId!==sale.eventId||retry&&!delivery.repeat)throw Error('delivery');
+ const visit=await kafkaRun('commit',delivery.payload);
+ if(!visit.checked||visit.records[0].key!==sale.ticket||visit.records[0].value!==sale.booking)throw Error('visit');
+ return {sale,token,logs:[['POST /bookings · '+first.status+' → '+booking.id,'Повтор · '+second.status+' → '+again.id],delivery.log,visit.log],group:visit.groupId,record:visit.records[0],repeat:delivery.repeat};
+}
 async function demo(type,action){
+ if(type==='tour')return walkthrough(action==='retry');
  if(type==='rabbit')return rabbit(action);
  if(type==='kafka')return kafkaRun(action);
  if(type==='hook'){
@@ -135,7 +155,7 @@ const server=http.createServer(async(req,res)=>{
    const result=await graphql({schema,source:body.query,rootValue:sample});
    return send(200,result)
   }
-  const opts={rabbit:['ack','retry','dead'],kafka:['read','commit'],hook:['send'],path:['normal','down','cut']};
+  const opts={tour:['retry','ack'],rabbit:['ack','retry','dead'],kafka:['read','commit'],hook:['send'],path:['normal','down','cut']};
   const {type,action}=body;
   if(p!=='/demo'||!Object.hasOwn(opts,type)||!opts[type].includes(action))return send(400,{error:'Выбери опыт из списка'});
   if(active.has(type))return send(409,{error:'Опыт уже запущен. Повтори через несколько секунд.'});
