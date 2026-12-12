@@ -1,0 +1,97 @@
+PUT /collections/club8
+{
+  "vectors": {
+    "size": 3,
+    "distance": "Cosine"
+  }
+}
+
+PUT /collections/club8/points?wait=true
+{
+  "points": [
+    {
+      "id": 1,
+      "vector": [
+        1,
+        0,
+        0
+      ],
+      "payload": {
+        "title": "Йога для начинающих",
+        "club": "north"
+      }
+    },
+    {
+      "id": 2,
+      "vector": [
+        0.9,
+        0.2,
+        0
+      ],
+      "payload": {
+        "title": "Пилатес",
+        "club": "north"
+      }
+    },
+    {
+      "id": 3,
+      "vector": [
+        1,
+        0.01,
+        0
+      ],
+      "payload": {
+        "title": "Йога на рассвете",
+        "club": "south"
+      }
+    },
+    {
+      "id": 4,
+      "vector": [
+        0,
+        1,
+        0
+      ],
+      "payload": {
+        "title": "Интервальный велотренажёр",
+        "club": "north"
+      }
+    },
+    {
+      "id": 5,
+      "vector": [
+        0,
+        0.1,
+        1
+      ],
+      "payload": {
+        "title": "Свободное плавание",
+        "club": "south"
+      }
+    },
+    {
+      "id": 6,
+      "vector": [
+        0.1,
+        0.3,
+        1
+      ],
+      "payload": {
+        "title": "Аквааэробика",
+        "club": "north"
+      }
+    },
+    {
+      "id": 7,
+      "vector": [
+        0.72,
+        0.45,
+        0.12
+      ],
+      "payload": {
+        "title": "Вечерний стретчинг",
+        "club": "north"
+      }
+    }
+  ]
+}

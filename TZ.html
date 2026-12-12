@@ -1,0 +1,272 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Смена в клубе · Базы данных с нуля</title><style>:root{--ink:#172e49;--muted:#50617a;--blue:#284acd;--line:#d5e0e9;--green:#066750;--wash:#eef4f7;--peach:#ffb569;--soft:#ffefdb;--aqua:#b2e8de;--dark:#122a45}
+*{box-sizing:border-box}
+html{scroll-padding-top:12px}
+body{margin:0;color:var(--ink);background:#f6f7f4;font:16px/1.53 "Segoe UI",system-ui,sans-serif}
+button,a,input,textarea{font:inherit;color:inherit}
+button,.button{display:inline-flex;align-items:center;justify-content:center;gap:7px;line-height:1.35;cursor:pointer;background:white;color:var(--ink);border:1px solid #c8d6e2;padding:11px 15px;border-radius:11px;font-size:.95rem;font-weight:650;text-decoration:none}
+button:disabled{opacity:.5;cursor:default}
+button:not(:disabled):hover,.button:hover{border-color:var(--blue);box-shadow:0 3px 8px #13273f12}
+a{color:var(--blue);text-decoration-thickness:1px;text-underline-offset:4px}
+:focus-visible{outline:3px solid #5879ff;outline-offset:3px}main:focus{outline:none}
+.primary{background:var(--blue);color:white;border-color:var(--blue)}
+.plain{background:none;color:var(--blue);border:0;padding:7px}
+.row,.line,.brand,.introline,.person,.headline,nav{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.line,.introline{justify-content:space-between}
+.wrap{width:min(1140px,100%);margin:auto;padding:0 25px}
+header{background:white;border-bottom:1px solid var(--line)}
+header .line{min-height:76px;padding:12px 0}
+.brand{text-decoration:none;color:var(--ink);font-weight:780;letter-spacing:-.03em;font-size:1.26rem}
+.brand svg{height:39px;width:39px}
+nav{gap:20px}
+nav a{text-decoration:none;color:var(--ink);font-weight:620;font-size:.94rem}
+nav a:hover,.back:hover{text-decoration:underline}
+.mini{display:flex;align-items:center;gap:10px;font-size:.85em}
+.bar,.meter{border-radius:8px;overflow:hidden;height:7px;background:#dce7ed}
+.bar{width:63px}.bar div,.meter div{height:100%;background:#08765d;transition:width .3s}
+main{padding-top:30px!important;min-height:76vh;overflow-wrap:anywhere}
+h1,h2,h3,p,blockquote,pre{margin:0}
+h1,h2,h3{letter-spacing:-.035em;line-height:1.13}
+h1{font-size:clamp(1.7rem,3.8vw,2.4rem);font-weight:780}
+h2{font-size:1.5rem}h3{font-size:1.15rem;line-height:1.34}
+small,.quiet{color:var(--muted);font-size:.89rem}
+.over{font-size:.77rem;line-height:1.35;text-transform:uppercase;letter-spacing:.085em;font-weight:740;color:var(--blue)}
+.hero{display:grid;grid-template-columns:1.02fr 1fr;border:1px solid var(--line);border-radius:24px;overflow:hidden;background:#fff2df}
+.hero img{height:100%;width:100%;object-fit:cover;min-height:300px;object-position:49% 46%}
+.summary{padding:clamp(22px,3vw,39px);align-self:center}
+.summary h1{font-size:clamp(2rem,4.2vw,3.27rem);line-height:1.04;margin:14px 0 16px}
+.summary p{font-size:1.08rem;line-height:1.48}
+.summary .row{margin:22px 0 12px}
+.summary .primary{padding:13px 22px}
+.introline{margin:28px 0 16px}
+.introline h2{margin-top:5px;font-size:1.75rem}
+.grid,.twins,.pair,.columns,.further{display:grid;gap:15px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.episode{display:flex;align-items:center;gap:14px;padding:16px 14px;border:1px solid var(--line);border-radius:16px;text-decoration:none;background:white;color:var(--ink);transition:transform .16s,box-shadow .16s}
+.episode:hover{transform:translateY(-3px);box-shadow:0 8px 16px #13273f0e;border-color:#94b4c9}
+.episode>div{flex:1}
+.episode strong,.episode small{display:block}
+.episode b{margin-left:auto;font-size:1.28em;color:var(--blue)}
+.episode strong{font-size:1.13rem;letter-spacing:-.02em}
+.ic,.pic{display:grid;place-items:center;width:60px;height:60px;border-radius:17px;background:#b8e9df;flex-shrink:0}
+.episode:nth-child(3n+2) .ic{background:#ffdfaf}
+.episode:nth-child(3n) .ic{background:#dce5ff}
+section,.thought{padding:24px;border:1px solid var(--line);border-radius:18px;background:white;margin-top:18px}
+section>p,.thought>p,details p,.job p,h2+p,h3+p,p+p,.over+h2{margin-top:10px}
+section .row,.space{margin-top:15px}
+footer{padding-top:22px!important;padding-bottom:35px!important;font-size:.88rem;color:var(--muted)}
+.back{font-weight:640;text-decoration:none}
+.headline{margin:17px 0;gap:16px;flex-wrap:nowrap}
+.headline small{font-weight:640}
+.headline .ic{width:70px;height:70px;border-radius:18px;background:#ffddad}
+.pair{grid-template-columns: .87fr 1.13fr;align-items:start;gap:22px}
+.pair>*{margin-top:5px;min-width:0}
+.thought{background:#163450;color:white;padding:28px}
+.pic{height:39px;width:39px;border-radius:100%;color:#163450;font-weight:780;background:#ffbd75}
+blockquote{font-size:1.42rem;line-height:1.43;font-weight:560;letter-spacing:-.015em;margin:19px 0 24px}
+.thought .over{color:#93e5d7}
+.job{padding-top:18px;border-top:1px solid #526c83}
+.answers{display:grid;gap:10px;margin-top:18px}
+.answers button{width:100%;text-align:left;justify-content:flex-start;padding:12px 14px;gap:13px;font-size:1.02rem}
+.answers b{color:var(--blue);background:#eff3ff;border-radius:8px;padding:6px 10px}
+.wrong{border-color:#edb096;background:#fff0e8}
+.correct{border-color:#189477;background:#e0f7ef}
+.about{display:flex;gap:16px;align-items:baseline;color:#314962}
+.about b{flex:0 0 205px;color:var(--green)}
+.board{padding:20px 24px}
+.track{display:flex;gap:6px;margin:12px 0 16px}
+.track button{flex:1;position:relative;font-size:.87rem;background:#edf2f6;border:1px solid transparent;padding:8px 6px}
+.track span{background:#fff;display:grid;place-items:center;border-radius:100%;width:23px;height:23px;flex-shrink:0;color:var(--ink)}
+.track .now,.switch .select,.select{background:var(--blue);color:white}
+.track .before{background:#dbf4eb;color:var(--green)}
+.columns{grid-template-columns:1.27fr 1fr;gap:24px}
+.screen{background:radial-gradient(#d5dfe6 1px,transparent 1.1px) 0 0/19px 19px,#f0f5f8;border-radius:15px;padding:21px;display:flex;flex-direction:column;justify-content:center;min-height:340px;gap:14px;min-width:0}
+.guide{align-self:center;min-width:0}
+.experiment{margin-top:16px;border-top:1px solid var(--line);padding-top:15px}
+.experiment .over{color:var(--green)}
+.experiment p{margin:6px 0 10px}
+.switch{display:flex;gap:7px}
+.switch button{flex:1;font-size:.9rem;min-height:45px;padding:7px}
+.resolve{margin-top:14px;font-size:.94rem;color:var(--green)}
+.further{margin-top:16px;align-items:start}
+details{border-radius:13px;background:white;border:1px solid var(--line);padding:14px 17px}
+section details{margin-top:14px}
+summary{font-weight:680;cursor:pointer;color:var(--blue)}
+details a,details button,details .row{margin-top:12px}
+details a{display:inline-block}
+code,pre{font:14px/1.55 Consolas,monospace}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--dark);padding:14px;border-radius:10px;color:#e3f3ff;margin:13px 0;max-height:400px;overflow:auto}
+textarea{width:100%;padding:14px;font:inherit;resize:vertical;min-height:120px;border-radius:12px;border:1px solid var(--line);margin-top:16px}
+.caption{border-radius:10px;background:white;color:#314861;padding:12px 15px;font-size:.95rem;line-height:1.43}
+#feedback .caption,.answers+.caption,#fact .caption{margin-top:14px}
+.good{background:#def7ee;color:#065646}
+.bad{background:#ffeadf;color:#91350f}
+.chain{display:flex;gap:9px;align-items:center}
+.arr{font-size:1.2em;color:var(--blue);animation:move 1.15s ease-in-out infinite}
+@keyframes move{50%{transform:translateX(4px)}}
+.figure,.slip{padding:14px 10px;text-align:center;background:#fff;border:1px solid #c5d3e2;border-radius:13px;flex:1;min-width:0}
+.figure strong,.slip b{display:block;font-size:1.12em;margin-top:3px;letter-spacing:-.02em}
+.sun{background:#ffdfae;border-color:#ecb970}
+.lit,.marked{background:#b4eddf!important;color:#083f3b}
+.alarm{background:#ffceb4}
+.lit,.alarm,.marked,.focus{animation:appear .32s ease-out}
+@keyframes appear{from{opacity:.35;transform:translateY(-4px)}}
+.slip{padding:18px 12px;border-top:5px solid #94b5c8}
+.slip hr{border:0;border-bottom:1px dashed #91a6b8}
+.slip h3{margin:6px 0}
+.slip b{font-size:1.58rem}
+.focus{border-color:#148f75}
+.scroll{overflow:auto;width:100%;border-radius:10px}
+table{width:100%;border-collapse:collapse;font-size:.9em;background:white;text-align:left;font-variant-numeric:tabular-nums}
+td,th{padding:8px 11px;border-bottom:1px solid var(--line)}
+th{background:#d9e6ef}
+#fact .scroll{margin-top:12px}
+.mats{display:grid;grid-template-columns:repeat(8,1fr);gap:8px}
+.mat{color:#4b6176;background:#cfdde7;min-height:64px;display:grid;place-items:center;border-radius:8px;font-weight:700;box-shadow:inset 0 5px #16345023}
+.mat.open,.time{background:#ffbc69;color:#593110}
+.time{border-radius:9px;padding:4px 11px;font-weight:730;font-variant-numeric:tabular-nums}
+.meter{height:12px}
+.network{width:100%;display:block}
+.network path{stroke:#adbdcc;stroke-width:3}
+.network .glow{stroke:#284acd;stroke-width:4;stroke-dasharray:10 6;animation:draw 1.8s linear infinite}
+@keyframes draw{to{stroke-dashoffset:-32}}
+.network rect{fill:white;stroke:#adbdcc;stroke-width:2}
+.network .root rect{fill:#ffca81}
+.network .known rect{fill:#b8e9df;stroke:#248879}
+.network .want rect{fill:#284acd;stroke:#284acd}
+.network text{font:650 18px system-ui;text-anchor:middle;fill:#14334e}
+.network .want text{fill:white}
+.screen .row{margin:0;gap:5px}
+.screen button{padding:6px 10px;font-size:.86rem}
+.words{display:flex;flex-wrap:wrap;gap:8px}
+.tag{display:inline-flex;background:#e3ecf4;padding:6px 10px;border-radius:7px;font-weight:620}
+.hit{background:#ffd692}
+.profile{font-size:.93rem}
+.tri{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:5px}
+.tri div{background:#d7e4eb;border-radius:5px;height:9px;overflow:hidden}
+.tri i{display:block;height:100%;background:#0e937a}
+.tri div:nth-child(2) i{background:#ea8749}
+.tri div:nth-child(3) i{background:var(--blue)}
+.keys span{flex:1;font-size:.86rem;font-weight:660}
+.keys span:before{content:'';display:inline-block;width:10px;height:10px;border-radius:5px;background:#0e937a;margin-right:5px}
+.keys span:nth-child(2):before{background:#ea8749}
+.keys span:nth-child(3):before{background:var(--blue)}
+[hidden]{display:none!important}
+@media(max-width:970px){
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .summary{padding:25px}.hero{grid-template-columns:1.2fr 1fr}
+ .columns{gap:14px}.screen{padding:12px}
+ .board{padding:16px}.about{display:block}.about b{display:block;margin-bottom:4px}
+ nav{gap:12px}.track button{flex-direction:column}
+ .row{gap:8px}
+}
+@media(max-width:780px){
+ .wrap{padding-left:15px;padding-right:15px}main{padding-top:18px!important}
+ .pair,.columns,.further{grid-template-columns:minmax(0,1fr)}
+ .hero{grid-template-columns:1fr}.hero img{grid-row:1;height:clamp(175px,48vw,300px);min-height:0;object-position:50% 34%}
+ .summary h1{font-size:2.28rem}.summary{padding:22px}.summary p{font-size:1rem}
+ .thought{padding:20px}blockquote{font-size:1.18rem;margin:10px 0 13px}
+ .pair{gap:8px}section{padding:18px}
+ .screen{min-height:220px}
+ .brand{font-size:1.05rem}nav{width:100%;justify-content:space-between;order:3;gap:8px}
+ .track{overflow:auto}.track button{min-width:76px}.track button.now{min-width:102px}
+ .headline{gap:10px}.headline .ic{width:54px;height:56px}.headline svg{width:42px}
+}
+@media(max-width:560px){
+ .grid{grid-template-columns:1fr;gap:9px}.episode{padding:12px}body{font-size:15px}
+ header .line{gap:10px}.brand{gap:8px}.brand svg{width:33px;height:33px}
+ nav a,.mini{font-size:.82rem}.bar{width:35px}.mini{gap:6px}
+ .over{font-size:.7rem}.headline h1{font-size:1.52rem}
+ .board{padding:12px}.screen{padding:9px;gap:9px}
+ .figure,.slip{padding:10px 5px}.slip h3{font-size:.98rem}.slip b{font-size:1.2rem}
+ .figure strong{font-size:.92em}.figure small,.slip small{font-size:.78rem}
+ .chain{gap:3px}.arr{font-size:.95rem}.twins{gap:6px}
+ td,th{padding:6px 5px}table{font-size:.83em}
+ .track button{font-size:.75rem;min-width:50px;flex:1;overflow-wrap:anywhere;padding:7px 2px}
+ .track button.now{min-width:58px}.track{gap:3px}
+ .network text{font-size:21px}
+ .screen button{font-size:.8rem;padding:6px}
+ .primary,button,.button{font-size:.88rem;padding:10px}
+ .keys span{font-size:.76rem}.mats{gap:5px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style><style>
+ .introgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+ .introgrid div{border-top:3px solid #149576;padding:13px;background:#edf8f4;border-radius:4px 4px 14px 14px}
+ .brief{display:grid;grid-template-columns:115px 1fr;gap:15px;margin-top:18px;border-left:3px solid #b1dbd6;padding-left:17px}
+ .brief>section{margin:0;min-width:0}.clock{padding-top:12px}.clock strong{font-size:1.55rem;display:block}.brief blockquote{border-radius:12px;background:#fff2df;padding:14px;font-size:1.18rem;margin:14px 0}
+ .brief a{overflow-wrap:anywhere}.brief li{margin:8px 0}.brief .task{background:#e5f4f3;padding:14px 16px;border-radius:12px}
+ label{cursor:pointer;display:flex;align-items:flex-start;gap:9px}input{width:20px;height:20px;accent-color:#05725b;flex-shrink:0}
+ .brief .links{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+ @media(max-width:680px){.brief,.introgrid{grid-template-columns:1fr}.clock{display:flex;align-items:center;gap:10px}.clock svg{width:42px;height:42px}.brief{padding-left:9px}}
+ @media print{body{font-size:10pt;background:white}header,button,.button,.links,footer,.brief details,nav{display:none!important}.hero{grid-template-columns:2fr 1fr}.hero img{min-height:0;height:150px}.summary{padding:10px}.summary h1{font-size:2rem}.brief{break-inside:avoid;display:grid;grid-template-columns:80px 1fr}.brief section{padding:12px}.brief blockquote{font-size:11pt;margin:6px 0}main{padding-top:0!important}.clock strong{font-size:1rem}}
+ </style></head><body>
+ <header><div class="wrap"><div class="line"><a href="index.html" class="brand"><svg viewBox="0 0 42 42" aria-hidden="true"><rect width="42" height="42" rx="13" fill="#284acd"/><path d="M6 22h8l4-11 6 20 4-11h8" fill="none" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Смена в клубе</a><nav><a href="index.html">К историям</a><a href="TZ.txt">Текстовое ТЗ</a><button id="print">Печать</button></nav></div></div></header>
+ <main class="wrap"><div class="hero"><div class="summary"><div class="over">Техническое задание · твоя первая смена</div><h1>Клуб открывается через 15 минут</h1><p>Ты помогаешь Максиму на ресепшене. Сегодня тебе предстоит ответить на вопросы клиентов и разобраться, куда исчезают их данные.</p><div class="row"><a class="button primary" href="index.html#start">Начать без кода →</a><a href="#morning">Посмотреть задачи</a></div></div><img src="club.png" alt="Анна показывает администратору расхождение в чеке"></div>
+ <section><h2>Что от тебя ждут</h2><p>Для первого занятия достаточно браузера. Все примеры уже заполнены. Прочитай сообщение, предположи, что увидишь, и проверь это на схеме.</p>
+ <div class="introgrid space"><div><b>1 · Утро</b><p>Пять историй до 10:30. Сначала выбирай решение на обычном языке.</p></div><div><b>2 · После обеда</b><p>Ещё четыре истории по желанию. Сравни поиск, отчёты и правила выдачи.</p></div><div><b>3 · Лаборатория</b><p>Только по заданию преподавателя открой подробные задачи с запросами. Работай с уже созданными данными.</p></div></div>
+ <p class="quiet">Северный клуб обозначен north, южный — south. Номера вроде A42 и V06 помогают отличать людей и события. Март означает период с 1 марта до начала 1 апреля 2026 года по Москве.</p>
+ <div class="line space"><span id="counter"></span><a id="editor" href="START.html">Перейти к запросам →</a></div></section>
+ <div id="morning"></div>
+ <article class="brief" id="start"><div class="clock"><svg width="64" height="64" viewBox="0 0 64 64" fill="none" stroke="#183452" stroke-width="3.3" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="7" y="12" width="50" height="40" rx="6" fill="#fff"/><path d="M7 25h50M29 25v27M7 38h50"/><path d="M12 19h11m11 0h13M13 32h9m13 13h12" stroke="#f27f49"/></svg><strong>07:45</strong><small>Ресепшен</small></div>
+ <section><div class="over">Максим, администратор</div><h2>В клубе две Анны</h2><blockquote>«У нас две Анны. Одной нужно выдать браслет. Как понять, чья карта передо мной?»</blockquote>
+ <p><b>Поручение.</b> Найди карточку нужного человека и посчитай, сколько строк пришлось проверить.</p><p>Найди A42 двумя способами. Сколько карточек открыл каждый способ?</p>
+ <div class="row"><a class="button primary" href="index.html#start">Разобрать на схеме →</a></div>
+ <div class="task space"><label><input type="checkbox" id="c-start"><span><b>Могу объяснить.</b> Что произойдёт при добавлении нового клиента с индексом?</span></label></div>
+ </section></article><article class="brief" id="mongo"><div class="clock"><svg width="64" height="64" viewBox="0 0 64 64" fill="none" stroke="#183452" stroke-width="3.3" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M15 5h34v54l-9-5-8 5-9-5-8 5Z" fill="#fff"/><path d="M22 18h20m-20 7h15m-15 7h20M23 43h17" /><path d="M26 43h14" stroke="#f27f49"/></svg><strong>08:05</strong><small>Касса</small></div>
+ <section><div class="over">Анна, клиент A42</div><h2>Откуда в чеке лишние 600 ₽?</h2><blockquote>«Я платила 2 400 ₽. В приложении теперь 3 000 ₽. Покажите, пожалуйста, что я купила тогда!»</blockquote>
+ <p><b>Поручение.</b> Восстанови сумму старой покупки. Цена в каталоге может меняться каждый день.</p><p>Переключи источник цены. Какая версия сохранит историю?</p>
+ <div class="row"><a class="button primary" href="index.html#mongo">Разобрать на схеме →</a></div>
+ <div class="task space"><label><input type="checkbox" id="c-mongo"><span><b>Могу объяснить.</b> На странице старого чека нужен текущий телефон. Что сделать?</span></label></div>
+ <details><summary>Когда будешь готов · запросы в MongoDB</summary><p>Поддержка получила жалобу Анны. После смены прайса старый заказ стал выглядеть дороже. В марте были возвраты, а в одной покупке несколько позиций. Бухгалтеру нужна сумма оставшихся оплаченных покупок по месяцу совершения.</p><p>sales · _id, client, day (ГГГГ-ММ-ДД), tariff, paid (рубли на всю покупку), status, items[{sku,qty,price}]. tariffs · _id, name, now (текущая цена). Статус refunded означает полный возврат. Границы месяца считаем по Москве.</p><ol><li>Собери мартовскую историю оплаченных покупок A42. Верни номер, дату, сумму покупки и количество позиций. Сначала новые. Не включай возвраты, февраль и 1 апреля.</li><li>Одним запросом посчитай итог в рублях и число этих покупок. Сравни P17 с действующим тарифом T8. Покажи, на сколько изменился бы чек при подстановке цены из каталога.</li></ol><p><b>На защите.</b> Почему разворачивание массива items перед суммированием paid опасно? Как отделить цену на дату покупки от данных, которые должны быть актуальными?</p><p>В режиме BSON вставь весь объект с двумя коллекциями в Configuration. В Query вставляй по одному запросу. Не нажимай Save, если не хочешь создать общедоступную ссылку.</p><p>Встроенная консоль принимает db.sales.find(объект), countDocuments или aggregate(массив). Ключи и строки внутри пишутся в двойных кавычках. Для сортировки используй $sort в aggregate.</p><pre>db.sales.find({"client":"B07"})</pre><div class="links"><a href="http://127.0.0.1:18480/#mongo">Стенд</a><a href="https://mongoplayground.net/">Mongo Playground ↗</a><a href="data/01-mongo.json">Данные</a><a href="https://mongoplayground.net/static/docs-8.html">Справка</a></div></details></section></article><article class="brief" id="redis"><div class="clock"><svg width="64" height="64" viewBox="0 0 64 64" fill="none" stroke="#183452" stroke-width="3.3" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="10" y="23" width="44" height="34" rx="8" fill="#fff"/><path d="M20 22v-5a12 12 0 0 1 24 0v5"/><circle cx="32" cy="37" r="5" fill="#ffb355"/><path d="M32 43v6"/></svg><strong>08:40</strong><small>Зал йоги</small></div>
+ <section><div class="over">Максим, администратор</div><h2>Два человека и один коврик</h2><blockquote>«Анна и Борис одновременно нажали «Занять место 8». У нас один свободный коврик. Кому показать подтверждение?»</blockquote>
+ <p><b>Поручение.</b> Дай первому человеку 15 секунд на оплату. Вторая попытка не должна его вытеснить.</p><p>Сравни две попытки на 5-й и 16-й секундах. Эти часы двигаются по шагам.</p>
+ <div class="row"><a class="button primary" href="index.html#redis">Разобрать на схеме →</a></div>
+ <div class="task space"><label><input type="checkbox" id="c-redis"><span><b>Могу объяснить.</b> На 20-й секунде пришла оплата Анны. Что проверить первым?</span></label></div>
+ <details><summary>Когда будешь готов · запросы в Redis</summary><p>На занятии Y17 свободно место 8. Анна начинает оплачивать его одновременно с Борисом. Приложение временно удерживает место, а окончательную продажу подтверждает отдельная система.</p><p>ns8:class:Y17 — хеш параметров занятия. ns8:price:T8 и ns8:paid:P17 — строки. Для эксперимента используй префикс ns8:hold: и придумай оставшуюся часть ключа. Значения попыток — A1 и B2. Время в секундах реальное.</p><ol><li>В одном запуске отправь две попытки занять одно место на 15 секунд. Вторая запись не должна вытеснить первую. Запроси владельца и оставшийся срок.</li><li>Подожди более 15 секунд. Докажи, что ключ истёк, повтори попытку Бориса и прочитай владельца. Зафиксируй ответ Redis и объясни, что произойдёт при повторе A1.</li></ol><p><b>На защите.</b> Что сломается, если добавить ID клиента в ключ? Кто принимает решение, если платёж Анны пришёл после успешной попытки Бориса?</p><p>Вставляй команды по очереди в терминал. Внешняя сессия может сброситься. Для пары конкурирующих попыток используй одну сессию.</p><p>Введи до 12 команд, каждую с новой строки. Доступны HGETALL, GET, EXISTS, TTL, SET для ns8:hold:… с EX 1–120 и необязательным NX. После опыта ключ исчезнет сам.</p><pre>HGETALL ns8:class:Y17</pre><div class="links"><a href="http://127.0.0.1:18480/#redis">Стенд</a><a href="https://redis.io/try/sandbox/">Redis Playground ↗</a><a href="data/02-redis.txt">Данные</a><a href="https://redis.io/tutorials/howtos/redis-sandbox/">Справка</a></div></details></section></article><article class="brief" id="neo"><div class="clock"><svg width="64" height="64" viewBox="0 0 64 64" fill="none" stroke="#183452" stroke-width="3.3" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 31 32 10l21 22-21 22Zm0 0h40"/><circle cx="12" cy="31" r="8" fill="#fff"/><circle cx="32" cy="10" r="7" fill="#ffb355"/><circle cx="53" cy="32" r="7" fill="#fff"/><circle cx="32" cy="54" r="7" fill="#fff"/></svg><strong>09:10</strong><small>Клубное кафе</small></div>
+ <section><div class="over">Анна, клиент A42</div><h2>С кем пойти на тренировку?</h2><blockquote>«Я знаю Бориса и Лизу. Есть кто-то, кого они оба могут позвать на занятие?»</blockquote>
+ <p><b>Поручение.</b> Найди знакомых через друзей и не рекомендуй одного человека дважды.</p><p>Сравни четыре пути и список людей. Нажми на имя кандидата, чтобы увидеть его связи.</p>
+ <div class="row"><a class="button primary" href="index.html#neo">Разобрать на схеме →</a></div>
+ <div class="task space"><label><input type="checkbox" id="c-neo"><span><b>Могу объяснить.</b> У Юли два общих друга. Сколько раз показать Юлю?</span></label></div>
+ <details><summary>Когда будешь готов · запросы в Neo4j</summary><p>Анна просит предложить людей, которых знают её друзья. Каждого человека показываем один раз. Вверху нужны участники с наибольшим числом разных общих друзей.</p><p>Узлы (:Club8 {id, name}). Ребро [:FRIEND] записано один раз для пары. По бизнес-правилу дружба взаимна. Анна имеет id A42.</p><ol><li>Получи непосредственных друзей A42. Проверь, что направление сохранённой связи не влияет на результат.</li><li>Построй список кандидатов в два шага от Анны. Убери саму Анну и уже знакомых ей людей. Верни id, имя и число разных посредников. Сортируй по числу посредников по убыванию, при равенстве по id по возрастанию.</li></ol><p><b>На защите.</b> Назови два пути к лидеру. Как изменится смысл связи, если вместо взаимной дружбы ввести одностороннюю подписку?</p><p>Нужен аккаунт. Создай отдельный пустой учебный экземпляр AuraDB, если доступен бесплатный тариф. В Query выполни два оператора импорта по очереди, затем свой MATCH. Сохрани данные доступа у себя.</p><p>Один запрос Cypher, начинающийся с MATCH, OPTIONAL MATCH или WITH. Изменение графа в ученическом редакторе выключено.</p><pre>MATCH (p:Club8) RETURN p.id AS id, p.name AS name ORDER BY id</pre><div class="links"><a href="http://127.0.0.1:18480/#neo">Стенд</a><a href="https://console.neo4j.io/">Neo4j Aura ↗</a><a href="data/03-graph.cypher">Данные</a><a href="https://neo4j.com/docs/cypher-manual/current/clauses/match/">Справка</a></div></details></section></article><article class="brief" id="cass"><div class="clock"><svg width="64" height="64" viewBox="0 0 64 64" fill="none" stroke="#183452" stroke-width="3.3" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M7 17h18l6 7h26v29H7Z" fill="#fff"/><path d="M13 12h19l5 6h15m-43 30 9-18h43l-8 23H7Z" fill="#ffbd66"/></svg><strong>10:30</strong><small>Турникет</small></div>
+ <section><div class="over">Анна, клиент A42</div><h2>Где мой второй визит?</h2><blockquote>«В истории два события в одну секунду. Листаю дальше, а второе пропадает. Почему?»</blockquote>
+ <p><b>Поручение.</b> Сохрани историю одного клиента по месяцам и верни вторую запись без пропуска.</p><p>Измени границу второй страницы. Какой визит вернулся?</p>
+ <div class="row"><a class="button primary" href="index.html#cass">Разобрать на схеме →</a></div>
+ <div class="task space"><label><input type="checkbox" id="c-cass"><span><b>Могу объяснить.</b> Для какого запроса подходит папка A42 + март?</span></label></div>
+ <details><summary>Когда будешь готов · запросы в Cassandra</summary><p>Клиент видит по одной записи на странице телефона. У двух событий совпадает время с точностью до секунды. По жалобе клиента одна запись исчезает при листании.</p><p>ns8.visits_by_member. Ключ партиции (member, ym), порядок (at_local DESC, visit_id DESC), поля club и kind. ym задан в виде 2026-03. at_local хранится учебной строкой ГГГГ-ММ-ДД ЧЧ:ММ:СС по Москве, visit_id уникален. У всех строк одинаковая длина формата.</p><ol><li>Получи первую запись A42 за март 2026 года. Размер страницы строго 1. Зафиксируй обе части курсора.</li><li>Запроси вторую страницу с тем же лимитом. Проверь запросом, какая запись исчезнет, если ограничиться строгим сравнением только по времени.</li></ol><p><b>На защите.</b> Директору нужны все входы одного клуба за день. Предложи отдельную таблицу с ключом партиции и сортировки. Объясни цену второй записи и способ восстановить проекцию.</p><p>Нужен аккаунт. Выбери учебную базу с поддержкой CQL и открой CQL console. Пространство ключей создай через портал. При другом названии замени ns8. В файле импорта для портала уже пропущен CREATE KEYSPACE.</p><p>Один SELECT CQL. На локальном стенде пространство ключей ns8 уже создано. Не используй ALLOW FILTERING.</p><pre>SELECT * FROM ns8.visits_by_member WHERE member='B07' AND ym='2026-03' LIMIT 3</pre><div class="links"><a href="http://127.0.0.1:18480/#cass">Стенд</a><a href="https://astra.datastax.com/">Astra DB ↗</a><a href="data/04-visits.cql">Данные</a><a href="https://docs.datastax.com/en/astra-db-serverless/cql/cqlsh.html">Справка</a></div></details></section></article><article class="brief" id="vectors"><div class="clock"><svg width="64" height="64" viewBox="0 0 64 64" fill="none" stroke="#183452" stroke-width="3.3" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M9 8v46h47M10 53l31-31m-10 1h10v10"/><circle cx="51" cy="13" r="6" fill="#ffb355"/><circle cx="22" cy="17" r="5" fill="#fff"/><circle cx="47" cy="44" r="5" fill="#fff"/></svg><strong>12:00</strong><small>Студия</small></div>
+ <section><div class="over">Анна, клиент A42</div><h2>Что похоже на йогу?</h2><blockquote>«Хочу что-нибудь на гибкость. Названия я не знаю. И далеко ехать не хочется.»</blockquote>
+ <p><b>Поручение.</b> Подбери два похожих занятия, которые проходят в северном филиале.</p><p>Какая тренировка попала на второе место после смены филиала?</p>
+ <div class="row"><a class="button primary" href="index.html#vectors">Разобрать на схеме →</a></div>
+ <div class="task space"><label><input type="checkbox" id="c-vectors"><span><b>Могу объяснить.</b> На первом месте занятие в другом городе. Что изменить?</span></label></div>
+ <details><summary>Когда будешь готов · запросы в Qdrant</summary><p>Анна любит спокойные занятия на гибкость. Команда прототипирует рекомендации. Для проверки логики использованы условные признаки, выставленные методистом вручную. Модель машинного обучения не запускалась.</p><p>Коллекция club8, семь точек. Вектор из трёх координат [гибкость, кардио, вода], метрика Cosine. В payload — title и club. Запрос Анны [1,0,0].</p><ol><li>Найди две наиболее похожие тренировки по запросу Анны во всей сети. Выпиши названия и коэффициенты сходства.</li><li>Ограничь поиск клубом north внутри запроса и снова верни две тренировки. Сравни со способом, где сначала выбирают две по сети, а потом убирают чужой клуб.</li></ol><p><b>На защите.</b> Почему высокий score не гарантирует, что занятие доступно конкретному человеку? Предложи ещё один обязательный фильтр.</p><p>Нужен аккаунт и отдельный учебный кластер. В его Dashboard → Console выполни два PUT из файла по очереди. Перед своим JSON укажи POST /collections/club8/points/query. Внешний ключ доступа в отчёт не вставляй.</p><p>Введи только JSON-тело POST /collections/club8/points/query. Редактор передаёт query, filter и limit, добавляет with_payload. Смотри id, score и payload.</p><pre>{"query":[0,0,1],"limit":2,"with_payload":true}</pre><div class="links"><a href="http://127.0.0.1:18480/#vectors">Стенд</a><a href="https://cloud.qdrant.io/">Qdrant Cloud ↗</a><a href="data/05-qdrant.http">Данные</a><a href="https://qdrant.tech/documentation/quickstart/">Справка</a></div></details></section></article><article class="brief" id="search"><div class="clock"><svg width="64" height="64" viewBox="0 0 64 64" fill="none" stroke="#183452" stroke-width="3.3" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><circle cx="27" cy="26" r="19" fill="#fff"/><path d="m41 40 14 14" stroke-width="8"/><path d="M17 25h20m-20 7h12" stroke="#ed7541"/></svg><strong>13:15</strong><small>Каталог</small></div>
+ <section><div class="over">Максим, администратор</div><h2>Почему не нашёлся стретчинг?</h2><blockquote>«В описании стретчинга написано «йога». Ввожу это слово, но карточки нет. Посмотрим, где ищет приложение?»</blockquote>
+ <p><b>Поручение.</b> Найди слово в каталоге северного клуба, даже если его нет в заголовке.</p><p>Добавь поиск в описании и посмотри на карточку № 7.</p>
+ <div class="row"><a class="button primary" href="index.html#search">Разобрать на схеме →</a></div>
+ <div class="task space"><label><input type="checkbox" id="c-search"><span><b>Могу объяснить.</b> Пилатес похож на йогу, но слово «йога» нигде не написано. Что поможет?</span></label></div>
+ <details><summary>Когда будешь готов · запросы в OpenSearch</summary><p>Редактор каталога ищет занятия. В некоторых названиях слово отсутствует, хотя встречается в описании. Важно объяснить разницу с подбором по сходству.</p><p>Индекс club8, те же семь занятий. Поля title, info имеют тип text, club — keyword, id — integer. Индекс использует стандартный анализатор.</p><ol><li>Найди занятия со словом «йога» только в названии во всех клубах. Верни их по id по возрастанию.</li><li>Теперь ищи «йога» в названии или описании и только в north. Укажи, какой результат добавился за счёт описания и какой исчез из-за фильтра.</li></ol><p><b>На защите.</b> Почему при поиске «йога» нет пилатеса, хотя он попал в рекомендации по сходству? Когда объединить оба способа?</p><p>Публичная демонстрация предназначена для знакомства с чужими данными. Для задания с клубом используй локальную консоль. Альтернатива — собственный пустой OpenSearch с Dev Tools, в котором можно выполнить команды из файла.</p><p>Введи JSON-тело POST /club8/_search. Поддерживаются query, size и sort. Путь добавляется самой консолью.</p><pre>{"query":{"match_all":{}},"size":2}</pre><div class="links"><a href="http://127.0.0.1:18480/#search">Стенд</a><a href="https://playground.opensearch.org/">OpenSearch Playground ↗</a><a href="data/06-search.http">Данные</a><a href="https://docs.opensearch.org/latest/dashboards/getting-started/explore-dev-tools/">Справка</a></div></details></section></article><article class="brief" id="analytics"><div class="clock"><svg width="64" height="64" viewBox="0 0 64 64" fill="none" stroke="#183452" stroke-width="3.3" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M7 55h51"/><rect x="11" y="31" width="10" height="20" rx="2" fill="#fff"/><rect x="28" y="10" width="10" height="41" rx="2" fill="#ffb355"/><rect x="45" y="21" width="10" height="30" rx="2" fill="#fff"/></svg><strong>16:00</strong><small>Кабинет директора</small></div>
+ <section><div class="over">Ольга, директор сети</div><h2>Шесть клиентов или четыре?</h2><blockquote>«Север насчитал двух клиентов, юг — четырёх. Почему в отчёте по всей сети только четыре? Кто потерялся?»</blockquote>
+ <p><b>Поручение.</b> Отличи число входов от числа людей. Проверь тех, кто ходил в оба клуба.</p><p>Переключи способ подсчёта. Кто оказался сразу в двух списках?</p>
+ <div class="row"><a class="button primary" href="index.html#analytics">Разобрать на схеме →</a></div>
+ <div class="task space"><label><input type="checkbox" id="c-analytics"><span><b>Могу объяснить.</b> Человек вошёл три раза. Каков его вклад в два отчёта?</span></label></div>
+ <details><summary>Когда будешь готов · запросы в ClickHouse</summary><p>Руководитель сети сравнивает общее число входов и число уникальных клиентов. Нельзя смешивать разные показатели. Данные те же, что в истории визитов Cassandra.</p><p>ns8_visits · member, at_local, visit_id, club, kind. Время в виде строки ГГГГ-ММ-ДД ЧЧ:ММ:СС по Москве. Каждый visit_id — отдельный вход, даже при совпадающем времени.</p><ol><li>За март 2026 года выведи по каждому клубу число входов и разных клиентов. Сначала клуб с большим количеством входов.</li><li>Посчитай общее число разных клиентов сети за тот же месяц. Сравни с суммой по филиалам. Дополнительным запросом найди тех, кто посетил несколько клубов.</li></ol><p><b>На защите.</b> Какой из двух отчётов нужен для нагрузки на турникеты, а какой для охвата сети? Чем чтение колонок в аналитике отличается от ключа партиции Cassandra?</p><p>Публичный сервер предназначен для чтения. Перед КАЖДЫМ своим SELECT добавляй префикс WITH из файла. Он создаёт временный набор в самом запросе, без INSERT. Во встроенной консоли префикс не нужен.</p><p>Один SELECT с FROM ns8_visits. В локальном редакторе не добавляй FORMAT и SETTINGS. Для точного числа разных клиентов подходит uniqExact.</p><pre>SELECT * FROM ns8_visits ORDER BY visit_id LIMIT 2</pre><div class="links"><a href="http://127.0.0.1:18480/#analytics">Стенд</a><a href="https://play.clickhouse.com/play">ClickHouse Playground ↗</a><a href="data/07-clickhouse-prefix.sql">Данные</a><a href="https://clickhouse.com/docs/get-started/sample-datasets/playground">Справка</a></div></details></section></article><article class="brief" id="pg"><div class="clock"><svg width="64" height="64" viewBox="0 0 64 64" fill="none" stroke="#183452" stroke-width="3.3" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><circle cx="15" cy="43" r="11" fill="#fff"/><circle cx="49" cy="43" r="11" fill="#fff"/><path d="m15 43 12-20 9 20H15m21 0 9-20H27m22 20-6-29h9M19 18h10" /></svg><strong>18:30</strong><small>Велопрокат</small></div>
+ <section><div class="over">Максим, администратор</div><h2>Один велосипед, два окна выдачи</h2><blockquote>«Два сотрудника одновременно видят свободный B8. Если каждый нажмёт «Выдать», кому достанется велосипед?»</blockquote>
+ <p><b>Поручение.</b> Сохрани все прошлые поездки. Разреши только одну незавершённую поездку на велосипед.</p><p>Переключи защиту на третьем шаге. Проверь, сохраняется ли история после возврата.</p>
+ <div class="row"><a class="button primary" href="index.html#pg">Разобрать на схеме →</a></div>
+ <div class="task space"><label><input type="checkbox" id="c-pg"><span><b>Могу объяснить.</b> Есть старая закрытая поездка. Можно ли снова выдать B8?</span></label></div>
+ <details><summary>Когда будешь готов · запросы в PostgreSQL</summary><p>Сервис проката хранит историю. Наличие старой поездки не означает занятость велосипеда. У нового велосипеда истории может совсем не быть. Параллельные выдачи одного велосипеда запрещены.</p><p>ns8_equipment(bike PK, station). ns8_rides(ride PK, bike FK, member, started, returned). NULL в returned означает активную выдачу. В учебной схеме защита от двух открытых выдач ещё не установлена.</p><ol><li>Найди все свободные велосипеды станции north, включая экземпляры без единой выдачи. Верни bike по возрастанию.</li><li>Найди активные выдачи по всем станциям, покажи станцию, велосипед и клиента, упорядочь по велосипеду. Предложи на уровне БД правило, исключающее две активные выдачи, но сохраняющее историю.</li></ol><p><b>На защите.</b> Почему отдельное чтение доступности не защищает последующую выдачу? Запиши два конкурирующих действия и ожидаемый итог. Где полезен Redis в этой схеме?</p><p>Выбери PostgreSQL. Помести импорт в Schema SQL, а свой SELECT в Query SQL. Для проверки ограничения работай на отдельном экземпляре схемы. Облачный сервис может менять доступные версии.</p><p>Один SELECT из учебных таблиц. Определение индекса запиши текстом в обосновании. Для проверки ограничений можно использовать отдельную чистую БД в DB Fiddle.</p><pre>SELECT * FROM ns8_rides ORDER BY ride</pre><div class="links"><a href="http://127.0.0.1:18480/#pg">Стенд</a><a href="https://www.db-fiddle.com/">DB Fiddle ↗</a><a href="data/08-postgres.sql">Данные</a><a href="https://www.postgresql.org/docs/current/indexes-partial.html">Справка</a></div></details></section></article>
+ <section><h2>Сдача смены</h2><p>Объясни один случай своими словами. Что спросил клиент? По чему нашёлся ответ? Что изменилось, когда ты переключил условие?</p>
+ <div class="row"><a href="index.html#final" class="button primary">Подвести итог и скачать работу →</a></div>
+ <p>За первое занятие сдавай club-shift.txt. Отметки в этом ТЗ нужны для самопроверки. Для лабораторных работ сохрани club-report.txt с запросами, результатами и обоснованиями. В базовом маршруте четыре работы до обеда, в полном — восемь.</p>
+ <details><summary>Защита лабораторных работ и оценка</summary><p style="white-space:pre-line">ЗАЩИТА · РЕШЕНИЕ ДЛЯ ПИЛОТА
+Команда уже поддерживает PostgreSQL. Нагрузка в пилоте небольшая. Выбери не более двух систем хранения. Объясни, от каких компонентов пока откажешься.
+• Опиши два пользовательских запроса. Для каждого укажи вход, фильтр, сортировку и границы результата.
+• Назови источник истины для оплаченного заказа и занятого места. Укажи, какая копия может отставать на 30 секунд.
+• Покажи, что произойдёт при платеже после истечения удержания. Опиши проверку из двух конкурирующих попыток и ожидаемый итог.
+• Предложи измеримый признак, по которому вернёшься к вопросу о дополнительной базе.
+Формат защиты — текст в отчёте и устное объяснение за две минуты.</p><p>По баллу за каждый из двух запросов, верные результаты, проверку пограничного случая и объяснение. Защита оценивается из 10. Всего 30 за базовую часть с защитой либо 50 за полную.</p></details></section>
+ <footer>История клуба и учебные данные вымышлены.</footer></main>
+ <script>
+ const boxes=Array.from(document.querySelectorAll('input'));
+ function update(){document.querySelector('#counter').textContent='Могу объяснить · '+boxes.filter(x=>x.checked).length+' из 9'}
+ for(const box of boxes){try{box.checked=localStorage.getItem('tz-'+box.id)==='yes'}catch{}box.onchange=()=>{update();try{localStorage.setItem('tz-'+box.id,box.checked?'yes':'no')}catch{}}}
+ update();document.querySelector('#print').onclick=()=>window.print();if(location.port==='18480')document.querySelector('#editor').href='/';
+ </script></body></html>

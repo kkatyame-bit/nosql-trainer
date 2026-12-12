@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Клуб · Практикум по базам данных</title>
+<style>
+:root{--ink:#17243a;--sub:#4e617b;--base:#edf1f7;--paper:#fff;--line:#d6deea;--tint:#f3f6fb;--blue:#354cca;--green:#08775f;--red:#af372a;color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--ink:#e7eefb;--sub:#afbed3;--base:#0b1220;--paper:#141f31;--line:#314057;--tint:#1b293e;--blue:#abb7ff;--green:#61e0b6;--red:#ff9a90;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--base);font:16px/1.53 system-ui,"Segoe UI",sans-serif}
+button,a,input,textarea{font:inherit;color:inherit}
+header{background:var(--paper);border-bottom:1px solid var(--line)}
+.wrap{max-width:1250px;margin:auto;padding:17px 24px}
+.line,.row,.brand{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.line{justify-content:space-between}
+.brand{font-size:1.2em;letter-spacing:-.03em;font-weight:720}
+.logo{display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:#4055ce;color:white}
+button,.btn,input,textarea{border-radius:8px;background:var(--paper);border:1px solid var(--line);padding:9px 13px;max-width:100%}
+button,.btn{font-size:.89em;font-weight:630;line-height:1.4;cursor:pointer;text-decoration:none}
+button:hover,.btn:hover{border-color:var(--blue)}
+button:disabled{opacity:.52;cursor:default}
+.primary{color:#fff;background:#4055ce;border-color:#4055ce}
+a{color:var(--blue);text-underline-offset:3px}
+a:focus-visible,button:focus-visible,textarea:focus-visible,input:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.layout{display:grid;grid-template-columns:224px minmax(0,1fr);gap:24px;padding-top:24px}
+nav{position:sticky;top:15px;align-self:start;display:grid;gap:5px}
+nav button{display:flex;align-items:center;gap:9px;width:100%;text-align:left;background:none;border-color:transparent;padding:10px}
+nav button.active{border-color:var(--line);background:var(--paper);color:var(--blue);box-shadow:0 2px 3px #16244108}
+nav button b{font-size:.85em;color:var(--sub);font-variant-numeric:tabular-nums}
+nav button span:last-child{margin-left:auto}
+.dot{width:9px;height:9px;border-radius:50%;background:#c78d2a;display:inline-block}
+.dot.ready{background:var(--green)}
+.dot.off{background:var(--sub)}
+nav .label{margin-top:12px;padding:0 10px;color:var(--sub)}
+main{min-width:0;overflow-wrap:anywhere;outline:none}
+h1,h2,h3,p,pre{margin:0}
+h1,h2,h3{letter-spacing:-.025em;line-height:1.25}
+h1{font-size:clamp(1.58em,3.2vw,2.03em);margin:7px 0 12px}
+h2{font-size:1.23em}
+h3{font-size:1.05em}
+p+p,h2+p,h3+p,.space{margin-top:11px}
+.lead{max-width:87ch;color:var(--sub)}
+.label{font-size:.73em;letter-spacing:.08em;text-transform:uppercase;font-weight:730;color:var(--blue)}
+small,.small{font-size:.85em;color:var(--sub)}
+section,.card{border-radius:14px;border:1px solid var(--line);background:var(--paper);padding:20px;margin-top:16px;box-shadow:0 3px 14px #1c2a4405}
+.card{background:var(--tint);box-shadow:none;padding:14px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.two section{margin-top:12px}
+.intro{border-top:3px solid var(--blue)}
+.call{background:var(--tint);padding:14px;border-radius:8px;margin-top:14px;border-left:3px solid var(--blue)}
+.good{color:var(--green)}.bad{color:var(--red)}
+details{margin-top:14px}
+summary{cursor:pointer;color:var(--blue);font-weight:620;font-size:.94em}
+details p{font-size:.94em;margin-top:9px}
+label{display:block;font-weight:640;font-size:.93em;margin-top:13px}
+textarea,input{display:block;width:100%;margin-top:7px;resize:vertical;font-weight:400;line-height:1.5}
+pre,.editor,code{font:14px/1.56 "Cascadia Code",Consolas,monospace}
+pre,.editor{border-radius:10px;background:#142039;color:#e0eaff;white-space:pre-wrap;overflow-wrap:anywhere;padding:14px;margin:12px 0;tab-size:2}
+pre{max-height:380px;overflow:auto}
+code{color:var(--blue)}
+.result{margin-top:10px;font-size:.95em;max-height:390px;overflow:auto}
+table{width:100%;border-collapse:collapse;font-size:.91em}
+th,td{text-align:left;padding:9px;border-bottom:1px solid var(--line);vertical-align:top;min-width:72px;max-width:440px;overflow-wrap:anywhere}
+th{background:var(--tint);position:sticky;top:0;color:var(--sub)}
+td{font-variant-numeric:tabular-nums}
+.action{margin:18px 0}
+.footer{margin:24px 0 40px;color:var(--sub);font-size:.84em}
+ol,ul{padding-left:22px;margin:10px 0}
+li+li{margin-top:7px}
+@media(max-width:850px){.layout{grid-template-columns:minmax(0,1fr);gap:16px}nav{display:flex;overflow:auto;position:static;padding:3px 0 7px}nav .label{display:none}nav button{width:auto;white-space:nowrap}.wrap{padding:12px 15px}}
+@media(max-width:600px){body{font-size:15px}.two{grid-template-columns:1fr;gap:0}section{padding:14px}.brand{font-size:1.1em}.wrap{padding:12px}pre,.editor{font-size:13px}}
+@media print{body{color:#000;background:white;font-size:10pt}nav,button,.btn,.footer,header{display:none}.layout{display:block}.wrap{padding:0}section{border:none;box-shadow:none;padding:4px}pre{max-height:none;background:white;color:#000}}
+</style></head>
+<body>
+<header><div class="wrap line"><div class="brand"><div class="logo"><svg width="30" height="28" fill="none" aria-hidden="true"><path d="M1 14h7l4-11 6 22 4-11h7" stroke="white" stroke-width="2.7" stroke-linejoin="round"/></svg></div>Клуб · Лаборатория данных</div>
+<div class="row"><a class="btn" href="index.html">Истории без кода</a><a href="TZ.html">ТЗ</a><span id="status" class="small"></span><button id="review">Моя работа</button><button class="primary" id="save">Скачать отчёт</button></div></div></header>
+<div class="wrap layout"><nav id="nav" aria-label="Лабораторные работы"></nav><main id="main" tabindex="-1"></main></div>
+<script>
+'use strict';
+const labs=[{"id":"mongo","name":"MongoDB","theme":"Документы","title":"Почему изменилась сумма в старом чеке?","context":"Поддержка получила жалобу Анны. После смены прайса старый заказ стал выглядеть дороже. В марте были возвраты, а в одной покупке несколько позиций. Бухгалтеру нужна сумма оставшихся оплаченных покупок по месяцу совершения.","schema":"sales · _id, client, day (ГГГГ-ММ-ДД), tariff, paid (рубли на всю покупку), status, items[{sku,qty,price}]. tariffs · _id, name, now (текущая цена). Статус refunded означает полный возврат. Границы месяца считаем по Москве.","start":"db.sales.find({\"client\":\"B07\"})","format":"Встроенная консоль принимает db.sales.find(объект), countDocuments или aggregate(массив). Ключи и строки внутри пишутся в двойных кавычках. Для сортировки используй $sort в aggregate.","tasks":["Собери мартовскую историю оплаченных покупок A42. Верни номер, дату, сумму покупки и количество позиций. Сначала новые. Не включай возвраты, февраль и 1 апреля.","Одним запросом посчитай итог в рублях и число этих покупок. Сравни P17 с действующим тарифом T8. Покажи, на сколько изменился бы чек при подстановке цены из каталога."],"defend":"Почему разворачивание массива items перед суммированием paid опасно? Как отделить цену на дату покупки от данных, которые должны быть актуальными?","hint":"Попробуй $match, $project с $size, $sort и отдельно $group. Указанная сумма относится ко всему документу.","url":"https://mongoplayground.net/","service":"Mongo Playground","how":"В режиме BSON вставь весь объект с двумя коллекциями в Configuration. В Query вставляй по одному запросу. Не нажимай Save, если не хочешь создать общедоступную ссылку.","ref":"https://mongoplayground.net/static/docs-8.html","file":"01-mongo.json","seed":"{\n  \"sales\": [\n    {\n      \"_id\": \"P17\",\n      \"client\": \"A42\",\n      \"day\": \"2026-03-02\",\n      \"tariff\": \"T8\",\n      \"paid\": 2400,\n      \"status\": \"paid\",\n      \"items\": [\n        {\n          \"sku\": \"YOGA\",\n          \"qty\": 8,\n          \"price\": 300\n        }\n      ]\n    },\n    {\n      \"_id\": \"P18\",\n      \"client\": \"A42\",\n      \"day\": \"2026-03-11\",\n      \"tariff\": \"T1\",\n      \"paid\": 700,\n      \"status\": \"paid\",\n      \"items\": [\n        {\n          \"sku\": \"POOL\",\n          \"qty\": 1,\n          \"price\": 500\n        },\n        {\n          \"sku\": \"TOWEL\",\n          \"qty\": 1,\n          \"price\": 200\n        }\n      ]\n    },\n    {\n      \"_id\": \"P19\",\n      \"client\": \"B07\",\n      \"day\": \"2026-03-11\",\n      \"tariff\": \"T8\",\n      \"paid\": 3000,\n      \"status\": \"paid\",\n      \"items\": [\n        {\n          \"sku\": \"YOGA\",\n          \"qty\": 8,\n          \"price\": 375\n        }\n      ]\n    },\n    {\n      \"_id\": \"P20\",\n      \"client\": \"A42\",\n      \"day\": \"2026-03-15\",\n      \"tariff\": \"T8\",\n      \"paid\": 3000,\n      \"status\": \"refunded\",\n      \"items\": [\n        {\n          \"sku\": \"YOGA\",\n          \"qty\": 8,\n          \"price\": 375\n        }\n      ]\n    },\n    {\n      \"_id\": \"P21\",\n      \"client\": \"A42\",\n      \"day\": \"2026-04-01\",\n      \"tariff\": \"T8\",\n      \"paid\": 3000,\n      \"status\": \"paid\",\n      \"items\": [\n        {\n          \"sku\": \"YOGA\",\n          \"qty\": 8,\n          \"price\": 375\n        }\n      ]\n    },\n    {\n      \"_id\": \"P22\",\n      \"client\": \"A42\",\n      \"day\": \"2026-02-28\",\n      \"tariff\": \"T8\",\n      \"paid\": 2400,\n      \"status\": \"paid\",\n      \"items\": [\n        {\n          \"sku\": \"YOGA\",\n          \"qty\": 8,\n          \"price\": 300\n        }\n      ]\n    }\n  ],\n  \"tariffs\": [\n    {\n      \"_id\": \"T8\",\n      \"name\": \"Йога × 8\",\n      \"now\": 3000\n    },\n    {\n      \"_id\": \"T1\",\n      \"name\": \"Бассейн + полотенце\",\n      \"now\": 800\n    }\n  ]\n}","walk":"Сколько чеков у каждого клиента? Группировка по полю client, затем сортировка по убыванию счётчика. Знак $ перед client означает чтение значения поля. Вставь этап $match перед $group, чтобы сначала отфильтровать документы.","model":"db.sales.aggregate([\n  {\"$group\":{\"_id\":\"$client\",\"n\":{\"$sum\":1}}},\n  {\"$sort\":{\"n\":-1}}\n])"},{"id":"redis","name":"Redis","theme":"Ключ и значение","title":"Кому достанется последнее место?","context":"На занятии Y17 свободно место 8. Анна начинает оплачивать его одновременно с Борисом. Приложение временно удерживает место, а окончательную продажу подтверждает отдельная система.","schema":"ns8:class:Y17 — хеш параметров занятия. ns8:price:T8 и ns8:paid:P17 — строки. Для эксперимента используй префикс ns8:hold: и придумай оставшуюся часть ключа. Значения попыток — A1 и B2. Время в секундах реальное.","start":"HGETALL ns8:class:Y17","format":"Введи до 12 команд, каждую с новой строки. Доступны HGETALL, GET, EXISTS, TTL, SET для ns8:hold:… с EX 1–120 и необязательным NX. После опыта ключ исчезнет сам.","tasks":["В одном запуске отправь две попытки занять одно место на 15 секунд. Вторая запись не должна вытеснить первую. Запроси владельца и оставшийся срок.","Подожди более 15 секунд. Докажи, что ключ истёк, повтори попытку Бориса и прочитай владельца. Зафиксируй ответ Redis и объясни, что произойдёт при повторе A1."],"defend":"Что сломается, если добавить ID клиента в ключ? Кто принимает решение, если платёж Анны пришёл после успешной попытки Бориса?","hint":"SET умеет в одной операции проверить отсутствие ключа и задать срок. Повторный запуск во время удержания увидит существующий ключ.","url":"https://redis.io/try/sandbox/","service":"Redis Playground","how":"Вставляй команды по очереди в терминал. Внешняя сессия может сброситься. Для пары конкурирующих попыток используй одну сессию.","ref":"https://redis.io/tutorials/howtos/redis-sandbox/","file":"02-redis.txt","seed":"HSET ns8:class:Y17 seats 8 minutes 60\nSET ns8:price:T8 3000\nSET ns8:paid:P17 2400","walk":"Попробуй краткое удержание демонстрационного ресурса. EX задаёт срок в секундах, NX проверяет отсутствие ключа. Если перезапустить пакет до истечения, в первой строке будет null. У настоящей заявки ключ и значение нужно выбрать самостоятельно.","model":"SET ns8:hold:demo test NX EX 5\nGET ns8:hold:demo\nTTL ns8:hold:demo"},{"id":"neo","name":"Neo4j","theme":"Граф","title":"Найди партнёров для тренировок","context":"Анна просит предложить людей, которых знают её друзья. Каждого человека показываем один раз. Вверху нужны участники с наибольшим числом разных общих друзей.","schema":"Узлы (:Club8 {id, name}). Ребро [:FRIEND] записано один раз для пары. По бизнес-правилу дружба взаимна. Анна имеет id A42.","start":"MATCH (p:Club8) RETURN p.id AS id, p.name AS name ORDER BY id","format":"Один запрос Cypher, начинающийся с MATCH, OPTIONAL MATCH или WITH. Изменение графа в ученическом редакторе выключено.","tasks":["Получи непосредственных друзей A42. Проверь, что направление сохранённой связи не влияет на результат.","Построй список кандидатов в два шага от Анны. Убери саму Анну и уже знакомых ей людей. Верни id, имя и число разных посредников. Сортируй по числу посредников по убыванию, при равенстве по id по возрастанию."],"defend":"Назови два пути к лидеру. Как изменится смысл связи, если вместо взаимной дружбы ввести одностороннюю подписку?","hint":"Связь без стрелки обходится с обеих сторон. Отличай подсчёт путей от count(DISTINCT ...). Вспомни WHERE NOT EXISTS { MATCH ... }.","url":"https://console.neo4j.io/","service":"Neo4j Aura","how":"Нужен аккаунт. Создай отдельный пустой учебный экземпляр AuraDB, если доступен бесплатный тариф. В Query выполни два оператора импорта по очереди, затем свой MATCH. Сохрани данные доступа у себя.","ref":"https://neo4j.com/docs/cypher-manual/current/clauses/match/","file":"03-graph.cypher","seed":"UNWIND [{id:'A42',name:'Анна'},{id:'B07',name:'Борис'},{id:'L02',name:'Лиза'},{id:'I03',name:'Илья'},{id:'D04',name:'Даша'},{id:'R05',name:'Роман'},{id:'Y06',name:'Юля'}] AS row MERGE (p:Club8 {id:row.id}) SET p.name=row.name;\n\nUNWIND [['A42','B07'],['A42','L02'],['B07','L02'],['B07','I03'],['L02','D04'],['B07','Y06'],['L02','Y06'],['I03','R05'],['D04','R05']] AS edge MATCH (a:Club8 {id:edge[0]}), (b:Club8 {id:edge[1]}) MERGE (a)-[:FRIEND]->(b);","walk":"Узел задают круглыми скобками, тип связи — в квадратных. Шаблон без стрелок ищет соседей в обоих направлениях. Здесь считаем число друзей каждого человека. Чтобы сделать второй шаг, добавь ещё одно ребро и узел.","model":"MATCH (p:Club8)-[:FRIEND]-(f:Club8)\nRETURN p.name AS person,count(DISTINCT f) AS friends\nORDER BY friends DESC, person"},{"id":"cass","name":"Cassandra","theme":"Широкие столбцы","title":"Выдай историю без потерянных посещений","context":"Клиент видит по одной записи на странице телефона. У двух событий совпадает время с точностью до секунды. По жалобе клиента одна запись исчезает при листании.","schema":"ns8.visits_by_member. Ключ партиции (member, ym), порядок (at_local DESC, visit_id DESC), поля club и kind. ym задан в виде 2026-03. at_local хранится учебной строкой ГГГГ-ММ-ДД ЧЧ:ММ:СС по Москве, visit_id уникален. У всех строк одинаковая длина формата.","start":"SELECT * FROM ns8.visits_by_member WHERE member='B07' AND ym='2026-03' LIMIT 3","format":"Один SELECT CQL. На локальном стенде пространство ключей ns8 уже создано. Не используй ALLOW FILTERING.","tasks":["Получи первую запись A42 за март 2026 года. Размер страницы строго 1. Зафиксируй обе части курсора.","Запроси вторую страницу с тем же лимитом. Проверь запросом, какая запись исчезнет, если ограничиться строгим сравнением только по времени."],"defend":"Директору нужны все входы одного клуба за день. Предложи отдельную таблицу с ключом партиции и сортировки. Объясни цену второй записи и способ восстановить проекцию.","hint":"Пара (at_local, visit_id) задаёт однозначную границу. Используй сравнение кортежей. Фильтр по месяцу и клиенту нужен в каждой странице.","url":"https://astra.datastax.com/","service":"Astra DB","how":"Нужен аккаунт. Выбери учебную базу с поддержкой CQL и открой CQL console. Пространство ключей создай через портал. При другом названии замени ns8. В файле импорта для портала уже пропущен CREATE KEYSPACE.","ref":"https://docs.datastax.com/en/astra-db-serverless/cql/cqlsh.html","file":"04-visits.cql","seed":"CREATE TABLE IF NOT EXISTS ns8.visits_by_member (member text, ym text, at_local text, visit_id text, club text, kind text, PRIMARY KEY ((member,ym),at_local,visit_id)) WITH CLUSTERING ORDER BY (at_local DESC, visit_id DESC);\n\nINSERT INTO ns8.visits_by_member (member,ym,at_local,visit_id,club,kind) VALUES ('A42', '2026-03', '2026-03-01 09:00:00', 'V01', 'north', 'yoga');\n\nINSERT INTO ns8.visits_by_member (member,ym,at_local,visit_id,club,kind) VALUES ('A42', '2026-03', '2026-03-09 19:00:00', 'V02', 'south', 'pool');\n\nINSERT INTO ns8.visits_by_member (member,ym,at_local,visit_id,club,kind) VALUES ('B07', '2026-03', '2026-03-12 08:00:00', 'V03', 'north', 'pool');\n\nINSERT INTO ns8.visits_by_member (member,ym,at_local,visit_id,club,kind) VALUES ('A42', '2026-03', '2026-03-15 18:30:00', 'V04', 'north', 'bike');\n\nINSERT INTO ns8.visits_by_member (member,ym,at_local,visit_id,club,kind) VALUES ('A42', '2026-03', '2026-03-29 17:00:00', 'V05', 'south', 'pool');\n\nINSERT INTO ns8.visits_by_member (member,ym,at_local,visit_id,club,kind) VALUES ('A42', '2026-03', '2026-03-29 17:00:00', 'V06', 'north', 'yoga');\n\nINSERT INTO ns8.visits_by_member (member,ym,at_local,visit_id,club,kind) VALUES ('L02', '2026-03', '2026-03-29 20:00:00', 'V07', 'south', 'yoga');\n\nINSERT INTO ns8.visits_by_member (member,ym,at_local,visit_id,club,kind) VALUES ('A42', '2026-04', '2026-04-01 00:00:00', 'V08', 'north', 'yoga');\n\nINSERT INTO ns8.visits_by_member (member,ym,at_local,visit_id,club,kind) VALUES ('B07', '2026-03', '2026-03-10 09:00:00', 'V09', 'south', 'pool');\n\nINSERT INTO ns8.visits_by_member (member,ym,at_local,visit_id,club,kind) VALUES ('B07', '2026-03', '2026-03-15 12:00:00', 'V10', 'south', 'bike');\n\nINSERT INTO ns8.visits_by_member (member,ym,at_local,visit_id,club,kind) VALUES ('D04', '2026-03', '2026-03-15 14:30:00', 'V11', 'south', 'pool');\n\nINSERT INTO ns8.visits_by_member (member,ym,at_local,visit_id,club,kind) VALUES ('D04', '2026-02', '2026-02-28 23:59:59', 'V12', 'north', 'bike');","walk":"Попроси историю другого клиента после указанной границы. Лексикографическое сравнение сначала проверяет время, а при равенстве — ID. В запросе сохрани оба компонента ключа партиции.","model":"SELECT visit_id, at_local FROM ns8.visits_by_member\nWHERE member='B07' AND ym='2026-03'\nAND (at_local,visit_id)\u003c('2026-03-15 12:00:00','V10') LIMIT 2"},{"id":"vectors","name":"Qdrant","theme":"Векторный поиск","title":"Подбери похожую тренировку рядом","context":"Анна любит спокойные занятия на гибкость. Команда прототипирует рекомендации. Для проверки логики использованы условные признаки, выставленные методистом вручную. Модель машинного обучения не запускалась.","schema":"Коллекция club8, семь точек. Вектор из трёх координат [гибкость, кардио, вода], метрика Cosine. В payload — title и club. Запрос Анны [1,0,0].","start":"{\"query\":[0,0,1],\"limit\":2,\"with_payload\":true}","format":"Введи только JSON-тело POST /collections/club8/points/query. Редактор передаёт query, filter и limit, добавляет with_payload. Смотри id, score и payload.","tasks":["Найди две наиболее похожие тренировки по запросу Анны во всей сети. Выпиши названия и коэффициенты сходства.","Ограничь поиск клубом north внутри запроса и снова верни две тренировки. Сравни со способом, где сначала выбирают две по сети, а потом убирают чужой клуб."],"defend":"Почему высокий score не гарантирует, что занятие доступно конкретному человеку? Предложи ещё один обязательный фильтр.","hint":"Условие по club передаётся в filter.must как объект с key и match.value. Близость ранжирует уже подходящих кандидатов.","url":"https://cloud.qdrant.io/","service":"Qdrant Cloud","how":"Нужен аккаунт и отдельный учебный кластер. В его Dashboard → Console выполни два PUT из файла по очереди. Перед своим JSON укажи POST /collections/club8/points/query. Внешний ключ доступа в отчёт не вставляй.","ref":"https://qdrant.tech/documentation/quickstart/","file":"05-qdrant.http","seed":"PUT /collections/club8\n{\n  \"vectors\": {\n    \"size\": 3,\n    \"distance\": \"Cosine\"\n  }\n}\n\nPUT /collections/club8/points?wait=true\n{\n  \"points\": [\n    {\n      \"id\": 1,\n      \"vector\": [\n        1,\n        0,\n        0\n      ],\n      \"payload\": {\n        \"title\": \"Йога для начинающих\",\n        \"club\": \"north\"\n      }\n    },\n    {\n      \"id\": 2,\n      \"vector\": [\n        0.9,\n        0.2,\n        0\n      ],\n      \"payload\": {\n        \"title\": \"Пилатес\",\n        \"club\": \"north\"\n      }\n    },\n    {\n      \"id\": 3,\n      \"vector\": [\n        1,\n        0.01,\n        0\n      ],\n      \"payload\": {\n        \"title\": \"Йога на рассвете\",\n        \"club\": \"south\"\n      }\n    },\n    {\n      \"id\": 4,\n      \"vector\": [\n        0,\n        1,\n        0\n      ],\n      \"payload\": {\n        \"title\": \"Интервальный велотренажёр\",\n        \"club\": \"north\"\n      }\n    },\n    {\n      \"id\": 5,\n      \"vector\": [\n        0,\n        0.1,\n        1\n      ],\n      \"payload\": {\n        \"title\": \"Свободное плавание\",\n        \"club\": \"south\"\n      }\n    },\n    {\n      \"id\": 6,\n      \"vector\": [\n        0.1,\n        0.3,\n        1\n      ],\n      \"payload\": {\n        \"title\": \"Аквааэробика\",\n        \"club\": \"north\"\n      }\n    },\n    {\n      \"id\": 7,\n      \"vector\": [\n        0.72,\n        0.45,\n        0.12\n      ],\n      \"payload\": {\n        \"title\": \"Вечерний стретчинг\",\n        \"club\": \"north\"\n      }\n    }\n  ]\n}","walk":"Этот пример ищет занятия в воде среди предложений south. В query лежит вектор предпочтений, а в filter — обязательное ограничение. Измени только вектор и сравни порядок.","model":"{\"query\":[0,0,1],\"filter\":{\"must\":[{\"key\":\"club\",\"match\":{\"value\":\"south\"}}]},\"limit\":3,\"with_payload\":true}"},{"id":"search","name":"OpenSearch","theme":"Полнотекстовый поиск","title":"Что найдётся по слову «йога»?","context":"Редактор каталога ищет занятия. В некоторых названиях слово отсутствует, хотя встречается в описании. Важно объяснить разницу с подбором по сходству.","schema":"Индекс club8, те же семь занятий. Поля title, info имеют тип text, club — keyword, id — integer. Индекс использует стандартный анализатор.","start":"{\"query\":{\"match_all\":{}},\"size\":2}","format":"Введи JSON-тело POST /club8/_search. Поддерживаются query, size и sort. Путь добавляется самой консолью.","tasks":["Найди занятия со словом «йога» только в названии во всех клубах. Верни их по id по возрастанию.","Теперь ищи «йога» в названии или описании и только в north. Укажи, какой результат добавился за счёт описания и какой исчез из-за фильтра."],"defend":"Почему при поиске «йога» нет пилатеса, хотя он попал в рекомендации по сходству? Когда объединить оба способа?","hint":"Для текста попробуй match и multi_match. Для точного ограничения по клубу используй bool.filter и term.","url":"https://playground.opensearch.org/","service":"OpenSearch Playground","how":"Публичная демонстрация предназначена для знакомства с чужими данными. Для задания с клубом используй локальную консоль. Альтернатива — собственный пустой OpenSearch с Dev Tools, в котором можно выполнить команды из файла.","ref":"https://docs.opensearch.org/latest/dashboards/getting-started/explore-dev-tools/","file":"06-search.http","seed":"PUT /club8\n{\n  \"settings\": {\n    \"number_of_shards\": 1,\n    \"number_of_replicas\": 0\n  },\n  \"mappings\": {\n    \"properties\": {\n      \"id\": {\n        \"type\": \"integer\"\n      },\n      \"title\": {\n        \"type\": \"text\"\n      },\n      \"info\": {\n        \"type\": \"text\"\n      },\n      \"club\": {\n        \"type\": \"keyword\"\n      }\n    }\n  }\n}\n\nPUT /club8/_doc/1\n{\n  \"id\": 1,\n  \"title\": \"Йога для начинающих\",\n  \"info\": \"Мягкая йога для спины и растяжка\",\n  \"club\": \"north\"\n}\n\nPUT /club8/_doc/2\n{\n  \"id\": 2,\n  \"title\": \"Пилатес\",\n  \"info\": \"Здоровая спина и растяжка\",\n  \"club\": \"north\"\n}\n\nPUT /club8/_doc/3\n{\n  \"id\": 3,\n  \"title\": \"Йога на рассвете\",\n  \"info\": \"Йога и медитация\",\n  \"club\": \"south\"\n}\n\nPUT /club8/_doc/4\n{\n  \"id\": 4,\n  \"title\": \"Интервальный велотренажёр\",\n  \"info\": \"Скорость и выносливость\",\n  \"club\": \"north\"\n}\n\nPUT /club8/_doc/5\n{\n  \"id\": 5,\n  \"title\": \"Свободное плавание\",\n  \"info\": \"Восстановление в бассейне\",\n  \"club\": \"south\"\n}\n\nPUT /club8/_doc/6\n{\n  \"id\": 6,\n  \"title\": \"Аквааэробика\",\n  \"info\": \"Мягкая нагрузка в воде\",\n  \"club\": \"north\"\n}\n\nPUT /club8/_doc/7\n{\n  \"id\": 7,\n  \"title\": \"Вечерний стретчинг\",\n  \"info\": \"Йога и растяжка для опытных\",\n  \"club\": \"north\"\n}\n\nPOST /club8/_refresh","walk":"В этом примере ищем точное слово в описании и проверяем клуб отдельно. Для поиска по нескольким полям вместо match используй multi_match с параметрами query и fields.","model":"{\"query\":{\"bool\":{\"must\":[{\"match\":{\"info\":\"восстановление\"}}],\"filter\":[{\"term\":{\"club\":\"south\"}}]}}}"},{"id":"analytics","name":"ClickHouse","theme":"Аналитическое сравнение","title":"В каком филиале выше посещаемость?","context":"Руководитель сети сравнивает общее число входов и число уникальных клиентов. Нельзя смешивать разные показатели. Данные те же, что в истории визитов Cassandra.","schema":"ns8_visits · member, at_local, visit_id, club, kind. Время в виде строки ГГГГ-ММ-ДД ЧЧ:ММ:СС по Москве. Каждый visit_id — отдельный вход, даже при совпадающем времени.","start":"SELECT * FROM ns8_visits ORDER BY visit_id LIMIT 2","format":"Один SELECT с FROM ns8_visits. В локальном редакторе не добавляй FORMAT и SETTINGS. Для точного числа разных клиентов подходит uniqExact.","tasks":["За март 2026 года выведи по каждому клубу число входов и разных клиентов. Сначала клуб с большим количеством входов.","Посчитай общее число разных клиентов сети за тот же месяц. Сравни с суммой по филиалам. Дополнительным запросом найди тех, кто посетил несколько клубов."],"defend":"Какой из двух отчётов нужен для нагрузки на турникеты, а какой для охвата сети? Чем чтение колонок в аналитике отличается от ключа партиции Cassandra?","hint":"Построй полуоткрытый интервал [начало марта, начало апреля). Для повторяющихся клиентов пригодится GROUP BY с HAVING.","url":"https://play.clickhouse.com/play","service":"ClickHouse Playground","how":"Публичный сервер предназначен для чтения. Перед КАЖДЫМ своим SELECT добавляй префикс WITH из файла. Он создаёт временный набор в самом запросе, без INSERT. Во встроенной консоли префикс не нужен.","ref":"https://clickhouse.com/docs/get-started/sample-datasets/playground","file":"07-clickhouse-prefix.sql","seed":"WITH ns8_visits AS (SELECT * FROM values('member String, at_local String, visit_id String, club String, kind String',\n('A42', '2026-03-01 09:00:00', 'V01', 'north', 'yoga'),\n('A42', '2026-03-09 19:00:00', 'V02', 'south', 'pool'),\n('B07', '2026-03-12 08:00:00', 'V03', 'north', 'pool'),\n('A42', '2026-03-15 18:30:00', 'V04', 'north', 'bike'),\n('A42', '2026-03-29 17:00:00', 'V05', 'south', 'pool'),\n('A42', '2026-03-29 17:00:00', 'V06', 'north', 'yoga'),\n('L02', '2026-03-29 20:00:00', 'V07', 'south', 'yoga'),\n('A42', '2026-04-01 00:00:00', 'V08', 'north', 'yoga'),\n('B07', '2026-03-10 09:00:00', 'V09', 'south', 'pool'),\n('B07', '2026-03-15 12:00:00', 'V10', 'south', 'bike'),\n('D04', '2026-03-15 14:30:00', 'V11', 'south', 'pool'),\n('D04', '2026-02-28 23:59:59', 'V12', 'north', 'bike')))\n","walk":"Сравниваем занятия по всем месяцам. Сначала WHERE сужает исходные строки, затем GROUP BY разбивает их по ключу, а HAVING проверяет уже собранные группы. Время в наборе записано строкой, где год стоит первым.","model":"SELECT kind,count() AS visits FROM ns8_visits\nWHERE at_local >= '2026-02-01'\nGROUP BY kind HAVING count()>1 ORDER BY kind"},{"id":"pg","name":"PostgreSQL","theme":"Реляционное сравнение","title":"Не выдай один велосипед дважды","context":"Сервис проката хранит историю. Наличие старой поездки не означает занятость велосипеда. У нового велосипеда истории может совсем не быть. Параллельные выдачи одного велосипеда запрещены.","schema":"ns8_equipment(bike PK, station). ns8_rides(ride PK, bike FK, member, started, returned). NULL в returned означает активную выдачу. В учебной схеме защита от двух открытых выдач ещё не установлена.","start":"SELECT * FROM ns8_rides ORDER BY ride","format":"Один SELECT из учебных таблиц. Определение индекса запиши текстом в обосновании. Для проверки ограничений можно использовать отдельную чистую БД в DB Fiddle.","tasks":["Найди все свободные велосипеды станции north, включая экземпляры без единой выдачи. Верни bike по возрастанию.","Найди активные выдачи по всем станциям, покажи станцию, велосипед и клиента, упорядочь по велосипеду. Предложи на уровне БД правило, исключающее две активные выдачи, но сохраняющее историю."],"defend":"Почему отдельное чтение доступности не защищает последующую выдачу? Запиши два конкурирующих действия и ожидаемый итог. Где полезен Redis в этой схеме?","hint":"Ищи отсутствие открытой выдачи через NOT EXISTS либо делай LEFT JOIN с условием активности в ON. Для ограничения подумай о частичном уникальном индексе.","url":"https://www.db-fiddle.com/","service":"DB Fiddle","how":"Выбери PostgreSQL. Помести импорт в Schema SQL, а свой SELECT в Query SQL. Для проверки ограничения работай на отдельном экземпляре схемы. Облачный сервис может менять доступные версии.","ref":"https://www.postgresql.org/docs/current/indexes-partial.html","file":"08-postgres.sql","seed":"CREATE TABLE IF NOT EXISTS ns8_equipment (bike text PRIMARY KEY, station text NOT NULL);\n\nCREATE TABLE IF NOT EXISTS ns8_rides (ride text PRIMARY KEY, bike text NOT NULL REFERENCES ns8_equipment(bike), member text NOT NULL, started timestamp NOT NULL, returned timestamp, CHECK(returned IS NULL OR returned >= started));\n\nINSERT INTO ns8_equipment VALUES ('B7','north'),('B8','north'),('B9','south'),('B10','north') ON CONFLICT DO NOTHING;\n\nINSERT INTO ns8_rides VALUES ('R1','B7','A42','2026-03-01 10:00','2026-03-01 11:00'),('R2','B7','B07','2026-03-02 10:00',NULL),('R3','B8','A42','2026-03-03 10:00','2026-03-03 11:00'),('R4','B9','D04','2026-03-04 10:00',NULL) ON CONFLICT DO NOTHING;","walk":"На примере клиента A42 видно, как связать выдачу с текущей станцией. Обрати внимание на роль JOIN. Внутреннее соединение исключит велосипеды, у которых нет ни одной выдачи.","model":"SELECT e.bike,e.station,r.ride FROM ns8_equipment e\nJOIN ns8_rides r ON r.bike=e.bike\nWHERE r.member='A42' ORDER BY r.ride"}];
+const live=location.protocol.startsWith('http')&&location.port==='18480';
+const host='http://127.0.0.1:18480/';
+const $=s=>document.querySelector(s);
+const e=v=>String(v??'').replace(/[<>"'&]/g,k=>({'<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;','&':'&amp;'}[k]));
+const storage='club-lab-2026-v1';
+let work={},health={},saving=true;
+try{work=JSON.parse(localStorage.getItem(storage))||{}}catch{}
+const data=id=>work[id]??={};
+const keep=()=>{try{localStorage.setItem(storage,JSON.stringify(work))}catch{saving=false;$('#status').textContent='Хранение отключено. Скачай отчёт перед выходом.'}};
+const route=()=>location.hash.slice(1)||'intro';
+const current=()=>labs.find(x=>x.id===route());
+const key=i=>['example','one','two','more','model'][i];
+const done=id=>['one','two'].every(k=>data(id)[k]?.q?.trim()&&data(id)[k]?.out?.trim())&&data(id).note?.trim();
+function nav(){
+ const pos=$('#nav').scrollLeft;
+ $('#nav').innerHTML=[{id:'intro',name:'Как начать'},...labs,{id:'finish',name:'Защита'}].map((x,i)=>
+ (i===1?'<div class="label">Базовый маршрут</div>':i===5?'<div class="label">Расширение</div>':'')+
+ `<button data-go="${x.id}" class="${route()===x.id?'active':''}"><b>${i===0?'◎':i===9?'★':'0'+i}</b>${x.name}<span>${done(x.id)?'✓':live&&x.tasks?`<i class="dot ${health[x.id]?.ready?'ready':health[x.id]?.off?'off':''}"></i>`:''}</span></button>`).join('');
+ $('#nav').scrollLeft=pos;
+ const active=$('nav button.active');if(active&&innerWidth<=850)$('#nav').scrollLeft=active.offsetLeft-30;
+ if(saving)$('#status').textContent=live?`Подключено ${labs.filter(x=>health[x.id]?.ready).length} из 8 БД`:'Файлы для занятия'
+}
+function course(){
+ return `<div class="label">Техническое задание · приложение фитнес-клуба</div>
+ <h1>Проверь свои идеи на данных</h1>
+ <section style="display:grid;grid-template-columns: minmax(0,1.3fr) minmax(95px,1fr);align-items:center;gap:12px"><div><h2>Первый раз здесь?</h2><p>Начни со смены в клубе. Для историй не нужны команды. Переключай условия на схемах и смотри, что изменится.</p><div class="row space"><a class="btn primary" href="index.html">Начать без кода →</a></div></div><img src="club.png" alt="Анна с чеком на ресепшене" style="border-radius:12px;width:100%"></section>
+ <p class="lead">Ты системный аналитик сети из двух клубов. Поддержка получила жалобы на чеки и пропавшие визиты. Администратор опасается двойных броней. Твоя задача — воспроизвести ситуации на данных, предложить правила и защитить выбор модели.</p>
+ <section class="intro"><h2>${live?'Данные загружаются автоматически':'Выбери способ работы'}</h2>
+ ${live?`<p>Выбери лабораторную слева и дождись зелёного индикатора. Выполни пробный запрос. Впиши свои запросы, запусти их и объясни полученные строки. Ответы сохраняются в этом браузере.</p><div class="row space"><button class="primary" data-go="mongo">Начать с MongoDB →</button><button data-go="finish">Посмотреть требования</button></div>`:
+ `<p>Сначала открой <a href="TZ.html">ТЗ для печати</a> или <a href="TZ.txt">текстовое ТЗ</a>. Для разминки пройди <a href="trainer.html">интерактивный тренажёр</a>. При работе в паре пригодится <a href="worksheet.html">лист A4</a>.</p>
+ <ol><li><b>Локально с готовыми данными.</b> Распакуй весь архив. Запусти Docker Desktop в режиме Linux-контейнеров. В Windows дважды щёлкни start.cmd. Для первых четырёх лабораторных достаточно core.cmd. После первой загрузки откроется редактор запросов.</li>
+ <li><b>В браузере без установки.</b> Выбери СУБД в меню. Открой указанную площадку, скопируй данные из раздела импорта и работай в отдельной учебной базе. Некоторые площадки требуют аккаунт или ограничивают запись. Перенеси запрос и результат в форму на этой странице.</li></ol>
+ <div class="row space"><a class="btn primary" href="${host}">Открыть локальные базы ↗</a><a href="RUN.txt">Инструкция по запуску</a></div>
+ <p class="small">Локальная ссылка работает на компьютере, где запущен стенд. Выбери один способ ведения отчёта. У файла и локального сайта разные хранилища браузера.</p>`}
+ </section>
+ <div class="two"><section><div class="label">Обязательная часть · 4 БД</div><h2 class="space">Модель под запрос</h2><p>Чек, временное удержание, связи людей и история посещений. По две задачи на базу. После каждой запиши объяснение ошибки.</p></section>
+ <section><div class="label">По заданию преподавателя · ещё 4 БД</div><h2 class="space">Сравнение подходов</h2><p>Сопоставь векторы и текст, рассчитай охват сети и защити правило выдачи велосипеда. PostgreSQL и ClickHouse служат для сравнения.</p></section></div>
+ <section><h2>Карта лабораторных</h2><p class="small">Нажми название СУБД, чтобы открыть задание и схему. Ссылка справа ведёт во внешний сервис.</p>
+ ${labs.map((l,i)=>`<div class="line space"><button data-go="${l.id}">0${i+1} · ${l.name}</button><span class="small">${l.theme}</span><a target="_blank" rel="noopener noreferrer" href="${l.url}">${l.service} ↗</a></div>`).join('')}</section>`
+}
+function output(s){
+ if(!s)return '';
+ let rows;try{rows=JSON.parse(s)}catch{}
+ if(!Array.isArray(rows)||!rows.length||rows.some(x=>!x||typeof x!=='object'))return `<pre>${e(s)}</pre>`;
+ const cols=[...new Set(rows.flatMap(r=>Object.keys(r)))];
+ return `<table><thead><tr>${cols.map(c=>`<th>${e(c)}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${cols.map(c=>`<td>${e(typeof r[c]==='object'?JSON.stringify(r[c]):r[c])}</td>`).join('')}</tr>`).join('')}</tbody></table>`
+}
+function editor(x,i){
+ const k=key(i),v=data(x.id)[k]||{};
+ return `<div><label>${i===0?'Пробный запрос':i===4?'Пример для эксперимента':i===3?'Дополнительная проверка':'Твой запрос'}<textarea aria-label="Запрос ${i}" class="editor" data-input="${k}" rows="${i===0?2:5}" spellcheck="false" placeholder="Напиши запрос…">${e(v.q??(i===0?x.start:i===4?x.model:''))}</textarea></label>
+ <div class="row">${live?`<button class="primary" data-run="${k}">▶ Выполнить</button>`:''}<button data-copy="${k}">Скопировать</button><span class="small" id="msg-${k}" role="status">${live?'Ctrl + Enter':'Результат перенеси с площадки'}</span></div>
+ ${live?`<div id="out-${k}" class="result">${output(v.out)}</div>`:i>0&&i!==4?`<label>Фактический результат<textarea rows="3" data-out="${k}">${e(v.out)}</textarea></label>`:''}</div>`
+}
+
+function page(x){
+ const n=labs.indexOf(x);
+ return `<div class="line"><span class="label">0${n+1} / 08 · ${x.name} · ${x.theme}</span><b id="lamp" class="small"></b></div>
+ <h1>${x.title}</h1><p class="lead">${x.context}</p>
+ <div class="row space"><a class="btn" href="index.html#${x.id}">Сначала посмотреть на схеме →</a></div>
+ <section class="intro"><h2>Схема и подключение</h2><p>${x.schema}</p><p class="small">${x.format}</p>
+ <details ${live?'':'open'}><summary>Площадка и готовые данные для импорта</summary><p>${x.how}</p>
+ <div class="row space"><a class="btn" href="${x.url}" target="_blank" rel="noopener noreferrer">${x.service} ↗</a><a href="${x.ref}" target="_blank" rel="noopener noreferrer">Документация ↗</a></div>
+ <pre id="seed">${e(x.seed)}</pre><div class="row"><button data-copy="seed">Скопировать данные</button>${live?'':`<a href="data/${x.file}" download>Скачать ${x.file}</a>`}</div></details>
+ ${editor(x,0)}
+ <details><summary>Как написать запрос · пример с разбором</summary><p>${e(x.walk)}</p>${editor(x,4)}</details></section>
+ ${x.tasks.map((t,i)=>`<section><div class="label">Задача ${n+1}.${i+1}</div><h2 class="space">${t}</h2>${editor(x,i+1)}${i===0?`<details><summary>Подсказка по синтаксису</summary><p>${x.hint}</p></details>`:''}</section>`).join('')}
+ <section><h2>Обоснование</h2><p>${x.defend}</p>
+ <details ${data(x.id).more?.q?'open':''}><summary>Выполнить дополнительный запрос</summary>${editor(x,3)}</details>
+ <label>Мой вывод<textarea rows="5" data-note="note" placeholder="Что вернула база? Какой случай ломает первоначальное решение? Что предлагаю изменить?">${e(data(x.id).note)}</textarea></label>
+ </section>
+ <div class="line action"><button data-go="${n?labs[n-1].id:'intro'}">← Назад</button><button class="primary" data-go="${labs[n+1]?.id||'finish'}">Дальше · ${labs[n+1]?.name||'Защита'} →</button></div>`
+}
+function finish(){
+ return `<div class="label">Итоговый артефакт</div><h1>Защити свою архитектуру</h1>
+ <p class="lead">Оставь для первой версии клуба не более двух систем хранения. Объясни, какие функции можно реализовать уже сейчас, а какие отложить. Сформулируй проверяемый сигнал для добавления ещё одной базы.</p>
+ <section><h2>Что сдавать</h2><p>Для каждой назначенной лабораторной нужны два запроса, фактические ответы и объяснение. Галочка показывает заполнение полей. Правильность оценит преподаватель.</p>
+ ${labs.map((x,i)=>`<div class="line space"><button data-go="${x.id}">${i+1} · ${x.name}</button><span class="small ${done(x.id)?'good':''}">${done(x.id)?'✓ Заполнено':i<4?'Базовая часть':'По заданию'}</span></div>`).join('')}</section>
+ <section><label>Группа и псевдоним<input maxlength="80" data-note="alias" value="${e(data('finish').alias)}"></label>
+ <label>Моё решение для клуба<textarea data-note="decision" rows="7" placeholder="Выбор, источник истины, два запроса, риск, возможный сбой, тест и измеримый критерий пересмотра…">${e(data('finish').decision)}</textarea></label>
+ <p class="small space">Файл .txt содержит только твои запросы, результаты и обоснования. Отправь его преподавателю самостоятельно. Ключи доступа, пароли и контактные данные не нужны.</p>
+ <div class="row space"><button class="primary" id="download">Скачать мою работу</button><button data-go="intro">К началу</button></div></section>`
+}
+function show(){
+ nav();const x=current();
+ $('#main').innerHTML=(x?page(x):route()==='finish'?finish():course())+'<div class="footer">Черновик хранится в браузере, если локальное хранилище доступно. Скачай отчёт перед закрытием. Все данные клуба вымышлены.</div>';
+ light();$('#main').focus({preventScroll:true});window.scrollTo(0,0)
+}
+function light(){
+ const x=current();if(!x)return;
+ const s=health[x.id];
+ $('#lamp').textContent=live?(s?.message||'Проверяем подключение…'):'Режим внешней площадки';
+ $('#lamp').className='small '+(s?.ready?'good':'');
+ document.querySelectorAll('[data-run]').forEach(b=>b.disabled=!!b.dataset.busy||!s?.ready)
+}
+async function statusCheck(){
+ if(!live)return;
+ try{const r=await fetch('/status',{signal:AbortSignal.timeout(3500)});health=await r.json()}catch{health=Object.fromEntries(labs.map(x=>[x.id,{message:'Стенд недоступен. Проверь Docker.'}]))}
+ const active=$('nav :focus')?.dataset.go;
+ nav();if(active)document.querySelector('[data-go="'+active+'"]')?.focus({preventScroll:true});light()
+}
+async function execute(b){
+ const k=b.dataset.run,x=current(),q=$('[data-input="'+k+'"]').value;
+ const msg=$('#msg-'+k),out=$('#out-'+k);
+ if(!q.trim()){msg.textContent='Сначала напиши запрос.';return}
+ b.dataset.busy='1';b.disabled=true;msg.className='small';msg.textContent='Выполняем…';out.textContent='';
+ const record={q,out:''};data(x.id)[k]=record;keep();
+ try{
+  const res=await fetch('/query',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({db:x.id,text:q}),signal:AbortSignal.timeout(22000)});
+  const body=await res.json();if(!res.ok)throw Error(body.error);
+  if(data(x.id)[k]!==record)return;
+  record.out=JSON.stringify(body.result,null,2);out.innerHTML=output(record.out);
+  msg.textContent='Выполнено'+(Array.isArray(body.result)?' · строк '+body.result.length:'');msg.className='small good';keep();nav()
+ }catch(err){msg.textContent='Запрос не выполнен';msg.className='small bad';out.textContent=err.message}
+ finally{delete b.dataset.busy;b.disabled=false}
+}
+function report(){
+ const parts=['ФИТНЕС-КЛУБ · ЛАБОРАТОРНЫЕ РАБОТЫ',data('finish').alias||'Без подписи'];
+ for(const x of labs){
+  const d=data(x.id);
+  if(!d.one?.q&&!d.two?.q&&!d.note&&!d.more?.q)continue;
+  parts.push(x.name+' · '+x.title);
+  ['one','two','more'].forEach((k,i)=>{if(k!=='more'||d[k]?.q)parts.push((x.tasks[i]||'Дополнительная проверка')+'\n'+(d[k]?.q||'—')+'\nРезультат\n'+(d[k]?.out||'Пока нет результата'))});
+  parts.push('Вывод\n'+(d.note||'—'))
+ }
+ parts.push('Архитектура пилота\n'+(data('finish').decision||'—'));
+ return parts.join('\n\n')
+}
+function download(){
+ const url=URL.createObjectURL(new Blob(['\uFEFF',report()],{type:'text/plain;charset=utf-8'}));
+ const a=document.createElement('a');a.href=url;a.download='club-report.txt';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000)
+}
+document.addEventListener('click',async ev=>{
+ const b=ev.target.closest('button');if(!b)return;
+ if(b.dataset.go)location.hash=b.dataset.go;
+ if(b.id==='review')location.hash='finish';
+ if(b.id==='save'||b.id==='download')download();
+ if(b.dataset.run)await execute(b);
+ if(b.dataset.copy){
+  const k=b.dataset.copy,node=k==='seed'?$('#seed'):$('[data-input="'+k+'"]'),old=b.textContent;
+  try{await navigator.clipboard.writeText(k==='seed'?node.textContent:node.value);b.textContent='Скопировано'}catch{
+   if(node.select)node.select();else{const r=document.createRange();r.selectNodeContents(node);getSelection().removeAllRanges();getSelection().addRange(r)}b.textContent='Нажми Ctrl+C'
+  }
+  setTimeout(()=>b.textContent=old,1800)
+ }
+});
+document.addEventListener('input',ev=>{
+ const el=ev.target,d=data(route()),v=el.value,k=el.dataset.input;
+ if(k){
+  d[k]={q:v,out:''};
+  if(live){$('#out-'+k).textContent='';$('#msg-'+k).textContent='Запрос изменён';$('#msg-'+k).className='small'}
+  else{const field=$('[data-out="'+k+'"]');if(field)field.value=''}
+ }
+ if(el.dataset.out){const a=el.dataset.out;d[a]={q:d[a]?.q||'',out:v}}
+ if(el.dataset.note)d[el.dataset.note]=v;
+ keep()
+});
+document.addEventListener('keydown',ev=>{
+ if(live&&ev.target.dataset.input&&ev.key==='Enter'&&(ev.ctrlKey||ev.metaKey)){ev.preventDefault();$('[data-run="'+ev.target.dataset.input+'"]').click()}
+});
+window.addEventListener('hashchange',show);
+show();statusCheck();if(live)setInterval(statusCheck,6000);
+</script>
+</body></html>

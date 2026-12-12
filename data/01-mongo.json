@@ -1,0 +1,111 @@
+{
+  "sales": [
+    {
+      "_id": "P17",
+      "client": "A42",
+      "day": "2026-03-02",
+      "tariff": "T8",
+      "paid": 2400,
+      "status": "paid",
+      "items": [
+        {
+          "sku": "YOGA",
+          "qty": 8,
+          "price": 300
+        }
+      ]
+    },
+    {
+      "_id": "P18",
+      "client": "A42",
+      "day": "2026-03-11",
+      "tariff": "T1",
+      "paid": 700,
+      "status": "paid",
+      "items": [
+        {
+          "sku": "POOL",
+          "qty": 1,
+          "price": 500
+        },
+        {
+          "sku": "TOWEL",
+          "qty": 1,
+          "price": 200
+        }
+      ]
+    },
+    {
+      "_id": "P19",
+      "client": "B07",
+      "day": "2026-03-11",
+      "tariff": "T8",
+      "paid": 3000,
+      "status": "paid",
+      "items": [
+        {
+          "sku": "YOGA",
+          "qty": 8,
+          "price": 375
+        }
+      ]
+    },
+    {
+      "_id": "P20",
+      "client": "A42",
+      "day": "2026-03-15",
+      "tariff": "T8",
+      "paid": 3000,
+      "status": "refunded",
+      "items": [
+        {
+          "sku": "YOGA",
+          "qty": 8,
+          "price": 375
+        }
+      ]
+    },
+    {
+      "_id": "P21",
+      "client": "A42",
+      "day": "2026-04-01",
+      "tariff": "T8",
+      "paid": 3000,
+      "status": "paid",
+      "items": [
+        {
+          "sku": "YOGA",
+          "qty": 8,
+          "price": 375
+        }
+      ]
+    },
+    {
+      "_id": "P22",
+      "client": "A42",
+      "day": "2026-02-28",
+      "tariff": "T8",
+      "paid": 2400,
+      "status": "paid",
+      "items": [
+        {
+          "sku": "YOGA",
+          "qty": 8,
+          "price": 300
+        }
+      ]
+    }
+  ],
+  "tariffs": [
+    {
+      "_id": "T8",
+      "name": "Йога × 8",
+      "now": 3000
+    },
+    {
+      "_id": "T1",
+      "name": "Бассейн + полотенце",
+      "now": 800
+    }
+  ]
+}

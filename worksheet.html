@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Лист пары · Нереляционные модели</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#16202f;background:#eaeef4;font:15px/1.45 system-ui,"Segoe UI",sans-serif}
+main{width:min(100%,210mm);padding:11mm 13mm;margin:20px auto;background:#fff}
+header,footer{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+header{border-bottom:2px solid #4356d3;padding-bottom:10px;font-weight:650;color:#3548c0}
+button{color:white;background:#4356d3;border:none;border-radius:6px;padding:8px 14px;font:inherit;cursor:pointer}
+h1{font-size:1.75em;margin:12px 0 0}
+h2{font-size:1.12em;margin:16px 0 4px}
+p{margin:4px 0}
+table{width:100%;border-collapse:collapse;table-layout:fixed;margin:10px 0 0}
+td,th{border:1px solid #aeb8c9;padding:7px;text-align:left;overflow-wrap:anywhere;vertical-align:top}
+th{font-size:.92em;color:#3548c0}
+td{height:14mm}
+.rule{height:8mm;border-bottom:1px solid #b9c3cf}
+footer{font-size:.87em;margin-top:12px;color:#42516d}
+@page{size:A4 portrait;margin:13mm}
+@media print{body{background:white;font:10.4pt/1.33 Arial,sans-serif}main{padding:0;margin:0;width:100%}button{display:none}h2{margin-top:4mm}td{height:13mm}}
+@media screen and (max-width:640px){main{padding:16px;margin:0}table{font-size:.84em}td,th{padding:4px}}
+</style></head>
+<body><main>
+<header><span>Фитнес-клуб · Лист пары</span><button onclick="window.print()">Распечатать</button></header>
+<h1>Проверь решение до запуска</h1>
+<p>Аналитик ____________________ &nbsp; Заказчик ____________________</p>
+<p>Сначала запишите прогноз. После опыта объясните расхождение. Поменяйтесь ролями после графа.</p>
+<h2>1. Один клиент, два экрана</h2>
+<p>Анна оплатила 2 400 ₽. Теперь тариф стоит 3 000 ₽. Какие поля нужны чеку и каталогу? Кто отвечает за каждое значение?</p>
+<div class="rule"></div><div class="rule"></div>
+<h2>2. Три проверки решения</h2>
+<table><thead><tr><th style="width:39%">Изменение условий</th><th>Наш прогноз</th><th>Результат и причина</th></tr></thead><tbody>
+<tr><td>Документ покупки. Анна сменила телефон.</td><td></td><td></td></tr>
+<tr><td>Удержание. На 65-й секунде пришла оплата Анны. Место занял Борис.</td><td></td><td></td></tr>
+<tr><td>Граф. От Анны до Юли два пути. Сколько карточек показать и почему?</td><td></td><td></td></tr>
+</tbody></table>
+<h2>3. Один журнал, два запроса</h2>
+<p>Укажите ключ партиции, порядок строк и один недостаток каждой раскладки.</p>
+<table><thead><tr><th style="width:39%">Кто и что читает</th><th>Ключ и порядок</th><th>Цена решения</th></tr></thead><tbody>
+<tr><td>Клиент. Визиты за месяц во всех клубах.</td><td></td><td></td></tr>
+<tr><td>Директор. Все входы в свой клуб за день.</td><td></td><td></td></tr>
+</tbody></table>
+<h2>4. Что останется на экране?</h2>
+<p>Было пять занятий. После двух проходов копия получает v2 с остатком 3, потом v1 с остатком 4. Что произойдёт без проверки версии? Почему решение изменится для событий «−1»?</p>
+<div class="rule"></div><div class="rule"></div>
+<h2>5. Защита за минуту</h2>
+<p>Выберите одну модель. Назовите запрос, ключ, возможную ошибку и проверку. Какое новое требование заставит вас пересмотреть решение?</p>
+<div class="rule"></div><div class="rule"></div>
+<footer><span>Перед сдачей проверьте, есть ли у примера ожидаемый результат.</span><b>1 / 1</b></footer>
+</main></body></html>

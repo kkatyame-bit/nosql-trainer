@@ -1,0 +1,463 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Смена в клубе · Базы данных с нуля</title><style>:root{--ink:#172e49;--muted:#50617a;--blue:#284acd;--line:#d5e0e9;--green:#066750;--wash:#eef4f7;--peach:#ffb569;--soft:#ffefdb;--aqua:#b2e8de;--dark:#122a45}
+*{box-sizing:border-box}
+html{scroll-padding-top:12px}
+body{margin:0;color:var(--ink);background:#f6f7f4;font:16px/1.53 "Segoe UI",system-ui,sans-serif}
+button,a,input,textarea{font:inherit;color:inherit}
+button,.button{display:inline-flex;align-items:center;justify-content:center;gap:7px;line-height:1.35;cursor:pointer;background:white;color:var(--ink);border:1px solid #c8d6e2;padding:11px 15px;border-radius:11px;font-size:.95rem;font-weight:650;text-decoration:none}
+button:disabled{opacity:.5;cursor:default}
+button:not(:disabled):hover,.button:hover{border-color:var(--blue);box-shadow:0 3px 8px #13273f12}
+a{color:var(--blue);text-decoration-thickness:1px;text-underline-offset:4px}
+:focus-visible{outline:3px solid #5879ff;outline-offset:3px}main:focus{outline:none}
+.primary{background:var(--blue);color:white;border-color:var(--blue)}
+.plain{background:none;color:var(--blue);border:0;padding:7px}
+.row,.line,.brand,.introline,.person,.headline,nav{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.line,.introline{justify-content:space-between}
+.wrap{width:min(1140px,100%);margin:auto;padding:0 25px}
+header{background:white;border-bottom:1px solid var(--line)}
+header .line{min-height:76px;padding:12px 0}
+.brand{text-decoration:none;color:var(--ink);font-weight:780;letter-spacing:-.03em;font-size:1.26rem}
+.brand svg{height:39px;width:39px}
+nav{gap:20px}
+nav a{text-decoration:none;color:var(--ink);font-weight:620;font-size:.94rem}
+nav a:hover,.back:hover{text-decoration:underline}
+.mini{display:flex;align-items:center;gap:10px;font-size:.85em}
+.bar,.meter{border-radius:8px;overflow:hidden;height:7px;background:#dce7ed}
+.bar{width:63px}.bar div,.meter div{height:100%;background:#08765d;transition:width .3s}
+main{padding-top:30px!important;min-height:76vh;overflow-wrap:anywhere}
+h1,h2,h3,p,blockquote,pre{margin:0}
+h1,h2,h3{letter-spacing:-.035em;line-height:1.13}
+h1{font-size:clamp(1.7rem,3.8vw,2.4rem);font-weight:780}
+h2{font-size:1.5rem}h3{font-size:1.15rem;line-height:1.34}
+small,.quiet{color:var(--muted);font-size:.89rem}
+.over{font-size:.77rem;line-height:1.35;text-transform:uppercase;letter-spacing:.085em;font-weight:740;color:var(--blue)}
+.hero{display:grid;grid-template-columns:1.02fr 1fr;border:1px solid var(--line);border-radius:24px;overflow:hidden;background:#fff2df}
+.hero img{height:100%;width:100%;object-fit:cover;min-height:300px;object-position:49% 46%}
+.summary{padding:clamp(22px,3vw,39px);align-self:center}
+.summary h1{font-size:clamp(2rem,4.2vw,3.27rem);line-height:1.04;margin:14px 0 16px}
+.summary p{font-size:1.08rem;line-height:1.48}
+.summary .row{margin:22px 0 12px}
+.summary .primary{padding:13px 22px}
+.introline{margin:28px 0 16px}
+.introline h2{margin-top:5px;font-size:1.75rem}
+.grid,.twins,.pair,.columns,.further{display:grid;gap:15px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.episode{display:flex;align-items:center;gap:14px;padding:16px 14px;border:1px solid var(--line);border-radius:16px;text-decoration:none;background:white;color:var(--ink);transition:transform .16s,box-shadow .16s}
+.episode:hover{transform:translateY(-3px);box-shadow:0 8px 16px #13273f0e;border-color:#94b4c9}
+.episode>div{flex:1}
+.episode strong,.episode small{display:block}
+.episode b{margin-left:auto;font-size:1.28em;color:var(--blue)}
+.episode strong{font-size:1.13rem;letter-spacing:-.02em}
+.ic,.pic{display:grid;place-items:center;width:60px;height:60px;border-radius:17px;background:#b8e9df;flex-shrink:0}
+.episode:nth-child(3n+2) .ic{background:#ffdfaf}
+.episode:nth-child(3n) .ic{background:#dce5ff}
+section,.thought{padding:24px;border:1px solid var(--line);border-radius:18px;background:white;margin-top:18px}
+section>p,.thought>p,details p,.job p,h2+p,h3+p,p+p,.over+h2{margin-top:10px}
+section .row,.space{margin-top:15px}
+footer{padding-top:22px!important;padding-bottom:35px!important;font-size:.88rem;color:var(--muted)}
+.back{font-weight:640;text-decoration:none}
+.headline{margin:17px 0;gap:16px;flex-wrap:nowrap}
+.headline small{font-weight:640}
+.headline .ic{width:70px;height:70px;border-radius:18px;background:#ffddad}
+.pair{grid-template-columns: .87fr 1.13fr;align-items:start;gap:22px}
+.pair>*{margin-top:5px;min-width:0}
+.thought{background:#163450;color:white;padding:28px}
+.pic{height:39px;width:39px;border-radius:100%;color:#163450;font-weight:780;background:#ffbd75}
+blockquote{font-size:1.42rem;line-height:1.43;font-weight:560;letter-spacing:-.015em;margin:19px 0 24px}
+.thought .over{color:#93e5d7}
+.job{padding-top:18px;border-top:1px solid #526c83}
+.answers{display:grid;gap:10px;margin-top:18px}
+.answers button{width:100%;text-align:left;justify-content:flex-start;padding:12px 14px;gap:13px;font-size:1.02rem}
+.answers b{color:var(--blue);background:#eff3ff;border-radius:8px;padding:6px 10px}
+.wrong{border-color:#edb096;background:#fff0e8}
+.correct{border-color:#189477;background:#e0f7ef}
+.about{display:flex;gap:16px;align-items:baseline;color:#314962}
+.about b{flex:0 0 205px;color:var(--green)}
+.board{padding:20px 24px}
+.track{display:flex;gap:6px;margin:12px 0 16px}
+.track button{flex:1;position:relative;font-size:.87rem;background:#edf2f6;border:1px solid transparent;padding:8px 6px}
+.track span{background:#fff;display:grid;place-items:center;border-radius:100%;width:23px;height:23px;flex-shrink:0;color:var(--ink)}
+.track .now,.switch .select,.select{background:var(--blue);color:white}
+.track .before{background:#dbf4eb;color:var(--green)}
+.columns{grid-template-columns:1.27fr 1fr;gap:24px}
+.screen{background:radial-gradient(#d5dfe6 1px,transparent 1.1px) 0 0/19px 19px,#f0f5f8;border-radius:15px;padding:21px;display:flex;flex-direction:column;justify-content:center;min-height:340px;gap:14px;min-width:0}
+.guide{align-self:center;min-width:0}
+.experiment{margin-top:16px;border-top:1px solid var(--line);padding-top:15px}
+.experiment .over{color:var(--green)}
+.experiment p{margin:6px 0 10px}
+.switch{display:flex;gap:7px}
+.switch button{flex:1;font-size:.9rem;min-height:45px;padding:7px}
+.resolve{margin-top:14px;font-size:.94rem;color:var(--green)}
+.further{margin-top:16px;align-items:start}
+details{border-radius:13px;background:white;border:1px solid var(--line);padding:14px 17px}
+section details{margin-top:14px}
+summary{font-weight:680;cursor:pointer;color:var(--blue)}
+details a,details button,details .row{margin-top:12px}
+details a{display:inline-block}
+code,pre{font:14px/1.55 Consolas,monospace}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--dark);padding:14px;border-radius:10px;color:#e3f3ff;margin:13px 0;max-height:400px;overflow:auto}
+textarea{width:100%;padding:14px;font:inherit;resize:vertical;min-height:120px;border-radius:12px;border:1px solid var(--line);margin-top:16px}
+.caption{border-radius:10px;background:white;color:#314861;padding:12px 15px;font-size:.95rem;line-height:1.43}
+#feedback .caption,.answers+.caption,#fact .caption{margin-top:14px}
+.good{background:#def7ee;color:#065646}
+.bad{background:#ffeadf;color:#91350f}
+.chain{display:flex;gap:9px;align-items:center}
+.arr{font-size:1.2em;color:var(--blue);animation:move 1.15s ease-in-out infinite}
+@keyframes move{50%{transform:translateX(4px)}}
+.figure,.slip{padding:14px 10px;text-align:center;background:#fff;border:1px solid #c5d3e2;border-radius:13px;flex:1;min-width:0}
+.figure strong,.slip b{display:block;font-size:1.12em;margin-top:3px;letter-spacing:-.02em}
+.sun{background:#ffdfae;border-color:#ecb970}
+.lit,.marked{background:#b4eddf!important;color:#083f3b}
+.alarm{background:#ffceb4}
+.lit,.alarm,.marked,.focus{animation:appear .32s ease-out}
+@keyframes appear{from{opacity:.35;transform:translateY(-4px)}}
+.slip{padding:18px 12px;border-top:5px solid #94b5c8}
+.slip hr{border:0;border-bottom:1px dashed #91a6b8}
+.slip h3{margin:6px 0}
+.slip b{font-size:1.58rem}
+.focus{border-color:#148f75}
+.scroll{overflow:auto;width:100%;border-radius:10px}
+table{width:100%;border-collapse:collapse;font-size:.9em;background:white;text-align:left;font-variant-numeric:tabular-nums}
+td,th{padding:8px 11px;border-bottom:1px solid var(--line)}
+th{background:#d9e6ef}
+#fact .scroll{margin-top:12px}
+.mats{display:grid;grid-template-columns:repeat(8,1fr);gap:8px}
+.mat{color:#4b6176;background:#cfdde7;min-height:64px;display:grid;place-items:center;border-radius:8px;font-weight:700;box-shadow:inset 0 5px #16345023}
+.mat.open,.time{background:#ffbc69;color:#593110}
+.time{border-radius:9px;padding:4px 11px;font-weight:730;font-variant-numeric:tabular-nums}
+.meter{height:12px}
+.network{width:100%;display:block}
+.network path{stroke:#adbdcc;stroke-width:3}
+.network .glow{stroke:#284acd;stroke-width:4;stroke-dasharray:10 6;animation:draw 1.8s linear infinite}
+@keyframes draw{to{stroke-dashoffset:-32}}
+.network rect{fill:white;stroke:#adbdcc;stroke-width:2}
+.network .root rect{fill:#ffca81}
+.network .known rect{fill:#b8e9df;stroke:#248879}
+.network .want rect{fill:#284acd;stroke:#284acd}
+.network text{font:650 18px system-ui;text-anchor:middle;fill:#14334e}
+.network .want text{fill:white}
+.screen .row{margin:0;gap:5px}
+.screen button{padding:6px 10px;font-size:.86rem}
+.words{display:flex;flex-wrap:wrap;gap:8px}
+.tag{display:inline-flex;background:#e3ecf4;padding:6px 10px;border-radius:7px;font-weight:620}
+.hit{background:#ffd692}
+.profile{font-size:.93rem}
+.tri{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:5px}
+.tri div{background:#d7e4eb;border-radius:5px;height:9px;overflow:hidden}
+.tri i{display:block;height:100%;background:#0e937a}
+.tri div:nth-child(2) i{background:#ea8749}
+.tri div:nth-child(3) i{background:var(--blue)}
+.keys span{flex:1;font-size:.86rem;font-weight:660}
+.keys span:before{content:'';display:inline-block;width:10px;height:10px;border-radius:5px;background:#0e937a;margin-right:5px}
+.keys span:nth-child(2):before{background:#ea8749}
+.keys span:nth-child(3):before{background:var(--blue)}
+[hidden]{display:none!important}
+@media(max-width:970px){
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .summary{padding:25px}.hero{grid-template-columns:1.2fr 1fr}
+ .columns{gap:14px}.screen{padding:12px}
+ .board{padding:16px}.about{display:block}.about b{display:block;margin-bottom:4px}
+ nav{gap:12px}.track button{flex-direction:column}
+ .row{gap:8px}
+}
+@media(max-width:780px){
+ .wrap{padding-left:15px;padding-right:15px}main{padding-top:18px!important}
+ .pair,.columns,.further{grid-template-columns:minmax(0,1fr)}
+ .hero{grid-template-columns:1fr}.hero img{grid-row:1;height:clamp(175px,48vw,300px);min-height:0;object-position:50% 34%}
+ .summary h1{font-size:2.28rem}.summary{padding:22px}.summary p{font-size:1rem}
+ .thought{padding:20px}blockquote{font-size:1.18rem;margin:10px 0 13px}
+ .pair{gap:8px}section{padding:18px}
+ .screen{min-height:220px}
+ .brand{font-size:1.05rem}nav{width:100%;justify-content:space-between;order:3;gap:8px}
+ .track{overflow:auto}.track button{min-width:76px}.track button.now{min-width:102px}
+ .headline{gap:10px}.headline .ic{width:54px;height:56px}.headline svg{width:42px}
+}
+@media(max-width:560px){
+ .grid{grid-template-columns:1fr;gap:9px}.episode{padding:12px}body{font-size:15px}
+ header .line{gap:10px}.brand{gap:8px}.brand svg{width:33px;height:33px}
+ nav a,.mini{font-size:.82rem}.bar{width:35px}.mini{gap:6px}
+ .over{font-size:.7rem}.headline h1{font-size:1.52rem}
+ .board{padding:12px}.screen{padding:9px;gap:9px}
+ .figure,.slip{padding:10px 5px}.slip h3{font-size:.98rem}.slip b{font-size:1.2rem}
+ .figure strong{font-size:.92em}.figure small,.slip small{font-size:.78rem}
+ .chain{gap:3px}.arr{font-size:.95rem}.twins{gap:6px}
+ td,th{padding:6px 5px}table{font-size:.83em}
+ .track button{font-size:.75rem;min-width:50px;flex:1;overflow-wrap:anywhere;padding:7px 2px}
+ .track button.now{min-width:58px}.track{gap:3px}
+ .network text{font-size:21px}
+ .screen button{font-size:.8rem;padding:6px}
+ .primary,button,.button{font-size:.88rem;padding:10px}
+ .keys span{font-size:.76rem}.mats{gap:5px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body><header><div class="wrap"><div class="line"><a href="#home" class="brand"><svg viewBox="0 0 42 42" aria-hidden="true"><rect width="42" height="42" rx="13" fill="#284acd"/><path d="M6 22h8l4-11 6 20 4-11h8" fill="none" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Смена в клубе</a>
+<nav aria-label="Материалы"><a href="TZ.html">Задание</a><a href="practice.html">Тренажёр</a><a id="labs" href="START.html">Запросы</a><a href="#final">Итог</a></nav>
+<a href="#final" class="mini" aria-label="Прогресс"><span class="bar"><div id="progress"></div></span><b id="points">0 / 9</b></a></div></div></header>
+<main id="app" class="wrap" tabindex="-1"></main><footer class="wrap line"><span id="notice">Данные вымышлены. Отметки хранятся в этом браузере.</span><a id="zip" href="Student.zip" download>Скачать курс и локальный стенд</a></footer>
+<noscript>Включи JavaScript для интерактивных схем. Техническое задание доступно по ссылке в меню.</noscript><script>'use strict';const ico={
+ start:'<rect x="7" y="12" width="50" height="40" rx="6" fill="#fff"/><path d="M7 25h50M29 25v27M7 38h50"/><path d="M12 19h11m11 0h13M13 32h9m13 13h12" stroke="#f27f49"/>',
+ mongo:'<path d="M15 5h34v54l-9-5-8 5-9-5-8 5Z" fill="#fff"/><path d="M22 18h20m-20 7h15m-15 7h20M23 43h17" /><path d="M26 43h14" stroke="#f27f49"/>',
+ redis:'<rect x="10" y="23" width="44" height="34" rx="8" fill="#fff"/><path d="M20 22v-5a12 12 0 0 1 24 0v5"/><circle cx="32" cy="37" r="5" fill="#ffb355"/><path d="M32 43v6"/>',
+ neo:'<path d="M12 31 32 10l21 22-21 22Zm0 0h40"/><circle cx="12" cy="31" r="8" fill="#fff"/><circle cx="32" cy="10" r="7" fill="#ffb355"/><circle cx="53" cy="32" r="7" fill="#fff"/><circle cx="32" cy="54" r="7" fill="#fff"/>',
+ cass:'<path d="M7 17h18l6 7h26v29H7Z" fill="#fff"/><path d="M13 12h19l5 6h15m-43 30 9-18h43l-8 23H7Z" fill="#ffbd66"/>',
+ vectors:'<path d="M9 8v46h47M10 53l31-31m-10 1h10v10"/><circle cx="51" cy="13" r="6" fill="#ffb355"/><circle cx="22" cy="17" r="5" fill="#fff"/><circle cx="47" cy="44" r="5" fill="#fff"/>',
+ search:'<circle cx="27" cy="26" r="19" fill="#fff"/><path d="m41 40 14 14" stroke-width="8"/><path d="M17 25h20m-20 7h12" stroke="#ed7541"/>',
+ analytics:'<path d="M7 55h51"/><rect x="11" y="31" width="10" height="20" rx="2" fill="#fff"/><rect x="28" y="10" width="10" height="41" rx="2" fill="#ffb355"/><rect x="45" y="21" width="10" height="30" rx="2" fill="#fff"/>',
+ pg:'<circle cx="15" cy="43" r="11" fill="#fff"/><circle cx="49" cy="43" r="11" fill="#fff"/><path d="m15 43 12-20 9 20H15m21 0 9-20H27m22 20-6-29h9M19 18h10" />'
+};
+const icon=(id,size=48)=>`<svg width="${size}" height="${size}" viewBox="0 0 64 64" fill="none" stroke="#183452" stroke-width="3.3" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">${ico[id]}</svg>`;
+const fig=(heading,body,style='')=>`<div class="figure ${style}"><small>${heading}</small><strong>${body}</strong></div>`;
+const flow=(...blocks)=>'<div class="chain">'+blocks.join('<span class="arr" aria-hidden="true">→</span>')+'</div>';
+const cap=(text,tone='')=>`<div class="caption ${tone}">${text}</div>`;
+const badge=(s,hot)=>`<span class="tag ${hot?'hit':''}">${s}</span>`;
+const table=(cols,rows,marked=[],cells=[])=>`<div class="scroll"><table><thead><tr>${cols.map((c,i)=>`<th class="${cells.includes(i)?'marked':''}">${c}</th>`).join('')}</tr></thead><tbody>${rows.map((r,j)=>`<tr class="${marked.includes(j)?'marked':''}">${r.map((v,i)=>`<td class="${cells.includes(i)?'marked':''}">${v}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+function paint(id,i,mode){
+ const m=Boolean(mode),b=labdata;
+ if(id==='start'){
+   const data=[['B07','Борис','Юг'],['A16','Анна','Север'],['L02','Лиза','Север'],['A42','Анна','Юг'],['D04','Даша','Юг']];
+   return flow(fig('Браслет','A42','sun'),fig(i<1?'Приложение':'Найти номер',i<1?'…':'A42',i===1?'lit':''),fig(i<2?'Карточка':m?'Индекс':'Полный просмотр',i<2?'?':m?'строка 4':'1 → 2 → 3 → 4',i===2?'lit':''))+
+   table(['Номер','Имя','Филиал'],data,i<2?[]:!m&&i===2?[0,1,2,3]:[3])+
+   cap(i<2?'Посмотри на имена. По какому полю можно отличить двух Анн?':(m?'Открыта 1 карточка и использован указатель.':'Просмотрены 4 карточки до совпадения.')+(i===3?' Ответ — Анна, филиал «Юг».':''),i>=2?'good':'')
+ }
+ if(id==='mongo'){
+   const now=i>0?3000:2400;
+   return `<div class="twins">
+   <div class="slip ${i===0||i>1&&m?'focus':''}"><small>Квитанция · P17</small><h3>Анна · A42</h3><div>Йога · 8 × 300 ₽</div><hr><small>Оплачено</small><b>2 400 ₽</b></div>
+   <div class="slip ${i===1||i>1&&!m?'focus':''}"><small>Каталог · T8</small><h3>Восемь занятий</h3><div>${i?'Цена после повышения':'Тариф в день покупки'}</div><hr><small>Цена сейчас</small><b>${rub(now)}</b></div></div>`+
+   (i<2?cap(i?'Прайс вырос. Изменился ли сам платёж?':'Касса записала сумму покупки и код тарифа в один документ.'):flow(fig('Источник',m?'Чек P17':'Тариф T8'),fig('На экране',rub(m?2400:now),m?'lit':'alarm'))+cap(m?'Сумма совпадает с оплатой.':'В чеке лишние 600 ₽. Приложение прочитало цену из каталога.',m?'good':'bad'))
+ }
+ if(id==='redis'){
+   const t=[0,0,5,16,16][i],owner=i===0?'Свободно':i===1||i===2&&m?'Анна · A1':i===3&&m?'Свободно':'Борис · B2';
+   const ttl=i===0?0:i===1?15:i===2?m?10:15:i===3?m?0:4:m?15:15;
+   return `<div class="line"><strong>Йога Y17 · место 8</strong><span class="time">00:${String(t).padStart(2,'0')}</span></div>
+   <div class="mats">${Array.from({length:8},(_,j)=>`<div class="mat ${j===7?'open':''}">${j===7?'8':j+1}</div>`).join('')}</div>`+
+   flow(fig('Ключ','Y17:8'),fig('Ячейка',owner,i===2&&!m?'alarm':'lit'),fig('Осталось',ttl+' с'))+
+   `<div class="meter"><div style="width:${ttl/15*100}%"></div></div>`+
+   cap([ 'Анна и Борис хотят один и тот же коврик.', 'Анна заняла место на 15 секунд.', m?'Борис получил отказ. У Анны ещё 10 секунд.':'Борис перезаписал A1. Анна ещё платит!', m?'Срок A1 истёк. Ячейка свободна.':'У Бориса осталось 4 секунды. Он перезаписал ключ на 5-й секунде.',m?'Срок Анны истёк, теперь Борис занял место.':'Повтор без условия заново запустил таймер Бориса.' ][i],i>=2?(m?'good':'bad'):'')
+ }
+ if(id==='neo'){
+   const coords=[[54,125],[197,54],[197,196],[366,34],[366,216],[507,125],[366,125]];
+   const names=['Анна','Борис','Лиза','Илья','Даша','Роман','Юля'];
+   const edges=[[0,1],[0,2],[1,2],[1,3],[2,4],[1,6],[2,6],[3,5],[4,5]];
+   const active=(u,v)=>i>=1&&u===0&&(!target||target===6||target===3&&v===1||target===4&&v===2)||i>=2&&[1,2].includes(u)&&v>2&&(!target||target===v);
+   return `<svg viewBox="0 0 560 250" class="network" role="img" aria-label="Анна дружит с Борисом и Лизой. Борис знает Илью и Юлю, Лиза знает Юлю и Дашу.">
+    ${edges.map(([a,c])=>`<path d="M${coords[a].join(' ')} L${coords[c].join(' ')}" class="${active(a,c)?'glow':''}"/>`).join('')}
+    ${coords.map(([x,y],j)=>`<g class="${!j?'root':j<3&&i>=1?'known':i>=2&&[3,4,6].includes(j)&&(!target||target===j)?'want':''}"><rect x="${x-47}" y="${y-22}" width="94" height="44" rx="22"/><text x="${x}" y="${y+6}">${names[j]}</text></g>`).join('')}</svg>
+    ${i<2?cap(i?'Прямые друзья — Борис и Лиза.':'Линия означает дружбу. Начнём с Анны.'):`<div class="row">${(m?[6,4,3]:[3,6,6,4]).map((v,n)=>`<button data-target="${v}" class="${target===v?'select':''}">${names[v]} ${m?(v===6?'× 2':'× 1'):'· '+(n<2?'Борис':'Лиза')}</button>`).join('')}</div>`+cap(target?['','','','Через Бориса','Через Лизу','','Через Бориса и Лизу'][target]+' · нажми ещё раз, чтобы увидеть все пути.':m?'Три человека. Юлю знают оба друга.':'Четыре пути. Юля встретилась два раза.')}`
+ }
+ if(id==='cass'){
+   if(i<3)return flow(...[['Турникет','V06'],['Папка','A42 · март'],['Узел','Хранение']].map(([h,v],j)=>fig(h,v,j===i?'lit':'')))+
+      `<div class="twins">${fig('Журнал на диске',i>=1?'Запись V06':'Пока пусто',i===1?'sun':'') }${fig('Таблица в памяти',i===1?'V06':i===2?'Выгружена':'Пока пусто',i===1?'lit':'')}</div>`+
+      cap(i===2?'Память → отсортированный файл на диске. Запись можно прочитать позже.':i===1?'Журнал поможет восстановить ещё не выгруженные записи при перезапуске.':'Две части ключа определяют папку для записи.');
+   return table(['Визит','Когда','Филиал','На экране'],[['V06','29 мар · 17:00','Север','1-я'],['V05','29 мар · 17:00','Юг',i<4?'…':m?'2-я':'Пропуск'],['V04','15 мар · 18:30','Север',i===4&&!m?'2-я':'…']],[i===3?0:m?1:2])+cap(i===3?'Сохраняем границу первой страницы.':m?'Вернулся V05. Учитываем время и номер.':'Условие «раньше 17:00» пропустило V05.',i===4?m?'good':'bad':'')
+ }
+
+ if(id==='vectors'){
+   const cards=b.vectors.filter(x=>i<2||!m||x.payload.club==='north').map(x=>({...x,score:x.vector[0]/Math.hypot(...x.vector)})).sort((a,b)=>b.score-a.score).slice(0,i===3?2:4);
+   return `<div class="line"><strong>${i?'Запрос [1, 0, 0]':'Профили занятий'}</strong><span>${i>1&&m?'Север':'Вся сеть'}</span></div><div class="row keys"><span>Гибкость</span><span>Кардио</span><span>Вода</span></div>`+
+    cards.map(x=>`<div class="profile"><div class="line"><b>${x.payload.title}</b><small>${x.payload.club==='north'?'Север':'Юг'} ${i>=2?'· '+x.score.toFixed(5):''}</small></div><div class="tri">${x.vector.map(v=>`<div title="${v}"><i style="width:${v*100}%"></i></div>`).join('')}</div></div>`).join('')+
+    cap(i===3?m?'Вторая рекомендация — пилатес в своём клубе.':'Второе занятие на юге. Что произойдёт при ограничении по клубу?':'Длины цветных полосок — условные оценки. Они заданы вручную.')
+ }
+ if(id==='search'){
+   const list=b.docs.filter(d=>d.title.toLowerCase().includes('йога')||m&&d.info.toLowerCase().includes('йога'));
+   if(i<2)return fig('Занятие 7','Вечерний стретчинг','sun')+`<div class="words">${(i?['йога','и','растяжка','для','опытных']:['Йога и растяжка для опытных']).map((v,n)=>badge(v,i&&n===0)).join('')}</div>`+cap(i?'В описании пять частей. Одну из них мы ищем.':'В названии нет слова «йога». А в описании?')
+   return flow(fig('Слово','йога','sun'),fig('Номера из указателя',list.map(x=>x.id).join(' · '),'lit'))+
+    table(['№','Занятие','Клуб'],list.filter(d=>i===2||d.club==='north').map(x=>[x.id,x.title,x.club==='north'?'Север':'Юг']))+cap(i===2?'Теперь исключим южный филиал.':m?'Нашли два занятия. Стретчинг появился благодаря описанию.':'В северном филиале осталось одно занятие.')
+ }
+ if(id==='analytics'){
+   const rows=b.visits.filter(x=>x[1].startsWith('2026-03'));
+   const sets=['north','south'].map(c=>[...new Set(rows.filter(r=>r[3]===c).map(r=>r[0]))]);
+   const common=sets[0].filter(c=>sets[1].includes(c));
+   if(i<2)return table(['Клиент','Месяц','Визит','Клуб','Вид'],b.visits.slice(0,5).map(([v,d,n,c,k])=>[v,d.slice(0,7),n,c,k]),[],i?[0,1,3]:[])+cap('Фрагмент из 5 строк. Во всём журнале 12 записей. Из них 10 за март.');
+   return `<div class="twins">${sets.map((x,j)=>`<div class="slip"><small>${j?'Юг · 6 входов':'Север · 4 входа'}</small><h3>${x.length} чел.</h3><div class="row">${x.map(n=>badge(n,common.includes(n))).join('')}</div></div>`).join('')}</div>`+
+    (i===2?cap('Видишь номера, которые есть в обеих группах?'):flow(fig('Считаем',m?'Без повторов':'2 + 4'),fig('Охват',m?'4 человека':'6 человек',m?'lit':'alarm'))+cap('A42 и B07 ходили в оба клуба.',m?'good':'bad'))
+ }
+ const rows=[['R3','Анна','Закрыта']];
+ if(i>0)rows.push(['R5','Анна',i===3?'Закрыта':'В пути']);
+ if(i>=2&&(!m||i===3))rows.push(['R6','Борис','В пути']);
+ const cnt=rows.filter(v=>v[2]==='В пути').length;
+ return flow(fig('Велосипед','B8','sun'),fig('Активные выдачи',cnt,cnt>1?'alarm':'lit'))+
+ table(['Поездка','Кто','Статус'],rows,rows.map((r,j)=>r[2]==='В пути'?j:-1))+cap(i===0?'История уже есть. Сейчас велосипед свободен.':i===1?'Выдача Анне сохранена. Окно Бориса ещё не обновилось.':i===2?m?'База отклонила вторую выдачу.':'Ошибка! У одного велосипеда два владельца.':m?'После возврата R5 закрыта. Теперь R6 разрешена.':'До возврата Анны в журнале уже были две активные выдачи.',i>=2?m?'good':'bad':'')
+}
+
+'use strict';
+const items=[{"id":"start","time":"07:45","place":"Ресепшен","who":"Максим, администратор","short":"Найти карту","title":"В клубе две Анны","quote":"У нас две Анны. Одной нужно выдать браслет. Как понять, чья карта передо мной?","task":"Найди карточку нужного человека и посчитай, сколько строк пришлось проверить.","ask":"На браслете написано A42. По чему искать?","choices":[["По имени Анна","Совпадут две строки. Браслет может попасть к другому человеку."],["По номеру A42","Клуб выдаёт каждому клиенту свой постоянный номер.",1],["По названию клуба","В одном филиале тренируется много людей. Нужен более точный признак."]],"model":"Таблица и индекс","simple":"База данных хранит сведения так, чтобы их можно было найти и изменить. Таблица похожа на список в журнале. Строка описывает одного клиента, столбец — одно свойство. Уникальный номер называют ключом.","steps":[["Браслет","Турникет прочитал A42. Устройство пока знает только номер."],["Приложение","Приложение отправляет запрос. На обычном языке это просьба найти клиента с номером A42."],["Поиск","В этом примере список читают сверху вниз до первого совпадения. Попробуй добавить алфавитный указатель по номерам."],["Ответ","Приложение получает ровно одну карточку. Имя на экране одинаковое у двух людей, а номера разные."]],"modes":["Читать по очереди","Включить индекс"],"experiment":"Найди A42 двумя способами. Сколько карточек открыл каждый способ?","deeper":"Индекс похож на указатель в конце книги. В упрощённой схеме номер ведёт к месту хранения строки. В реальной БД поиск по самому индексу тоже требует работы. При добавлении клиента нужно обновить и данные, и указатель. В небольшой таблице полный просмотр иногда дешевле.","check":"Что произойдёт при добавлении нового клиента с индексом?","answers":[["Нужно обновить и указатель","Верно. Поиск может ускориться, а у записи появляется дополнительная работа.",1],["Запись станет бесплатной","Придётся сохранить строку и добавить номер в указатель."]],"lab":"mongo","url":"https://www.mongodb.com/docs/manual/indexes/"},{"id":"mongo","time":"08:05","place":"Касса","who":"Анна, клиент A42","short":"Чек Анны","title":"Откуда в чеке лишние 600 ₽?","quote":"Я платила 2 400 ₽. В приложении теперь 3 000 ₽. Покажите, пожалуйста, что я купила тогда!","task":"Восстанови сумму старой покупки. Цена в каталоге может меняться каждый день.","ask":"Кассе нужен весь чек одним чтением. Как его собрать?","choices":[["Сохранить только сегодняшнюю цену","Прайс меняется. Скидка и вчерашняя оплата будут потеряны."],["Сохранить друзей покупателя","Так можно найти знакомых, но сумма покупки останется неизвестной."],["Сложить сумму и позиции в карточку покупки","Всё, что относится к одному чеку, удобно читать вместе.",1]],"model":"Документы · MongoDB","simple":"Представь конверт с чеком и позициями. Это документ. Внутри есть подписанные поля и короткий список товаров. Похожие документы лежат в одной коллекции. Историческую сумму можно хранить и в обычной таблице.","steps":[["Оплата","В момент оплаты приложение записывает в покупку P17 реальную сумму, код тарифа T8 и состав. Такой сохранённый факт называют снимком."],["Прайс","Тариф T8 подорожал. Меняем только запись каталога. У покупки P17 своя сумма."],["Чтение","Кассир открывает чек по его номеру. Индекс помогает найти нужный документ. Сравни, откуда приложение берёт сумму."],["Экран","При чтении из прайса на экран попадает цена сегодня. При чтении из покупки — сумма, которую заплатила Анна."]],"modes":["Подставить прайс","Взять сумму из чека"],"experiment":"Переключи источник цены. Какая версия сохранит историю?","deeper":"Поле paid принадлежит оплате. Поле tariff указывает на другой объект. Телефон, который всегда должен быть свежим, можно получать из профиля по client. Список из нескольких позиций удобно вложить в документ, а многолетнюю историю посещений читают отдельно. Структуру данных нужно согласовать даже при гибком наборе полей.","check":"На странице старого чека нужен текущий телефон. Что сделать?","answers":[["Взять номер из снимка","При переезде или смене номера старый контакт останется в чеке."],["Прочитать профиль по ID","У профиля собственный срок жизни. Возможно, потребуется ещё одно чтение.",1]],"url":"https://www.mongodb.com/docs/manual/data-modeling/best-practices/","probe":"db.sales.find({\"_id\":\"P17\"})","probeText":"Откроем настоящий документ P17.","readout":"Поле paid — оплата. В items записаны количество qty и цена одной позиции price."},{"id":"redis","time":"08:40","place":"Зал йоги","who":"Максим, администратор","short":"Последнее место","title":"Два человека и один коврик","quote":"Анна и Борис одновременно нажали «Занять место 8». У нас один свободный коврик. Кому показать подтверждение?","task":"Дай первому человеку 15 секунд на оплату. Вторая попытка не должна его вытеснить.","ask":"Что удобнее для короткого удержания одного места по известному номеру?","choices":[["Один ключ на место и таймер","Как номерок в гардеробе. По нему быстро узнаём, кто временно занял место.",1],["Отдельный ключ для каждого клиента","Два разных ключа не помешают друг другу. Оба клиента смогут занять одно место."],["Отчёт за весь месяц","Отчёт покажет загрузку зала, но нам нужно принять решение прямо сейчас."]],"model":"Ключ и значение · Redis","simple":"Ключ — подпись на ячейке. Значение — то, что лежит внутри. У одного места один ключ. Здесь в ячейке хранится номер попытки, а рядом — срок действия.","steps":[["Заявки","От двух телефонов пришли просьбы занять одно и то же место. В нашем опыте сервер первым обрабатывает запрос Анны."],["Анна","Сервер проверяет, свободен ли ключ, и сразу занимает его на 15 секунд. Это одна неделимая операция."],["Борис","На пятой секунде уже есть попытка A1. Если разрешить перезапись, Борис вытеснит Анну. Включи условие «только если свободно»."],["Срок вышел","На шестнадцатой секунде исходное удержание уже истекло. В варианте с перезаписью таймер Бориса начал отсчёт на пятой секунде."],["Повтор","Борис пробует снова. Посмотри, был ли ключ свободен в момент его запроса. Решение о продаже ещё впереди."]],"modes":["Разрешить перезапись","Только если свободно"],"experiment":"Сравни две попытки на 5-й и 16-й секундах. Эти часы двигаются по шагам.","deeper":"В команде SET опция NX означает «запиши, только если ключ отсутствует», EX 15 задаёт срок в секундах. Оставшееся время жизни называют TTL. При подтверждении платежа нужно сверить попытку и срок и не допустить двух продаж. Здесь показан один узел без сбоев.","check":"На 20-й секунде пришла оплата Анны. Что проверить первым?","answers":[["Кому сейчас принадлежит попытка","Да. Поздний платёж нельзя автоматически привязать к чужому удержанию.",1],["Только номер места","За это время у места мог смениться владелец. Сверь ID попытки и срок."]],"url":"https://redis.io/docs/latest/commands/set/","probe":"SET ns8:hold:story A1 NX EX 15\nSET ns8:hold:story B2 NX EX 15\nGET ns8:hold:story\nTTL ns8:hold:story","probeText":"Запустим две попытки на отдельном демонстрационном месте. Часы здесь настоящие.","readout":"При первом запуске OK означает успех, null — отказ. Повтори в течение 15 секунд и посмотри на оставшийся срок."},{"id":"neo","time":"09:10","place":"Клубное кафе","who":"Анна, клиент A42","short":"Друзья друзей","title":"С кем пойти на тренировку?","quote":"Я знаю Бориса и Лизу. Есть кто-то, кого они оба могут позвать на занятие?","task":"Найди знакомых через друзей и не рекомендуй одного человека дважды.","ask":"Что нужно хранить, чтобы пройти от Анны к знакомым её друзей?","choices":[["Общее число друзей","Счётчик скажет, сколько людей рядом, но их имена и пути потеряются."],["Людей и линии дружбы","Можно перейти от одного человека к соседу и узнать, через кого они знакомы.",1],["Цены абонементов","По ценам не восстановить круг знакомств."]],"model":"Граф · Neo4j","simple":"Точка с человеком называется узлом, линия между двумя людьми — связью. Пройти по одной линии значит сделать шаг. Взаимную дружбу здесь можно пройти в обе стороны.","steps":[["Старт","Находим Анну по номеру A42. Дальше идём по линиям дружбы."],["Один шаг","Борис и Лиза уже друзья Анны. Их запомним как посредников."],["Два шага","От каждого друга смотрим на его соседей. Убираем Анну и уже знакомых ей друзей. До Юли ведут два пути."],["Результат","Объединяем карточки по номеру человека. Считаем разных общих друзей и ставим лидера первым."]],"modes":["Все пути","По одному человеку"],"experiment":"Сравни четыре пути и список людей. Нажми на имя кандидата, чтобы увидеть его связи.","deeper":"В графе хранится тип связи. Для подписки имеет значение направление. Для взаимной дружбы в этой задаче оно не важно. Ограничиваем число шагов, потому что у популярных узлов очень много соседей. Для двух шагов можно проверить и таблицу связей в SQL.","check":"У Юли два общих друга. Сколько раз показать Юлю?","answers":[["Дважды, по числу путей","Это число путей, а человек один."],["Один раз с числом 2","Точно. Группируем по ID человека и считаем разных посредников.",1]],"url":"https://neo4j.com/docs/getting-started/appendix/graphdb-concepts/","probe":"MATCH (:Club8 {id:'A42'})-[:FRIEND]-(p:Club8) RETURN p.name AS friend ORDER BY friend","probeText":"Спросим, с кем Анна дружит напрямую.","readout":"Каждая строка — один знакомый. Для знакомства через друга нужен второй переход."},{"id":"cass","time":"10:30","place":"Турникет","who":"Анна, клиент A42","short":"Журнал визитов","title":"Где мой второй визит?","quote":"В истории два события в одну секунду. Листаю дальше, а второе пропадает. Почему?","task":"Сохрани историю одного клиента по месяцам и верни вторую запись без пропуска.","ask":"Как разложить много визитов, если каждый раз известны клиент и месяц?","choices":[["Один бесконечный список сети","Придётся отделять чужие посещения. Размер списка растёт каждый день."],["Коробка на каждую секунду","Приложению неизвестны все секунды посещений. За месяц придётся искать множество коробок."],["Отдельная группа на клиента и месяц","Внутри можно сразу расположить события от новых к старым.",1]],"model":"Широкие столбцы · Cassandra","simple":"Партиция — группа строк, которую здесь удобно представить как папку. На обложке номер клиента и месяц. Внутри записи упорядочены по времени и номеру события. Сначала найдём папку, потом нужную строку.","steps":[["Новый вход","Турникет передаёт событие. По клиенту A42 и месяцу 2026-03 определяется партиция, а её ключ помогает выбрать узлы хранения."],["Запись","На узле событие попадает в журнал для восстановления и таблицу в памяти. Так новые записи можно принимать до создания очередного файла."],["На диск","Позже содержимое таблицы в памяти записывают в отсортированный файл. Старые файлы периодически объединяют."],["Страница 1","Чтение учитывает память и файлы. В папке Анны первая строка V06. Сохраняем место, на котором остановились. Эту отметку называют курсором."],["Страница 2","Время у V06 и V05 одинаковое. Если попросить только более раннее время, V05 исчезнет. Добавь к границе номер события."]],"modes":["Только время","Время и номер"],"experiment":"Измени границу второй страницы. Какой визит вернулся?","deeper":"Журнал записи называют commit log, таблицу в памяти — memtable, неизменяемый файл — SSTable. Порядок внутри партиции задают столбцы кластеризации. В опыте это время и ID по убыванию. Для сводки одного клуба за сутки нужна другая группировка. Её придётся отдельно поддерживать.","check":"Для какого запроса подходит папка A42 + март?","answers":[["Визиты Анны в марте","На входе есть обе части ключа. Можно открыть нужную группу.",1],["Все клиенты филиала за смену","Известны филиал и день. Папки по отдельным людям для этого неудобны."]],"url":"https://cassandra.apache.org/doc/latest/cassandra/architecture/storage-engine.html","probe":"SELECT visit_id,at_local FROM ns8.visits_by_member WHERE member='A42' AND ym='2026-03' LIMIT 3","probeText":"Откроем три верхние строки мартовской папки Анны.","readout":"Сравни метки времени двух верхних строк и последние цифры их номеров."},{"id":"vectors","time":"12:00","place":"Студия","who":"Анна, клиент A42","short":"Похожие занятия","title":"Что похоже на йогу?","quote":"Хочу что-нибудь на гибкость. Названия я не знаю. И далеко ехать не хочется.","task":"Подбери два похожих занятия, которые проходят в северном филиале.","ask":"Как найти занятия с похожими свойствами, когда слова в названии разные?","choices":[["Сравнить наборы чисел","Оценим гибкость, кардио и воду по отдельным шкалам, а затем сравним профили.",1],["Точное совпадение названия","Пилатес может подойти, хотя в названии нет слова «йога»."],["Посчитать входы в клуб","Популярность и сходство отвечают на разные вопросы."]],"model":"Векторы · Qdrant","simple":"Вектор — список чисел в определённом порядке. Методист поставил оценки по трём признакам. Каждому занятию соответствует свой набор. Чем ближе направление к пожеланию Анны, тем выше сходство в этом примере.","steps":[["Признаки","Слева направо читаем три числа. Чем выше первое, тем больше акцент на гибкости. Оценки придуманы для упражнения."],["Запрос","Пожелание Анны записываем теми же тремя числами. Нужна гибкость, поэтому берём [1, 0, 0]."],["Сравнение","Измеряем сходство направлений. Учитываем фильтр по филиалу, если он задан. Изменение фильтра меняет список кандидатов."],["Два ответа","Сортируем по сходству, оставляем два результата. Если выкинуть чужой клуб уже из готовой пары, мы потеряем подходящий вариант."]],"modes":["Вся сеть","Только север"],"experiment":"Какая тренировка попала на второе место после смены филиала?","deeper":"Здесь используем косинусное сходство, или косинус угла между векторами. На семи примерах можно сравнить каждый. На больших наборах векторный индекс, например HNSW, может искать ближайших соседей приближённо. Высокое сходство не гарантирует наличие свободных мест.","check":"На первом месте занятие в другом городе. Что изменить?","answers":[["Просто скрыть первую строку","В списке останется один вариант, хотя клиент просил два."],["Указать филиал при поиске","Фильтр ограничивает кандидатов до выбора итоговой пары.",1]],"url":"https://qdrant.tech/documentation/concepts/search/","probe":"{\"query\":[1,0,0],\"limit\":3,\"with_payload\":true}","probeText":"Найдём три похожих занятия во всей сети.","readout":"score показывает сходство. В payload хранятся название и филиал."},{"id":"search","time":"13:15","place":"Каталог","who":"Максим, администратор","short":"Поиск по словам","title":"Почему не нашёлся стретчинг?","quote":"В описании стретчинга написано «йога». Ввожу это слово, но карточки нет. Посмотрим, где ищет приложение?","task":"Найди слово в каталоге северного клуба, даже если его нет в заголовке.","ask":"Как быстро узнать, в каких карточках встречается конкретное слово?","choices":[["Искать по ID занятия","Человек вводит слово и не знает номер."],["Составить указатель от слов к карточкам","Как в предметном указателе книги, у каждого слова будет список страниц.",1],["Отсортировать по цене","Сортировка цен не покажет, где встречается слово."]],"model":"Полнотекстовый поиск · OpenSearch","simple":"В обычной карточке мы идём от номера к тексту. В обратном индексе идём в другую сторону — от слова к номерам карточек. Слово «йога» может оказаться в названии или в описании.","steps":[["Текст","Редактор сохраняет карточку занятия № 7. В названии — стретчинг. В описании тоже есть полезные слова."],["Разбор","Программа разбивает текст на части и приводит слова к нижнему регистру. Настройки разбора влияют на то, какие слова совпадут."],["Указатель","Для каждого поля строим список номеров, где встречается слово «йога». Выбери, в каких полях вести поиск."],["Результат","Объединяем подходящие номера и оставляем только северный клуб. Занятие № 3 проходит на юге."]],"modes":["Только название","Название и описание"],"experiment":"Добавь поиск в описании и посмотри на карточку № 7.","deeper":"Анализатор превращает текст в термы для индекса. Запрос match тоже разбирает текст. Для кода клуба лучше точный фильтр по значению keyword. В отличие от подбора по векторам, здесь ищем именно слова, которые попали в указатель.","check":"Пилатес похож на йогу, но слово «йога» нигде не написано. Что поможет?","answers":[["Сравнение по признакам","Можно сочетать текстовые совпадения с векторным поиском.",1],["Повторить поиск того же слова","Если в индексе нет такого совпадения, повтор не добавит его."]],"url":"https://docs.opensearch.org/latest/analyzers/","probe":"{\"query\":{\"match\":{\"info\":\"йога\"}},\"sort\":[{\"id\":\"asc\"}]}","probeText":"Поищем только в описании занятий.","readout":"Посмотри, у каких карточек слово встретилось в info, но отсутствует в title."},{"id":"analytics","time":"16:00","place":"Кабинет директора","who":"Ольга, директор сети","short":"Отчёт по сети","title":"Шесть клиентов или четыре?","quote":"Север насчитал двух клиентов, юг — четырёх. Почему в отчёте по всей сети только четыре? Кто потерялся?","task":"Отличи число входов от числа людей. Проверь тех, кто ходил в оба клуба.","ask":"Нужен отчёт за месяц по множеству событий. Что выгодно читать?","choices":[["Все поля каждого чека","Для посетителей нам не нужны состав чека и сумма."],["Одну карточку клиента","Нужен охват всей сети. Одного человека недостаточно."],["Три столбца журнала визитов","Для расчёта нужны дата входа, филиал и номер человека.",1]],"model":"Аналитика по столбцам · ClickHouse","simple":"Представь журнал, разрезанный на полоски по столбцам. Для сводки можно читать нужные полоски. Сравним входы и разных людей. Это аналитическая колоночная СУБД, которую мы сопоставляем с Cassandra.","steps":[["Журнал","У нас двенадцать записей за разные месяцы. В отчёт должны попасть только десять мартовских."],["Столбцы","Для отчёта выбираем время, клуб и клиента. Вид занятия и номер визита для этой сводки не нужны."],["Филиалы","В каждом филиале считаем людей по уникальному номеру. Один человек мог зайти несколько раз и посетить оба клуба."],["Вся сеть","Если сложить две цифры из отчётов, общие люди посчитаются дважды. Объедини номера и только затем посчитай людей."]],"modes":["Сложить отчёты","Убрать повторения"],"experiment":"Переключи способ подсчёта. Кто оказался сразу в двух списках?","deeper":"В реальном хранилище данные читаются блоками. Порядок сортировки и разреженный первичный индекс могут пропускать ненужные диапазоны блоков. Результат зависит от фильтра и раскладки. В Cassandra ключ партиции определяет группу строк, здесь нас интересует сводка по многим строкам.","check":"Человек вошёл три раза. Каков его вклад в два отчёта?","answers":[["Три входа и один человек","Правильно. Для нагрузки считаем события, для охвата — людей.",1],["Три новых клиента","События разные, номер клиента один."]],"url":"https://clickhouse.com/docs/parts","probe":"SELECT club,count() AS visits FROM ns8_visits GROUP BY club ORDER BY club","probeText":"Посчитаем входы по филиалам за все месяцы.","readout":"В отличие от отчёта в истории здесь нет фильтра за март. Какие две строки добавились?"},{"id":"pg","time":"18:30","place":"Велопрокат","who":"Максим, администратор","short":"Выдача велосипеда","title":"Один велосипед, два окна выдачи","quote":"Два сотрудника одновременно видят свободный B8. Если каждый нажмёт «Выдать», кому достанется велосипед?","task":"Сохрани все прошлые поездки. Разреши только одну незавершённую поездку на велосипед.","ask":"Какое правило должна обеспечить сама база при записи?","choices":[["Не больше одной активной выдачи на велосипед","База отклонит вторую открытую выдачу. Историю закрытых поездок можно оставить.",1],["Только одна поездка за всё время","После первого возврата велосипед никто больше не возьмёт."],["Кто первым открыл экран, тот получил","Оба экрана могут показывать одинаковую устаревшую информацию."]],"model":"Таблицы и ограничения · PostgreSQL","simple":"Строка в таблице поездок — одна выдача. Время возврата пока пустое, значит велосипед в пути. База может проверять правило при каждой записи. Здесь полезно реляционное решение.","steps":[["Читают двое","Оба окна видят свободный B8. Предыдущая поездка закрыта. Чтение не резервирует вещь."],["Окно А","Анна первой завершает оформление. Появляется активная поездка R5."],["Окно Б","Борис нажимает кнопку на старом экране. Если ограничение есть, база отклоняет вторую активную запись."],["Возврат","Анна сдаёт велосипед. У R5 появляется время возврата. Теперь Борис может оформить новую выдачу."]],"modes":["Только проверка на экране","Правило в базе"],"experiment":"Переключи защиту на третьем шаге. Проверь, сохраняется ли история после возврата.","deeper":"Частичный уникальный индекс по bike для строк с returned IS NULL защищает именно открытые выдачи. Если два изменения выполняются одновременно, одно может ждать окончания другого. Транзакция объединяет связанные действия в одно целое. В исходной учебной таблице индекс ещё предстоит предложить.","check":"Есть старая закрытая поездка. Можно ли снова выдать B8?","answers":[["Нельзя, его номер уже встречался","Старые строки нужны для истории. Правило относится только к открытым выдачам."],["Да, если активных поездок нет","Верно. Ограничение относится к конкретному состоянию записи.",1]],"url":"https://www.postgresql.org/docs/current/indexes-partial.html","probe":"SELECT bike,ride,returned FROM ns8_rides WHERE bike='B7' ORDER BY ride","probeText":"Откроем все поездки другого велосипеда B7.","readout":"У закрытой поездки есть время возврата. У открытой на этом месте null."}];
+const labdata={"vectors":[{"id":1,"vector":[1,0,0],"payload":{"title":"Йога для начинающих","club":"north"}},{"id":2,"vector":[0.9,0.2,0],"payload":{"title":"Пилатес","club":"north"}},{"id":3,"vector":[1,0.01,0],"payload":{"title":"Йога на рассвете","club":"south"}},{"id":4,"vector":[0,1,0],"payload":{"title":"Интервальный велотренажёр","club":"north"}},{"id":5,"vector":[0,0.1,1],"payload":{"title":"Свободное плавание","club":"south"}},{"id":6,"vector":[0.1,0.3,1],"payload":{"title":"Аквааэробика","club":"north"}},{"id":7,"vector":[0.72,0.45,0.12],"payload":{"title":"Вечерний стретчинг","club":"north"}}],"docs":[{"id":1,"title":"Йога для начинающих","info":"Мягкая йога для спины и растяжка","club":"north"},{"id":2,"title":"Пилатес","info":"Здоровая спина и растяжка","club":"north"},{"id":3,"title":"Йога на рассвете","info":"Йога и медитация","club":"south"},{"id":4,"title":"Интервальный велотренажёр","info":"Скорость и выносливость","club":"north"},{"id":5,"title":"Свободное плавание","info":"Восстановление в бассейне","club":"south"},{"id":6,"title":"Аквааэробика","info":"Мягкая нагрузка в воде","club":"north"},{"id":7,"title":"Вечерний стретчинг","info":"Йога и растяжка для опытных","club":"north"}],"visits":[["A42","2026-03-01 09:00:00","V01","north","yoga"],["A42","2026-03-09 19:00:00","V02","south","pool"],["B07","2026-03-12 08:00:00","V03","north","pool"],["A42","2026-03-15 18:30:00","V04","north","bike"],["A42","2026-03-29 17:00:00","V05","south","pool"],["A42","2026-03-29 17:00:00","V06","north","yoga"],["L02","2026-03-29 20:00:00","V07","south","yoga"],["A42","2026-04-01 00:00:00","V08","north","yoga"],["B07","2026-03-10 09:00:00","V09","south","pool"],["B07","2026-03-15 12:00:00","V10","south","bike"],["D04","2026-03-15 14:30:00","V11","south","pool"],["D04","2026-02-28 23:59:59","V12","north","bike"]]};
+const local=location.port==='18480'&&/^https?:/.test(location.protocol);
+const home='http://127.0.0.1:18480/';
+const $=s=>document.querySelector(s);
+const safe=s=>String(s??'').replace(/[<>&"']/g,x=>({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;',"'":'&#39;'}[x]));
+const rub=n=>n.toLocaleString('ru-RU')+' ₽';
+const k='club-shift-v1';
+let progress={};try{progress=JSON.parse(localStorage.getItem(k))||{}}catch{}
+const done=x=>progress[x.id]?.done;
+const count=()=>items.filter(done).length;
+const save=()=>{try{localStorage.setItem(k,JSON.stringify(progress))}catch{$('#notice').textContent='Прогресс сохранится только до закрытия страницы.'}};
+const route=()=>location.hash.slice(1);
+const index=()=>items.findIndex(x=>x.id===route());
+const cur=()=>items[index()];
+let step=0,mode=0,target=0,timer=0,phase='guess';
+const next=x=>items[items.indexOf(x)+1]?.id||'final';
+const part=x=>progress[x.id]??={};
+const title=(x)=>x.id==='start'?'Первое знакомство':items.indexOf(x)<5?'Основной маршрут':'Дополнительная история';
+function header(){
+ $('#points').textContent=count()+' / 9';
+ $('#progress').style.width=count()/9*100+'%';
+ document.title=(cur()?.title||'Смена в клубе')+' · Как устроены базы данных';
+}
+function pathList(){
+ return `<div class="grid">${items.map((x,j)=>`<a href="#${x.id}" class="episode"><span class="ic">${icon(x.id,43)}</span><div><small>${x.time} · ${x.place}</small><strong>${x.short}</strong></div><b>${done(x)?'✓':'→'}</b></a>`).join('')}</div>`
+}
+function welcome(){
+ const x=items.find(a=>!done(a))||items[0];
+ return `<div class="hero"><div class="summary"><div class="over">Базы данных с нуля</div><h1>Одна смена<br>в фитнес-клубе</h1><p>Анна нашла лишние 600 ₽ в чеке. На одно место записались двое. К вечеру в отчёте потерялись люди. Твоя работа — разобраться, как клуб хранит данные.</p>
+ <div class="row"><a class="button primary" href="#${x.id}">${count()===9?'Повторить смену':count()?'Продолжить':'Начать смену'} →</a><a class="button" href="TZ.html">Задание</a></div>
+ <div class="quiet">9 историй · без установки и кода</div></div><img src="club.png" alt="Анна и администратор сверяют чек с суммой на экране телефона"></div>
+ <div class="introline"><div><div class="over">Выбери историю</div><h2>План смены</h2></div><span class="quiet">Начни с ресепшена. Перерыв после турникета.</span></div>
+ ${pathList()}
+ <section><h2>Как проходить</h2><p>Сначала выбери способ решить проблему. Дальше кнопками проведи данные от телефона до базы и обратно. Поменяй одно условие и объясни, что изменилось. Любой опыт можно повторить.</p>
+ <details><summary>Когда понадобится настоящая база?</summary><p>Первые девять историй работают прямо здесь. Цифры на схемах иллюстрируют принцип. Когда захочешь выполнить команды, открой лабораторию. Локальный стенд сам создаст таблицы, ключи и документы. Ничего вводить для заполнения не нужно.</p>
+ <div class="row"><a href="${local?'/':'START.html'}" class="button">Перейти к практике</a>${local?'':`<a class="button" href="RUN.txt">Как запустить</a>`}</div></details>
+ </section>`
+}
+function choiceGroup(rows,kind){
+ return `<div class="answers">${rows.map(([text],i)=>`<button data-${kind}="${i}"><b>${'АБВГ'[i]}</b><span>${text}</span></button>`).join('')}</div><div id="feedback" aria-live="polite"></div>`
+}
+function sceneTop(x){
+ return `<div class="line"><a href="#home" class="back">← План смены</a><span class="over">${title(x)} · ${index()+1} / 9</span></div>
+ <div class="headline"><div class="ic">${icon(x.id,54)}</div><div><small>${x.time} · ${x.place}</small><h1>${x.title}</h1></div></div>`
+}
+function guess(x){
+ return sceneTop(x)+`<div class="pair"><div class="thought">
+ <div class="person"><span class="pic">${x.who[0]}</span><b>${x.who}</b></div><blockquote>«${x.quote}»</blockquote>
+ <div class="job"><div class="over">Твоя задача</div><p>${x.task}</p></div></div>
+ <section class="choicecard"><div class="over">Сделай прогноз</div><h2>${x.ask}</h2>${choiceGroup(x.choices,'guess')}</section></div>
+ <div class="quiet space">Можно пробовать несколько раз. Смотри, какое требование нарушает каждый вариант.</div>
+ ${done(x)?'<button class="space" data-phase="show">Снова посмотреть схему →</button>':''}`
+}
+function play(x){
+ return sceneTop(x)+`<div class="about"><b>${x.model}</b><span>${x.simple}</span></div>
+ <section class="board"><div class="line"><span class="over">Путь данных · учебная схема</span><button class="plain" data-play>▶ По шагам</button></div>
+ <div class="track" id="stages"></div>
+ <div class="columns"><div class="screen" id="screen"></div>
+ <div class="guide"><div id="words" aria-live="polite"></div>
+ <div class="row"><button id="prev" data-move="-1" aria-label="На шаг назад">←</button><button id="advance" class="primary" data-move="1">Шаг вперёд →</button><button data-rewind class="plain" aria-label="Сначала">↺</button></div>
+ <div class="experiment"><div class="over">Попробуй сам</div><p>${x.experiment}</p>
+ <div class="switch" id="modes"></div></div></div></div>
+ <div id="resolve" class="resolve"></div></section>
+ <div class="further"><details><summary>Заглянуть глубже</summary><p>${x.deeper}</p><a href="${x.url}" target="_blank" rel="noopener noreferrer">Документация ↗</a></details>
+ <details id="actual"><summary>Проверить в настоящей базе</summary>${realBox(x)}</details></div>
+ <div class="line space"><button data-phase="guess" class="plain">← Снова выбрать решение</button><a href="#${next(x)}">К следующей истории →</a></div>`
+}
+function realBox(x){
+ const purpose=x.id==='start'?'Узнаем, сколько документов прочитала MongoDB в поиске покупок B07. Чтобы сравнить два способа, мы явно задаём план. В коллекции шесть документов.':x.probeText;
+ if(!local)return `<p>${purpose}</p><p>Это занятие можно закончить без Docker. Если стенд запущен на этом компьютере, открой ту же историю в нём. Нажми «Проверить в настоящей базе». Учебные данные уже загружены.</p><div class="row"><a href="${home}index.html#${x.id}" target="_blank" rel="noopener" class="button">Открыть стенд ↗</a><a href="START.html#${x.lab||x.id}">Другие способы</a></div>`;
+ return `<p>${purpose}</p>${x.id==='start'?'':`<pre>${safe(x.probe)}</pre>`}<button class="primary" data-real>Получить ответ БД</button><div id="fact" aria-live="polite"></div>`
+}
+async function requestReal(x,btn){
+ btn.disabled=true;const place=$('#fact');place.textContent='Запрашиваю…';
+ try{
+  const first=x.id==='start';
+  const res=await fetch(first?'/index-demo':'/query',first?{}:{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({db:x.id,text:x.probe})});
+  const body=await res.json();if(!res.ok)throw Error(body.error);
+  if(first){
+   const lines=body.plans.map(v=>[v.name,v.keys,v.docs,v.returned]);
+   place.innerHTML=table(['Способ','Ключей','Документов','Найдено'],lines)+cap('Фактические счётчики MongoDB explain. Принудительно сравниваем два плана. Это число проверок, без оценки времени.');
+  }else place.innerHTML=`<pre>${safe(JSON.stringify(body.result,null,2))}</pre><p>${x.readout}</p>`;
+ }catch(err){place.textContent='Нет ответа. Проверь готовность базы в разделе «Запросы». '+err.message}
+ finally{btn.disabled=false}
+}
+function display(){
+ const x=cur(),end=x.steps.length-1,st=part(x);
+ $('#stages').innerHTML=x.steps.map(([word],i)=>`<button data-step="${i}" class="${i===step?'now':i<step?'before':''}" aria-current="${step===i?'step':'false'}"><span>${i+1}</span>${word}</button>`).join('');
+ $('#screen').innerHTML=paint(x.id,step,mode);
+ $('#words').innerHTML=`<div class="over">Шаг ${step+1} из ${end+1}</div><h2>${x.steps[step][0]}</h2><p>${x.steps[step][1]}</p>`;
+ $('#prev').disabled=step===0;
+ $('#advance').textContent=step===end?'Проверить себя →':'Шаг вперёд →';
+ $('#modes').innerHTML=x.modes.map((s,i)=>`<button data-mode="${i}" aria-pressed="${mode===i}" class="${i===mode?'select':''}">${s}</button>`).join('');
+ $('#resolve').innerHTML=step===end&&!st.tried?'<b>Теперь измени условие.</b> Нажми второй переключатель в блоке «Попробуй сам», чтобы сравнить два результата.':st.tried?'✓ Условия изменены. Пройдись по шагам и сравни, где изменился результат.':'';
+ $('#resolve').hidden=!$('#resolve').innerHTML;
+}
+function stop(){if(timer)clearInterval(timer);timer=0;const b=$('[data-play]');if(b)b.textContent='▶ По шагам'}
+function autoplay(){
+ if(timer){stop();return}
+ if(step===cur().steps.length-1)step=0;
+ target=0;display();
+ $('[data-play]').textContent='Ⅱ Пауза';
+ timer=setInterval(()=>{if(++step>=cur().steps.length-1)stop();display()},5000)
+}
+function test(x){
+ return sceneTop(x)+`<div class="pair"><div class="thought"><div class="over">Вспомни опыт</div><h2>${x.model}</h2><p>${x.simple}</p><button class="space" data-phase="show">← Вернуться к схеме</button></div>
+ <section class="choicecard"><div class="over">Последний вопрос</div><h2>${x.check}</h2>${choiceGroup(x.answers,'test')}</section></div>`
+}
+function respond(btn,kind){
+ const x=cur(),[t,why,ok]=(kind==='test'?x.answers:x.choices)[Number(btn.dataset[kind])];
+ document.querySelectorAll('.answers button').forEach(b=>b.classList.remove('correct','wrong'));
+ btn.classList.add(ok?'correct':'wrong');
+ if(ok&&kind==='test'){part(x).done=true;save();header()}
+ const nextButton=kind==='test'?`<a class="button primary" href="#${next(x)}">${next(x)==='final'?'Подвести итоги':x.id==='cass'?'К дополнительным историям':'Дальше по смене'} →</a>`:'<button class="primary" data-phase="show">Посмотреть изнутри →</button>';
+ $('#feedback').innerHTML=cap(why,ok?'good':'bad')+(ok?'<div class="row">'+nextButton+(kind==='test'&&x.id==='cass'?'<a href="#final">Итог первой части</a>':'')+'</div>':'');
+ if($('#feedback').getBoundingClientRect().bottom>innerHeight)$('#feedback').scrollIntoView({block:'nearest'});
+}
+
+const transfer=[
+ ['Получи по коду велосипеда временную бронь на 90 секунд.','redis','Один ключ на велосипед и один срок удержания.'],
+ ['Найди знакомых владельца через двух общих друзей.','neo','Нужны переходы между людьми.'],
+ ['Открой квитанцию со снимком состава и стоимости набора.','mongo','Ограниченный набор позиций удобно читать вместе.'],
+ ['Разложи большой журнал поездок по клиенту и месяцу с сортировкой по времени.','cass','В запросе известны обе части ключа группы.']
+];
+function finish(){
+ return `<div class="over">Проверка без подсказок · Прокат</div><h1>Что ты предложишь команде?</h1>
+ <p>Пройдено историй — ${count()} из 9. Теперь к клубу добавился прокат. Выбери модель под каждую операцию. Мы сравниваем свойства моделей. Для запуска сервиса не придётся устанавливать их все.</p>
+ ${transfer.map(([question,id,why],i)=>`<section><h3>${i+1}. ${question}</h3><div class="row space">${items.slice(1,5).map(x=>`<button data-t="${i}" data-id="${x.id}" class="${progress['quiz'+i]&&x.id===id?'correct':''}">${x.model}</button>`).join('')}</div><div id="result${i}" aria-live="polite">${progress['quiz'+i]?cap(why,'good'):''}</div></section>`).join('')}
+ <section><h2>Покажи своё решение</h2><p>Какой запрос важнее всего? Какую ошибку он должен исключить? Запиши пример для преподавателя.</p><textarea id="reason" placeholder="Например, два клиента хотят один велосипед…" rows="4" maxlength="4000" aria-label="Обоснование">${safe(progress.reason)}</textarea>
+ <div class="row"><button id="export" class="primary">Скачать итог смены</button><a href="TZ.html">Перейти к ТЗ</a><a href="practice.html">Ещё 7 опытов</a></div></section>
+ <div class="introline"><h2>Повторить истории</h2><button id="reset">Пройти заново</button></div>${pathList()}`
+}
+function download(){
+ const msg=['Смена в клубе · '+count()+' из 9 историй',...items.map(x=>`${done(x)?'✓':'○'} ${x.short} · ${progress[x.id]?.tried?'сравнение выполнено':'без сравнения'}`),'Прокат',...transfer.map(([q,id],i)=>q+' — '+(progress['quiz'+i]?items.find(x=>x.id===id).model:'пока не решено')),progress.reason||'Обоснование не заполнено'].join('\n');
+ const url=URL.createObjectURL(new Blob(['\uFEFF',msg],{type:'text/plain;charset=utf-8'}));
+ const a=document.createElement('a');a.href=url;a.download='club-shift.txt';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000)
+}
+function render(){
+ stop();header();const x=cur();
+ $('#app').innerHTML=x?(phase==='guess'?guess(x):phase==='show'?play(x):test(x)):route()==='final'?finish():welcome();
+ if(x&&phase==='show')display();
+ $('#app').focus({preventScroll:true});window.scrollTo(0,0)
+}
+function change(){
+ phase='guess';step=mode=target=0;render()
+}
+document.addEventListener('click',ev=>{
+ const btn=ev.target.closest('button');if(!btn)return;const d=btn.dataset;
+ if(d.guess!=null||d.test!=null)return respond(btn,d.guess!=null?'guess':'test');
+ if(d.phase){phase=d.phase;render();return}
+ if(d.play!=null)return autoplay();
+ if(d.real!=null)return requestReal(cur(),btn);
+ if(d.target!=null){stop();target=target===+d.target?0:+d.target;display();return}
+ if(d.mode!=null){
+  stop();const x=cur();if(+d.mode!==mode){part(x).tried=true;save()}
+  mode=+d.mode;target=0;step=Math.max(step,({start:2,mongo:2,redis:2,neo:2,cass:4,vectors:3,search:3,analytics:3,pg:2})[x.id]);display();
+  if(innerWidth<780)$('#screen').scrollIntoView({block:'start'});return
+ }
+ if(d.move||d.step!=null||d.rewind!=null){
+  stop();target=0;const last=cur().steps.length-1;
+  if(d.move==='1'&&step===last){phase='test';render();return}
+  step=d.step!=null?+d.step:d.rewind!=null?0:Math.min(last,Math.max(0,step+Number(d.move)));display();
+  if(innerWidth<780)$('#screen').scrollIntoView({block:'start'});return
+ }
+ if(d.t!=null){
+  const [,id,why]=transfer[d.t],ok=d.id===id;
+  if(progress['quiz'+d.t])return;
+  if(ok){progress['quiz'+d.t]=true;save()}
+  btn.classList.add(ok?'correct':'wrong');
+  $('#result'+d.t).innerHTML=cap(ok?why:'Вспомни, как мы искали данные в истории «'+items.find(x=>x.id===d.id).short+'». Какой входной параметр был нужен там?',ok?'good':'bad');return
+ }
+ if(btn.id==='reset'&&confirm('Сбросить отметки и обоснование только в истории клуба?')){progress={};save();location.hash='home'}
+ if(btn.id==='export')download();
+});
+document.addEventListener('input',ev=>{if(ev.target.id==='reason'){progress.reason=ev.target.value;save()}});
+window.addEventListener('hashchange',change);
+if(local){$('#labs').href='/';$('#zip').hidden=true}
+if(location.protocol==='file:')$('#zip').hidden=true;
+change();
+</script></body></html>

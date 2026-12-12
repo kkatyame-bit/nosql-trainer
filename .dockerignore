@@ -1,0 +1,12 @@
+*
+!lab/
+!lab/*.js
+!lab/package*.json
+!lab/desk.html
+!index.html
+!practice.html
+!TZ.html
+!TZ.txt
+!club.png
+!data/
+!data/*

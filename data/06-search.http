@@ -1,0 +1,81 @@
+PUT /club8
+{
+  "settings": {
+    "number_of_shards": 1,
+    "number_of_replicas": 0
+  },
+  "mappings": {
+    "properties": {
+      "id": {
+        "type": "integer"
+      },
+      "title": {
+        "type": "text"
+      },
+      "info": {
+        "type": "text"
+      },
+      "club": {
+        "type": "keyword"
+      }
+    }
+  }
+}
+
+PUT /club8/_doc/1
+{
+  "id": 1,
+  "title": "Йога для начинающих",
+  "info": "Мягкая йога для спины и растяжка",
+  "club": "north"
+}
+
+PUT /club8/_doc/2
+{
+  "id": 2,
+  "title": "Пилатес",
+  "info": "Здоровая спина и растяжка",
+  "club": "north"
+}
+
+PUT /club8/_doc/3
+{
+  "id": 3,
+  "title": "Йога на рассвете",
+  "info": "Йога и медитация",
+  "club": "south"
+}
+
+PUT /club8/_doc/4
+{
+  "id": 4,
+  "title": "Интервальный велотренажёр",
+  "info": "Скорость и выносливость",
+  "club": "north"
+}
+
+PUT /club8/_doc/5
+{
+  "id": 5,
+  "title": "Свободное плавание",
+  "info": "Восстановление в бассейне",
+  "club": "south"
+}
+
+PUT /club8/_doc/6
+{
+  "id": 6,
+  "title": "Аквааэробика",
+  "info": "Мягкая нагрузка в воде",
+  "club": "north"
+}
+
+PUT /club8/_doc/7
+{
+  "id": 7,
+  "title": "Вечерний стретчинг",
+  "info": "Йога и растяжка для опытных",
+  "club": "north"
+}
+
+POST /club8/_refresh

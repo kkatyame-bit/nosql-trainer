@@ -1,0 +1,11 @@
+{
+  "name": "club-lab",
+  "version": "1.0.0",
+  "private": true,
+  "dependencies": {
+    "mongodb": "6.21.0",
+    "redis": "4.7.1",
+    "pg": "8.16.3",
+    "cassandra-driver": "4.10.0"
+  }
+}

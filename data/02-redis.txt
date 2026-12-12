@@ -1,0 +1,3 @@
+﻿HSET ns8:class:Y17 seats 8 minutes 60
+SET ns8:price:T8 3000
+SET ns8:paid:P17 2400

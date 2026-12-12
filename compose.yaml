@@ -1,0 +1,96 @@
+name: clubnosql8
+services:
+  desk:
+    build:
+      context: .
+      dockerfile: lab/Dockerfile
+    ports:
+      - "127.0.0.1:18480:8080"
+    networks: [private, front]
+    init: true
+    mem_limit: 384m
+    environment:
+      CORE_ONLY: ${CORE_ONLY:-0}
+  mongo:
+    image: mongo:7
+    command: ["mongod", "--bind_ip_all", "--wiredTigerCacheSizeGB", "0.25"]
+    networks: [private]
+    volumes: [mongo_data:/data/db]
+    mem_limit: 768m
+  redis:
+    image: redis:7-alpine
+    command: ["redis-server", "--maxmemory", "64mb", "--appendonly", "yes"]
+    networks: [private]
+    volumes: [redis_data:/data]
+    mem_limit: 144m
+  neo:
+    image: neo4j:5.26-community
+    environment:
+      NEO4J_AUTH: none
+      NEO4J_server_memory_heap_initial__size: 256m
+      NEO4J_server_memory_heap_max__size: 512m
+      NEO4J_server_memory_pagecache_size: 128m
+      NEO4J_server_config_strict__validation_enabled: "false"
+      NEO4J_db_transaction_timeout: 8s
+    networks: [private]
+    volumes: [neo_data:/data]
+    mem_limit: 1408m
+  cass:
+    image: cassandra:5.0
+    environment:
+      MAX_HEAP_SIZE: 768M
+      HEAP_NEWSIZE: 192M
+      CASSANDRA_CLUSTER_NAME: ClubNoSQL8
+      JVM_EXTRA_OPTS: "-XX:ActiveProcessorCount=2"
+    networks: [private]
+    volumes: [cass_data:/var/lib/cassandra]
+    mem_limit: 2048m
+  vectors:
+    image: qdrant/qdrant@sha256:75eab8c4ba42096724fdcfde8b4de0b5713d529dde32f285a1f86fdcb2c9e50c
+    networks: [private]
+    volumes: [vectors_data:/qdrant/storage]
+    mem_limit: 384m
+    environment:
+      QDRANT__TELEMETRY_DISABLED: "true"
+  search:
+    image: opensearchproject/opensearch:2.17.1
+    environment:
+      discovery.type: single-node
+      DISABLE_INSTALL_DEMO_CONFIG: "true"
+      DISABLE_SECURITY_PLUGIN: "true"
+      DISABLE_PERFORMANCE_ANALYZER_AGENT_CLI: "true"
+      OPENSEARCH_JAVA_OPTS: "-Xms384m -Xmx384m -XX:ActiveProcessorCount=2"
+    networks: [private]
+    volumes: [search_data:/usr/share/opensearch/data]
+    mem_limit: 1280m
+  analytics:
+    image: clickhouse/clickhouse-server:24.8-alpine
+    environment:
+      CLICKHOUSE_USER: club
+      CLICKHOUSE_PASSWORD: local_club_only
+      CLICKHOUSE_DB: club
+    networks: [private]
+    volumes: [analytics_data:/var/lib/clickhouse]
+    mem_limit: 1536m
+  pg:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: club
+      POSTGRES_USER: club
+      POSTGRES_PASSWORD: local_club_only
+    networks: [private]
+    volumes: [pg_data:/var/lib/postgresql/data]
+    mem_limit: 384m
+networks:
+  private:
+    internal: true
+  front: {}
+volumes:
+  mongo_data:
+  redis_data:
+  neo_data:
+  cass_data:
+  vectors_data:
+  search_data:
+  analytics_data:
+  pg_data:
