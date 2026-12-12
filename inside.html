@@ -1,0 +1,820 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Внутри базы · Движение данных</title><style>:root{color-scheme:light;--text:#142e48;--mute:#536a81;--border:#d6e0e9;--blue:#284acd;--navy:#0d2039;--green:#006552;--mint:#63edce}
+*{box-sizing:border-box}
+body{margin:0;background:#f2f5f8;color:var(--text);font:16px/1.49 "Segoe UI",system-ui,sans-serif}
+button,select,input{font:inherit;color:inherit;cursor:pointer}
+a{color:var(--blue);text-underline-offset:4px}button,select,.advance{border-radius:11px;padding:10px 15px;border:1px solid #c8d6e2;background:white;font-weight:650;font-size:.94rem;line-height:1.26;text-decoration:none}
+button:hover,a:hover,select:hover{filter:brightness(.93)}button:disabled{opacity:.42;cursor:default}
+:focus-visible{outline:3px solid #f48648;outline-offset:3px}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{letter-spacing:-.03em;line-height:1.14}h1{font-size:clamp(1.7rem,2.95vw,2.55rem)}h2{font-size:1.55rem}
+small{font-size:.84rem;color:var(--mute)}
+.wrap{width:min(1360px,96%);margin:0 auto}
+header{background:#fff;border-bottom:1px solid var(--border)}
+.row,nav,.brand,.top,.casebar,.panelhead,.controls,.timeline,.incident,.focusname,.foot{display:flex;align-items:center;gap:12px}
+.top{min-height:68px;justify-content:space-between}
+.brand{font-size:1.25rem;font-weight:780;letter-spacing:-.03em;color:var(--text);text-decoration:none}
+.brand svg{width:38px}
+nav{gap:20px}
+nav a,.foot a{font-size:.94rem;font-weight:630;text-decoration:none;color:var(--text)}nav a:hover,.foot a:hover{text-decoration:underline}
+#cases,.advance{background:var(--blue);color:white;border-color:transparent}
+#position{margin-left:7px;opacity:.82}
+.casebar{padding:21px 0;justify-content:space-between;gap:22px}
+.casebar>div:first-child{max-width:53%}
+.eyebrow{font-size:.8rem;letter-spacing:.085em;text-transform:uppercase;font-weight:760;color:var(--blue);margin-bottom:7px}
+.incident{align-items:flex-start;width:min(510px,47%);background:#fff1dc;border-radius:16px;padding:13px 17px;border:1px solid #f2ddba}
+.incident p{font-size:.96rem;line-height:1.4;margin-top:3px}
+.incident b{font-size:.87rem;color:#774513}
+.avatar{display:grid;place-items:center;flex:none;width:36px;height:36px;border-radius:50%;background:#ffbf74;font-size:1.1rem;font-weight:750}
+#settings{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:7px;margin-bottom:14px}
+#settings>div,.route{display:flex;flex-wrap:wrap;gap:5px}
+#settings button[aria-pressed=true]{color:white;background:#19365a;border-color:#19365a}
+#settings #hands{background:#d3f6ea;color:#075e50;border-color:#87d9c2;font-weight:720}
+#labbody>p,#lesson p{margin:12px 0}
+#playground{background:#0e223c;border-radius:16px;margin:12px 0;color:#e1f1ff}
+#playground svg{display:block;width:100%}
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.tools input{width:85px;color:var(--text);padding:9px 10px;border:1px solid #b2c5d6;border-radius:9px}
+.tools button:first-of-type,#reserve{background:#244fc8;color:white}
+#lesson{background:#eff5fb;border-radius:15px;margin-top:12px;padding:15px}
+.ticker{padding:24px}.ticker h2{color:#fff;margin:12px 0}.ticker small{color:#9fc4e8}
+.ticks,.tickets,.twocol{display:flex;gap:6px;margin:17px 0}
+.ticks i{display:block;height:36px;border-radius:5px;background:#233e61;flex:1}
+.ticks i.live{background:#5ae8be}.twocol>div{flex:1}.tickets{min-height:35px;flex-wrap:wrap}
+.tickets i{font-weight:730;font-style:normal;padding:6px 11px;background:#ffbc7d;color:#293449;border-radius:6px}
+.twocol>div+div .tickets i{background:var(--mint)}
+@media(prefers-reduced-motion:no-preference){.tickets i:last-child{animation:appear .38s ease-out}}
+#stage{scroll-margin:12px}
+#plain{margin:0 0 12px;border:0;padding:0 2px;font-size:.95rem}
+#plain[open]{background:#e2ecfc;padding:14px 19px;border-radius:13px}
+#words{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(99%,330px),1fr));gap:18px;margin-top:12px}
+#words p{margin:0}
+.workspace{display:grid;grid-template-columns:minmax(0,1.98fr) minmax(330px,1fr);gap:15px;align-items:stretch}
+.console,#reader,.extra{border-radius:21px;min-width:0;overflow:hidden}
+.console{background:radial-gradient(ellipse at center,#173454,#0d213b 74%);color:white;display:flex;flex-direction:column;justify-content:space-between;position:relative}
+.panelhead,.timeline,.controls{padding:13px 20px;justify-content:space-between}
+.panelhead{border-bottom:1px solid #30445e;min-height:58px}
+#from{font-size:1rem;font-weight:680;line-height:1.26}
+#from:before{content:"";display:inline-block;width:10px;height:10px;background:#ffb868;border-radius:50%;margin-right:9px}
+.console button,.console select{background:#1b3656;color:#edf8ff;border-color:#456282}
+#zoom{padding:8px 11px;font-size:.9rem;flex:none}
+#diagram{display:grid;align-items:center;min-height:0;flex:1}
+.map{display:block;width:100%;user-select:none;touch-action:manipulation}
+.machine{cursor:pointer;outline:none}
+.machine:focus-visible .target,.machine:hover .target{stroke:#8be3ff;stroke-width:2px;stroke-dasharray:6 5}
+.device{transition:transform .22s}
+.machine:hover .device{transform:translateY(-5px)}
+.hints{color:#c3d6e9;font-size:.86rem;text-align:center;padding:1px 14px 11px}
+.transport{background:#0b1c32;border-top:1px solid #294360}
+.timeline{padding:9px 20px 2px;font-size:.84em;font-weight:700;font-variant-numeric:tabular-nums;color:#bad3eb}
+#time{flex:none}
+.timeline input{min-width:0;flex:1;width:100%;margin:0;height:22px;accent-color:var(--mint)}
+.controls{padding:8px 20px 17px;gap:8px;flex-wrap:wrap}
+.controls #play{min-width:148px;background:var(--mint);color:#082e38;border-color:transparent}
+#rate{margin-left:auto}
+#reader,.extra{background:white;border:1px solid var(--border);padding:clamp(17px,1.65vw,26px)}
+#reader{position:relative;overflow-wrap:anywhere}
+#reader h2{font-size:clamp(1.32rem,2vw,1.7rem)}
+#reader p,.extra p{margin:12px 0 0;font-size:1.02rem;line-height:1.53}
+#reader details{margin-top:16px}
+#duration{height:3px;background:#314558}#fill{height:100%;background:#ffb868}
+.snapshot{background:#0e233e;color:white;display:block;width:100%;padding:12px;margin:17px 0 0;border:none;border-radius:15px}
+.snapshot span{display:block;font-size:.9rem;margin-top:8px;color:#bce6ff}
+.micro{width:100%;display:block;max-height:210px}
+.snapshot .micro{min-height:88px}
+.zoomed{padding:10px 20px 9px;width:100%;min-width:0}
+.zoomed .micro{max-height:246px;margin:4px auto;max-width:660px}
+.zoomed p{text-align:center;color:#bed3e9;font-size:.9rem;margin:10px 0 2px}
+.route button{flex:1 0 auto;font-size:.8rem;padding:6px 9px;border-radius:8px}
+.route button[aria-pressed=true],#zoom[aria-pressed=true]{background:#ffcf95;color:#2e220e}
+.focusname{margin:10px auto 9px;justify-content:center}
+.focusname svg{width:82px;height:73px}
+.focusname small{color:#9fc5e1}
+.insight,.outcome{margin-top:16px;background:#e9f2fb;padding:16px;border-radius:14px}
+.insight p{font-size:.96rem!important;margin-top:6px!important}
+.outcome{background:#def7ef;color:var(--green)}
+.outcome strong{display:block;margin:4px 0 10px}
+.outcome button{border-color:#b2decd}
+#predict{background:#e5edfc;display:flex;gap:12px;border-radius:14px;font-size:1rem;padding:15px 19px;margin:15px 0}
+#predict b{color:#2445a9;flex:none}
+#extra{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+.extra:only-child,.extra:nth-child(3){grid-column:1/-1}
+details{border-top:1px solid var(--border);padding:13px 0;margin-top:9px}details+details{margin-top:0}
+summary{font-weight:680;color:var(--blue);cursor:pointer}details a,.extra>button{display:inline-block;margin-top:12px}
+.results,.catalog{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.results>div{border-radius:12px;padding:13px;background:#eaf1f8}
+.results strong{display:block;margin:7px 0}
+#events{display:grid;gap:2px}
+#events button{background:transparent;text-align:left;border:none;padding:7px 10px;font-weight:550}
+#events b{color:var(--blue);font-size:.84rem;margin-right:8px}
+#events [aria-current=step]{background:#d6f7ed;color:var(--green)}
+#output{margin-top:12px}#output pre{white-space:pre-wrap;overflow-wrap:anywhere}
+table{width:100%;border-collapse:collapse;font-size:.94rem;margin:9px 0}
+td{padding:7px;border:1px solid var(--border);overflow-wrap:anywhere}tr:first-child{background:#f0f3f8;font-weight:670}
+.foot{flex-wrap:wrap;padding:16px 0;gap:18px}.foot .advance{margin-left:auto;color:white}
+footer{padding:0 0 35px;color:var(--mute);font-size:.88rem}
+dialog{border:none;border-radius:21px;width:min(850px,96%);max-height:90vh;padding:0 22px 22px;color:var(--text)}
+dialog::backdrop{background:#0c1e39a8;backdrop-filter:blur(4px)}
+dialog .top{background:white;position:sticky;top:0;padding:14px 0;border-bottom:1px solid var(--border)}
+dialog h3{margin:19px 0 7px;font-size:1rem}
+.catalog a{padding:10px 14px;border:1px solid var(--border);border-radius:12px;color:var(--text);text-decoration:none}
+.catalog a:hover,.catalog a.selected{background:#e4efff;border-color:#4271dd}
+.catalog span{display:block;color:var(--blue);font-weight:650;font-size:.79rem}
+.presenting nav,.presenting .brand,.presenting #extra,.presenting footer,.presenting .foot{display:none}
+.presenting .wrap{width:min(98%,1590px)}
+.presenting .casebar{padding:10px 0}
+.presenting .casebar h1{font-size:1.7rem}
+.presenting .top{min-height:52px;justify-content:flex-end}
+.presenting .incident{padding:8px 14px}
+.presenting #reader p{font-size:1.16rem}
+.presenting .map{max-height:58vh}
+@media (prefers-reduced-motion:no-preference){
+ .picked{animation:appear .5s ease-out}
+ .branch{stroke-dasharray:8 4;animation:draw 1.6s linear infinite}
+ #wire{animation:draw 1.6s linear infinite}
+ .paused .branch,.paused #wire{animation-play-state:paused}
+ @keyframes draw{to{stroke-dashoffset:-48}}@keyframes appear{from{transform:translateY(-6px);opacity:.2}}
+}
+@media(max-width:1100px){
+ .controls{padding:8px 12px 14px;gap:5px}
+ .controls button,.controls select{font-size:.85rem;padding:10px}
+ .controls #play{min-width:124px}
+ .workspace{grid-template-columns:minmax(0,1.8fr) minmax(302px,1fr)}
+ nav{gap:10px}.top .row{gap:7px}
+ #reader p{font-size:.97rem}
+}
+@media(min-width:911px) and (max-height:850px){
+ .top{min-height:56px}.casebar{padding:10px 0}.incident{padding:8px 12px}
+ #settings{margin-bottom:9px}.map{max-height:calc(100vh - 400px);min-height:285px}
+ .panelhead{min-height:42px;padding:7px 16px}.controls{padding-bottom:10px}
+ .presenting .map{max-height:calc(100vh - 388px)}
+ .zoomed .micro{max-height:170px}.focusname{margin:6px 0}.focusname svg{height:56px}
+ .snapshot .micro{max-height:132px}
+}
+@media(max-width:910px){
+ nav{display:none}.workspace{grid-template-columns:minmax(0,1fr)}
+ .wrap{width:min(96%,820px)}
+ .map{max-height:52vh}
+ #reader .snapshot{max-width:460px;margin:14px auto 0}
+ .incident{width:50%}#reader{min-height:0}
+}
+@media(max-width:650px){
+ .wrap{width:94%}#present{display:none}.brand{font-size:1rem;gap:6px}.brand svg{width:31px}
+ #position{display:none}.top{min-height:56px;gap:5px}
+ .casebar{display:block;padding:15px 0 10px}.casebar>div:first-child{max-width:none}
+ .incident{margin-top:11px;width:100%;padding:10px 13px}.incident p{font-size:.9rem}
+ .avatar{display:none}#settings{margin-bottom:10px}
+ #settings>div{width:100%;flex-wrap:nowrap}
+ #settings #hands{flex-basis:100%}
+ #manual{padding:0 12px 15px}
+ #manual .top h2{font-size:1.2rem}
+ .ticker{padding:14px}.twocol{gap:12px}.twocol>div{min-width:0;font-size:.86rem}
+ #settings button{padding:9px 5px;flex:1;font-size:.81rem}
+ .panelhead{padding:9px 10px;gap:5px;min-height:48px}#from{font-size:.84rem}#from:before{display:none}#zoom{font-size:.78rem;padding:8px}
+ .console{border-radius:15px}.map{max-height:none}
+ .map .machine text{font-size:24px}
+ .hints{font-size:.76rem}
+ .timeline{padding:7px 10px 0}.controls{gap:6px}
+ .controls #play{min-width:0;flex:1;white-space:nowrap}#rate{margin:0;max-width:69px}
+ .controls button,.controls select{font-size:.77rem;padding:10px 7px}
+ #restart{padding:10px 9px}.desktop{display:none}
+ #extra,.catalog{grid-template-columns:1fr}
+ .results{grid-template-columns:1fr}
+ .zoomed{padding:8px 10px}.route button{font-size:.73rem}
+ .focusname svg{width:60px;height:54px}.focusname h2{font-size:1.2rem}
+ .zoomed p{font-size:.8rem}.foot .advance{margin-left:0}
+ #predict{display:block}#predict b{display:block}
+ #output table{font-size:.75rem;table-layout:fixed}td{padding:5px}
+}
+@media(max-width:400px){.controls{padding:6px 7px 11px;gap:4px}.controls button,.controls select{padding:10px 5px}}
+</style></head><body>
+ <header><div class="wrap top"><a class="brand" href="index.html"><svg viewBox="0 0 42 42" aria-hidden="true"><rect width="42" height="42" rx="13" fill="#15355a"/><path d="M7 15l14-7 14 7-14 7z" fill="#7cf7d5"/><path d="M7 21l14 7 14-7m-28 6 14 7 14-7" stroke="#7cf7d5" stroke-width="3" fill="none"/></svg>Внутри базы</a>
+ <nav><a href="index.html">Клуб</a><a href="architecture.html">Велопрокат</a><a href="architecture.html#guide">Справочник</a></nav>
+ <div class="row"><button id="present">Режим занятия</button><button id="cases">Все схемы <span id="position"></span> ▾</button></div></div></header>
+ <main class="wrap"><div class="casebar"><div><div class="eyebrow" id="num"></div><h1 id="title"></h1></div><div class="incident" id="incident"></div></div>
+ <div id="stage"><div id="settings"></div><details id="plain"><summary>Я впервые это вижу · объяснить простыми словами</summary><div id="words"></div></details><div class="workspace"><section class="console" aria-label="Схема движения данных"><div class="panelhead"><span id="from"></span><button id="zoom">Внутрь узла</button></div><div id="diagram"></div><div class="hints" id="hint"></div>
+ <div class="transport"><div id="duration"><div id="fill"></div></div><div class="timeline"><span id="time"></span><input id="seek" type="range" min="0" step="1" value="0" aria-label="Перемотка"></div>
+ <div class="controls"><button id="restart" title="Сначала" aria-label="Сначала">↺</button><button id="prev" aria-label="Шаг назад">← <span class="desktop">Назад</span></button><button id="play">▶ Запустить</button><button id="next" aria-label="Шаг вперёд">Шаг →</button><select id="rate" aria-label="Скорость"><option value=".5">0,5×</option><option value="1" selected>1×</option><option value="1.5">1,5×</option><option value="2">2×</option></select></div></div></section>
+ <aside id="reader" aria-live="polite"></aside></div></div>
+ <div id="predict"><b>Вопрос группе</b><span id="question"></span></div>
+ <div id="extra"></div><div class="foot" id="after"></div>
+ <noscript>Включи JavaScript для показа движущихся схем.</noscript></main>
+ <footer class="wrap">Учебная модель. Движение показано в условном времени. Узлы обозначают этапы работы, один сервер может выполнить сразу несколько этапов.</footer>
+ <dialog id="picker" aria-label="Выбор схемы"><div class="top"><h2>Что разберём?</h2><button id="close">Закрыть ×</button></div><div id="choices"></div></dialog>
+ <dialog id="manual" aria-labelledby="labname"><div class="top"><h2 id="labname"></h2><button id="leave">Закрыть ×</button></div><div id="labbody"></div></dialog>
+ <script> 'use strict';
+const DATA={"sales":[{"_id":"P17","client":"A42","day":"2026-03-02","tariff":"T8","paid":2400,"status":"paid","items":[{"sku":"YOGA","qty":8,"price":300}]},{"_id":"P18","client":"A42","day":"2026-03-11","tariff":"T1","paid":700,"status":"paid","items":[{"sku":"POOL","qty":1,"price":500},{"sku":"TOWEL","qty":1,"price":200}]},{"_id":"P19","client":"B07","day":"2026-03-11","tariff":"T8","paid":3000,"status":"paid","items":[{"sku":"YOGA","qty":8,"price":375}]},{"_id":"P20","client":"A42","day":"2026-03-15","tariff":"T8","paid":3000,"status":"refunded","items":[{"sku":"YOGA","qty":8,"price":375}]},{"_id":"P21","client":"A42","day":"2026-04-01","tariff":"T8","paid":3000,"status":"paid","items":[{"sku":"YOGA","qty":8,"price":375}]},{"_id":"P22","client":"A42","day":"2026-02-28","tariff":"T8","paid":2400,"status":"paid","items":[{"sku":"YOGA","qty":8,"price":300}]}],"vectors":[{"id":1,"vector":[1,0,0],"payload":{"title":"Йога для начинающих","club":"north"}},{"id":2,"vector":[0.9,0.2,0],"payload":{"title":"Пилатес","club":"north"}},{"id":3,"vector":[1,0.01,0],"payload":{"title":"Йога на рассвете","club":"south"}},{"id":4,"vector":[0,1,0],"payload":{"title":"Интервальный велотренажёр","club":"north"}},{"id":5,"vector":[0,0.1,1],"payload":{"title":"Свободное плавание","club":"south"}},{"id":6,"vector":[0.1,0.3,1],"payload":{"title":"Аквааэробика","club":"north"}},{"id":7,"vector":[0.72,0.45,0.12],"payload":{"title":"Вечерний стретчинг","club":"north"}}],"visits":[["A42","2026-03-01 09:00:00","V01","north","yoga"],["A42","2026-03-09 19:00:00","V02","south","pool"],["B07","2026-03-12 08:00:00","V03","north","pool"],["A42","2026-03-15 18:30:00","V04","north","bike"],["A42","2026-03-29 17:00:00","V05","south","pool"],["A42","2026-03-29 17:00:00","V06","north","yoga"],["L02","2026-03-29 20:00:00","V07","south","yoga"],["A42","2026-04-01 00:00:00","V08","north","yoga"],["B07","2026-03-10 09:00:00","V09","south","pool"],["B07","2026-03-15 12:00:00","V10","south","bike"],["D04","2026-03-15 14:30:00","V11","south","pool"],["D04","2026-02-28 23:59:59","V12","north","bike"]],"docs":[{"id":1,"title":"Йога для начинающих","info":"Мягкая йога для спины и растяжка","club":"north"},{"id":2,"title":"Пилатес","info":"Здоровая спина и растяжка","club":"north"},{"id":3,"title":"Йога на рассвете","info":"Йога и медитация","club":"south"},{"id":4,"title":"Интервальный велотренажёр","info":"Скорость и выносливость","club":"north"},{"id":5,"title":"Свободное плавание","info":"Восстановление в бассейне","club":"south"},{"id":6,"title":"Аквааэробика","info":"Мягкая нагрузка в воде","club":"north"},{"id":7,"title":"Вечерний стретчинг","info":"Йога и растяжка для опытных","club":"north"}]};
+'use strict';
+// Each trace carries its own state snapshots. The player can seek in either direction.
+function workshop(D){
+ const pg='https://www.postgresql.org/docs/16/',az='https://learn.microsoft.com/en-us/azure/architecture/patterns/';
+ const cases=[];
+ function lab(id,brand,name,who,ticket,variants,parts,predict,rule,trap,source,run,inputs=[]){
+  const nodes=parts.split('|').map(s=>s.split('/'));
+  cases.push({id,brand,name,who,ticket,variants,nodes,predict,rule,trap,source,inputs,trace(b=0,t=0){
+   const steps=[];
+   const go=(to,packet,title,why,values,hit=0,style='grid')=>{
+    steps.push({from:steps.at(-1)?.to??0,to,packet,title,why,values:values.split('|'),hit:[hit].flat(),style})
+   };
+   const result=run(go,b,t);
+   return {steps,result}
+  }})
+ }
+ lab('pg','PostgreSQL','Как база находит строку','Маша · поддержка','«Ищу клиента по номеру. Почему у коллеги открывается сразу, а у меня приходится ждать?»',
+ ['По индексу','Полный просмотр'],'app/Оператор|cpu/Разбор SQL|plan/Планировщик|tree/Индекс B-tree|page/Страницы|lens/Видимость',
+ 'Какие страницы таблицы можно пропустить? Посчитай их отдельно от страниц индекса.',
+ 'B-tree хранит ключи в порядке и ведёт к адресам строк. В этой модели каждый клиент имеет один уникальный номер. Имя хранится только в таблице.',
+ 'Чтение страницы в модели — обращение к блоку таблицы. Блок мог быть в памяти. На маленькой таблице последовательное чтение может быть дешевле. Ветвление и расположение строк учебные.',pg+'btree-implementation.html',(go,b,t)=>{
+  const codes=[11,16,22,28,33,38,42,49,54,60,78,87],names=['Ира','Саша','Лев','Оля','Илья','Даша','Анна','Борис','Юля','Вера','Лиза','Роман'];
+  const n=[42,16,87][t],i=codes.indexOf(n),block=Math.floor(i/3),slot=i%3,leaf=Math.floor(i/4);
+  go(1,'id = '+n,'Проверяем запрос','Приложение отправило SELECT name FROM clients WHERE id = '+n+'. Сервер разбирает команду, находит таблицу и проверяет, что поля существуют.','SELECT → чтение|name → имя|clients → таблица|id = '+n+' → условие',3);
+  go(2,b?'Seq Scan':'Index Scan','Выбираем маршрут','Планировщик сравнивает ожидаемую стоимость путей. Здесь для опыта мы принудительно выбрали '+(b?'последовательное чтение всех страниц.':'поиск одной записи по индексу.'),'Искомых строк ≈ 1|В таблице 4 блока|По ключу|Все блоки',b?3:2);
+  if(!b){
+   const branches='33 · 54|11 16 22 28|33 38 42 49|54 60 78 87';
+   go(3,'ключ '+n,'Идём от корня к листу','Два разделителя направляют поиск. Слева ключи меньше 33, посередине от 33 до 53, справа от 54. Нужна только одна ветвь.',branches,[0,leaf+1],'tree');
+   go(3,'адрес','Читаем адрес в листе','Лист хранит пару «ключ и адрес». Например, ('+block+', '+(slot+1)+') означает блок '+block+', позицию '+(slot+1)+'. Адрес версии строки может измениться при обновлении.',codes.slice(leaf*4,leaf*4+4).map((k,j)=>k+' → ('+Math.floor((leaf*4+j)/3)+', '+((leaf*4+j)%3+1)+')').join('|'),i%4);
+  }
+  for(const p of b?[0,1,2,3]:[block]){
+   const found=block===p;
+   go(4,'блок '+p,found?'Вот строка клиента':'Читаем блок '+p, (b?'Сравниваем каждый номер. '+(found?'Нашли совпадение. В этом плане без LIMIT просмотр продолжается.':'Нужной строки здесь нет.'):'По адресу находим позицию в начале страницы, затем саму запись.')+' Обычная страница PostgreSQL занимает 8 КБ. Если её нет в буферном кэше, понадобится чтение файла.',codes.slice(p*3,p*3+3).map((v,j)=>'№'+(j+1)+'   '+v+' · '+names[p*3+j]).join('|'),found?[slot]:[],'page');
+  }
+  go(5,'версия','Проверяем видимость','Снимок определяет, какие изменения уже видны этому запросу. Строка должна подходить и по номеру, и по видимости. При полном просмотре эта проверка идёт по мере чтения, здесь она вынесена отдельно.',n+' · '+names[i]+'|Создание завершено|Удаления нет|Строка видна',3);
+  go(0,n+' · '+names[i],'Отдаём только имя','Наружу уходит одно поле. '+(b?'Просмотрели 12 строк на четырёх страницах.':'Посетили корень и один лист индекса, затем один блок таблицы.'),'Запрошено → '+n+'|Имя → '+names[i]+'|Блоков таблицы → '+(b?4:1)+'|Блоков индекса → '+(b?0:2),[1,2]);
+  return (b?'4 блока таблицы':'1 блок таблицы')+' · '+names[i]
+ },['№ 42','№ 16','№ 87']);
+ lab('mvcc','PostgreSQL','Почему видны две цены','Анна · касса','«Пока я сверяла отчёт, коллега поменял цену. На двух экранах разные суммы. Кто ошибся?»',
+ ['Read Committed','Repeatable Read'],'app/Касса А|lens/Снимок А|page/Версии строк|cpu/Касса Б|log/Фиксация Б|broom/VACUUM',
+ 'Цена меняется между двумя SELECT одной транзакции А. Какую сумму покажет второй запрос?',
+ 'MVCC хранит несколько версий строки. Снимок — правила видимости по транзакциям. Физически копировать таблицу для каждого читателя не нужно.',
+ 'Нельзя удалять старую запись, пока она может понадобиться снимку. Долгие транзакции задерживают очистку. Здесь нет собственных изменений у А и других старых читателей.',pg+'transaction-iso.html',(go,b)=>{
+  go(1,'SELECT №1','А открывает отчёт','А начинает транзакцию и запрашивает цену. На момент первого снимка изменение Б ещё не началось.','А · открыта|Б · ещё нет|Видна версия v1',2);
+  go(2,'v1','Находим прежнюю версию','Каждая версия содержит служебные поля. xmin обозначает транзакцию, создавшую её. В нашем примере создатель 10 уже закончил работу.','v1 · 300 ₽|xmin = 10|xmax не задан',0,'page');
+  go(3,'UPDATE','Б меняет цену','Обновление создаёт новую версию. В простой модели поле xmax старой версии получает номер обновляющей транзакции. Пока Б не завершила работу, А не видит новую цену.','Б · транзакция 20|v1 · xmax = 20|v2 · xmin = 20|v2 · 500 ₽',[1,2]);
+  go(4,'COMMIT','Б подтвердила изменение','Теперь новый запрос вне старого снимка может прочитать 500 ₽. Старая версия физически ещё находится в таблице.','10 · завершена|20 · завершена|v1 · 300 ₽|v2 · 500 ₽',3);
+  go(1,'SELECT №2',b?'А сохраняет снимок':'А получает новый снимок',b?'В Repeatable Read А использует снимок первого чтения. Транзакция 20 в нём не завершена.':'В Read Committed следующий SELECT получает новый снимок. К этому моменту Б уже подтвердила цену.','А · ещё открыта|Б · завершена|Первый снимок|Новый снимок',b?2:3);
+  go(2,b?'300 ₽':'500 ₽','Один товар, две версии','Для А подходит '+(b?'v1, хотя по часам изменение уже завершилось.':'v2, поэтому повторное чтение даст другую сумму.'),'v1 · 300 ₽|v2 · 500 ₽',b?0:1,'page');
+  go(5,'А завершена','Когда возможна очистка','А завершила транзакцию. Старых снимков больше нет. При следующей подходящей очистке VACUUM сможет освободить место для повторного использования.','v1 · можно убрать|v2 · оставить|Место → повторно',0);
+  go(0,'сверка','Объясняем расхождение','После завершения транзакции новый запрос А увидит 500 ₽ в обоих вариантах.','Первый → 300 ₽|Второй → '+(b?300:500)+' ₽|Новая сессия → 500 ₽',1);
+  return 'Второе чтение · '+(b?300:500)+' ₽'
+ });
+ lab('wal','PostgreSQL','Что переживёт перезапуск','Вера · дежурный инженер','«В момент оплаты выключился сервер. В файле таблицы был старый баланс. Сохранилась ли операция?»',
+ ['После фиксации','До фиксации'],'app/Касса|ram/Буфер в ОЗУ|log/Журнал WAL|disk/Диск|cpu/Восстановление|page/Таблица',
+ 'Что должно попасть на надёжный носитель до сообщения об успехе?',
+ 'WAL — журнал предзаписи. В штатном синхронном режиме запись COMMIT и предшествующий журнал сохраняются до подтверждения. Изменённые страницы таблицы можно сбросить позже.',
+ 'Берём исправный носитель и включённую синхронную фиксацию. WAL не заменяет резервные копии. Если потерялся именно ответ на COMMIT, нужен запрос статуса по ID.',pg+'wal-intro.html',(go,b)=>{
+  go(1,'−300 ₽','Меняем копию страницы','Процесс находит в оперативной памяти страницу счёта. В транзакции создаётся версия с новым балансом. Такая изменённая в памяти страница называется грязной.','До · 500 ₽|В буфере · 200 ₽|В файле · 500 ₽',1,'page');
+  go(2,'UPDATE','Записываем изменения','Для восстановления формируются записи WAL. Они занимают последовательные позиции в журнале. Старый файл таблицы пока не меняем.','№ 40 · изменение|№ 41 · '+(b?'нет фиксации':'COMMIT'),b?0:[0,1],'log');
+  go(3,b?'только №40':'до №41','Сохраняем журнал',b?'До сбоя на диск попали сведения об изменении, но не запись о завершении.':'Сервер дождался надёжного сохранения WAL до COMMIT. Кассе уже можно ответить об успехе. Страница на диске ещё старая.','Файл · 500 ₽|WAL · изменение|COMMIT · '+(b?'нет':'есть'),2);
+  go(1,'сбой','Питание пропало','Оперативная память потеряна. При запуске доступны файл и сохранённый журнал. Подтверждение '+(b?'не выдавалось.':'уже отправлено.'),'ОЗУ · пусто|Файл · 500 ₽|WAL · на диске',0);
+  go(4,'повтор WAL','Воспроизводим журнал','При старте PostgreSQL повторяет необходимые изменения с точки восстановления. Даже изменения незавершённых операций могут быть воспроизведены физически. Видимость определяет статус транзакции.','До сбоя → 500 ₽|Изменение → 200 ₽|Статус → '+(b?'прервана':'завершена'),2);
+  go(5,b?'v1':'v2','Отбираем видимую версию',b?'Версия с 200 ₽ не видна из-за отсутствия фиксации. Баланс для клиента остаётся 500 ₽.':'Запись о фиксации сохранена. Новая версия с 200 ₽ видна после восстановления.','v1 · 500 ₽|v2 · 200 ₽',b?0:1,'page');
+  go(0,'проверка','Сверяем операцию','Перед новой попыткой проверь ID платежа, чтобы исключить повторное списание.','Баланс · '+(b?500:200)+' ₽|Списание · '+(b?'нет':'есть'),[0,1]);
+  return 'После перезапуска · '+(b?500:200)+' ₽'
+ });
+ lab('lock','PostgreSQL','Почему вторая касса ждёт','Максим · прокат','«Обе кассы увидели свободный велосипед B8. Первая оформляет выдачу, а вторая зависла».',
+ ['Первая фиксирует','Первая отменяет'],'app/Две кассы|cpu/Запись Анны|tree/Уникальность|clock/Ожидание Лизы|page/Выдачи|lens/Перепроверка',
+ 'Что будет со второй записью, если первая касса отменит выдачу?',
+ 'Частичный уникальный индекс по bike WHERE returned IS NULL допускает только одну открытую выдачу. Проверка уникальности встроена в запись индекса.',
+ 'Старая поездка с возвратом в индекс не попадает. Ожидание конкурента требует ограничений времени и обработки ошибок. Долгая пауза перед COMMIT увеличивает очередь.',pg+'index-unique-checks.html',(go,b)=>{
+  go(1,'B8 · Анна','Первая касса вставляет строку','Анна начала выдачу. Время возврата пустое. Изменение ещё не подтверждено.','До · R3 закрыта|Анна · в работе',1);
+  go(2,'ключ B8','Индекс замечает занятый ключ','Лиза пытается вставить другую открытую выдачу. Для обычного чтения строка Анны пока не видна, однако механизм уникальности обязан учитывать её.','B7 · Борис|B8 · Анна ?|B9 · Даша',1);
+  go(3,'ожидание','Вторая запись ждёт решения','База ждёт исхода транзакции Анны. Вторая касса ещё не получила ни успех, ни окончательный отказ.','Анна · работает|Лиза · ждёт|Результат · ? ',1);
+  go(4,b?'ROLLBACK':'COMMIT',b?'Анна отменяет':'Анна подтверждает',b?'Ключ можно использовать повторно.':'Активная выдача подтверждена. Ключ B8 остаётся занят.','R3 · возвращён|Анна · '+(b?'отмена':'в пути'),1,'page');
+  go(5,'проверка','Ищем конфликт ещё раз',b?'После отмены Анны живая конфликтующая строка отсутствует. Вставка Лизы проходит.':'После фиксации Анны вторая вставка нарушает уникальность. Возвращается SQLSTATE 23505.','Ключ · B8|Лиза · '+(b?'выдано':'23505'),1);
+  go(0,'итог','Отвечаем обеим кассам','В обоих случаях осталась ровно одна активная выдача. Покажи второй кассе итог и доступные альтернативы.','Анна · '+(b?'отменила':'получила')+'|Лиза · '+(b?'получила':'отказ'),b?1:0);
+  return 'B8 получила '+(b?'Лиза':'Анна')
+ });
+
+ lab('mongo','MongoDB','Где лежит чек','Олег · поддержка','«Чеков всего шесть. Почему при поиске покупок Бориса база открыла каждый документ?»',
+ ['По указателю','Перебор чеков'],'app/Поддержка|plan/План запроса|tree/Ключи индекса|disk/Коллекция|doc/Документ BSON|lens/Фильтр',
+ 'Сколько документов придётся открыть, чтобы найти все чеки клиента?',
+ 'В коллекции хранятся документы BSON, похожие на JSON с дополнительными типами. Индекс по client, status, day начинается с клиента. По этому префиксу можно отобрать адреса.',
+ 'Индекс занимает место и обновляется при изменениях. Здесь нужны вложенные позиции, поэтому придётся получить сами документы. Порядок в модели условный. Сравни totalDocsExamined и nReturned.','https://www.mongodb.com/docs/manual/reference/explain-results/',(go,b,t)=>{
+  const client=t?'A42':'B07',sales=D.sales,found=sales.filter(x=>x.client===client),scan=b?sales:found,keys=[...sales].sort((a,b)=>a.client.localeCompare(b.client));
+  go(1,client,'Просим все чеки клиента','Один клиент может купить несколько товаров и вернуть покупку. Ищем все статусы и хотим получить позиции чека.','client = '+client+'|Нужны items|Все статусы',0);
+  if(!b)go(2,'IXSCAN','Выбираем диапазон ключей','Одинаковые значения первого поля индекса расположены рядом. Из подходящих записей берём ссылки на документы.',keys.map(x=>x.client+' → '+x._id).join('|'),keys.flatMap((x,i)=>x.client===client?[i]:[]));
+  go(3,b?'COLLSCAN':'FETCH',b?'Открываем всю коллекцию':'Забираем документы по адресам','Сначала посчитаем, сколько документов пришлось прочитать. Зелёным отмечены все открытые чеки, включая лишние.',sales.map(x=>x._id+' · '+x.client).join('|'),sales.flatMap((x,i)=>scan.includes(x)?[i]:[]));
+  const x=found[0],item=x.items[0];
+  go(4,x._id,'Раскрываем один чек','Документ хранит поля и список items. Сумма относится к моменту оплаты. Текущий тариф в другой коллекции на неё не влияет.','_id → '+x._id+'|client → '+client+'|paid → '+x.paid+' ₽|items[0] → '+item.sku+'|qty → '+item.qty+'|price → '+item.price,[3,4,5],'doc');
+  go(5,client,'Оставляем совпадения','Счётчики чтения и результата могут отличаться. Вспомни, что поиск должен вернуть все чеки клиента, а не только первый.','Открыто · '+scan.length+'|Подошло · '+found.length+'|Лишних · '+(scan.length-found.length),2);
+  go(0,'ответ','Сверяем список','При смене плана список ID останется прежним. Выигрыш зависит от того, какая доля документов подходит.',found.map(x=>x._id+' · '+x.paid+' ₽').join('|'),found.map((_,i)=>i));
+  return 'Открыто '+scan.length+' · найдено '+found.length
+ },['Борис · B07','Анна · A42']);
+ lab('redis','Redis','Куда пропала бронь','Лиза · клиент','«Место держали за Анной. Почему в одну секунду мне отказали, а чуть позже я смогла его занять?»',
+ ['Прийти через 5 с','Прийти через 16 с'],'app/Клиенты|cpu/Команда SET|ram/Словарь ключей|clock/Срок жизни|lens/Проверка NX|doc/Значение',
+ 'Может ли второй клиент перезаписать ещё действующую бронь? Что увидит после истечения срока?',
+ 'SET hold:Y17 A NX EX 15 создаёт запись только при отсутствии ключа и сразу задаёт 15 секунд жизни. Команда выполняется как единая операция. Срок проверяется по часам сервера.',
+ 'Истёкший ключ может физически удалиться при обращении или фоновым механизмом. Отдельная финальная продажа должна соблюдать своё правило уникальности. Время сцены виртуальное.','https://redis.io/docs/latest/commands/set/',(go,b)=>{
+  const tick=b?16:5,remain=Math.max(0,15-tick);
+  go(1,'SET NX EX','Анна просит удержать место','SET записывает значение. NX означает «только если ключ отсутствует», EX задаёт срок в секундах. Изначально ключ свободен.','SET · запись|hold:Y17|A · Анна|NX · если пусто|EX · 15 секунд',[3,4]);
+  go(2,'hold:Y17','Ищем ключ в памяти','Словарь находит нужную запись по ключу. Хеш-функция превращает имя в число, помогающее выбрать место поиска. Номера ячеек условные.','01 · price:T8|02 · hold:Y17 → A|03 · paid:P17',1);
+  go(3,'+'+tick+' c','Проверяем срок','В момент 0 срок окончания задан на отметке 15. Приходит Лиза. Сравниваем текущее время с этой границей.','Начало · 0 с|Сейчас · '+tick+' с|Граница · 15 с|Осталось · '+remain+' с',1,'clock');
+  go(4,b?'нет ключа':'ключ есть','Выполняем вторую SET NX',b?'Срок прошёл. При обращении старый ключ считается отсутствующим, новую запись можно создать.':'Запись Анны ещё существует. NX запрещает её перезаписать. Срок Анны при отказе не продлевается.','Ключ · hold:Y17|Анна · '+(b?'истекла':'активна')+'|Лиза · '+(b?'успех':'отказ'),2);
+  go(5,b?'L':'A','Проверяем владельца','GET возвращает владельца, TTL показывает оставшиеся секунды. У новой брони собственный отсчёт.','GET → '+(b?'L':'A')+'|TTL → '+(b?15:remain)+' с',[0,1]);
+  go(0,b?'OK':'nil','Объясняем ответ','OK подтверждает создание. Пустой ответ nil сообщает, что условие записи не выполнилось.','Место · Y17|Владелец · '+(b?'Лиза':'Анна'),1);
+  return 'Владелец · '+(b?'Лиза':'Анна')+' на '+(b?15:remain)+' с'
+ });
+ lab('neo','Neo4j','Почему Юля появилась дважды','Анна · приложение','«В рекомендациях два раза одна и та же Юля. У неё что, два профиля?»',
+ ['Все пути','Разные люди'],'app/Приложение|tree/Поиск Анны|net/Первый круг|net/Второй круг|lens/Исключения|cpu/Сбор ответа',
+ 'Если к человеку ведут две цепочки, сколько строк и сколько разных людей получится?',
+ 'Вершины обозначают людей, рёбра — отношения FRIEND. Обход расширяет множество путей от вершины к соседям. Для рекомендаций без повторов нужна уникальность по человеку.',
+ 'Задавай направление и предел глубины. Количество путей может быстро расти. Здесь связь дружбы читаем в обе стороны. Не объединяй людей только по имени.','https://neo4j.com/docs/cypher-manual/current/planning-and-tuning/operators/operators-detail/',(go,b)=>{
+  const names=['Анна','Борис','Лиза','Илья','Даша','Роман','Юля'],edges=[[0,1],[0,2],[1,2],[1,3],[2,4],[1,6],[2,6],[3,5],[4,5]];
+  const neighbors=v=>edges.filter(e=>e.includes(v)).map(e=>e.find(u=>u!==v)),direct=neighbors(0),paths=direct.flatMap(a=>neighbors(a).filter(x=>x&&!direct.includes(x)).map(x=>[a,x])),ids=paths.map(p=>p[1]),out=b?[...new Set(ids)]:ids;
+  go(1,'A42','Находим стартовую вершину','Ищем по свойству id. При подходящем индексе не требуется перебирать все профили.','A42 · Анна|B07 · Борис|L02 · Лиза',0);
+  go(2,'1 переход','Смотрим соседей Анны','От Анны идём по одному ребру. Борис и Лиза уже в друзьях. Сохраним их для исключения из рекомендаций.',names.join('|'),[0,...direct],'graph');
+  for(const a of direct)go(3,names[a],'Раскрываем связи · '+names[a],'Второй переход добавляет новые пути. Посмотри, у каких знакомых есть общая соседка Юля.',names.join('|'),[a,...neighbors(a).filter(x=>x&&!direct.includes(x))],'graph');
+  go(4,'2 перехода','Убираем себя и друзей','Вырезаем Анну и прямых друзей. До Юли можно дойти через Бориса и через Лизу. Каждая цепочка даёт строку.',paths.map(([a,x])=>names[a]+' → '+names[x]).join('|'),ids.flatMap((x,i)=>x===6?[i]:[]));
+  go(5,b?'DISTINCT':'RETURN',b?'Группируем по человеку':'Сохраняем каждый путь',b?'RETURN DISTINCT p возвращает разные конечные вершины. Для рейтинга можно отдельно посчитать общих друзей.':'RETURN p сохраняет повтор каждой конечной вершины, встреченной на разных путях.',out.map(x=>names[x]).join('|'),out.flatMap((x,i)=>x===6?[i]:[]));
+  go(0,out.length+' строки','Отвечаем Анне','Профиль один. Повтор возник из-за двух связей. Проверь, что именно нужно посчитать для интерфейса.','Путей · '+ids.length+'|Людей · '+new Set(ids).size+'|Строк · '+out.length,2);
+  return out.length+' строки · 3 человека'
+ });
+ lab('cass','Cassandra','Как запись переезжает на диск','Илья · турникеты','«Вход зарегистрировали, а в файле с посещениями его ещё нет. Можно ли уже найти запись?»',
+ ['До сброса','После сброса'],'app/Турникет|cpu/Координатор|log/Commit log|ram/Memtable|disk/SSTable|lens/Сбор чтения',
+ 'Какие источники проверит чтение до записи нового файла? Куда попадёт визит в апреле?',
+ 'Ключ раздела определяет размещение. Журнал нужен для повторного применения изменений после перезапуска, memtable хранит свежие данные в памяти. SSTable — неизменяемый отсортированный файл.',
+ 'Рисуем одну реплику. В кластере число необходимых подтверждений задаёт уровень согласованности, а сохранность журнала зависит от режима синхронизации. Слияние файлов расходует ресурсы.','https://cassandra.apache.org/doc/latest/cassandra/architecture/storage-engine.html',(go,b,t)=>{
+  const month=t?'04':'03',id=t?'V08':'V06',old=t?[]:['V05','V04','V02','V01'];
+  go(1,'A42 · '+month,'Определяем раздел','Координатор получает запись и по хешу пары (клиент, месяц) находит ответственные реплики. Событие на границе апреля идёт в другой раздел.','A42 · 2026-03|A42 · 2026-04|B07 · 2026-03',t);
+  go(2,id,'Дописываем журнал','Реплика добавляет изменение в конец commit log. Журнал разных таблиц может быть общим. Это путь восстановления, обычные запросы его не сканируют.','Запись 1|Запись 2|Вход '+id,2,'log');
+  go(3,id,'Обновляем память','Memtable содержит новое событие. При соблюдении условий записи реплика уже может подтвердить приём до появления нового файла.','Ключ · A42 / '+month+'|Визит · '+id+'|В памяти · 1',1);
+  if(b)go(4,'flush','Создаём новый файл','При сбросе содержимое памяти становится новой SSTable. Старый файл не переписывается. Позднее compaction может объединить несколько файлов.','Старые · '+old.length+'|Новый · '+id+'|Память · очищена',1,'page');
+  go(5,'SELECT','Собираем события','Читаем нужный раздел из памяти и подходящих файлов. Сортировка внутри раздела задана по времени, затем по номеру визита по убыванию.','Memtable · '+(b?'пусто':id)+'|Новая SSTable · '+(b?id:'нет')+'|Старых визитов · '+old.length,b?1:0);
+  go(0,id,'Возвращаем три последних','Два мартовских визита имеют одинаковое время. Второй компонент сортировки ставит V06 раньше V05. За апрель здесь одно событие.',[id,...old].slice(0,3).join('|'),0);
+  return id+' прочитан '+(b?'из SSTable':'из памяти')
+ },['29 марта','1 апреля']);
+
+ lab('vectors','Qdrant','Как ищут похожие занятия','Ольга · каталог','«По запросу про йогу нашёлся пилатес. Откуда такой результат, если слова совсем разные?»',
+ ['По графу HNSW','Точный поиск'],'app/Каталог|cpu/Вектор запроса|net/Граф точек|lens/Кандидаты|plan/Сходство|doc/Карточки',
+ 'Почему ближайшая точка может быть из другого филиала? Всегда ли обход графа найдёт все лучшие ответы?',
+ 'Вектор — список чисел. Косинусная близость сравнивает направления векторов. HNSW использует граф близких точек на нескольких уровнях. Верхние уровни помогают быстро перемещаться, нижние уточняют результат.',
+ 'Учебные векторы и рёбра заданы вручную. Здесь показан возможный маршрут по соседям с ограниченным поиском. В реальной маленькой коллекции Qdrant может выбрать полный перебор. Числа не измеряют качество тренировки.','https://qdrant.tech/documentation/concepts/indexing/',(go,b,t)=>{
+  const v=D.vectors,query=t?[0,1,0]:[1,0,0],score=x=>x.vector[t]/Math.hypot(...x.vector),seen=b?v:v.filter(x=>(t?[4,7,2,6]:[4,7,2,3,1]).includes(x.id)),rank=[...seen].sort((a,b)=>score(b)-score(a)),out=rank.slice(0,3);
+  go(1,'вектор','Получаем числа','В рабочем приложении модель превращает текст в числа. Для урока у нас три готовые координаты. Запрос и карточки должны быть закодированы согласованно.','x = '+query[0]+'|y = '+query[1]+'|z = 0',t);
+  if(!b)go(2,'вход №4','Выбираем точку входа','В нашем графе начинаем около №4. Сравниваем с соседями и переходим на более подробный уровень. На рисунке показаны номера карточек, расстояния условны.','1|2|3|4|5|6|7',[3,6],'vector');
+  go(3,seen.length+' точек',b?'Проверяем каждую точку':'Ограничиваем обход',b?'Точный вариант проверяет все семь точек коллекции.':'Открываем соседей и сохраняем подходящих кандидатов. Увеличение бюджета обхода обычно даёт больше шансов найти настоящих ближайших соседей ценой работы.','1|2|3|4|5|6|7',seen.map(x=>x.id-1),'vector');
+  go(4,'cos','Считаем сходство','У запроса только одна ненулевая координата, равная единице. Здесь достаточно разделить соответствующую координату точки на длину её вектора. Чем ближе к 1, тем ближе направление.',rank.slice(0,6).map(x=>'№'+x.id+' → '+score(x).toFixed(4)).join('|'),[0,1,2]);
+  go(5,'топ-3','Добавляем названия','По ID лучших точек достаём поля карточек. Слово «йога» в названии не было условием отбора.',out.map(x=>'№'+x.id+' · '+x.payload.title).join('|'),0,'doc');
+  go(0,'выдача','Проверяем качество','Сравни список с точным поиском. Если нужна конкретная площадка, добавь отдельное условие по филиалу.',out.map(x=>x.payload.title).join('|'),0);
+  return 'Сравнили '+seen.length+' · топ '+out.map(x=>x.id).join(', ')
+ },['[1, 0, 0]','[0, 1, 0]']);
+ lab('search','OpenSearch','Почему поиск не видит новинку','Лиза · редактор','«Я добавила курс по йоге, открываю его по номеру, но не вижу в результатах поиска».',
+ ['До refresh','После refresh'],'app/Каталог|doc/Новый курс|cpu/Анализатор|tree/Словарь слов|disk/Сегменты|lens/Поиск',
+ 'Чем отличается чтение документа по ID от поиска по словам сразу после записи?',
+ 'Анализатор разбивает текст на элементы и приводит их к общей форме. Обратный индекс ведёт от слова к номерам документов. Refresh открывает для поиска свежие изменения.',
+ 'Показано только поле info и точные токены стандартного анализатора. Refresh и долговечное сохранение на диск — разные операции. Слишком частое принудительное обновление создаёт много мелких сегментов.','https://docs.opensearch.org/latest/api-reference/index-apis/refresh/',(go,b,t)=>{
+  const word=t?'растяжка':'йога',base=D.docs.filter(x=>x.info.toLowerCase().split(' ').includes(word)).map(x=>x.id),ids=[...base,...(b?[8]:[])];
+  go(1,'№8','Принимаем новый документ','В копию учебного каталога добавляем восьмую карточку. В поиске участвует текст описания.','id = 8|Йога и растяжка|Филиал · юг',1,'doc');
+  go(2,'текст','Разбираем фразу','В упрощённом примере делим строку на слова и переводим их в нижний регистр. При поиске слова обрабатываются тем же способом.','йога|и|растяжка',t?2:0);
+  go(3,word,'Составляем список номеров','У каждого слова есть список документов. Новая часть индекса ещё не открыта текущему поисковому читателю.','йога → 8|и → 8|растяжка → 8',t?2:0);
+  go(4,b?'refresh':'ожидание',b?'Открываем свежий сегмент':'Читаем старое представление',b?'После refresh новый сегмент доступен поиску.':'Подтверждённая индексация не гарантирует, что поисковый читатель уже видит новый сегмент.','Открыто · №1–7|№8 · '+(b?'виден':'ожидает'),1,'page');
+  go(5,word,'Находим по слову','Запрос match ищет обработанное слово в поле info. Показываем набор ID без ранжирования.','Слово · '+word+'|Старые · '+base.join(', ')+'|Новый · '+(b?'8':'не виден'),2);
+  go(0,'список','Отвечаем редактору','Если нужно сразу искать созданную карточку, обсуди ожидание refresh при записи. Для показа только что сохранённого объекта можно вернуть его напрямую.',ids.map(x=>'Курс №'+x).join('|'),b?[ids.length-1]:[]);
+  return '№8 '+(b?'появился':'ещё не виден')+' · '+ids.length+' курса'
+ },['Йога','Растяжка']);
+ lab('analytics','ClickHouse','Как читают миллионы событий','Ольга · отчёты','«Нужно число посещений по филиалам. Зачем отчёту читать имена и типы занятий?»',
+ ['Март','Весь период'],'app/Отчёт|plan/Условия|tree/Метки блоков|disk/Столбцы|cpu/Группировка|doc/Сводка',
+ 'Какой столбец нужен для группировки? Какие блоки отсеются при выборе периода?',
+ 'В MergeTree данные в части упорядочены по ключу сортировки. Разреженный индекс помогает исключить группы строк. Колоночное хранение позволяет читать нужные столбцы.',
+ 'Строим отдельную учебную часть с ORDER BY at_local и гранулами по три строки. Реальные размеры, ключ стенда и план могут отличаться. Деление на гранулы и расчёт результата показаны отдельно.','https://clickhouse.com/docs/primary-indexes',(go,b)=>{
+  const rows=[...D.visits].sort((a,b)=>a[1].localeCompare(b[1])),blocks=[0,3,6,9].map(n=>rows.slice(n,n+3)),chosen=blocks.flatMap((g,k)=>b||g.some(r=>r[1].startsWith('2026-03'))?[k]:[]),filtered=rows.filter(r=>b||r[1].startsWith('2026-03')),counts=['north','south'].map(c=>filtered.filter(r=>r[3]===c).length);
+  go(1,'COUNT','Определяем поля','Для GROUP BY club нужен филиал. Если есть условие на месяц, читаем и время. В строке каждый раз одно посещение.','club|at_local|member|kind|visit_id',b?[0]:[0,1]);
+  go(2,'метки','Смотрим начала гранул','Посмотри на первые даты четырёх групп. В этом наборе март захватывает даже крайние группы, поэтому нельзя пропустить ни одну. Сузить результат поможет точный фильтр.',blocks.map((g,j)=>'Г'+(j+1)+' · '+g[0][1].slice(0,10)).join('|'),chosen);
+  go(3,'чтение','Берём только нужные колонки','На схеме одна строка данных проходит поперёк нескольких колонок. Для отчёта выбираем вертикальные полосы. Остальные поля не нужны.','club|время|клиент|тип|ID',b?[0]:[0,1],'cols');
+  go(4,'группы','Фильтруем и считаем','Из 12 визитов осталось '+filtered.length+'. Для каждого филиала накапливаем отдельный счётчик. Повторный визит тоже учитывается.','Север · '+counts[0]+'|Юг · '+counts[1]+'|Всего · '+filtered.length,[0,1]);
+  go(5,'2 строки','Собираем сводку','Частичные результаты по филиалам можно объединить сложением. Число уникальных клиентов так складывать нельзя.','north → '+counts[0]+'|south → '+counts[1],[0,1]);
+  go(0,'готово','Проверяем границы периода','В апреле и феврале есть ещё по одному посещению. Сравни оба режима.','Визитов · '+filtered.length+'|Полей нужно · '+(b?1:2),0);
+  return filtered.length+' посещений · '+(b?1:2)+' из 5 полей'
+ });
+ lab('cache','Cache-Aside','В каталоге велосипед свободен','Лиза · касса','«На карте B8 зелёный, а на кассе мне отказали. Наши системы не связаны?»',
+ ['Удалить копию','Потерять сигнал'],'app/Телефон|cpu/Сервис|ram/Redis|page/Основная БД|clock/Срок копии|lens/Выдача',
+ 'Кому доверять на пятой секунде? Что изменится на десятой?',
+ 'Cache-Aside сначала проверяет кэш, при промахе читает оригинал и сохраняет копию. После изменения владелец данных пытается убрать прежний ответ.',
+ 'Даже сразу после обновления кэша база может измениться. Важное правило проверяй при записи. Учитывай срок жизни, сбои доставки и гонки повторного заполнения.',az+'cache-aside',(go,b)=>{
+  go(1,'B8','Открываем карту','Телефон просит показать статус B8. Первая остановка сервиса — быстрая копия.','Запрос · B8|Время · 0 с',0);
+  go(2,'GET','В кэше пусто','У записи пока нет ключа. Промах означает, что сервису нужен ответ основной базы.','Ключ · B8|Ответ · нет',1);
+  go(3,'чтение','Проверяем оригинал','На момент запроса B8 свободен. Сервис возвращает значение в приложение и кладёт его в Redis.','B8 · свободен|Версия · 1',0);
+  go(2,'SET EX 10','Запоминаем на 10 секунд','Если больше ничего не делать, при достижении 10-й секунды копия истечёт.','B8 · свободен|Граница · 10 с',1);
+  go(3,'2 с · выдача','Анна берёт велосипед','В базе есть одна открытая поездка. Сервис пытается удалить старый ключ.','B8 · занят|Версия · 2',0);
+  go(2,b?'сбой':'DEL',b?'Сигнал потерялся':'Удаляем старый ответ',b?'На пятой секунде Redis ещё возвращает «свободен».':'На пятой секунде будет промах. Сервис прочтёт актуальный статус из БД.','Сигнал · '+(b?'утерян':'получен')+'|Карта · '+(b?'свободен':'занят'),1);
+  go(5,'5 с','Лиза просит выдачу','Условная запись в основной БД не проходит. Вторая выдача запрещена даже при зелёной отметке на экране.','Клиент · Лиза|Подтверждение · нет',1);
+  go(4,'10 с','Проверяем старый срок','В сценарии потерянного сигнала при новом чтении исходная копия уже истекла. Можно заново спросить владельца данных.','0 с · чтение|5 с · касса|10 с · сверка',2,'clock');
+  go(0,'занят','Показываем актуальное состояние','Отметка на карте — подсказка. Решение о выдаче всегда принимает сервис с доступом к оригиналу.','B8 · занят|Выдач · 1',0);
+  return b?'На 5-й секунде копия устарела':'На 5-й секунде карта верна'
+ });
+ lab('replica','Репликация','Куда исчез мой платёж','Анна · история оплат','«Есть чек R5, а после обновления экрана покупок нет. Надо оплатить ещё раз?»',
+ ['Читать с реплики','Читать с основной'],'app/Анна|page/Основная БД|log/Поток WAL|disk/Реплика|cpu/Чтение|lens/Сверка',
+ 'Запись принята на основной базе. Когда её можно показывать с копии?',
+ 'При асинхронной репликации отправка, получение и применение журнала занимают время. До применения нужного изменения чтение с реплики может вернуть старое состояние.',
+ 'Чтение своих записей можно обеспечить маршрутом на основной узел или ожиданием нужной позиции на реплике. Реплика повторяет и ошибочное удаление. Для отката нужна отдельная резервная копия.',pg+'warm-standby.html',(go,b)=>{
+  go(1,'R5','Фиксируем платёж','Основной сервер сохранил операцию и подтвердил её Анне. В модели изменения упорядочены по условным позициям журнала.','Позиция 40 · R4|Позиция 41 · R5',1,'page');
+  go(2,'№41','Отправляем журнал','Процесс отправки передаёт записи WAL. Основной узел в нашем случае не ждёт их применения на реплике.','39 · передано|40 · применено|41 · в пути',2,'log');
+  go(3,'+1 с','Реплика пока отстаёт','К первой секунде видимы изменения только до позиции 40. Получить байты и применить их к страницам — два разных шага.','Применено · 40|Нужно · 41|R5 · не виден',2);
+  go(4,'история','Выбираем узел для чтения','Сразу после оплаты приложение направляет запрос '+(b?'на основную базу, где R5 уже виден.':'на отставшую копию. История ещё пуста для R5.'),'Основная · 41|Реплика · 40|Ответ · '+(b?'R5':'пусто'),[b?0:1,2]);
+  go(3,'+3 с','Копия применила запись','Процесс воспроизведения дошёл до позиции 41. При следующем чтении новый снимок включает платёж.','Применено · 41|R5 · виден',1);
+  go(5,'ID R5','Сверяем по номеру','Ни на одном шаге не создаём вторую оплату. Сначала сверяем статус по тому же идентификатору.','Основная · R5|Реплика · R5',[0,1]);
+  go(0,'R5','Отвечаем Анне','Итоговая запись есть в обоих местах. Договорись с продуктом, где можно показывать данные с задержкой.','Через 1 с · '+(b?'R5':'пусто')+'|Через 3 с · R5',0);
+  return b?'Чек виден сразу':'Чек виден с 3-й секунды'
+ });
+
+ lab('outbox','Outbox','Два талона за одну поездку','Максим · стойка','«Для одной выдачи два электронных талона. Отправитель утверждает, что отправлял повторно после сбоя».',
+ ['Проверять ID','Слепой повтор'],'app/Прокат|page/Одна транзакция|log/Outbox|cpu/Отправитель|net/Доставка|doc/Талоны',
+ 'Если сообщение пришло дважды, сколько талонов останется у Анны?',
+ 'Outbox — таблица исходящих событий у владельца записи. Поездка и намерение сообщить о ней фиксируются вместе. Идемпотентный обработчик допускает повтор без второго эффекта.',
+ 'Outbox сам по себе допускает дубли доставки. Запись ID и создание талона должны фиксироваться вместе. Нужны окно хранения ключей, повторная отправка и контроль возраста очереди.','https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/transactional-outbox.html',(go,b)=>{
+  go(1,'BEGIN','Сохраняем два факта','В одной транзакции создаём поездку R5 и событие E5. При отмене исчезли бы оба.','Поездка · R5|Событие · E5|COMMIT',[0,1,2]);
+  go(2,'E5','Оставляем задание','Обработчик читает зафиксированное событие. После перезапуска задание можно найти снова.','E4 · готово|E5 · ожидает',1,'log');
+  go(3,'E5','Отправляем событие','Фоновый процесс передаёт E5. Для определённости здесь отправитель ждёт подтверждения обработки от сервиса талонов.','ID · E5|Попытка · 1',1);
+  go(4,'доставка','Доставляем сообщение','Получатель получает данные поездки и устойчивый ID. При повторе это будет тот же ID.','Поездка · R5|Событие · E5',1);
+  go(5,'T1','Создаём талон','Первое сообщение создаёт электронный талон. Подтверждение потерялось после записи.','Талон T1 · R5|Ответ · потерян',1,'doc');
+  go(3,'таймаут','Не дождались ответа','Отправитель не знает итог и повторяет E5. Ответ мог потеряться уже после успешной записи.','ID · E5|Попытка · 2',1);
+  go(5,'E5 снова',b?'Получатель создаёт дубль':'Получатель узнаёт событие',b?'К каждому входящему сообщению привязан новый талон. Без проверки ID в системе теперь два талона.':'Уникальный E5 был сохранён с первым талоном. Повторный E5 не создаёт ещё один.',b?'Талон T1 · R5|Талон T2 · R5':'Талон T1 · R5|E5 · уже есть',1,'doc');
+  go(0,'сверка','Проверяем последствия','Проверяй число бизнес-операций отдельно от количества доставок.','Доставок · 2|Талонов · '+(b?2:1),1);
+  return '2 доставки · '+(b?'2 талона':'1 талон')
+ });
+ lab('saga','Saga','Банк не ответил','Лиза · прокат','«Касса не дождалась ответа банка. Освободить велосипед для следующего гостя?»',
+ ['Потерян ответ','Получен отказ'],'app/Касса|cpu/Координатор|page/Резерв|disk/Банк|clock/Сверка|log/Итог заказа',
+ 'В каком случае надо выполнить компенсацию и в каком выяснить судьбу платежа?',
+ 'Сага связывает несколько локальных транзакций отдельными действиями. Компенсация — новое действие, которое исправляет эффект уже завершённого шага.',
+ 'Резерв ограничен по времени. При позднем успехе после снятия резерва согласуй возврат. Отказ компенсации требует повторов и передачи оператору.',az+'saga',(go,b)=>{
+  go(1,'заказ','Назначаем номер','Координатор запоминает состояние заказа и ID оплаты до внешнего вызова.','Заказ · R5|Платёж · P5',1);
+  go(2,'B8','Фиксируем резерв','Резерв живёт в базе проката. Во время ожидания банка не держим открытой локальную транзакцию.','B8 · удержан|Владелец · R5',0);
+  go(3,'P5','Запрашиваем оплату','Банк хранит собственный результат. Локальный ROLLBACK в клубе не отменит банковскую операцию.','Платёж · P5|У банка · '+(b?'отказ':'успех'),1);
+  go(4,b?'отказ':'таймаут',b?'Отказ окончательный':'Итог пока неизвестен',b?'Отказ подтверждён. Теперь можно компенсировать резерв.':'Тишина не доказывает отказ. Проверяем состояние у банка по прежнему ID, не проводим второй платёж.','Статус · '+(b?'отказ':'неизвестен')+'|B8 · удержан',0);
+  if(!b)go(3,'статус P5','Получаем подтверждение','Сверка нашла успешную оплату. Бронирование ещё действительно.','Платёж · P5|Состояние · успех',1);
+  go(2,b?'снять':'выдать',b?'Компенсируем резерв':'Завершаем выдачу',b?'Записываем новый переход «бронь снята». История прежних действий остаётся.':'Превращаем удержание в активную выдачу в локальной транзакции.','До · удержан|После · '+(b?'свободен':'в пути'),1);
+  go(5,'итог','Фиксируем итог процесса','Для поддержки сохраняем историю переходов с ID, временем и причиной.','Резерв|'+(b?'Отказ|Освобождение':'Таймаут|Сверка|Выдано'),b?2:3,'log');
+  go(0,'R5','Отвечаем кассиру','Выполнено одно платёжное намерение. При неопределённом результате велосипед не отдавали другому клиенту.','B8 · '+(b?'свободен':'в пути'),0);
+  return b?'Резерв снят':'Платёж найден · выдача'
+ });
+ lab('view','CQRS','Отчёт пошёл назад','Ольга · директор','«На табло было две поездки. Никто ничего не отменял, а теперь показана одна».',
+ ['Проверять версию','По порядку прихода'],'app/Директор|page/Запись|log/Изменения|net/Доставка|cpu/Обработчик|doc/Витрина',
+ 'Что сделать с полным снимком №2, если уже получен снимок №3?',
+ 'При CQRS модель записи отделяют от модели чтения. Проекция готовит ответ для конкретного экрана. Здесь каждая версия передаёт полное значение счётчика одной станции.',
+ 'Если сообщения содержат только изменения +1, пропуск промежуточного сообщения потеряет данные. Для восстановления нужен источник, точка среза и последующее применение новых изменений.',az+'cqrs',(go,b)=>{
+  go(1,'поездки','Принимаем две выдачи','У каждой поездки свой ID. Журнал поездок является источником для сводки.','R5 · записана|R6 · записана',[0,1]);
+  go(2,'снимки','Готовим три состояния','Нулевое состояние имеет номер 1. Каждый полный снимок описывает весь счётчик станции на тот момент.','v1 · 0|v2 · 1|v3 · 2',2,'log');
+  go(3,'v1 v3 v2','Порядок доставки изменился','Версия 2 задержалась. Сначала получили ноль, затем две поездки.','v1 · 0|v3 · 2|v2 · 1',2,'log');
+  go(5,'v3','Показываем две поездки','Сохраняем версию рядом со значением. Обновление пары должно быть атомарным.','Версия · 3|Итого · 2',[0,1]);
+  go(4,'v2','Решаем судьбу старого снимка',b?'Обработчик доверяет последнему пришедшему сообщению, хотя оно описывает прошлое.':'Условное обновление пропустит только версию выше текущей. Двойка меньше тройки.','Вход · v2|Сейчас · v3|Действие · '+(b?'заменить':'пропустить'),2);
+  go(5,'табло','Сверяем отчёт','При расхождении витрину можно пересчитать из журнала. Здесь показываем состояние до исправления.','Источник · 2|Витрина · '+(b?1:2),1);
+  go(0,'итог','Объясняем директору','Изменения касались только копии для чтения. Первичные записи о двух поездках сохранились.','На экране · '+(b?1:2),0);
+  return b?'Устаревший итог · 1':'Актуальный итог · 2'
+ });
+ return cases;
+}
+if(typeof module!=='undefined')module.exports=workshop;
+
+const points=[[127,95],[390,95],[653,95],[653,303],[390,303],[127,303]];
+function cable(a,b){
+ const [x,y]=points[a],[u,v]=points[b],sx=Math.sign(u-x);
+ if(a===b)return `M${x-62} ${y-14} C${x-133} ${y-91},${x+133} ${y-91},${x+62} ${y-14}`;
+ if(y===v&&Math.abs(u-x)<300)return `M${x+sx*61} ${y+10} H${u-sx*61}`;
+ if(x===u){
+  const k=x===127?-1:1;
+  return `M${x+k*60} ${y+8} C${x+k*126} ${y+8},${x+k*126} ${v+8},${u+k*60} ${v+8}`
+ }
+ const mid=y===v?(y<200?14:397):202;
+ return `M${x+sx*63} ${y+6} Q${x+sx*103} ${y+6} ${x+sx*103} ${mid+(y<mid?-21:21)} Q${x+sx*103} ${mid} ${x+sx*127} ${mid} H${u-sx*127} Q${u-sx*103} ${mid} ${u-sx*103} ${mid+(v<mid?-21:21)} Q${u-sx*103} ${v+6} ${u-sx*63} ${v+6}`
+}
+const palette=[['#a3d8ff','#4780e8','#254899'],['#97eee1','#1db797','#0a6b80'],['#dac9ff','#956ae8','#513f98'],['#ffe3ad','#ffa442','#be5a29']];
+function machine(shape,n,active){
+ const [hi,mid,lo]=palette[active?3:[0,1,2,1,0,2][n]];
+ const slab=(y,w=62,d=12)=>`<g transform="translate(0 ${y}) scale(${w/62})"><path d="M-62 0 0 25 62 0v${d}L0 ${25+d} -62 ${d}Z" fill="${lo}" stroke="${lo}" stroke-linejoin="round" stroke-width="4"/><path d="M-62 0 0 25v${d}l-62 -25Z" fill="${mid}"/><path d="M-62 0 0 -25 62 0 0 25Z" stroke="${hi}" fill="${mid}" stroke-width="2" stroke-linejoin="round"/><path d="M6 28l10 -4m3 -1 4 -1.6" stroke="${hi}" stroke-width="3" stroke-linecap="round"/></g>`;
+ const disk=y=>`<g transform="translate(0 ${y})"><path d="M-44 0V15a44 15 0 0 0 88 0V0" fill="${lo}" stroke="${hi}"/><path d="M-42 2v13q11 13 40 14V14" fill="${mid}"/><ellipse rx="44" ry="15" fill="${hi}"/><ellipse rx="27" ry="8" fill="${mid}"/><circle cx="23" cy="18" r="2" fill="#fdedab"/><circle cx="30" cy="16" r="2" fill="${hi}"/></g>`;
+ const front=(content)=>`<g transform="matrix(1 .26 0 1 -4 -24)"><rect x="-33" y="-38" width="74" height="65" rx="8" fill="${lo}" stroke="${mid}" stroke-width="4"/><rect x="-37" y="-34" width="72" height="64" rx="7" fill="#112d4e" stroke="${hi}" stroke-width="3"/>${content}</g>`;
+ const bars=[0,1,2,3].map(i=>`<path d="M-23 ${-20+i*12}h${[36,48,30,40][i]}" stroke="${i===2?mid:hi}" stroke-width="5" stroke-linecap="round"/>`).join('');
+ const dots=pts=>pts.map(([x,y])=>`<circle cx="${x}" cy="${y}" r="9" fill="${hi}" stroke="${lo}" stroke-width="3"/><circle cx="${x-2}" cy="${y-2}" r="2.5" fill="#fff"/>`).join('');
+ let body='';
+ if(shape==='disk')body=disk(-12)+disk(-30)+disk(-48);
+ if(shape==='page'||shape==='ram')body=[0,1,2].map(j=>slab(-5-j*15,49)).join('')+`<g transform="matrix(.78 .32 -.78 .32 0 -35)" stroke="${hi}" stroke-width="3" fill="${lo}">${[0,1,2,3].map(i=>`<rect x="-24" y="${-22+i*12}" width="48" height="8" rx="2"/>`).join('')}</g>`;
+ if(shape==='cpu'||shape==='plan')body=slab(-10,50,21)+slab(-24,45,16)+`<g transform="matrix(.91 .36 -.91 .36 0 -29)"><rect x="-26" y="-26" width="52" height="52" rx="7" fill="${lo}" stroke="${hi}" stroke-width="2"/>${[-17,-6,6,17].map(z=>`<path d="M${z} -27v-10M${z} 27v10M27 ${z}h10M-27 ${z}h-10" stroke="${hi}" stroke-width="4"/>`).join('')}<rect x="-16" y="-16" width="32" height="32" rx="5" fill="${hi}"/></g>`;
+ if(shape==='net')body=`<path d="M-38 -19L-13 -50 31 -38 42 -3 -5 5 -38 -19 31 -38 -5 5 -13 -50" stroke="${hi}" fill="none" stroke-width="3"/>`+dots([[-38,-19],[-13,-50],[31,-38],[42,-3],[-5,5]]);
+ if(shape==='tree')body=`<path d="M-40 0v-24H40V0M0 0v-47" stroke="${hi}" fill="none" stroke-width="4"/>`+dots([[0,-47],[-40,0],[0,0],[40,0]]);
+ if(shape==='app')body=front(`<path d="M-24 -13l9 8 -9 8M-10 5h21" stroke="${hi}" fill="none" stroke-width="5"/><path d="M-23 16h45" stroke="${mid}" stroke-width="3"/>`);
+ if(shape==='lens'||shape==='clock')body=`<g transform="translate(-4 -25)"><circle r="30" fill="#102c4b" stroke="${mid}" stroke-width="10"/><circle r="31" fill="none" stroke="${hi}" stroke-width="4"/><path d="${shape==='clock'?'M0 -19V0L14 10':'M23 23L43 43M-12 0l8 8L12 -8'}" stroke="${hi}" stroke-width="7" fill="none" stroke-linecap="round"/></g>`;
+ if(!body)body=(shape==='log'?`<g transform="translate(13 -10)" opacity=".6">${front(bars)}</g>`:'')+front(bars);
+ return slab(9)+body;
+}
+function network(scene,trace,step){
+ const {from,to,packet}=step;
+ const routes=[...new Set(trace.steps.map(p=>cable(p.from,p.to)))];
+ return `<svg class="map" viewBox="0 0 780 417" role="group" aria-label="Движение данных. Выбери узел для увеличения.">
+ <defs><pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.25" fill="#4a7087" opacity=".55"/></pattern><radialGradient id="glow"><stop stop-color="#ffb05f" stop-opacity=".29"/><stop offset="1" stop-color="#ffad54" stop-opacity="0"/></radialGradient></defs>
+ <rect width="780" height="417" fill="url(#grid)"/>
+ ${routes.map(d=>`<path d="${d}" stroke="#31517a" stroke-width="5" fill="none"/>`).join('')}
+ <path id="wire" d="${cable(from,to)}" fill="none" stroke="#ffb86e" stroke-width="4" stroke-dasharray="6 6" stroke-linecap="round"/>
+ ${scene.nodes.map(([shape,name],n)=>{
+  const [x,y]=points[n],active=to===n,skip=!trace.steps.some(f=>f.to===n);
+  return `<g data-node="${n}" class="machine" tabindex="0" role="button" aria-label="Открыть узел ${name}" transform="translate(${x} ${y})" opacity="${skip?.57:1}"><title>${name} · открыть устройство</title><rect class="target" x="-92" y="-77" width="184" height="161" rx="20" fill="transparent"/>
+  ${active?'<ellipse rx="119" ry="95" fill="url(#glow)"/>':''}<g class="device">${machine(shape,n,active)}</g>
+  <text y="74" text-anchor="middle" fill="${active?'#ffcd90':'#edf8ff'}" font-size="${name.length>12?18:20}" font-weight="650">${name}</text></g>`
+ }).join('')}
+ <g id="traveler" pointer-events="none"><circle r="17" fill="#ffb75a" opacity=".22"/><circle r="9" fill="#ffb24c" stroke="#fff1d2" stroke-width="3"/><g id="flag"><rect x="-65" y="-15" width="130" height="30" rx="10" fill="#ffd197"/><text y="5" text-anchor="middle" font-weight="750" font-size="${packet.length>12?13:15}" fill="#44290a">${safe(packet)}</text></g></g></svg>`
+}
+function micro(f){
+ const {values:v,hit,style}=f,hot=i=>hit.includes(i),bg=i=>hot(i)?'#6af1ce':'#203d5d',ink=i=>hot(i)?'#082d35':'#d7eaff';
+ const txt=(x,y,s,color,size=16)=>`<text x="${x}" y="${y}" dominant-baseline="middle" text-anchor="middle" fill="${color}" font-weight="650" font-size="${size}">${safe(s)}</text>`;
+ const block=(i,x,y,w,h,t=v[i])=>`<g class="${hot(i)?'picked':''}"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="7" fill="${bg(i)}" stroke="${hot(i)?'#adffec':'#426380'}"/>${txt(x+w/2,y+h/2+1,t,ink(i),Math.min(18,(w-10)/(t.length*.59)))}</g>`;
+ let out='',h=156;
+ if(style==='tree'){
+  out=[1,2,3].map(i=>`<path d="M210 42V70H${69+(i-1)*141}V102" stroke="${hot(i)?'#61e5c4':'#435e7c'}" fill="none" stroke-width="4" class="${hot(i)?'branch':''}"/>`).join('')+block(0,142,3,136,40)+[1,2,3].map(i=>block(i,4+(i-1)*141,100,130,44)).join('')
+ }else if(style==='graph'||style==='vector'){
+  const graph=style==='graph',pts=graph?[[39,82],[135,26],[135,141],[270,26],[270,141],[377,82],[249,82]]:[[35,28],[145,54],[41,124],[370,123],[355,25],[255,38],[230,114]];
+  const edges=graph?[[0,1],[0,2],[1,2],[1,3],[2,4],[1,6],[2,6],[3,5],[4,5]]:[[0,1],[0,2],[1,2],[1,6],[2,6],[6,3],[3,5],[5,4],[5,6]];
+  h=170;out=edges.map(([a,b])=>`<path d="M${pts[a]}L${pts[b]}" stroke="${hot(a)&&hot(b)?'#70f5cf':'#466684'}" stroke-width="4" class="${hot(a)&&hot(b)?'branch':''}"/>`).join('')+pts.map(([x,y],j)=>block(j,x-35,y-19,70,38)).join('')
+ }else if(style==='cols'){
+  out=v.map((t,i)=>txt(42+i*84,14,t,hot(i)?'#70f5cf':'#9db6d2')+Array.from({length:6},(_,r)=>`<rect x="${7+i*84}" y="${33+r*20}" width="70" height="15" rx="3" fill="${bg(i)}" opacity="${1-r*.07}"/>`).join('')).join('');
+ }else if(style==='page'){
+  h=160;out=`<rect x="4" y="6" width="412" height="146" rx="11" fill="none" stroke="#577997" stroke-width="2"/>`+v.map((t,i)=>{const y=15+i*133/v.length;return txt(40,y+59/v.length,'#'+(i+1),'#acc8e4')+block(i,76,y,325,124/v.length)}).join('');
+ }else if(style==='log'||style==='clock'){
+  h=44*v.length+8;
+  out=`<path d="M38 20V${h-20}" stroke="#447091" stroke-width="4"/>`+v.map((t,i)=>`<circle cx="38" cy="${23+i*44}" r="8" fill="${hot(i)?'#6af1ce':'#597da2'}"/>`+block(i,74,5+i*44,326,36)).join('');
+ }else{
+  const c=v.length>4?2:1,w=412/c,r=Math.ceil(v.length/c);
+  h=Math.max(68,r*43+6);
+  out=v.map((s,i)=>block(i,8+i%c*w,(h-r*43)/2+4+Math.floor(i/c)*43,w-8,35)).join('');
+ }
+ return `<svg class="micro" viewBox="0 0 420 ${h}" role="img" aria-label="${safe(v.join(', '))}">${out}</svg>`
+}
+
+function benchButton(){
+ const title={pg:'Собрать индекс',redis:'Управлять временем',outbox:'Доставить событие'}[scene.id];
+ return title?`<button id="hands">✦ ${title}</button>`:''
+}
+function bench(){
+ pause();
+ const target=$('#manual'),body=$('#labbody');
+ const show=(name,question,controls)=>{
+  $('#labname').textContent=name;
+  body.innerHTML=`<p>${question}</p><div id="playground"></div><div class="tools">${controls}<button id="clear" type="button">Заново</button></div><div role="status" id="lesson"></div>`;
+  $('#clear').onclick=()=>bench()
+ };
+ if(scene.id==='pg'){
+  let leaves=[[16,28,42]],inserted=[16,28,42];
+  show('Построй индекс руками','Отдельный маленький индекс. На листе всего три места. Добавь №33 и проследи, куда попадёт четвёртый ключ. Затем найди №42 или введи свой номер от 1 до 99.','<label>Ключ <input id="keynum" type="number" min="1" max="99" step="1" value="33"></label><button id="put">Добавить</button><button id="lookup">Найти</button>');
+  function picture(key,note){
+   const count=leaves.length,parts=leaves.slice(1).map(l=>l[0]),slot=parts.filter(p=>key>=p).length,w=690/count;
+   const cell=(x,y,n,isOn,line,tag)=>`<g class="${isOn?'picked':''}"><rect x="${x-27}" y="${y-22}" width="54" height="44" rx="8" fill="${isOn?'#78f2d3':'#294a6b'}" stroke="${isOn?'#78f2d3':'#557898'}"/><text x="${x}" y="${y+7}" font-weight="700" font-size="21" fill="${isOn?'#112d42':'white'}">${n}</text>${tag?`<text x="${x}" y="${y+43}" font-size="16" fill="#c6d9eb">${tag}</text>`:''}</g>`;
+   $('#playground').innerHTML=`<svg viewBox="0 0 720 315" role="img" aria-label="Листы индекса ${leaves.map(l=>l.join(', ')).join(' и ')}" text-anchor="middle" fill="#c1d9ee">
+    <text x="360" y="23" font-size="17">${count>1?'Корень · границы переходов':'Корень пока сам является листом'}</text>
+    ${count>1?leaves.map((l,i)=>`<path d="M360 79V102H${15+w*(i+.5)}V131" fill="none" stroke="${slot===i?'#62f4d0':'#466487'}" stroke-width="4" class="${slot===i?'branch':''}"/>`).join('')+parts.map((p,i)=>cell(360+70*(i-(parts.length-1)/2),57,p,p===key)).join(''):''}
+    ${leaves.map((l,j)=>`<g transform="translate(${15+w*(j+.5)} 164)"><rect x="-104" y="-33" width="208" height="87" rx="12" stroke="${slot===j?'#ffbf6b':'#416382'}" stroke-width="3" fill="#15304e"/>${[0,1,2].map(i=>cell(65*(i-1),0,l[i]||'·',l[i]===key,0,l[i]?'↓ '+(inserted.indexOf(l[i])+1):'')).join('')}</g>`).join('')}
+    <text x="360" y="247" font-size="17">Таблица · строки в порядке добавления</text>
+    ${inserted.map((k,j)=>cell(360+67*(j-(inserted.length-1)/2),279,k,key===k)).join('')}
+   </svg>`;
+   $('#lesson').innerHTML=`<b>${note}</b><p>${count>1?'Разделитель — наименьший ключ правого соседа. Равный ему ключ направляется вправо. ':'Пока все ключи помещаются на одной странице. '}Цифра под ключом указывает на позицию в таблице. Значения индекса упорядочены, сами строки остались на местах.</p><small>Для наглядности показаны два уровня и до трёх листов. В настоящей БД вместимость зависит от размера страницы и записей, а дерево может вырасти ещё на уровень.</small>`
+  }
+  function change(add){
+   const key=$('#keynum').valueAsNumber;
+   if(!Number.isInteger(key)||key<1||key>99){$('#lesson').textContent='Нужен целый номер от 1 до 99.';return}
+   const i=leaves.slice(1).filter(l=>l[0]<=key).length,l=leaves[i],idx=inserted.indexOf(key);
+   if(!add){picture(key,idx<0?'Проверили лист '+(i+1)+'. Такого номера нет.':'Нашли №'+key+'. Идём к строке '+(idx+1)+' в таблице.');return}
+   if(idx>=0){picture(key,'Такой ключ уже есть. Уникальный индекс отклоняет дубль.');return}
+   if(leaves.length===3&&l.length===3){picture(key,'Для следующего разделения здесь понадобился бы четвёртый лист. Выбери другой диапазон или начни заново.');return}
+   inserted.push(key);l.push(key);l.sort((a,b)=>a-b);
+   const full=l.length===4;
+   if(full)leaves.splice(i,1,l.slice(0,2),l.slice(2));
+   picture(key,full?'Четыре ключа не поместились. Разделили лист на два и добавили в корень границу '+leaves[i+1][0]+'.':'Вставили №'+key+' на лист '+(i+1)+'. Места хватило.');
+  }
+  picture(42,'На листе лежат три ключа. Четвёртому нужно место.');
+  $('#put').onclick=()=>change(true);$('#lookup').onclick=()=>change(false);
+ }else if(scene.id==='redis'){
+  show('Прокрути время брони','Анна удержала ключ в момент 0. Сдвинь часы и попробуй записать Лизу до и ровно после истечения срока.','<button id="later">+1 секунда</button><button id="later5">+5 секунд</button><button id="reserve">Попытка Лизы</button>');
+  let t=0,who='Анна',deadline=15;
+  function refresh(attempt=false){
+   const free=t>=deadline;
+   if(free)who='—';
+   if(free&&attempt){who='Лиза';deadline=t+15}
+   const rem=Math.max(deadline-t,0);
+   $('#playground').innerHTML=`<div class="ticker"><small>Время сервера · ${t} с</small><h2>hold:Y17 → ${who}</h2><div class="ticks">${Array.from({length:15},(_,j)=>`<i class="${j<rem?'live':''}"></i>`).join('')}</div><strong>${rem?'TTL · '+rem+' с':'Ключ истёк · TTL = −2'}</strong></div>`;
+   $('#lesson').innerHTML=`<b>${attempt?free?'OK · Лиза получила бронь до '+deadline+'-й секунды.':'nil · ключ занят. Отказ не продлевает срок.':rem?'Ключ ещё занимает место.':'Ключ считается отсутствующим.'}</b><p>Команда SET с NX и EX 15 одновременно проверяет отсутствие ключа и ставит срок новому значению. В опыте часы идут только по нажатию. Реальная остановка браузера не остановит Redis.</p>`;
+  }
+  $('#later').onclick=()=>{t++;refresh()};$('#later5').onclick=()=>{t+=5;refresh()};$('#reserve').onclick=()=>refresh(true);refresh()
+ }else{
+  show('Повтори доставку E5','Одна поездка уже записана. Отправь событие, потеряй ответ и повтори его несколько раз. Слева получатель всегда создаёт талон, справа проверяет ID.','<button id="lost">Доставить без ответа</button><button id="confirm">Доставить и подтвердить</button>');
+  let attempts=0,ack=false;
+  function refresh(){
+   $('#playground').innerHTML=`<div class="ticker"><small>Событие E5 · доставок ${attempts}</small><h2>${ack?'Доставка подтверждена':'Ожидаем подтверждение'}</h2><div class="twocol">${[attempts,Math.min(attempts,1)].map((n,i)=>`<div>${i?'С проверкой ID':'Без проверки ID'}<div class="tickets">${Array.from({length:Math.min(6,n)},(_,j)=>'<i>T'+(j+1)+'</i>').join('')}</div>Талонов · ${n}</div>`).join('')}</div></div>`;
+   $('#lesson').innerHTML=`<b>${!attempts?'Начни с доставки без ответа.':ack?'Отправитель завершил работу.':'Получатель уже создал талон. Отправитель этого ещё не знает.'}</b><p>Обработчик справа сохраняет ID события и создаёт талон одной транзакцией. Повторный E5 находит тот же результат. Отправитель перестаёт повторять после подтверждения.</p>`;
+   $('#lost').disabled=$('#confirm').disabled=ack
+  }
+  $('#lost').onclick=()=>{attempts++;refresh()};$('#confirm').onclick=()=>{attempts++;ack=true;refresh()};refresh()
+ }
+ if(!target.open)target.showModal()
+}
+
+const simple={
+ pg:['В библиотеке можно читать корешки всех книг подряд или открыть каталог и сразу узнать полку. В нашем опыте полка — страница, а место на ней — номер строки.','SQL — язык общения с реляционной базой. SELECT просит данные. ID — идентификатор. B-tree — дерево с развилками по диапазонам. Корень — первая развилка, лист — последняя остановка перед строкой.'],
+ mvcc:['Два человека начали читать отчёт в разное время. Пока первый читает, кассир публикует исправление. Теперь важно, когда каждый читатель получил свою версию.','Транзакция — несколько действий с общим итогом. Снимок задаёт, какие записи попадут в чтение. Read Committed обновляет снимок при следующем обычном SELECT, Repeatable Read сохраняет его для повторных чтений.'],
+ wal:['Кассир успел записать продажу в журнал, но ещё не перенёс её в итоговую ведомость. После сбоя можно взять прежнюю ведомость и повторить нужные записи.','ОЗУ — временная память компьютера. Буфер — область памяти для работы с данными. WAL — журнал изменений. COMMIT фиксирует результат транзакции.'],
+ lock:['Оба кассира потянулись за одним ключом. Второй ждёт, пока первый выдаст ключ или положит его обратно.','INSERT добавляет строку. NULL здесь означает отсутствие времени возврата. COMMIT подтверждает, ROLLBACK отменяет. Уникальность запрещает два одинаковых ключа в выбранном наборе.'],
+ mongo:['Сравни просмотр всех папок с поиском папок одного покупателя по указателю. Внутри каждой папки лежит целый чек с позициями.','Документ — набор полей одной записи. Коллекция — группа документов. IXSCAN читает индекс, FETCH открывает документы, COLLSCAN перебирает коллекцию.'],
+ redis:['Место держат как куртку в гардеробе с номерком и таймером. Пока срок действует, второй номерок на то же место выдать нельзя.','Ключ — уникальное имя в словаре, значение — владелец. SET сохраняет, GET читает, NX разрешает создание только при отсутствии ключа, EX задаёт срок в секундах. TTL — оставшееся время жизни.'],
+ neo:['Нарисуй людей точками и соедини знакомых линиями. К одному человеку можно прийти по нескольким цепочкам.','Граф состоит из вершин и рёбер. Путь — последовательность переходов. RETURN выбирает, что вернуть. DISTINCT исключает повторы выбранного результата.'],
+ cass:['Новые визиты сначала отмечают в журнале и держат в рабочей картотеке. Когда записей накопилось достаточно, формируют постоянный файл.','Раздел — записи с общим ключом. Координатор принимает запрос. Реплика хранит данные. Memtable — таблица изменений в памяти, SSTable — файл на диске, flush — сброс в файл.'],
+ vectors:['Представь карту занятий. Близкие по смыслу занятия получают похожие координаты. Поиск выбирает ближайшие к запросу направления.','Вектор — несколько чисел для одного объекта. Метрика задаёт способ сравнения. HNSW ведёт по связям между близкими точками, чтобы не сравнивать каждую пару.'],
+ search:['В конце книги есть указатель слов и страниц. Можно уже напечатать новую страницу, пока свежая версия указателя ещё не открылась читателю.','Токен — единица текста после обработки. Сегмент — часть индекса. Refresh открывает свежие изменения поиску. Match — запрос по обработанным словам.'],
+ analytics:['Для подсчёта по филиалам закрой ладонью все лишние столбцы журнала. По имени клиента здесь ничего считать не требуется.','Колонка хранит значения одного поля. Гранула — группа строк, которую можно отсечь при чтении. GROUP BY собирает записи по общему признаку, COUNT считает их.'],
+ cache:['Статус на карте похож на запись на доске у кассы. Кто-то уже забрал велосипед, но доску ещё не успели поправить.','Кэш — временная быстрая копия. Промах означает, что записи нет. DEL убирает ключ. TTL ограничивает срок хранения копии. Источник истины — система, которой доверено окончательное решение.'],
+ replica:['Секретарь переписывает вашу запись во второй журнал. Если заглянуть во второй журнал слишком рано, строка ещё не появится.','Основной узел принимает запись. Реплика повторяет её позже. WAL передаёт изменения, позиция в журнале помогает оценить, до какого места дошла копия.'],
+ outbox:['Впиши отправку в журнал исходящих. Если расписка потеряется, отправь письмо с тем же номером. Получатель сможет узнать повтор.','Событие — сообщение о факте. Outbox хранит задания на отправку. Идемпотентность означает, что повтор той же операции не меняет уже достигнутый результат.'],
+ saga:['Организатор заказал автобус и гостиницу. Если автобус отменили, бронь гостиницы нужно снять отдельным звонком. Когда на звонок не ответили, статус ещё предстоит узнать.','Сага — связанные шаги в разных системах. Компенсация исправляет уже выполненный шаг. Таймаут означает, что время ожидания вышло.'],
+ view:['Директор смотрит на табло, а кассир ведёт журнал. Если перепутать порядок обновлений табло, последним может оказаться старое число.','CQRS разделяет обработку изменений и получение ответов. Проекция — данные, подготовленные для чтения. Версия указывает порядок состояний одного объекта.']
+};
+
+const $=q=>document.querySelector(q);
+const safe=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const atlas=workshop(DATA),local=location.port==='18480'&&['127.0.0.1','localhost'].includes(location.hostname);
+const explain={
+ app:'Приложение — точка входа для человека. Оно передаёт намерение серверу и показывает результат. Старый экран может отличаться от текущих данных.',
+ cpu:'Узел обработки выполняет действие по правилам программы. Смотри, что он получает, какое решение принимает и что передаёт дальше.',
+ plan:'План описывает, как получить ответ по шагам. Одна и та же задача может иметь несколько способов выполнения с разной стоимостью.',
+ tree:'Индекс похож на оглавление. Он помогает пропустить лишние данные. При записи его тоже приходится обновлять.',
+ page:'Рассмотри записи в хранилище. В PostgreSQL строки лежат на страницах файла. В этой схеме показаны только важные поля, номера и состояния.',
+ ram:'Оперативная память быстро отдаёт значения и теряет содержимое при отключении питания. Для долговечности нужна отдельная запись на устойчивый носитель.',
+ disk:'Постоянное хранилище сохраняет данные между запусками. Файлы могут читаться через кэш. Нарисованный диск обозначает хранилище, без привязки к конкретному оборудованию.',
+ lens:'Проверка решает, какие записи подходят и какие действия разрешены. Чем именно определяется ответ, зависит от условия задачи.',
+ log:'Журнал хранит последовательность операций. Сравни позиции и порядок. У журнала восстановления и очереди бизнес-событий разные читатели и цели.',
+ doc:'Раскрой поля записи. Одно поле может хранить значение, другое — вложенную структуру или список. Обрати внимание на идентификатор.',
+ clock:'Время на схеме условное. Задержка важна для результата операции. Скорость воспроизведения меняет только показ.',
+ net:'Одна связь соединяет две точки. При обходе смотри, какие переходы доступны и где мы уже были.',
+ broom:'Очистка позволяет повторно использовать место после удаления или обновления. Обычный VACUUM чаще всего оставляет свободное место внутри файла таблицы.'
+};
+const stories={pg:'pg',lock:'pg',wal:'pg',mvcc:'pg',mongo:'mongo',redis:'redis',neo:'neo',cass:'cass',vectors:'vectors',search:'search',analytics:'analytics',cache:'redis',replica:'pg',outbox:'pg',saga:'pg',view:'analytics'};
+const arch={pg:'plan',mvcc:'race',wal:'atomic',lock:'race',mongo:'normal',redis:'cache',neo:'relations',cass:'plan',vectors:'view',search:'view',analytics:'join'};
+let scene,variant,input,trace,index,elapsed,running,stamp,speed=1,lens=false,frame,wire,travel,flag,length,capture=false;
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const step=()=>trace.steps[index],last=()=>index===trace.steps.length-1,done=()=>last()&&elapsed>=1;
+const no=i=>String(i+1).padStart(2,'0');
+const context=(s)=>s.id==='outbox'&&s.nodes[step().to][0]==='net'||s.id==='view'&&s.nodes[step().to][0]==='net'?'Доставка переносит сообщения между процессами. Если подтверждение задержалось, порядок и число полученных сообщений могут отличаться от исходных.':explain[s.nodes[step().to][0]];
+function menu(){
+ return [[0,4,'PostgreSQL · от запроса до диска'],[4,11,'Семь моделей и движков'],[11,16,'Архитектура · несколько систем']].map(([a,b,label])=>`<h3>${label}</h3><div class="catalog">${atlas.slice(a,b).map((s,j)=>`<a href="#${s.id}" class="${s.id===scene.id?'selected':''}"><span>${no(a+j)} · ${s.brand}</span><b>${s.name}</b></a>`).join('')}</div>`).join('')
+}
+function showMenu(){pause();$('#choices').innerHTML=menu();$('#picker').showModal()}
+function progress(){
+ const k=Math.min(1,elapsed/.76),phase=reduce?(k>.58?1:0):k*k*(3-2*k);
+ if(!lens&&wire){
+  const pt=wire.getPointAtLength(length*phase);
+  travel.setAttribute('transform',`translate(${pt.x},${pt.y})`);
+  const x=Math.min(Math.max(pt.x,71),709)-pt.x;
+  flag.setAttribute('transform',`translate(${x},${pt.y<39?31:-29})`)
+ }
+ $('#seek').value=(index+elapsed)*1000;
+ $('#time').textContent=no(index)+' / '+no(trace.steps.length);
+ $('#fill').style.width=100*elapsed+'%';
+ $('#play').textContent=running?'Ⅱ  Пауза':done()?'↺  Повторить':index||elapsed?'▶  Продолжить':'▶  Запустить';
+ $('#next').disabled=last();$('#prev').disabled=!index;
+ document.body.classList.toggle('paused',!running);
+}
+function tick(t){
+ if(!running)return;
+ if(stamp!==undefined)elapsed+=Math.min(140,t-stamp)*speed/5300;
+ stamp=t;
+ if(elapsed>=1){
+  if(last()){elapsed=1;running=false;stamp=undefined}
+  else {index++;elapsed=0;draw()}
+ }
+ progress();
+ if(running)frame=requestAnimationFrame(tick)
+}
+function pause(){
+ running=false;stamp=undefined;cancelAnimationFrame(frame);
+ if(trace)progress()
+}
+function play(){
+ if(done()){index=0;elapsed=0;draw()}
+ running=true;stamp=undefined;cancelAnimationFrame(frame);frame=requestAnimationFrame(tick);progress()
+}
+function jump(j,part=.85){
+ pause();index=Math.max(0,Math.min(trace.steps.length-1,j));elapsed=part;draw()
+}
+function focusNode(n){
+ pause();
+ const k=trace.steps.findIndex((f,i)=>i>=index&&f.to===n);
+ const dest=step().to===n?index:k>=0?k:trace.steps.findIndex(f=>f.to===n);
+ if(dest===-1){
+  const other=scene.trace(1-variant,input),p=other.steps.findIndex(f=>f.to===n);
+  if(p>=0){variant=1-variant;trace=other;index=p;setup()}
+  else return
+ }else index=dest;
+ lens=true;elapsed=.86;draw();
+ $('#zoom').focus({preventScroll:true})
+}
+function real(){
+ const id=scene.id;
+ const sql=id==='pg',mongo=id==='mongo';
+ if(!sql&&!mongo)return '';
+ const localPage='http://127.0.0.1:18480/inside.html#'+id;
+ return `<article class="extra"><h3>Сравни с настоящей ${scene.brand}</h3><p>${sql?'Отдельный опыт на 20 000 временных строках. Читаем 10 последних событий клиента. EXPLAIN ANALYZE покажет, какие операции использовал сервер с индексом и без него. Все изменения откатываются.':'Ищем чеки Бориса B07 в шести загруженных документах. Сравни открытые документы, ключи индекса и число ответов.'}</p>${local?'<button id="real">Запросить план у базы</button><div id="output" role="status"></div>':`<p>Для этого опыта запусти полный комплект через start.cmd и <a href="${localPage}">открой схему на локальном стенде</a>.</p>`}</article>`
+}
+async function requestPlan(){
+ const el=$('#output'),btn=$('#real'),pg=scene.id==='pg';
+ btn.disabled=true;el.textContent='Запрашиваем план…';
+ try{
+  const res=pg?await fetch('/pg-demo',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:'plan',choices:[1,1,1]})}):await fetch('/index-demo');
+  const data=await res.json();
+  if(!res.ok)throw Error(data.error);
+  const table=rows=>'<table>'+rows.map(r=>'<tr>'+r.map(v=>'<td>'+safe(v)+'</td>').join('')+'</tr>').join('')+'</table>';
+  el.innerHTML=pg?`<pre>${safe(data.sql)}</pre>${['before','after'].map((k,j)=>`<b>${j?'С индексом':'Без индекса'}</b>${table([['Оператор','Выдал','Отсеял фильтр'],...data[k]])}`).join('')}<p>Seq Scan просматривает таблицу, Index Scan идёт по индексу. Sort упорядочивает, Limit ограничивает результат. Числа показывают строки на каждом этапе.</p>`:table([['План','Документы','Ключи','Найдено'],...data.plans.map(p=>[p.name,p.docs,p.keys,p.returned])]);
+ }catch(e){el.textContent='База не ответила. Проверь полный стенд. '+e.message}finally{btn.disabled=false}
+}
+function setup(){
+ const s=scene,pos=atlas.indexOf(s),other=atlas[(pos+1)%atlas.length];
+ $('#position').textContent=no(pos)+' / 16';
+ $('#num').textContent=s.brand;
+ $('#title').textContent=s.name;
+ $('#incident').innerHTML=`<span class="avatar">${s.who[0]}</span><div><b>${s.who}</b><p>${s.ticket}</p></div>`;
+ $('#settings').innerHTML=`<div role="group" aria-label="Вариант опыта">${s.variants.map((v,k)=>`<button data-variant="${k}" aria-pressed="${variant===k}">${v}</button>`).join('')}</div>${s.inputs.length?`<div role="group" aria-label="Исходные данные">${s.inputs.map((v,k)=>`<button data-input="${k}" aria-pressed="${input===k}">${v}</button>`).join('')}</div>`:''}`;
+ $('#settings').insertAdjacentHTML('beforeend',benchButton());
+ $('#words').innerHTML=simple[s.id].map(t=>'<p>'+safe(t)+'</p>').join('');
+ $('#question').textContent=s.predict;
+ $('#seek').max=trace.steps.length*1000;
+ $('#extra').innerHTML=`<article class="extra"><div class="eyebrow">После показа</div><h2>Как ответить в поддержку?</h2><p>Объясни причину, приведи одно наблюдение со схемы и назови действие для проверки.</p>
+ <details id="compare"><summary>Сравнить оба исхода</summary><div class="results">${s.variants.map((v,k)=>`<div><small>${v}</small><strong>${s.trace(k,input).result}</strong><button data-variant="${k}">Посмотреть →</button></div>`).join('')}</div><p>${s.rule}</p></details>
+ <details><summary>Что упрощено и где бывает ошибка</summary><p>${s.trap}</p><a href="${s.source}" target="_blank" rel="noopener">Документация ↗</a></details></article>
+ <article class="extra"><div class="eyebrow">Шаги запроса</div><div id="events">${trace.steps.map((f,k)=>`<button data-to="${k}"><b>${no(k)}</b> ${f.title}</button>`).join('')}</div></article>
+ ${real()}`;
+ $('#after').innerHTML=`<a href="index.html#${stories[s.id]}">История в клубе</a><a href="architecture.html#${arch[s.id]||s.id}">Практика по теме</a><a class="advance" href="#${other.id}">Далее · ${other.brand} →</a>`;
+}
+function draw(){
+ const s=scene,f=step(),[shape,label]=s.nodes[f.to],into=$('#diagram'),skipped=s.nodes.filter((x,n)=>!trace.steps.some(y=>y.to===n));
+ wire=null;
+ $('#zoom').textContent=lens?'↩  Вся схема':'⤢  Внутрь узла';
+ $('#zoom').setAttribute('aria-pressed',lens);
+ $('#hint').textContent=lens?'Вид изнутри · листай шаги':skipped.length?'Бледный узел пропущен. Нажми его для смены пути.':'Нажми на любой узел, чтобы открыть его';
+ $('#from').textContent=s.nodes[f.from][1]+(f.from===f.to?' · внутри':' → '+label);
+ if(lens){
+  into.innerHTML=`<div class="zoomed"><div class="route">${s.nodes.map(([type,name],n)=>`<button data-node="${n}" aria-pressed="${n===f.to}">${name}</button>`).join('')}</div><div class="focusname"><svg viewBox="-80 -80 160 137" aria-hidden="true">${machine(shape,f.to,true)}</svg><div><small>Узел ${f.to+1} · ${safe(f.packet)}</small><h2>${label}</h2></div></div>${micro(f)}<p>Мятным отмечено то, с чем работает этот узел сейчас.</p></div>`
+ }else{
+  into.innerHTML=network(s,trace,f);
+  wire=$('#wire');travel=$('#traveler');flag=$('#flag');length=wire.getTotalLength()
+ }
+ $('#reader').innerHTML=`<div class="eyebrow">Шаг ${index+1} · ${label}</div><h2>${f.title}</h2><p>${f.why}</p>
+ ${lens?`<div class="insight"><b>Что это за узел</b><p>${context(s)}</p></div>`:`<button class="snapshot" data-node="${f.to}" aria-label="Открыть узел ${label}">${micro(f)}<span>Внутри · ${label}　↗</span></button>`}
+ ${last()?`<div class="outcome"><small>Итог</small><strong>${trace.result}</strong><button id="contrast">Сменить вариант и повторить →</button></div>`:`<details><summary>Зачем этот механизм?</summary><p>${s.rule}</p></details>`}`;
+ document.querySelectorAll('[data-to]').forEach(x=>x.setAttribute('aria-current',Number(x.dataset.to)===index?'step':'false'));
+ progress();
+}
+function resetCase(auto=false){
+ pause();
+ trace=scene.trace(variant,input);index=0;elapsed=0;
+ setup();draw();
+ if(auto&&!reduce&&!$('#plain').open)play()
+}
+function route(){
+ if($('#manual').open)$('#manual').close();
+ if($('#picker').open)$('#picker').close();
+ $('#plain').open=false;
+ scene=atlas.find(x=>x.id===location.hash.slice(1))||atlas[0];
+ input=variant=0;lens=false;
+ document.title=scene.name+' · Внутри базы';
+ resetCase(true);window.scrollTo(0,0)
+}
+document.addEventListener('click',e=>{
+ const el=e.target.closest('button,[data-node],#choices a');if(!el)return;
+ if(el.matches('#choices a')){$('#picker').close();return}
+ const d=el.dataset;
+ if(d.node!==undefined){focusNode(+d.node);return}
+ if(d.to!==undefined){jump(+d.to);$('#stage').scrollIntoView({block:'start'});return}
+ if(d.input!==undefined||d.variant!==undefined||el.id==='contrast'){
+  const lower=!!el.closest('#extra')||el.id==='contrast';
+  if(d.input!==undefined)input=+d.input;
+  else variant=el.id==='contrast'?1-variant:+d.variant;
+  resetCase(true);
+  if(lower)$('#stage').scrollIntoView({block:'start'});
+  return
+ }
+ switch(el.id){
+  case 'hands':bench();break;
+  case 'leave':$('#manual').close();break;
+  case 'cases':showMenu();break;
+  case 'close':$('#picker').close();break;
+  case 'play':running?pause():play();break;
+  case 'prev':jump(index-1);break;
+  case 'next':jump(index+1);break;
+  case 'restart':jump(0,0);break;
+  case 'zoom':pause();lens=!lens;draw();break;
+  case 'real':requestPlan();break;
+  case 'present':capture=!capture;document.body.classList.toggle('presenting',capture);el.textContent=capture?'Выйти из показа':'Режим занятия';window.scrollTo(0,0);break
+ }
+});
+document.addEventListener('toggle',e=>{if(e.target instanceof HTMLDetailsElement&&e.target.open)pause()},true);
+$('#rate').onchange=e=>speed=Number(e.target.value);
+$('#seek').oninput=e=>{
+ const raw=Number(e.target.value)/1000,k=Math.min(trace.steps.length-1,Math.floor(raw));
+ if(k!==index)jump(k,raw-k);else{pause();elapsed=raw-k;progress()}
+};
+document.addEventListener('keydown',e=>{
+ if($('#picker').open||$('#manual').open||e.altKey||e.ctrlKey||e.metaKey)return;
+ const node=e.target.closest('[data-node]');
+ if(node&&e.target.closest('svg.map')&&['Enter',' '].includes(e.key)){e.preventDefault();focusNode(+node.dataset.node);return}
+ if(e.key==='Escape'){if(lens)$('#zoom').click();else if(capture)$('#present').click();return}
+ if(e.target.closest('button, input, select, a, summary'))return;
+ if(e.key===' '){e.preventDefault();$('#play').click()}
+ if(e.key==='ArrowRight')$('#next').click();
+ if(e.key==='ArrowLeft')$('#prev').click()
+});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});
+window.addEventListener('hashchange',route);
+route();
+</script></body></html>

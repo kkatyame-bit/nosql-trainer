@@ -140,7 +140,7 @@ const server=http.createServer(async(req,res)=>{
    }
    return send(200,{plans})
   }
-  if(req.method==='GET'&&/^\/(?:index\.html|architecture\.html|opening\.png|TZ\.html|TZ\.txt|practice\.html|club\.png|data\/[a-z0-9-]+\.[a-z]+)$/.test(req.url)){
+  if(req.method==='GET'&&/^\/(?:index\.html|architecture\.html|inside\.html|opening\.png|TZ\.html|TZ\.txt|practice\.html|club\.png|data\/[a-z0-9-]+\.[a-z]+)$/.test(req.url)){
    const file='course'+req.url;
    if(!fs.existsSync(file))return send(404,{error:'Файл не найден'});
    if(file.endsWith('png')){res.writeHead(200,{'Content-Type':'image/png','Cache-Control':'private,max-age=3600'});return res.end(fs.readFileSync(file))}

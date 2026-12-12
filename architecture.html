@@ -435,6 +435,7 @@ const art=(c,mini=false)=>`<div role="img" aria-label="${['Максим встр
 function home(){
  let n=lessons.findIndex((x,i)=>!complete(i));
  return `<section class="hello line"><div><div class="over">Смена 02 · Архитектура данных</div><h1>Последний велосипед</h1><p>Ты системный аналитик велопроката. До открытия три проверки. Как сохранить историю, избежать двойной выдачи и пережить сбой?</p></div><a class="button primary" href="${n<0?'#defense':href(n)}">${n<0?'К защите':n?'Продолжить':'Выйти на смену'} →</a></section>
+ <div class="row" style="margin:0 0 16px"><a class="button" style="background:#132f50;color:white" href="inside.html">▶ Внутри базы · 16 движущихся схем</a></div>
  <div class="chapters">${chapters.map(([tag,name,text],c)=>`<article class="card"><a href="${href(c*4)}" class="pic">${art(c)}<span>0${c+1} · ${tag}</span></a><div class="padded"><h2>${name}</h2><p>${text}</p>
  ${lessons.slice(4*c,c*4+4).map((x,k)=>{const i=c*4+k;return `<a class="level" href="#${x.id}"><b>${title(i)}</b><strong>${x.short}</strong><span>${complete(i)?'✓':passed(i)?'½':'→'}</span></a>`}).join('')}</div></article>`).join('')}</div>
  <section class="card padded band"><div class="line"><div><div class="over">Бонус · 8 случаев из практики</div><h2>Когда хватит одной базы?</h2></div><a class="button" href="#compare">Сравнить SQL и NoSQL →</a></div></section>
@@ -464,7 +465,7 @@ function scene(){
  const x=lessons[idx],c=Math.floor(idx/4);
  return `<div class="line"><a href="#home">← Все сцены</a><span class="over">${chapters[c][0]} · Сцена ${title(idx)} / 12</span><a href="${href(idx+1)}">Дальше →</a></div>
  <div class="introcase card">${art(c,true)}<div><div class="over">${x.short}</div><h1>${x.name}</h1><p><strong>${x.role}</strong> «${x.line}»</p></div></div>
- <div class="workspace"><aside class="card padded"><h2>На пальцах</h2><p>${x.idea}</p>${diagram(idx)}<div class="goal"><b>Твоё задание</b><p>${x.task}</p></div>
+ <div class="workspace"><aside class="card padded"><h2>На пальцах</h2><p>${x.idea}</p>${diagram(idx)}<a class="button" style="margin-top:14px" href="inside.html#${['pg','mvcc','pg','pg','lock','wal','cache','replica','outbox','saga','view','wal'][idx]}">▶ Смотреть изнутри</a><div class="goal"><b>Твоё задание</b><p>${x.task}</p></div>
  <details><summary>Как рассуждает аналитик</summary><p>${examples[idx]}</p><p>Теперь назови правило проката своими словами и придумай пример, который его нарушит.</p></details></aside>
  <section class="card padded bench"><div class="line"><h2>Проверь идею</h2><small>Учебная модель</small></div>
  ${x.controls.map(([name,options],j)=>`<fieldset><legend>${name}</legend><div class="opts">${options.map((y,k)=>`<button data-set="${j}" data-opt="${k}" aria-pressed="${params[j]===k}">${y}</button>`).join('')}</div></fieldset>`).join('')}

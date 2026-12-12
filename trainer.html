@@ -190,7 +190,7 @@ th{background:#d9e6ef}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head><body><header><div class="wrap"><div class="line"><a href="#home" class="brand"><svg viewBox="0 0 42 42" aria-hidden="true"><rect width="42" height="42" rx="13" fill="#284acd"/><path d="M6 22h8l4-11 6 20 4-11h8" fill="none" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Смена в клубе</a>
-<nav aria-label="Материалы"><a href="architecture.html">Велопрокат</a><a href="TZ.html">Задание</a><a href="practice.html">Тренажёр</a><a id="labs" href="START.html">Запросы</a><a href="#final">Итог</a></nav>
+<nav aria-label="Материалы"><a href="inside.html">Внутри базы</a><a href="architecture.html">Велопрокат</a><a href="TZ.html">Задание</a><a href="practice.html">Тренажёр</a><a id="labs" href="START.html">Запросы</a><a href="#final">Итог</a></nav>
 <a href="#final" class="mini" aria-label="Прогресс"><span class="bar"><div id="progress"></div></span><b id="points">0 / 9</b></a></div></div></header>
 <main id="app" class="wrap" tabindex="-1"></main><footer class="wrap line"><span id="notice">Данные вымышлены. Отметки хранятся в этом браузере.</span><a id="zip" href="Student.zip" download>Скачать курс и локальный стенд</a></footer>
 <noscript>Включи JavaScript для интерактивных схем. Техническое задание доступно по ссылке в меню.</noscript><script>'use strict';const ico={
@@ -311,7 +311,7 @@ function welcome(){
  const x=items.find(a=>!done(a))||items[0];
  return `<div class="hero"><div class="summary"><div class="over">Базы данных с нуля</div><h1>Одна смена<br>в фитнес-клубе</h1><p>Анна нашла лишние 600 ₽ в чеке. На одно место записались двое. К вечеру в отчёте потерялись люди. Твоя работа — разобраться, как клуб хранит данные.</p>
  <div class="row"><a class="button primary" href="#${x.id}">${count()===9?'Повторить смену':count()?'Продолжить':'Начать смену'} →</a><a class="button" href="TZ.html">Задание</a></div>
- <div class="quiet">9 историй · без установки и кода</div><div style="margin-top:15px"><a href="architecture.html"><strong>Смена 02 · Велопрокат и архитектура →</strong></a></div></div><img src="club.png" alt="Анна и администратор сверяют чек с суммой на экране телефона"></div>
+ <div class="quiet">9 историй · без установки и кода</div><div style="margin-top:16px"><a class="button" style="background:#132f50;color:white;border:0" href="inside.html">▶ Внутри базы · 16 движущихся схем</a></div><div style="margin-top:15px"><a href="architecture.html"><strong>Смена 02 · Велопрокат и архитектура →</strong></a></div></div><img src="club.png" alt="Анна и администратор сверяют чек с суммой на экране телефона"></div>
  <div class="introline"><div><div class="over">Выбери историю</div><h2>План смены</h2></div><span class="quiet">Начни с ресепшена. Перерыв после турникета.</span></div>
  ${pathList()}
  <section><h2>Как проходить</h2><p>Сначала выбери способ решить проблему. Дальше кнопками проведи данные от телефона до базы и обратно. Поменяй одно условие и объясни, что изменилось. Любой опыт можно повторить.</p>
@@ -344,7 +344,7 @@ function play(x){
  <div class="experiment"><div class="over">Попробуй сам</div><p>${x.experiment}</p>
  <div class="switch" id="modes"></div></div></div></div>
  <div id="resolve" class="resolve"></div></section>
- <div class="further"><details><summary>Заглянуть глубже</summary><p>${x.deeper}</p><a href="${x.url}" target="_blank" rel="noopener noreferrer">Документация ↗</a></details>
+ <p style="margin-top:16px"><a class="button" href="inside.html#${x.id==='start'?'pg':x.id}">▶ Открыть устройство базы и поток данных</a></p><div class="further"><details><summary>Заглянуть глубже</summary><p>${x.deeper}</p><a href="${x.url}" target="_blank" rel="noopener noreferrer">Документация ↗</a></details>
  <details id="actual"><summary>Проверить в настоящей базе</summary>${realBox(x)}</details></div>
  <div class="line space"><button data-phase="guess" class="plain">← Снова выбрать решение</button><a href="#${next(x)}">К следующей истории →</a></div>`
 }
