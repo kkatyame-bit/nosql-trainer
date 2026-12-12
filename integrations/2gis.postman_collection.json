@@ -1,0 +1,504 @@
+{
+  "info": {
+    "name": "Фестиваль · 2ГИС в Postman",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Сначала отправь 00 без ключа. Для 01–05 добавь dgis-key в Postman Local Vault. Отправляй по одному в порядке номеров. Учебный адрес в Москве. Данные переменных перезаписываются. Не публикуй историю и секреты."
+  },
+  "variable": [
+    {
+      "key": "fest_lon",
+      "type": "string",
+      "value": ""
+    },
+    {
+      "key": "fest_lat",
+      "type": "string",
+      "value": ""
+    },
+    {
+      "key": "fest_place_id",
+      "type": "string",
+      "value": ""
+    },
+    {
+      "key": "fest_to_lon",
+      "type": "string",
+      "value": ""
+    },
+    {
+      "key": "fest_to_lat",
+      "type": "string",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "00 · Проверить отказ",
+      "request": {
+        "method": "GET",
+        "auth": {
+          "type": "noauth"
+        },
+        "description": "До регистрации убедись, что Postman видит сервер 2ГИС. Отправим заведомо неполный запрос. Сможет ли Анна увидеть адрес, если HTTP показывает 200?\n\nНажми Send один раз. Внизу открой Body, затем Test Results. Зелёная проверка в этом опыте означает, что сервис ожидаемо отказал. Переходи к настройке ключа.\n\nСравни HTTP-статус над ответом с meta.code в JSON. В нашей проверке пришли HTTP 200 и meta.code 400. В meta.error.message указано ошибочное поле key. Формулировка может измениться.\n\nДокументация — https://docs.2gis.com/api/search/places/troubleshooting",
+        "header": [],
+        "url": {
+          "raw": "https://catalog.api.2gis.com/3.0/items/geocode?q=Moscow&fields=items.point",
+          "protocol": "https",
+          "host": [
+            "catalog",
+            "api",
+            "2gis",
+            "com"
+          ],
+          "path": [
+            "3.0",
+            "items",
+            "geocode"
+          ],
+          "query": [
+            {
+              "key": "q",
+              "value": "Moscow",
+              "description": "Контрольный поиск. Параметр key намеренно отсутствует."
+            },
+            {
+              "key": "fields",
+              "value": "items.point",
+              "description": "Просим вернуть координаты объекта."
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const body = pm.response.json();",
+              "pm.test(\"Без ключа сервис отказал\", () => { pm.expect([401, 403].includes(pm.response.code) || (pm.response.code === 200 && [400, 401, 403].includes(Number((body.meta || {}).code)))).to.be.true; });"
+            ]
+          }
+        }
+      ],
+      "response": []
+    },
+    {
+      "name": "01 · Найти площадку по адресу",
+      "request": {
+        "method": "GET",
+        "auth": {
+          "type": "noauth"
+        },
+        "description": "Фестиваль пройдёт рядом с московским садом «Эрмитаж». Организаторы передали адрес текстом, а для поиска кафе вокруг площадки нужна точка на карте.\n\nСначала собери GET вручную по таблице. Затем отправь 01 из коллекции. Встроенный скрипт сохранит обе координаты в Variables коллекции. Вручную созданный запрос этого не делает.\n\nВ Body раскрой result → items → первый объект с point. Проверь название, город и адрес. В Москве долгота около 37, широта около 55. Если выбран другой город, уточни q и отправь ещё раз.\n\nДокументация — https://docs.2gis.com/api/search/geocoder/overview",
+        "header": [],
+        "url": {
+          "raw": "https://catalog.api.2gis.com/3.0/items/geocode?q=Москва, улица Каретный Ряд, 3&fields=items.point&key={{vault:dgis-key}}",
+          "protocol": "https",
+          "host": [
+            "catalog",
+            "api",
+            "2gis",
+            "com"
+          ],
+          "path": [
+            "3.0",
+            "items",
+            "geocode"
+          ],
+          "query": [
+            {
+              "key": "q",
+              "value": "Москва, улица Каретный Ряд, 3",
+              "description": "Текст адреса. Используй публичную площадку."
+            },
+            {
+              "key": "fields",
+              "value": "items.point",
+              "description": "Просим вернуть координаты объекта."
+            },
+            {
+              "key": "key",
+              "value": "{{vault:dgis-key}}",
+              "description": "Ссылка на секрет в локальном хранилище Postman."
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "[\"fest_lon\",\"fest_lat\",\"fest_place_id\",\"fest_to_lon\",\"fest_to_lat\"].forEach(k => pm.collectionVariables.set(k, \"\"));"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const body = pm.response.json();",
+              "const ok = pm.response.code === 200;",
+              "pm.test(\"HTTP 200\", () => pm.expect(ok).to.be.true);",
+              "const success = body.meta && body.meta.code === 200;",
+              "pm.test(\"2ГИС принял запрос\", () => pm.expect(success).to.be.true);",
+              "const items = ok && success && body.result && Array.isArray(body.result.items) ? body.result.items : [];",
+              "pm.test(\"Есть объекты в result.items\", () => pm.expect(items.length).to.be.above(0));",
+              "const valid = p => p && Number.isFinite(p.lon) && Math.abs(p.lon) <= 180 && Number.isFinite(p.lat) && Math.abs(p.lat) <= 90;",
+              "function savePoint(p, prefix) { [\"lon\", \"lat\"].forEach(k => pm.collectionVariables.set(prefix + k, String(p[k]))); }",
+              "const place = items.find(x => valid(x.point));",
+              "pm.test(\"Есть координаты площадки\", () => pm.expect(!!place).to.be.true);",
+              "if (place) savePoint(place.point, \"fest_\");"
+            ]
+          }
+        }
+      ],
+      "response": []
+    },
+    {
+      "name": "02 · Проверить адрес по точке",
+      "request": {
+        "method": "GET",
+        "auth": {
+          "type": "noauth"
+        },
+        "description": "Поддержка просит проверить, к какому адресу ведёт метка. Используй координаты из 01 вместо строки адреса.\n\nВ Params должны быть две отдельные строки lon и lat. Параметр q здесь не нужен. Сделай вывод, можно ли передать точку гостям.\n\nПроверь result.items[0].full_address_name, address_name или name. Если ответы отличаются, сравни город и дом, посмотри соседние объекты. Обратный поиск не обязан воспроизводить исходную строку.\n\nДокументация — https://docs.2gis.com/api/search/geocoder/overview",
+        "header": [],
+        "url": {
+          "raw": "https://catalog.api.2gis.com/3.0/items/geocode?lon={{fest_lon}}&lat={{fest_lat}}&fields=items.address,items.full_address_name&key={{vault:dgis-key}}",
+          "protocol": "https",
+          "host": [
+            "catalog",
+            "api",
+            "2gis",
+            "com"
+          ],
+          "path": [
+            "3.0",
+            "items",
+            "geocode"
+          ],
+          "query": [
+            {
+              "key": "lon",
+              "value": "{{fest_lon}}",
+              "description": "Долгота из 01."
+            },
+            {
+              "key": "lat",
+              "value": "{{fest_lat}}",
+              "description": "Широта из 01."
+            },
+            {
+              "key": "fields",
+              "value": "items.address,items.full_address_name",
+              "description": "Добавляем детали адреса."
+            },
+            {
+              "key": "key",
+              "value": "{{vault:dgis-key}}",
+              "description": "Ссылка на секрет в локальном хранилище Postman."
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const required = [\"fest_lon\",\"fest_lat\"];",
+              "if (required.some(k => !pm.collectionVariables.get(k))) {",
+              "  console.warn(\"Пропуск. Сначала выполни запрос 01 из этой коллекции.\");",
+              "  pm.execution.skipRequest();",
+              "} else {",
+              "  required.forEach(k => pm.variables.set(k, pm.collectionVariables.get(k)));",
+              "}"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const body = pm.response.json();",
+              "const ok = pm.response.code === 200;",
+              "pm.test(\"HTTP 200\", () => pm.expect(ok).to.be.true);",
+              "const success = body.meta && body.meta.code === 200;",
+              "pm.test(\"2ГИС принял запрос\", () => pm.expect(success).to.be.true);",
+              "const items = ok && success && body.result && Array.isArray(body.result.items) ? body.result.items : [];",
+              "pm.test(\"Есть объекты в result.items\", () => pm.expect(items.length).to.be.above(0));",
+              "pm.test(\"Есть название или адрес\", () => pm.expect(items.some(x => !!(x.full_address_name || x.address_name || x.name))).to.be.true);"
+            ]
+          }
+        }
+      ],
+      "response": []
+    },
+    {
+      "name": "03 · Найти кафе рядом",
+      "request": {
+        "method": "GET",
+        "auth": {
+          "type": "noauth"
+        },
+        "description": "Анна хочет встретиться с друзьями перед фестивалем. Нужен список кафе в пределах 800 м от площадки.\n\nЗапиши итог для 800 м. Измени только radius на 300 и повтори. Что поменялось? Для продолжения верни 800 и снова нажми Send. Если результатов нет, не подставляй старый ID.\n\nСравни result.total и длину result.items. На странице может быть лишь пять карточек. Скрипт возьмёт первый филиал с id. Первый в выдаче не обязательно ближайший.\n\nДокументация — https://docs.2gis.com/api/search/places/reference/3.0/items",
+        "header": [],
+        "url": {
+          "raw": "https://catalog.api.2gis.com/3.0/items?q=кафе&point={{fest_lon}},{{fest_lat}}&radius=800&type=branch&page_size=5&fields=items.point&key={{vault:dgis-key}}",
+          "protocol": "https",
+          "host": [
+            "catalog",
+            "api",
+            "2gis",
+            "com"
+          ],
+          "path": [
+            "3.0",
+            "items"
+          ],
+          "query": [
+            {
+              "key": "q",
+              "value": "кафе",
+              "description": "Что ищем."
+            },
+            {
+              "key": "point",
+              "value": "{{fest_lon}},{{fest_lat}}",
+              "description": "Одна строка. Долгота, затем широта."
+            },
+            {
+              "key": "radius",
+              "value": "800",
+              "description": "Радиус в метрах."
+            },
+            {
+              "key": "type",
+              "value": "branch",
+              "description": "Филиалы организаций."
+            },
+            {
+              "key": "page_size",
+              "value": "5",
+              "description": "До пяти объектов на странице."
+            },
+            {
+              "key": "fields",
+              "value": "items.point",
+              "description": "Просим вернуть координаты объекта."
+            },
+            {
+              "key": "key",
+              "value": "{{vault:dgis-key}}",
+              "description": "Ссылка на секрет в локальном хранилище Postman."
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "[\"fest_place_id\",\"fest_to_lon\",\"fest_to_lat\"].forEach(k => pm.collectionVariables.set(k, \"\"));",
+              "const required = [\"fest_lon\",\"fest_lat\"];",
+              "if (required.some(k => !pm.collectionVariables.get(k))) {",
+              "  console.warn(\"Пропуск. Сначала выполни запрос 01 из этой коллекции.\");",
+              "  pm.execution.skipRequest();",
+              "} else {",
+              "  required.forEach(k => pm.variables.set(k, pm.collectionVariables.get(k)));",
+              "}"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const body = pm.response.json();",
+              "const ok = pm.response.code === 200;",
+              "pm.test(\"HTTP 200\", () => pm.expect(ok).to.be.true);",
+              "const success = body.meta && body.meta.code === 200;",
+              "pm.test(\"2ГИС принял запрос\", () => pm.expect(success).to.be.true);",
+              "const items = ok && success && body.result && Array.isArray(body.result.items) ? body.result.items : [];",
+              "pm.test(\"Есть объекты в result.items\", () => pm.expect(items.length).to.be.above(0));",
+              "const cafe = items.find(x => typeof x.id === \"string\" && x.id.length && x.type === \"branch\");",
+              "pm.test(\"Есть филиал с текстовым ID\", () => pm.expect(!!cafe).to.be.true);",
+              "if (cafe) pm.collectionVariables.set(\"fest_place_id\", cafe.id);"
+            ]
+          }
+        }
+      ],
+      "response": []
+    },
+    {
+      "name": "04 · Открыть конкретный филиал",
+      "request": {
+        "method": "GET",
+        "auth": {
+          "type": "noauth"
+        },
+        "description": "У двух кафе может быть одинаковое название. Для встречи нам нужна та же организация, которую выбрали в 03.\n\nОткрой Variables коллекции. После успешного ответа появятся координаты кафе. Сравни их с координатами площадки. Это разные роли точек, даже когда значения близки.\n\nСверь id и name с выбранной карточкой из 03. Проверь точку. Длинный ID может потерять точность при преобразовании в число, а составной может содержать дополнительные символы.\n\nДокументация — https://docs.2gis.com/api/search/places/reference/3.0/items/byid",
+        "header": [],
+        "url": {
+          "raw": "https://catalog.api.2gis.com/3.0/items/byid?id={{fest_place_id}}&fields=items.point&key={{vault:dgis-key}}",
+          "protocol": "https",
+          "host": [
+            "catalog",
+            "api",
+            "2gis",
+            "com"
+          ],
+          "path": [
+            "3.0",
+            "items",
+            "byid"
+          ],
+          "query": [
+            {
+              "key": "id",
+              "value": "{{fest_place_id}}",
+              "description": "Полный ID выбранного филиала. Сохрани как текст."
+            },
+            {
+              "key": "fields",
+              "value": "items.point",
+              "description": "Просим вернуть координаты объекта."
+            },
+            {
+              "key": "key",
+              "value": "{{vault:dgis-key}}",
+              "description": "Ссылка на секрет в локальном хранилище Postman."
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "[\"fest_to_lon\",\"fest_to_lat\"].forEach(k => pm.collectionVariables.set(k, \"\"));",
+              "const required = [\"fest_place_id\"];",
+              "if (required.some(k => !pm.collectionVariables.get(k))) {",
+              "  console.warn(\"Пропуск. Сначала выполни запрос 03 из этой коллекции.\");",
+              "  pm.execution.skipRequest();",
+              "} else {",
+              "  required.forEach(k => pm.variables.set(k, pm.collectionVariables.get(k)));",
+              "}"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const body = pm.response.json();",
+              "const ok = pm.response.code === 200;",
+              "pm.test(\"HTTP 200\", () => pm.expect(ok).to.be.true);",
+              "const success = body.meta && body.meta.code === 200;",
+              "pm.test(\"2ГИС принял запрос\", () => pm.expect(success).to.be.true);",
+              "const items = ok && success && body.result && Array.isArray(body.result.items) ? body.result.items : [];",
+              "pm.test(\"Есть объекты в result.items\", () => pm.expect(items.length).to.be.above(0));",
+              "const valid = p => p && Number.isFinite(p.lon) && Math.abs(p.lon) <= 180 && Number.isFinite(p.lat) && Math.abs(p.lat) <= 90;",
+              "function savePoint(p, prefix) { [\"lon\", \"lat\"].forEach(k => pm.collectionVariables.set(prefix + k, String(p[k]))); }",
+              "const place = items.find(x => x.id === pm.collectionVariables.get(\"fest_place_id\") && valid(x.point));",
+              "pm.test(\"Совпадают ID и есть точка кафе\", () => pm.expect(!!place).to.be.true);",
+              "if (place) savePoint(place.point, \"fest_to_\");"
+            ]
+          }
+        }
+      ],
+      "response": []
+    },
+    {
+      "name": "05 · Рассчитать маршрут на машине",
+      "request": {
+        "method": "POST",
+        "auth": {
+          "type": "noauth"
+        },
+        "description": "Анна выезжает из заданной учебной точки в Москве в выбранное кафе. Нужно показать километры и время поездки. Это задача для Routing API.\n\nОткрой Body → raw → JSON. Координаты после подстановки должны быть числами без кавычек, с десятичной точкой. В Headers проверь Content-Type = application/json. Для демо выбери маршрут короче 50 км.\n\nДля успешного ответа проверь type = result и status = OK. Открой result[0]. В этом API result сам является массивом. У варианта маршрута найди total_distance в метрах и total_duration в секундах.\n\nДокументация — https://docs.2gis.com/api/navigation/routing/start",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "https://routing.api.2gis.com/routing/7.0.0/global?key={{vault:dgis-key}}",
+          "protocol": "https",
+          "host": [
+            "routing",
+            "api",
+            "2gis",
+            "com"
+          ],
+          "path": [
+            "routing",
+            "7.0.0",
+            "global"
+          ],
+          "query": [
+            {
+              "key": "key",
+              "value": "{{vault:dgis-key}}",
+              "description": "Ссылка на секрет в локальном хранилище Postman."
+            }
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"points\": [\n    { \"type\": \"stop\", \"lon\": 37.582591, \"lat\": 55.775364 },\n    { \"type\": \"stop\", \"lon\": {{fest_to_lon}}, \"lat\": {{fest_to_lat}} }\n  ],\n  \"transport\": \"driving\",\n  \"route_mode\": \"fastest\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const required = [\"fest_to_lon\",\"fest_to_lat\"];",
+              "if (required.some(k => !pm.collectionVariables.get(k))) {",
+              "  console.warn(\"Пропуск. Сначала выполни запрос 04 из этой коллекции.\");",
+              "  pm.execution.skipRequest();",
+              "} else {",
+              "  required.forEach(k => pm.variables.set(k, pm.collectionVariables.get(k)));",
+              "}"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const body = pm.response.json();",
+              "const ok = pm.response.code === 200;",
+              "pm.test(\"HTTP 200\", () => pm.expect(ok).to.be.true);",
+              "const route = body.type === \"result\" && body.status === \"OK\" && Array.isArray(body.result) && body.result[0];",
+              "pm.test(\"Есть длина и время поездки\", () => pm.expect(ok && !!route && Number.isFinite(route.total_distance) && route.total_distance >= 0 && Number.isFinite(route.total_duration) && route.total_duration >= 0).to.be.true);"
+            ]
+          }
+        }
+      ],
+      "response": []
+    }
+  ]
+}

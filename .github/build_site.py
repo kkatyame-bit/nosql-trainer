@@ -24,6 +24,7 @@ studio/Dockerfile studio/lab.js studio/compose.yaml studio/start.cmd studio/full
 studio/stop.cmd studio/README.md
 """.split())
 FILES.update(f"{m}/{f}" for m in MODULES for f in ("index.html", "task.md", "workbook.pdf"))
+FILES.update(("integrations/2gis.html", "integrations/2gis.postman_collection.json"))
 
 
 def require(condition, error):

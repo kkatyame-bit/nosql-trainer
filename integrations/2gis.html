@@ -1,0 +1,186 @@
+<!doctype html><html lang="ru"><head>
+ <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+ <meta name="referrer" content="no-referrer"><title>До фестиваля · 2ГИС в Postman</title><style>*{box-sizing:border-box}body{margin:0;background:#f3f6f9;color:#142e45;font:16px/1.53 'Segoe UI',system-ui,sans-serif}
+[hidden]{display:none!important}.wrap{width:min(1160px,94%);margin:auto}header{background:#fff;border-bottom:1px solid #dfe6ea}header nav,.hero,.foot,.url,.tabs,.raw,#steps a{display:flex;align-items:center;gap:14px}header nav{min-height:60px;font-size:.92rem;font-weight:650}header nav span{margin:auto;color:#536879}
+h1,h2,h3,p{margin:0}h1,h2,h3{letter-spacing:-.03em;line-height:1.15}h1{font-size:clamp(1.7rem,3vw,2.4rem)}h2{font-size:clamp(1.4rem,2.6vw,1.94rem)}h3{margin:20px 0 9px}p{margin:12px 0}li{margin:8px 0}ol{padding-left:23px}
+a{color:#155694;text-underline-offset:3px}button,a,summary{cursor:pointer}button,.btn{font:650 .91rem/1.28 'Segoe UI',system-ui,sans-serif;text-decoration:none;background:white;color:#184a71;padding:9px 13px;border:1px solid #bdceda;border-radius:10px;display:inline-block}button:hover,.btn:hover{filter:brightness(.93)}.btn{background:#006b5d;color:white;border:0;padding:12px 16px}
+:focus-visible{outline:3px solid #ff9445;outline-offset:3px}
+.hero{margin:20px 0 18px;padding:27px 32px;background:#102e47;color:white;border-radius:22px;gap:30px;justify-content:space-between}
+.hero svg{width:28%;min-width:215px}.hero p{margin:12px 0 19px;max-width:680px;color:#e0edf5}.hero .btn{background:#91f5d6;color:#12383a}.light{color:white;margin-left:20px;font-size:.94rem}
+.over{font-size:.77rem;letter-spacing:.085em;text-transform:uppercase;font-weight:740;color:#006c5f;margin-bottom:8px}.hero .over{color:#90f3d9}
+.layout{display:grid;grid-template-columns:255px minmax(0,1fr);align-items:start;gap:19px}
+aside,article,#help{background:white;border:1px solid #d7e2e8;border-radius:18px;padding:24px;min-width:0;overflow-wrap:anywhere}
+aside{padding:18px 14px;position:sticky;top:10px}aside p,aside .over{margin:6px 9px 12px}aside p,small,footer{font-size:.87rem;color:#4c657a}aside p{margin-top:16px}
+#steps a{color:#24435e;text-decoration:none;font-size:.91rem;padding:8px;border-radius:11px;gap:9px;font-weight:600}#steps a:hover{background:#eef3f6}#steps a span{display:inline-grid;place-items:center;background:#e8eff5;width:29px;height:29px;border-radius:9px;font-size:.8rem}#steps [aria-current=step]{background:#e2f6ee;color:#00685b}#steps [aria-current=step] span{background:#006d5c;color:white}
+.note,.warn{background:#e7f7f2;border-left:4px solid #28947a;padding:14px 18px;margin:17px 0;border-radius:8px}.warn{background:#fff3df;border-color:#e98a4a}.note p{margin:5px 0 0}
+#work,#help{scroll-margin:14px}.foot{justify-content:space-between;margin:16px 3px;flex-wrap:wrap}#next{margin-left:auto}
+.kv{display:grid;grid-template-columns:minmax(105px,1fr) 3fr;gap:12px}
+code,pre{font: .92em/1.5 Consolas,monospace;color:#144a6b;white-space:pre-wrap;overflow-wrap:anywhere}
+.kv code,p code,li code,summary code{background:#edf3f7;padding:2px 4px;border-radius:4px}
+.request{border:1px solid #ccdae4;border-radius:13px;margin:16px 0 6px;overflow:hidden}
+.url{background:#102e47;color:white;padding:13px;gap:10px}.url code{color:white;flex:1}.url button{background:#254b67;border-color:#55748d;color:white;font-size:.84rem}
+.verb{color:#86eec7}.verb.POST{color:#ffd196}
+.tabs{gap:4px;border-bottom:1px solid #dde7ed}.tabs button{border:0;border-bottom:3px solid transparent;border-radius:0;color:#41596b;padding:12px 14px}.tabs [aria-pressed=true]{border-color:#e97337;color:#142e45}
+.param,.mapping>div{display:grid;grid-template-columns:15% 39% minmax(0,1fr);gap:10px;padding:11px 14px;font-size:.92rem;border-bottom:1px solid #e1eaef;align-items:start}
+.param code{color:#006255;font-size:.97em}.param span{color:#3f596d}.param:last-child{border:0}.head{background:#f1f5f8}
+#sample p,.raw{margin:12px 15px}.raw{justify-content:space-between}pre{padding:14px;background:#f3f7fb;margin:0}
+.mapping>div{grid-template-columns:minmax(0,1fr) 22px minmax(0,1fr);align-items:center}.mapping i{color:#0b8d72;font-size:1.3rem}
+details{margin-top:15px}summary{font-weight:680;color:#18527e}
+#sheet{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}label{font-weight:650;font-size:.93rem}input{display:block;width:100%;margin-top:5px;border:1px solid #b5c8d6;padding:10px;font:inherit;border-radius:10px}
+#calc{color:#006957;font-weight:650}footer.wrap{padding:18px 0 32px}
+@media(max-width:850px){.layout{grid-template-columns:1fr;gap:12px}aside{position:static;padding:11px}aside p{margin:6px 9px}#steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}#steps a{padding:6px;gap:5px}.hero{padding:20px}.hero svg{min-width:160px}.url{flex-wrap:wrap}}
+@media(max-width:620px){header nav{justify-content:space-between}header nav span{display:none}.hero{margin:10px 0;display:block;padding:18px}.hero svg{display:none}.hero .btn{display:block;text-align:center}.light{display:inline-block;margin:12px 0 0}#steps{grid-template-columns:repeat(2,minmax(0,1fr))}#steps a{font-size:.8rem;padding:4px}#steps a span{flex:none;width:24px;height:24px}article,#help{padding:16px}.tabs button{font-size:.82rem;padding:10px 8px}.url code{min-width:65%;font-size:.81rem}.url button{padding:7px}.param{grid-template-columns:30% minmax(0,1fr);gap:5px;padding:9px 11px}.head b:last-child{display:none}.param span{grid-column:span 2;font-size:.84rem}.mapping>div{grid-template-columns:1fr;gap:3px}.mapping i{display:none}.kv{grid-template-columns:1fr;gap:5px}#sheet{grid-template-columns:1fr}.foot{font-size:.86rem}.foot .btn{padding:10px}.note,.warn{padding:11px 13px}}</style></head>
+ <body><header><nav class="wrap"><a href="index.html">← Интеграции</a><span>Городской фестиваль</span><a href="#help">Если не работает</a></nav></header>
+ <main class="wrap">
+ <section class="hero"><div><div class="over">Внешний API · 45 минут · без Docker</div>
+ <h1>Где встретимся до фестиваля?</h1>
+ <p>Анна едет в московское кафе перед концертом. Твоя задача — получить адрес и время в пути из 2ГИС. Отправлять запросы будем из Postman.</p>
+ <a class="btn" href="2gis.postman_collection.json" download>↓ Скачать коллекцию Postman</a>
+ <a class="light" href="#finish">Что сдавать</a></div><svg viewBox="0 0 280 140" aria-hidden="true">
+<defs><pattern id="grid" width="70" height="48" patternUnits="userSpaceOnUse" patternTransform="rotate(-16)">
+<rect width="64" height="41" rx="6" fill="#204961"/><rect width="25" height="41" rx="6" fill="#25516a"/></pattern></defs>
+<rect width="280" height="140" rx="18" fill="url(#grid)"/><path d="M75 0Q62 44 131 76T220 140" fill="none" stroke="#367595" stroke-width="15"/>
+<path d="M41 107 97 91 88 58 154 39 166 75 229 57" fill="none" stroke="#81f6cc" stroke-linejoin="round" stroke-width="5"/>
+<circle cx="41" cy="107" r="8" fill="#f3fbff" stroke="#148271" stroke-width="4"/><circle cx="166" cy="75" r="6" fill="#0c4651" stroke="#81f6cc" stroke-width="3"/>
+<path d="M229 60Q193 29 213 14A24 24 0 0 1 245 14Q265 29 229 60" fill="#ff9c6c"/><circle cx="229" cy="28" r="8" fill="#0e2e47"/>
+<g fill="white" font-size="12" font-weight="650"><text x="19" y="130">Старт</text><text x="177" y="91">Кафе</text><text x="19" y="26">Фестиваль</text></g>
+<circle cx="88" cy="58" r="7" stroke="#fff" stroke-width="3" fill="#088273"/></svg></section>
+ <div class="layout"><aside><div class="over">Маршрут занятия</div><nav id="steps"></nav>
+ <p>Настоящие запросы идут из твоего Postman в 2ГИС. Сайт показывает инструкцию. Ключ сюда не вводи.</p></aside>
+ <div id="work">
+ <article id="start" hidden><div class="over">Подготовка · 5 минут</div><h2>Открой запрос в Postman</h2>
+ <p>Postman — приложение для отправки запросов к сервисам. Коллекция — папка с готовыми запросами и проверками. Первый опыт можно выполнить без ключа 2ГИС.</p>
+ <ol><li><a href="https://www.postman.com/downloads/" target="_blank" rel="noopener noreferrer">Скачай Postman Desktop ↗</a> для своей системы, запусти установщик и открой приложение. Войди или зарегистрируйся. Открой своё рабочее пространство <b>Workspace</b>.</li>
+ <li><a href="2gis.postman_collection.json" download>Скачай файл 2gis.postman_collection.json</a>. Сохрани его как JSON. Если браузер показывает текст, выбери «Сохранить ссылку как…» на кнопке загрузки. В учебном архиве файл лежит в Student → integrations.</li>
+ <li>В Postman выбери <b>Use resources or import → Import</b> или кнопку <b>Import</b>. Перетащи JSON в окно импорта. Если появится подтверждение, нажми Import.</li>
+ <li>В левой панели <b>Collections</b> раскрой <b>Фестиваль · 2ГИС в Postman</b>. Проверь, что видишь запросы с 00 по 05. Оставь <b>No environment</b>. Внешнее окружение здесь не нужно.</li></ol>
+ <div class="note"><b>До создания ключа.</b> Бесплатный демо-ключ можно создать только один раз. Он действует месяц со дня создания. У сервисов есть лимиты. Дождись практики и проверь, нет ли у тебя действующего ключа. Платная подписка для занятия не требуется. <a href="https://docs.2gis.com/platform-manager/demo-key" target="_blank" rel="noopener noreferrer">Условия 2ГИС ↗</a></div>
+ <details><summary>Я впервые вижу API. Что куда отправляется?</summary>
+ <p><b>Postman → 2ГИС → Postman.</b> Вверху собираешь запрос. После нажатия Send внизу появляется ответ. Каждая отправка с ключом может расходовать лимит.</p>
+ <p><b>GET</b> запрашивает данные. В 01 адрес площадки идёт в списке параметров <b>Params</b>. <b>POST</b> в 05 просит рассчитать маршрут. Точки отправляются в <b>Body</b> в формате JSON. Здесь POST выполняет расчёт и не создаёт заказ.</p>
+ <p><b>URL</b> указывает, куда обратиться. В адресе <code>https://catalog.api.2gis.com/3.0/items</code> домен <code>catalog.api.2gis.com</code> ведёт к каталогу, путь <code>/3.0/items</code> задаёт операцию. Params добавляет строку после вопросительного знака. В <b>Headers</b> передаются служебные поля.</p>
+ <p><b>JSON</b> — запись из полей и списков. В <code>result.items[0].name</code> сначала открой result, потом список items, затем первый элемент и его поле name. Двойные фигурные скобки в запросах Postman обозначают подстановку значения.</p></details>
+ <p>Вызывай запросы по одному через <b>Send</b>. Сначала попробуй предсказать результат. <a href="https://learning.postman.com/docs/getting-started/importing-and-exporting/importing-data/" target="_blank" rel="noopener noreferrer">Инструкция по импорту ↗</a></p>
+ </article>
+ <article id="key" hidden><div class="over">Настройка · 7 минут</div><h2>Получи и сохрани API-ключ</h2>
+ <p>Ключ 2ГИС даёт доступ к сервисам и связан с лимитами аккаунта. 2ГИС ожидает его в параметре <code>key</code> в URL. В Postman оставь <b>Authorization → No Auth</b>. Поле Bearer Token здесь не используется.</p>
+ <h3>1. В кабинете 2ГИС</h3>
+ <ol><li>Войди или зарегистрируйся в <a href="https://platform.2gis.ru/ru/" target="_blank" rel="noopener noreferrer">Менеджере Платформы ↗</a>. На «Главной» нажми <b>Создать демо-ключ</b>. Назови его «Фестиваль» и нажми <b>Создать</b>. Если ключ уже есть, открой «Ключи API».</li>
+ <li>Проверь, что ключ активен и доступны <b>Geocoder API</b>, <b>Places API</b> и <b>Routing API</b>. Используй доступ к HTTP API. Ключ с ограничением только для мобильного SDK не подойдёт. Скопируй значение ключа. <a href="https://docs.2gis.com/platform-manager/subscription/managing-keys" target="_blank" rel="noopener noreferrer">Статус и ограничения ↗</a></li></ol>
+ <div class="note">Демо-ключ создаётся однократно и действует один месяц. <a href="https://docs.2gis.com/platform-manager/demo-key" target="_blank" rel="noopener noreferrer">Правила и лимиты ↗</a>. Если доступ исчерпан, сообщи преподавателю. Не покупай подписку и не бери чужой ключ. Можно разобрать 00 и выполнить проектирование по документации.</div>
+ <h3>2. В настольном Postman</h3>
+ <ol><li>Снизу нажми <b>Vault → Local Vault</b>. При первом открытии сохрани ключ разблокировки хранилища в безопасном месте. Он открывает сам Vault. Ключ API из 2ГИС добавляется отдельно.</li>
+ <li>В пустой строке создай секрет по таблице ниже. В <b>Value</b> вставь свой ключ 2ГИС без кавычек, пробелов и префикса <code>key=</code>.</li></ol>
+ <div class="kv"><b>Key</b><code>dgis-key</code><b>Value</b><span>Только в Local Vault</span><b>Allowed domains</b><code>catalog.api.2gis.com, routing.api.2gis.com</code></div>
+ <h3>3. Проверь подстановку</h3>
+ <p>Открой запрос 01 → <b>Params</b>. У строки <code>key</code> должно быть значение <code>{{vault:dgis-key}}</code>. В файле сохранена только эта ссылка. Подстановка происходит при отправке. Отдельное разрешение скриптам на чтение Vault для этой коллекции не нужно.</p>
+ <div class="warn">Не вставляй настоящий ключ в коллекцию, учебный сайт или чат. Не показывай полный URL, консоль, историю, снимки экрана с секретом или экспорт Vault. Перед демонстрацией сверни Vault.</div>
+ <p><a href="https://learning.postman.com/docs/use/postman-vault/postman-vault-key/" target="_blank" rel="noopener noreferrer">Открыть Vault ↗</a> · <a href="https://learning.postman.com/docs/use/postman-vault/manage-vault-secrets" target="_blank" rel="noopener noreferrer">Создать секрет ↗</a> · <a href="https://learning.postman.com/docs/use/postman-vault/use-vault-secrets" target="_blank" rel="noopener noreferrer">Синтаксис ссылки ↗</a></p>
+ </article>
+ <article id="lesson" hidden></article>
+ <article id="finish" hidden>
+ <div class="over">Самостоятельно · 10 минут</div><h2>Собери новую ручку по документации</h2>
+ <p>Ручка — это HTTP-метод и адрес операции. До сих пор ты вызывал готовые операции 2ГИС. Теперь собери ещё один запрос с нуля, без копирования запроса 03.</p>
+ <ol><li>Открой <a href="https://docs.2gis.com/api/search/places/reference/3.0/items" target="_blank" rel="noopener noreferrer">справочник GET /3.0/items ↗</a>. Найди <code>q</code>, <code>point</code>, <code>radius</code>, <code>type</code> и <code>page_size</code>. Запиши, какие типы они принимают и в каких единицах задан радиус.</li>
+ <li>Создай новый HTTP Request в той же коллекции. Найди аптеки в пределах 1000 м от площадки. Выведи до трёх объектов. Передай ключ ссылкой на Vault. Проверь поля ответа и сравни с поиском кафе.</li>
+ <li>Спроектируй для приложения фестиваля собственную ручку <code>GET /festivals/{id}/meeting-point</code>. Это задание на проектирование. Предложи поля ответа, типы и единицы, поведение при пустой выдаче и недоступности поставщика. Какие параметры скроешь от телефона?</li></ol>
+ <h3>Лист результатов</h3><p>Заполни числа из Postman. Сайт не видит твоих ответов. Можно скачать и пустой бланк. Затем открой TXT и допиши ответы на вопросы. Не вставляй ключ или исходный URL.</p>
+ <div id="sheet"></div><p id="calc" aria-live="polite"></p><button class="btn" id="download">Скачать лист TXT</button>
+ <p>Сдай преподавателю дополненный TXT. Для 00 укажи два статуса. Для 01–04 объясни связь полей, изменения при смене радиуса и выбор филиала. Для 05 покажи пересчёт единиц. Добавь свой запрос с параметрами без секрета и контракт приложения.</p>
+ <p>Нужен повтор? <a href="#03">Вернуться к поиску кафе</a>.</p></article>
+ <div class="foot"><a id="back"></a><a class="btn" id="next"></a></div>
+ <details id="help"><summary>Ошибка или пустой ответ. Что проверить?</summary>
+ <p><b>Нет ответа.</b> В настольном приложении проверь интернет, VPN или прокси, имя хоста и HTTPS. Если ты в веб-версии, перейди в настольное приложение. Не отключай проверку сертификатов.</p>
+ <p><b>Пропуск, красные переменные, остались фигурные скобки.</b> Разблокируй Local Vault. Проверь имя секрета и два домена. Открой саму коллекцию → Variables. Для 02 и 03 нужны координаты из 01, для 04 нужен ID из 03, для 05 — точка из 04. Выполни предыдущий запрос именно из коллекции. При пустых переменных скрипт может остановить отправку. При повторном поиске старые зависимые значения очищаются.</p>
+ <p><b>HTTP 200, но нет объектов.</b> У поиска проверь <code>meta.code</code> и <code>meta.error.message</code>. При 400 проверь имена, регистр, параметры и <code>key</code>. При 403 проверь доступность конкретного API и лимиты. При 404 или пустом списке проверь город, тип и радиус. Не обращайся к первому элементу пустого массива. <a href="https://docs.2gis.com/api/search/places/troubleshooting" target="_blank" rel="noopener noreferrer">Разбор ошибок 2ГИС ↗</a></p>
+ <p><b>Расчёт маршрута не получился.</b> Убедись, что выбран POST и хост routing.api.2gis.com. Проверь статус HTTP, поля type и message. При 403 проверь ключ и право на Routing API. Сократи маршрут до 50 км, проверь точки, заголовок и формат чисел. <a href="https://docs.2gis.com/api/navigation/routing/reference/routing" target="_blank" rel="noopener noreferrer">Поля Routing API ↗</a></p>
+ <p><b>Лимит, таймаут или сбой сервера.</b> Остановись, проверь квоту. Не запускай коллекцию по кругу. При временной недоступности повтори позже. Если доступен только поиск, сдай его реальные результаты и отдельно отметь, что маршрут не рассчитан.</p>
+ <p><a href="https://learning.postman.com/docs/use/send-requests/create-requests/parameters" target="_blank" rel="noopener noreferrer">Как отправлять Params и Body в Postman ↗</a></p></details>
+ </div></div></main><footer class="wrap">2ГИС · учебный кейс городского фестиваля. Схема пути условная. <a href="../studio/index.html">Все практикумы</a></footer>
+ <script>'use strict';
+const flow=[{"title":"Проверить отказ","short":"Без ключа","path":"3.0/items/geocode","doc":"https://docs.2gis.com/api/search/places/troubleshooting","why":"До регистрации убедись, что Postman видит сервер 2ГИС. Отправим заведомо неполный запрос. Сможет ли Анна увидеть адрес, если HTTP показывает 200?","params":[["q","Moscow","Контрольный поиск. Параметр key намеренно отсутствует."],["fields","items.point","Просим вернуть координаты объекта."]],"see":"Сравни HTTP-статус над ответом с meta.code в JSON. В нашей проверке пришли HTTP 200 и meta.code 400. В meta.error.message указано ошибочное поле key. Формулировка может измениться.","action":"Нажми Send один раз. Внизу открой Body, затем Test Results. Зелёная проверка в этом опыте означает, что сервис ожидаемо отказал. Переходи к настройке ключа.","mapping":[["HTTP 200","Сервер ответил"],["meta.code = 400","Запрос отвергнут"],["meta.error.message","Проверить параметр key"]],"needs":[],"clear":[],"method":"GET","host":"catalog.api.2gis.com","base":"https://catalog.api.2gis.com/3.0/items/geocode","url":"https://catalog.api.2gis.com/3.0/items/geocode?q=Moscow&fields=items.point"},{"title":"Найти площадку по адресу","short":"Адрес","path":"3.0/items/geocode","doc":"https://docs.2gis.com/api/search/geocoder/overview","why":"Фестиваль пройдёт рядом с московским садом «Эрмитаж». Организаторы передали адрес текстом, а для поиска кафе вокруг площадки нужна точка на карте.","params":[["q","Москва, улица Каретный Ряд, 3","Текст адреса. Используй публичную площадку."],["fields","items.point","Просим вернуть координаты объекта."],["key","{{vault:dgis-key}}","Ссылка на секрет в локальном хранилище Postman."]],"see":"В Body раскрой result → items → первый объект с point. Проверь название, город и адрес. В Москве долгота около 37, широта около 55. Если выбран другой город, уточни q и отправь ещё раз.","action":"Сначала собери GET вручную по таблице. Затем отправь 01 из коллекции. Встроенный скрипт сохранит обе координаты в Variables коллекции. Вручную созданный запрос этого не делает.","mapping":[["result.items[i].point.lon","fest_lon → долгота"],["result.items[i].point.lat","fest_lat → широта"]],"needs":[],"clear":["fest_lon","fest_lat","fest_place_id","fest_to_lon","fest_to_lat"],"method":"GET","host":"catalog.api.2gis.com","base":"https://catalog.api.2gis.com/3.0/items/geocode","url":"https://catalog.api.2gis.com/3.0/items/geocode?q=Москва, улица Каретный Ряд, 3&fields=items.point&key={{vault:dgis-key}}"},{"title":"Проверить адрес по точке","short":"Проверка","path":"3.0/items/geocode","doc":"https://docs.2gis.com/api/search/geocoder/overview","why":"Поддержка просит проверить, к какому адресу ведёт метка. Используй координаты из 01 вместо строки адреса.","params":[["lon","{{fest_lon}}","Долгота из 01."],["lat","{{fest_lat}}","Широта из 01."],["fields","items.address,items.full_address_name","Добавляем детали адреса."],["key","{{vault:dgis-key}}","Ссылка на секрет в локальном хранилище Postman."]],"see":"Проверь result.items[0].full_address_name, address_name или name. Если ответы отличаются, сравни город и дом, посмотри соседние объекты. Обратный поиск не обязан воспроизводить исходную строку.","action":"В Params должны быть две отдельные строки lon и lat. Параметр q здесь не нужен. Сделай вывод, можно ли передать точку гостям.","mapping":[["fest_lon + fest_lat","Поиск по координатам"],["result.items[0]","Сверка с адресом площадки"]],"needs":["fest_lon","fest_lat"],"clear":[],"method":"GET","host":"catalog.api.2gis.com","base":"https://catalog.api.2gis.com/3.0/items/geocode","url":"https://catalog.api.2gis.com/3.0/items/geocode?lon={{fest_lon}}&lat={{fest_lat}}&fields=items.address,items.full_address_name&key={{vault:dgis-key}}"},{"title":"Найти кафе рядом","short":"Кафе","path":"3.0/items","doc":"https://docs.2gis.com/api/search/places/reference/3.0/items","why":"Анна хочет встретиться с друзьями перед фестивалем. Нужен список кафе в пределах 800 м от площадки.","params":[["q","кафе","Что ищем."],["point","{{fest_lon}},{{fest_lat}}","Одна строка. Долгота, затем широта."],["radius","800","Радиус в метрах."],["type","branch","Филиалы организаций."],["page_size","5","До пяти объектов на странице."],["fields","items.point","Просим вернуть координаты объекта."],["key","{{vault:dgis-key}}","Ссылка на секрет в локальном хранилище Postman."]],"see":"Сравни result.total и длину result.items. На странице может быть лишь пять карточек. Скрипт возьмёт первый филиал с id. Первый в выдаче не обязательно ближайший.","action":"Запиши итог для 800 м. Измени только radius на 300 и повтори. Что поменялось? Для продолжения верни 800 и снова нажми Send. Если результатов нет, не подставляй старый ID.","mapping":[["result.total","Всего найдено"],["result.items[i].id","fest_place_id → в 04 как строка"]],"needs":["fest_lon","fest_lat"],"clear":["fest_place_id","fest_to_lon","fest_to_lat"],"method":"GET","host":"catalog.api.2gis.com","base":"https://catalog.api.2gis.com/3.0/items","url":"https://catalog.api.2gis.com/3.0/items?q=кафе&point={{fest_lon}},{{fest_lat}}&radius=800&type=branch&page_size=5&fields=items.point&key={{vault:dgis-key}}"},{"title":"Открыть конкретный филиал","short":"Карточка","path":"3.0/items/byid","doc":"https://docs.2gis.com/api/search/places/reference/3.0/items/byid","why":"У двух кафе может быть одинаковое название. Для встречи нам нужна та же организация, которую выбрали в 03.","params":[["id","{{fest_place_id}}","Полный ID выбранного филиала. Сохрани как текст."],["fields","items.point","Просим вернуть координаты объекта."],["key","{{vault:dgis-key}}","Ссылка на секрет в локальном хранилище Postman."]],"see":"Сверь id и name с выбранной карточкой из 03. Проверь точку. Длинный ID может потерять точность при преобразовании в число, а составной может содержать дополнительные символы.","action":"Открой Variables коллекции. После успешного ответа появятся координаты кафе. Сравни их с координатами площадки. Это разные роли точек, даже когда значения близки.","mapping":[["fest_place_id","id в запросе 04"],["result.items[i].point.lon","fest_to_lon → в 05"],["result.items[i].point.lat","fest_to_lat → в 05"]],"needs":["fest_place_id"],"clear":["fest_to_lon","fest_to_lat"],"method":"GET","host":"catalog.api.2gis.com","base":"https://catalog.api.2gis.com/3.0/items/byid","url":"https://catalog.api.2gis.com/3.0/items/byid?id={{fest_place_id}}&fields=items.point&key={{vault:dgis-key}}"},{"title":"Рассчитать маршрут на машине","short":"Маршрут","path":"routing/7.0.0/global","doc":"https://docs.2gis.com/api/navigation/routing/start","why":"Анна выезжает из заданной учебной точки в Москве в выбранное кафе. Нужно показать километры и время поездки. Это задача для Routing API.","params":[["key","{{vault:dgis-key}}","Ссылка на секрет в локальном хранилище Postman."]],"body":"{\n  \"points\": [\n    { \"type\": \"stop\", \"lon\": 37.582591, \"lat\": 55.775364 },\n    { \"type\": \"stop\", \"lon\": {{fest_to_lon}}, \"lat\": {{fest_to_lat}} }\n  ],\n  \"transport\": \"driving\",\n  \"route_mode\": \"fastest\"\n}","see":"Для успешного ответа проверь type = result и status = OK. Открой result[0]. В этом API result сам является массивом. У варианта маршрута найди total_distance в метрах и total_duration в секундах.","action":"Открой Body → raw → JSON. Координаты после подстановки должны быть числами без кавычек, с десятичной точкой. В Headers проверь Content-Type = application/json. Для демо выбери маршрут короче 50 км.","mapping":[["points[0] → points[1]","Старт → кафе"],["result[0].total_distance","Метры ÷ 1000 → км"],["result[0].total_duration","Секунды ÷ 60 → минуты"]],"needs":["fest_to_lon","fest_to_lat"],"clear":[],"method":"POST","host":"routing.api.2gis.com","base":"https://routing.api.2gis.com/routing/7.0.0/global","url":"https://routing.api.2gis.com/routing/7.0.0/global?key={{vault:dgis-key}}"}];
+const $=s=>document.querySelector(s);
+const steps=['start','00','key','01','02','03','04','05','finish'];
+const labels={start:'Установить Postman',key:'Добавить ключ',finish:'Сдать работу'};
+const label=s=>labels[s]||flow[Number(s)].short;
+const esc=t=>String(t).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+function sample(t,tab){
+ const rows=t.params.map(([key,value,reason])=>`<div class="param"><b>${key}</b><code>${esc(value)}</code><span>${reason}</span></div>`).join('');
+ if(tab==='map')return `<p>Поля настоящего ответа ищи в Postman. Здесь показано, как их читать. В записи <code>[i]</code> выбери подходящий элемент массива. Первый элемент имеет индекс <code>[0]</code>.</p>
+ <div class="mapping">${t.mapping.map(([a,b])=>`<div><code>${esc(a)}</code><i>→</i><b>${b}</b></div>`).join('')}</div>`;
+ if(tab==='body')return t.body?`<div class="raw">raw · JSON <button data-copy="body">Копировать тело</button></div><pre>${esc(t.body)}</pre><p>В Headers проверь <code>Content-Type</code> со значением <code>application/json</code>. Параметр key остаётся в Params.</p>`:'<p>Для этого GET оставь Body → none. Аргументы идут в строке адреса. Открой Params, чтобы увидеть пары «имя и значение».</p>';
+ return `<div class="param head"><b>Key</b><b>Value</b><b>Для чего</b></div>${rows}`
+}
+function lesson(t,s){
+ return `<div class="over">Запрос ${s} · ${t.body?'Routing API':Number(s)<3?'Geocoder API':'Places API'}</div><h2>${t.title}</h2><p>${t.why}</p>
+ <a href="${t.doc}" target="_blank" rel="noopener noreferrer">Открыть документацию 2ГИС ↗</a>
+ <div class="request">
+ <div class="url"><b class="verb ${t.method}">${t.method}</b><code>${t.base}</code><button data-copy="base">Копировать адрес</button></div>
+ <div class="tabs" role="group" aria-label="Разбор запроса"><button data-tab="params" aria-pressed="true">Params</button><button data-tab="body" aria-pressed="false">Body</button><button data-tab="map" aria-pressed="false">Поля ответа</button></div>
+ <div id="sample">${sample(t,'params')}</div></div>
+ <small id="clip" role="status">Адрес копируется без параметров. Таблица показывает, что ввести в Postman. В готовом запросе параметры уже заполнены.</small>
+ <h3>Твой ход</h3>
+ ${s==='01'?`<ol><li>В Postman выбери <b>New → HTTP</b> или открой новую вкладку «+». Метод слева от адреса — <b>GET</b>. Вставь адрес с кнопки выше в поле URL.</li><li>Под URL открой <b>Params</b>. Перенеси три строки из таблицы в столбцы <b>Key</b> и <b>Value</b>. Поставь галочки слева. Знак вопроса и разделители добавит Postman. Не дублируй их вручную.</li><li>Оставь <b>Body → none</b> и <b>Authorization → No Auth</b>. Нажми <b>Send</b>. В нижней панели открой <b>Body</b> и выбери представление JSON.</li></ol>`:''}
+ <p>${t.action}</p>
+ <div class="note"><b>Что смотреть после Send</b><p>${t.see}</p></div>
+ <details><summary>Как устроена автоматическая проверка?</summary>
+ <p>Открой запрос ${s} → Scripts → Post-response. После ответа скрипт читает JSON и выполняет проверки. Результаты видны во вкладке Test Results. Тесты работают у запросов из коллекции. Сервер не видит саму проверку.</p>
+ <p>${t.needs.length?'В Scripts → Pre-request проверяется наличие '+t.needs.join(', ')+'. Сначала выполни предыдущий шаг.':'Для этого шага не нужны переменные из предыдущих ответов.'} ${t.clear.length?'При повторной отправке предыдущие значения '+t.clear.join(', ')+' будут очищены.':''}</p></details>`
+}
+let current;
+function show(){
+ const slug=location.hash.slice(1);
+ if(slug==='help'&&current){$('#help').open=true;$('#help').scrollIntoView();return}
+ current=steps.includes(slug)?slug:'start';
+ const index=steps.indexOf(current);
+ const selected=labels[current]?current:'lesson';
+ for(const item of document.querySelectorAll('article'))item.hidden=item.id!==selected;
+ if(selected==='lesson')$('#lesson').innerHTML=lesson(flow[Number(current)],current);
+ $('#steps').innerHTML=steps.map(s=>`<a href="#${s}" ${s===current?'aria-current="step"':''}><span>${labels[s]?({key:'✳',finish:'✓',start:'↓'})[s]:s}</span>${label(s)}</a>`).join('');
+ for(const [el,i,dir] of [[$('#next'),index+1,1],[$('#back'),index-1,-1]]){
+  el.hidden=!steps[i];if(!steps[i])continue;
+  el.href='#'+steps[i];el.textContent=dir===1?label(steps[i])+' →':'← '+label(steps[i])
+ }
+ document.title=label(current)+' · 2ГИС в Postman';
+ if(slug==='help'){$('#help').open=true;$('#help').scrollIntoView()}
+ else if(slug&&slug!=='start')$('#work').scrollIntoView({block:'start'});
+ else window.scrollTo(0,0)
+}
+document.addEventListener('click',async e=>{
+ const el=e.target.closest('button,a');if(!el)return;
+ if(el.getAttribute('href')==='#help'){$('#help').open=true;$('#help').scrollIntoView();e.preventDefault();return}
+ if(el.dataset.tab){
+  for(const btn of document.querySelectorAll('[data-tab]'))btn.setAttribute('aria-pressed',el===btn);
+  $('#sample').innerHTML=sample(flow[Number(current)],el.dataset.tab)
+ }
+ if(el.dataset.copy){
+  const value=flow[Number(current)][el.dataset.copy],target=$('#clip');
+  try{await navigator.clipboard.writeText(value);target.textContent=el.dataset.copy==='body'?'Вставь в Body → raw → JSON.':'Вставь в URL. Затем заполни Params.'}
+  catch{target.textContent='Выдели текст запроса и скопируй вручную с помощью Ctrl+C или ⌘C.'}
+ }
+});
+const fields=['00 · HTTP','00 · meta.code','03 · total для 800 м','03 · total для 300 м','05 · метры','05 · секунды'];
+$('#sheet').innerHTML=fields.map((v,i)=>`<label>${v}<input inputmode="numeric" maxlength="9" id="v${i}" placeholder="—"></label>`).join('');
+const values=()=>fields.map((_,i)=>$('#v'+i).value);
+$('#sheet').oninput=e=>{
+ e.target.value=e.target.value.replace(/\D/g,'').slice(0,9);
+ const [http,code,,,m,s]=values();
+ $('#calc').textContent=[http==='200'&&code.length===3&&code!=='200'?'HTTP и результат операции различаются.':'',m?Number(m)/1000+' км.':'',s?Math.ceil(Number(s)/60)+' мин с округлением вверх.':''].filter(Boolean).join(' ')
+};
+function report(){
+ const vals=values();
+ return ['Фестиваль · 2ГИС в Postman','Впиши пояснения вместо пропусков. Не добавляй ключ, историю или полный URL.',...fields.map((f,i)=>f+' — '+(vals[i]||'___')),$('#calc').textContent,
+ '00. Что означают два статуса? ___',
+ '01–02. Как из адреса получились lon и lat? Куда передал каждое поле? Совпал ли адрес? ___',
+ '03. Чем отличаются total и число карточек? Что изменилось при смене радиуса? ___',
+ '04. Как выбрал филиал? Как проверил, что в ответе он же? Почему ID храню строкой? ___',
+ '05. Метод, заголовок, тело, единицы измерения и расчёт ___',
+ 'Самостоятельный поиск аптек. Путь, параметры и типы без значения key, результат и ссылка на документацию ___',
+ 'Мой контракт GET /festivals/{id}/meeting-point. Поля, типы, единицы, пустой ответ и недоступность 2ГИС ___',
+ 'Что действительно запустил? Какие шаги остались на уровне проекта? ___'].join('\n\n')
+}
+$('#download').onclick=()=>{
+ const blob=new Blob(['\uFEFF',report()],{type:'text/plain;charset=utf-8'});
+ const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='festival-2gis.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)
+};
+addEventListener('hashchange',show);show();</script></body></html>

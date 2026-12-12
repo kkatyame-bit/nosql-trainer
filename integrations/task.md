@@ -541,3 +541,11 @@ gRPC вызывает операцию сервиса по контракту. �
 Как перейти к обновлению за минуту и обработать удаление записи?
 
 [Изнутри](https://kkatyame-bit.github.io/nosql-trainer/integrations/index.html#exchange/inside) · [Сравнить решения](https://kkatyame-bit.github.io/nosql-trainer/integrations/index.html#exchange/choice) · [Открыть опыт](https://kkatyame-bit.github.io/nosql-trainer/integrations/index.html#exchange/lab) · [Материал для углубления](https://learn.microsoft.com/en-us/azure/architecture/patterns/anti-corruption-layer)
+
+## Дополнительный кейс · 2ГИС в Postman
+
+[Открыть занятие](https://kkatyame-bit.github.io/nosql-trainer/integrations/2gis.html) · [Коллекция для импорта](https://kkatyame-bit.github.io/nosql-trainer/integrations/2gis.postman_collection.json) · [Условия демо-ключа](https://docs.2gis.com/platform-manager/demo-key)
+
+Помоги Анне выбрать кафе рядом с площадкой в Москве и рассчитать маршрут. Сначала установи настольный Postman и импортируй коллекцию. Выполни 00 без ключа. Демо-ключ 2ГИС доступен однократно и действует месяц. Создавай его к занятию, храни только в Local Vault как dgis-key. Не передавай секрет с работой.
+
+Пройди 01–05, найди аптеки самостоятельно по документации и опиши контракт приложения. Сдай дополненный TXT из раздела «Сдать работу» на странице занятия. Реальные ответы требуют собственного доступа к API.

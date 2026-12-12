@@ -124,6 +124,11 @@ const server=http.createServer(async(req,res)=>{
   const p=url.pathname;
   if(req.method==='GET'){
    if(p==='/'||p==='/studio/'||p==='/studio/index.html')return send(200,fs.readFileSync('index.html'),'text/html');
+   if(p==='/integrations/2gis.html')return send(200,fs.readFileSync('/course'+p),'text/html');
+   if(p==='/integrations/2gis.postman_collection.json'){
+    res.setHeader('Content-Disposition','attachment; filename="2gis.postman_collection.json"');
+    return send(200,JSON.parse(fs.readFileSync('/course'+p,'utf8')))
+   }
    if(/^\/(integrations|brokers|design)\/(index\.html|task\.md|workbook\.pdf)?$/.test(p)){
     const path='/course'+p+(p.endsWith('/')?'index.html':'');
     return send(200,fs.readFileSync(path),path.endsWith('.pdf')?'application/pdf':path.endsWith('.md')?'text/plain':'text/html')
