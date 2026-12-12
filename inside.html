@@ -429,6 +429,92 @@ dialog h3{margin:19px 0 7px;font-size:1rem}
  .whyBoard h3{font-size:1.12rem}
 }
 
+#viewMode #tradeMode[aria-pressed=false]{background:#e8eaff;color:#273d99;border:1px solid #bec8f2}
+.tcEntry{padding:7px 0;font-weight:650}
+.tcAgain{margin-top:16px;padding-top:12px;border-top:1px solid #41617e;display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;color:#b6cfe5;font-size:.94rem}
+.tcAgain button{background:#193e5d;color:#99fbe0;border-color:#76dfcc}
+.tc{max-width:1180px;margin:0 auto 32px}
+.tcIntro,.tcTop,.tcBottom,.tcLinks,.tcFoot{display:flex;align-items:center;justify-content:space-between;gap:10px 24px;flex-wrap:wrap}
+.tcIntro{margin:20px 0 10px}.tcIntro .eyebrow{margin:0;color:#006657}
+.tcGroup,.tcPros,.tcSides,.tcFlow,.tcSteps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.tcGroup button{display:flex;align-items:center;justify-content:center;gap:10px;text-align:left;min-width:0}
+.tcMenu .tcGroup{grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.tcMenu button{padding:9px 5px}
+.tcMenu span{font-size:.77rem;line-height:24px;width:24px;flex:none;border-radius:50%;text-align:center;background:#e9eff7;color:#364f6c}
+.tcMenu [aria-pressed=true]{background:#1b3d5f;color:white;border-color:#1b3d5f}
+.tcMenu [aria-pressed=true] span{background:#80edd6;color:#113554}
+.tc h1{font-size:clamp(1.5rem,2.4vw,2.12rem);margin:22px 0 7px}
+.tcAsk{color:#344d63;font-size:1.04rem;max-width:1000px}
+.tcPick,.tcAcid,.tcMix,.tcMenu,#tcStage,.tcRun{scroll-margin:10px}
+.tcPick,.tcMix,.tcAcid{margin:16px 0 12px}
+.tcPick button,.tcAcid button{justify-content:flex-start;padding:12px 16px}
+.tcPick svg,.tcMix svg{color:#3856bb;flex-shrink:0}
+.tcPick b,.tcAcid span{display:block;font-size:1.04rem}
+.tcPick small,.tcAcid small{display:block;margin-top:3px;font-weight:450}
+.tcAcid strong{font-size:1.8rem;min-width:36px;text-align:center;color:#3054b4}
+.tcAcid .tcGroup{grid-template-columns:repeat(4,minmax(0,1fr))}
+.tcPick [aria-pressed=true],.tcAcid [aria-pressed=true],.tcMix [aria-pressed=true]{background:#ecf0ff;box-shadow:inset 0 0 0 1px #3856bb;border-color:#3856bb;color:#18378a}
+.tcRun{background:#102b47;color:white;padding:22px 24px;border-radius:18px}
+.tcTag,.tcBottom span{color:#8defd7;font-weight:650;font-size:.88rem;margin-bottom:4px}
+.tcTop>div{flex:1 1 400px}
+.tcRun h2{line-height:1.3;font-size:clamp(1.04rem,1.52vw,1.27rem);letter-spacing:-.012em}
+.tcAct{background:#8ff2d8;color:#0c3940;border-color:transparent;padding:12px 16px;max-width:100%}
+.tcFlow{gap:36px;margin:16px 0 12px}
+.tcSides>div,.tcFlow>div{border:1px solid #4b6986;background:#1a3b5c;border-radius:11px;padding:12px 15px;position:relative;display:flex;flex-direction:column;justify-content:center}
+.tcFlow>div+div:before{content:'→';position:absolute;left:-30px;top:calc(50% - 18px);font-size:24px;color:#75f0d7}
+.tcRun small{color:#b6cfe5;font-size:.9rem}.tcRun strong{margin-top:2px;font-size:1.05rem}
+.tcRun p{color:#def0ff;max-width:1000px}
+.tcSides,.tcPros,.tcMix .tcGroup{grid-template-columns:repeat(2,minmax(0,1fr))}
+.tcPros,.tcSides,.tcSteps{margin:14px 0}
+.tcSides>div:first-child{background:#492f30;border-color:#85533f}
+.tcSides>div:first-child small{color:#ffdabe}
+.tcSides>div:last-child{background:#123f47;border-color:#347e79}
+.tcSides>div:last-child small{color:#9eedd8}
+.tcSteps button{background:#1a3b5c;color:#def0ff;border-color:#547391}
+.tcSteps [aria-pressed=true]{color:white;border-color:#78e8d1;box-shadow:inset 0 -3px #78e8d1}
+.tcBottom{margin-top:16px}
+.tcPros>div,.tcInfo,.tcExplain{padding:15px 19px;background:white;border-radius:14px;border:1px solid var(--border)}
+.tcPros b{color:#006657}.tcPros p{margin-top:4px}
+.tcPros>div:last-child b{color:#9b461a}
+.tcPros>div:first-child{border-top:4px solid #46bba2}.tcPros>div:last-child{border-top:4px solid #eda56f}
+.tcInfo p{margin:12px 0 0}.tcInfo summary{padding:0;font-weight:650;color:#243f94}
+.tcExplain{margin:12px 0}
+.tcLinks{justify-content:flex-start;font-size:.9rem;margin:14px 0}
+.tcFoot{margin-top:20px;padding:18px 22px;background:#dfeaf6;border-radius:14px}
+.tcFoot p{margin-top:4px}.tcFoot a{display:block;font-weight:600}
+@keyframes tcArrive{from{transform:translateY(5px);opacity:.5}to{transform:none;opacity:1}}
+@media(prefers-reduced-motion:no-preference){
+ .tcFlow>div,.tcSides>div{animation:tcArrive .32s ease-out both}
+ .tcFlow>div:nth-child(2){animation-delay:.15s}.tcFlow>div:nth-child(3){animation-delay:.3s}
+}
+@media(max-width:980px){
+ .tcMenu button{gap:4px;font-size:.86rem}
+ .tcAcid button,.tcPick button{padding:10px;gap:6px}.tcAcid strong{min-width:24px}
+ .tcAcid span{font-size:.89rem}
+}
+@media(max-width:740px){
+ .tcMenu .tcGroup,.tcAcid .tcGroup{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .tcMenu .tcGroup button:last-child{grid-column:span 2}
+ .tcMenu button{justify-content:flex-start;padding:7px}.tcMenu span{width:20px;line-height:20px}
+ .tcIntro{gap:2px;margin:10px 0}
+ .tcAsk,.tcRun p,.tcPros p,.tcExplain{font-size:.94rem}
+ .tcRun,.tcPros>div,.tcExplain,.tcFoot,.tcInfo{padding:14px}
+ .tcGroup,.tcPros,.tcMix .tcGroup,.tcSteps,.tcFlow{grid-template-columns:minmax(0,1fr);gap:6px}
+ .tcPick button,.tcMix button{padding:8px 10px;justify-content:flex-start}
+ .tcPick small{font-size:.8rem;margin-top:1px}
+ .tcPick b{font-size:.96rem}
+ .tcSteps button{padding:7px;font-size:.85rem;text-align:left}
+ .tcFlow{gap:20px}
+ .tcFlow>div,.tcSides>div{padding:8px 10px}
+ .tcFlow>div+div:before{content:'↓';top:-23px;left:20px;font-size:16px}
+ .tcRun strong{font-size:.94rem}.tcRun small{font-size:.82rem}
+ .tcTop>div{flex:auto}
+ .tcTop .tcAct{width:100%}
+ .tcBottom{gap:6px}.tcAcid button{padding:9px 5px;gap:3px}.tcAcid strong{font-size:1.25rem}
+ .tc h1{margin-top:16px}
+}
+@media(max-width:640px){#viewMode>div{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
 .rlWrap,.rlDialog{--rlInk:#153451;--rlSea:#006957;color:var(--rlInk);line-height:1.42;text-align:left;overflow-wrap:anywhere;letter-spacing:normal}
 .rlWrap *,.rlDialog *{box-sizing:border-box;min-width:0}
 .rlWrap [hidden],.rlDialog [hidden]{display:none!important}
@@ -516,7 +602,7 @@ body:has(.rlDialog[open]){overflow:hidden}
  <nav><a href="index.html">Клуб</a><a href="architecture.html">Велопрокат</a><a href="architecture.html#guide">Справочник</a><a href="speed.html">Почему медленно?</a></nav>
  <div class="row"><button id="present">Режим занятия</button><button id="cases">Все схемы <span id="position"></span> ▾</button></div></div></header>
  <main class="wrap"><div class="casebar"><div><div class="eyebrow" id="num"></div><h1 id="title"></h1></div><div class="incident" id="incident"></div></div>
- <div id="viewMode"><div role="group" aria-label="Как разобрать случай"><button id="storyMode">На примере</button><button id="diagramMode">Схема базы</button><button id="whyMode" aria-controls="whyPanel" aria-pressed="false">Когда выбирать</button></div><span id="modeHint"></span></div>
+ <div id="viewMode"><div role="group" aria-label="Как разобрать случай"><button id="storyMode">На примере</button><button id="diagramMode">Схема базы</button><button id="whyMode" aria-controls="whyPanel" aria-pressed="false">Когда выбирать</button><button id="tradeMode" aria-controls="whyPanel" aria-pressed="false">Компромиссы и ACID</button></div><span id="modeHint"></span></div>
  <section id="whyPanel" aria-label="Архитектурный выбор" hidden></section>
  <div id="sceneLinks"></div>
  <section id="example" aria-label="Разбор обращения"></section>
@@ -2011,6 +2097,7 @@ const choiceTerms={
 function decisionReference(){
  const heads=['База и задача','В чём выигрыш','Что может пойти не так','Когда пересмотреть'];
  return `<div class="whyReference">
+ <a class="tcEntry" href="#${scene.id}/trade/sale/pg">Одна покупка в трёх базах · сравнить и разобрать ACID →</a>
  <details id="whyTable"><summary>Сравнить 8 баз в таблице</summary>
  <p>Сначала выбери главный вопрос пользователя. Затем проверь риск и стоимость второй системы. Название базы открывает её пример.</p>
  <table aria-label="Сравнение восьми баз данных"><thead><tr>${heads.map(h=>`<th scope="col">${h}</th>`).join('')}</tr></thead>
@@ -2092,6 +2179,7 @@ function renderDesign(){
 function setDesignMode(on){
  $('#sceneLinks').hidden=on;
  $('#whyPanel').hidden=!on;$('.casebar').hidden=on;$('#after').hidden=on;
+ $('#tradeMode').setAttribute('aria-pressed','false');
  $('#whyMode').setAttribute('aria-pressed',on);
  $('#storyMode').setAttribute('aria-pressed',!on&&inStory);
  $('#diagramMode').setAttribute('aria-pressed',!on&&!inStory);
@@ -2110,8 +2198,9 @@ function openDesign(){
  setDesignMode(true);renderDesign();
 }
 function handleDesign(el){
+ if(Tradeoffs.handle(el))return true;
  if(el.id==='whyMode'){
-  if(!whyVisible()){openDesign();designHash('/why');window.scrollTo(0,0)}
+  if(!whyVisible()||Tradeoffs.active()){openDesign();designHash('/why');window.scrollTo(0,0)}
   return true;
  }
  if(!whyVisible())return false;
@@ -2134,6 +2223,324 @@ function handleDesign(el){
  if(el.id==='whyNext'){selectHop((designHop+1)%3);return true}
  return false;
 }
+
+// Сравниваем реализации одного требования. Никаких записей в рабочий стенд.
+const Tradeoffs=(()=>{
+ const sources={
+  pg:['PostgreSQL · ограничения','https://www.postgresql.org/docs/16/ddl-constraints.html'],
+  json:['PostgreSQL · JSONB','https://www.postgresql.org/docs/16/datatype-json.html'],
+  mongo:['MongoDB · границы атомарности','https://www.mongodb.com/docs/manual/core/write-operations-atomicity/'],
+  index:['MongoDB · уникальные индексы','https://www.mongodb.com/docs/manual/core/index-unique/'],
+  redis:['Redis · команда SET','https://redis.io/docs/latest/commands/set/'],
+  exec:['Redis · транзакции','https://redis.io/docs/latest/develop/using-commands/transactions/'],
+  persist:['Redis · сохранение данных','https://redis.io/docs/latest/operate/oss_and_stack/management/persistence/'],
+  A:['PostgreSQL · транзакции','https://www.postgresql.org/docs/16/tutorial-transactions.html'],
+  I:['PostgreSQL · изоляция','https://www.postgresql.org/docs/16/transaction-iso.html'],
+  D:['PostgreSQL · подтверждение записи','https://www.postgresql.org/docs/16/wal-async-commit.html'],
+  outbox:['AWS · доставка из журнала','https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/transactional-outbox.html']
+ };
+ const choices={
+  sale:{
+   tab:'Списать деньги',title:'Кому достанется последнее место?',
+   ask:'У Анны на счёте клуба 500 ₽. Билет на занятие Y17 стоит 300 ₽. Деньги можно списать только вместе с выдачей билета. У занятия осталось одно место № 8.',
+   fault:'Лиза тоже нажала «Купить»',question:'Сколько билетов и списаний останется, если обе кассы видели свободное место?',
+   verdict:'Для кассы клуба выберем PostgreSQL. У баланса и билета разная жизнь, но изменить их надо вместе. Если они уже лежат в MongoDB с поддержкой транзакций, сначала проверим вариант с уникальным индексом там.',
+   check:'Отправь две покупки одновременно. Найди один билет, одно списание и неизменный баланс проигравшего. Повтори покупку с тем же номером операции и проверь защиту от повторного списания.',
+   pg:{
+    label:'Две таблицы в одной транзакции',data:['Счёт A42','500 ₽ − 300 ₽','Билет Анны','Y17 · № 8'],
+    gain:'Касса меняет баланс и добавляет билет в одной транзакции — группе действий с общим итогом. База запрещает повтор пары «занятие, место». Оба изменения вступят в силу вместе.',
+    cost:'За одно место кассы конкурируют. Одна может ждать другую. При отказе надо откатить всю покупку и объяснить причину клиенту.',
+    event:['Два запроса','Анна и Лиза','UNIQUE (занятие, место)','Второй билет отклонён','1 билет · 1 списание','Анна 200 ₽ · Лизе возврат не нужен'],
+    result:'В этом запуске Анна успела первой. Попытка Лизы нарушила уникальность. Её транзакция отменилась вместе со списанием. Если бы мы забыли запрет повторов, одного слова «транзакция» было бы мало.',
+    ref:['pg','A'],more:'lock'
+   },
+   mongo:{
+    label:'Билет и счёт в двух документах',data:['Счёт A42','{ баланс: 200 }','Билет','{ занятие: Y17, место: 8 }'],
+    gain:'Счёт и билет — два документа, похожих на отдельные бланки. Уникальный индекс проверяет, не занят ли уже тот же номер места на этом занятии. Для опыта касса сначала отдельно списывает деньги, затем создаёт билет.',
+    cost:'Каждая запись надёжно меняет свой документ целиком. Между двумя отдельными записями остаётся зазор. Для единого итога понадобится транзакция по двум документам.',
+    event:['Два списания','Оба счёта изменены','Уникальный индекс','Билет только Анне','1 билет · 2 списания','Лиза заплатила зря'],
+    result:'Ошибка во второй записи не отменила первую. Объедини изменения в транзакцию на наборе реплик или в шардированном кластере. Это поддерживается MongoDB, но потребует дополнительных ресурсов и обработки конфликтов.',
+    ref:['mongo','index'],more:'mongo'
+   },
+   redis:{
+    label:'Один ключ со сроком жизни',data:['Ключ места','hold:Y17','Кто держит','A · 15 секунд'],
+    gain:'Одна команда пропустит только одну попытку занять свободный ключ. Удобно отсеивать конкурентов, пока человек вводит данные.',
+    cost:'В этой схеме ключ живёт 15 секунд. Если считать его единственным доказательством продажи, спустя 15 секунд мы забудем о билете. Списание со счёта клуба в эту команду не входит.',
+    event:['0 с · Анна','Ключ занят · оплата прошла','16 с · Лиза повторяет','Ключ уже свободен','2 обещания · 2 списания','Место по-прежнему одно'],
+    result:'Первая попытка Лизы была отклонена. После истечения срока приложение снова разрешило покупку. Раздели временное удержание и окончательную продажу. Право на билет проверяй у владельца продаж.',
+    ref:['redis','exec'],more:'redis'
+   }
+  },
+  hold:{
+   tab:'Подержать 15 секунд',title:'Можно дать Анне время на выбор?',
+   ask:'Покупка ещё не началась. Пока Анна решает, подсветим последнее место как занятое на 15 секунд. Запросов много. Клуб допускает потерю этой подсказки при сбое. Продажу всё равно проверит касса.',
+   fault:'Перезапустить сервер на 4-й секунде',question:'После перезапуска Лиза нажмёт на то же место на 7-й секунде. Пройдёт ли её заявка?',
+   verdict:'Если измерения показали перегрузку кассы от временных удержаний, для них подойдёт Redis. Если обещаем держать место все 15 секунд даже при перезапуске, проверь долговечность записи или храни резерв у кассы.',
+   check:'Проверь двух клиентов до и после истечения срока. Сравни время ответа и число отказов в час пик. После потери ключа попробуй продать последнее место дважды.',
+   pg:{
+    label:'Строка места и срок в таблице',data:['Место','Y17 · № 8','Занято до','Анна · 15-я секунда'],
+    gain:'Запишем владельца и срок в строку места. Одним условным изменением проверяем, что резерв свободен или истёк. Подтверждённое изменение переживёт штатное восстановление с диска.',
+    cost:'Время надо проверять при каждой новой попытке. Частые изменения одной строки заставляют кассы ждать и добавляют записи в журнал.',
+    event:['4 с · перезапуск','Диск цел','7 с · Лиза','Срок Анны ещё действует','Отказ до 15-й секунды','Билетов пока нет'],
+    result:'База восстановила запись. Время сверяем с часами сервера. После истечения срока строку можно занять заново, даже если никто её не удалял.',
+    ref:['A','D'],more:'wal'
+   },
+   mongo:{
+    label:'Срок в документе места',data:['Документ места','Y17 · № 8','Поле hold','{ кто: A, до: 15 с }'],
+    gain:'В существующем документе места можно за одну операцию проверить срок и поменять владельца. Подходит, когда места уже хранятся в MongoDB.',
+    cost:'Проверку срока включаем в условие записи. Одна популярная запись остаётся точкой конкуренции. Удалять весь документ места по таймеру было бы опасно.',
+    event:['4 с · перезапуск','Запись сохранена на диске','7 с · Лиза','Условие срока не выполнено','Резерв остался у Анны','Билетов пока нет'],
+    result:'Для опыта документ уже сохранён на диск. На 7-й секунде фильтр не разрешает замену. На 16-й он разрешит занять место. Результат восстановления зависит от настроек подтверждения записи.',
+    ref:['mongo'],more:'mongo'
+   },
+   redis:{
+    label:'Ключ с таймером в памяти',data:['SET hold:Y17 A NX EX 15','NX · только если свободно','Срок ключа','EX 15 · через 15 с истечёт'],
+    gain:'Команда одновременно проверяет отсутствие ключа, записывает номер попытки A и запускает отсчёт. Приложению не нужен отдельный процесс для снятия такого резерва.',
+    cost:'Берём Redis без записи на диск. Ключ может исчезнуть раньше срока при потере памяти. Варианты сохранения на диск и переключения на реплику надо оценивать отдельно.',
+    event:['4 с · перезапуск','Память очищена','7 с · Лиза','Ключа больше нет','Новое удержание у Лизы','Билетов пока нет'],
+    result:'Лиза получила подсказку «место за вами». Анне надо показать, что удержание потеряно, и перепроверить место на кассе. Если такой исход недопустим, это решение нарушает требование.',
+    ref:['redis','persist'],more:'redis'
+   }
+  },
+  receipt:{
+   tab:'Показать чек',title:'Почему с Анны списали именно 300 ₽?',
+   ask:'В этом опыте у Анны новый чек P23. Поддержка открывает его по номеру. В нём могут быть скидки, аренда или разовый билет. Клуб обязан помнить состав и цену покупки. Изменять баланс из чека нельзя.',
+   fault:'Повысить цену до 400 ₽',question:'Какую сумму увидит поддержка в старом чеке после смены цены и очистки кэша?',
+   verdict:'Если чеки уже живут рядом с продажами в PostgreSQL, храни снимок там. Если это отдельный архив с разными наборами полей и чтением документа целиком, MongoDB удобна. В обоих случаях сохраняй цену покупки.',
+   check:'Измени тариф и снова открой P23. Сумма должна остаться 300 ₽. Удали быструю копию и убедись, что можно восстановить чек вместе с позициями.',
+   pg:{
+    label:'Чек с позициями или полем JSONB',data:['Чек P23','A42 · 300 ₽','Позиция в чеке','Y17 · цена покупки 300 ₽'],
+    gain:'Запишем цену в строку позиции. Продажа и чек могут сохраниться вместе. Для непохожих дополнительных полей есть JSONB — структура из полей и списков внутри одной колонки.',
+    cost:'При отдельных таблицах чек приходится собирать по номеру из нескольких строк. Для данных в JSONB придётся продумать, какие поля проверять и как их искать.',
+    event:['Тариф теперь 400 ₽','Поменялся каталог','Читаем P23','Берём цену из позиции','Поддержка видит 300 ₽','Сумма покупки сохранена'],
+    result:'Если оставить только ссылку на текущий тариф и подставить цену из каталога, получится 400 ₽. Ошибка в том, какие данные мы сохранили.',
+    ref:['json','pg'],more:'pg'
+   },
+   mongo:{
+    label:'Вложенные позиции в чеке',data:['Документ P23','{ клиент: A42 }','Вложенный список','[ { Y17: 300 ₽ } ]'],
+    gain:'Документ похож на заполненный бланк. По номеру P23 сразу получаем весь чек вместе со списком позиций. Изменение одного документа атомарно.',
+    cost:'Нужно отличать историческую цену от полей, которые должны оставаться актуальными. При отдельном архиве придётся доставлять туда продажи и сверять пропуски.',
+    event:['Тариф теперь 400 ₽','Изменён только каталог','Открываем документ','Читаем вложенную позицию','Поддержка видит 300 ₽','Старую цену не переписали'],
+    result:'Вложенная цена — часть истории. Здесь её копия полезна. Если бы туда попал текущий телефон клиента, сотни копий могли бы устареть.',
+    ref:['mongo'],more:'mongo'
+   },
+   redis:{
+    label:'Быстрая копия по номеру',data:['Ключ','receipt:P23','Копия чека','A42 · Y17 · 300 ₽'],
+    gain:'Когда операторы часто открывают один чек, его копию можно получать по известному ключу без повторной сборки. Проверь, сколько запросов действительно повторяется.',
+    cost:'Копии занимают память, могут устареть или исчезнуть. В этом опыте Redis работает как очищаемый кэш. Для истории нужен постоянный источник.',
+    event:['Тариф теперь 400 ₽','Кэш очищен','Ищем receipt:P23','Ключ не найден','Без архива сумма неизвестна','Запросим оригинал P23'],
+    result:'Прочитай 300 ₽ из архива, затем снова заполни кэш. Брать сегодняшние 400 ₽ вместо пропавшего чека нельзя. Если повторов мало, стоимость кэша может не окупиться.',
+    ref:['persist'],more:'cache'
+   }
+  }
+ };
+
+ // Повторяем гонку с теми же данными, меняем только способ защиты.
+ const rerun={
+  pg:{
+   toggle:'Снять запрет повторов',back:'Вернуть уникальность',
+   event:['Обе кассы прочитали «свободно»','Два разных счёта','Запрета повторов нет','Обе транзакции завершились','2 билета · 2 списания','Оба билета на одно место'],
+   result:'Обе кассы проверили место до записи. При обычном Read Committed, без блокировки места и запрета повторов, каждая может списать деньги и выдать свой билет. Внутри каждой покупки всё прошло целиком, но правило клуба нарушено.',
+   gain:'Обе транзакции завершились без ошибки. На этом примере видно, что база выполнила ровно те проверки, которые заданы.',
+   cost:'Два человека придут на одно место. Добавь UNIQUE по паре обязательных полей «занятие, место», чтобы сам сервер не дал сохранить повтор.'
+  },
+  mongo:{
+   toggle:'Объединить записи в транзакцию',back:'Вернуть раздельные записи',
+   event:['У каждой кассы своя транзакция','Списание и билет вместе','Уникальный индекс','Второй билет отклонён','1 билет · 1 списание','Деньги Лизы остались у неё'],
+   result:'Запускаем покупку заново. В MongoDB на наборе реплик касса теперь меняет счёт и выдаёт билет в одной транзакции. При конфликте транзакция Лизы отменяется целиком. Уникальный индекс по занятию и месту остаётся.',
+   gain:'Гибкие поля билета сохраняются. Можем защитить и баланс, и билет. Если клуб уже использует MongoDB, переносить эти данные для такой операции не обязательно.',
+   cost:'Нужен набор реплик или шардированный кластер. Транзакция по разным документам требует больше работы, чем изменение одного документа. Приложение должно различать занятое место и временные ошибки.'
+  },
+  redis:{
+   toggle:'Проверить продажу в кассе',back:'Довериться только ключу',
+   event:['0 с · Анна','Касса записала продажу','16 с · Лиза','Новый ключ есть, билет уже продан','1 билет · 1 списание','Касса отклонила повтор'],
+   result:'Анна купила билет, пока действовал её ключ. Лиза позже получила новый ключ, но касса в PostgreSQL проверила номер места и отклонила вторую покупку. Удержание не гарантирует, что билет можно купить.',
+   gain:'Redis может отсеять часть заявок до обращения к кассе. За окончательное решение о продаже отвечает одна система.',
+   cost:'Добавились ещё один сетевой вызов и отдельное хранилище. Даже после получения ключа возможен отказ. Нужно объяснить его покупателю и проверить, окупился ли Redis.'
+  }
+ };
+ const guarantees={
+  A:{
+   name:'Атомарность',term:'Atomicity',plain:'Либо оба изменения войдут в итог, либо ни одно. Транзакция задаёт границу этой группы.',
+   test:'Что увидит Анна, если касса отключится после списания, до выдачи билета?',
+   left:'Две отдельные операции',right:'Одна транзакция',
+   stages:[
+    ['Начало покупки','500 ₽ · билета нет','500 ₽ · билета нет','Списываем деньги с внутреннего счёта клуба. Обе записи живут в одной базе.'],
+    ['Вычитаем 300 ₽','200 ₽ уже сохранены','200 ₽ пока внутри операции','Слева первое изменение подтверждено. Справа до команды COMMIT, то есть подтверждения всей группы, другие кассы видят прежние 500 ₽.'],
+    ['Обрыв соединения','200 ₽ · билета нет','500 ₽ · билета нет','Касса не успела выдать билет и подтвердить транзакцию. PostgreSQL отменяет незавершённое изменение. Отдельно подтверждённое списание слева осталось.']
+   ],
+   cost:'Долго открытая транзакция может задерживать другие записи. Платёж во внешнем банке она сама не отменит. Для банка нужен отдельный сценарий сверки и возврата.',
+   link:'#saga',next:'Если деньги списывает банк',ref:'A'
+  },
+  C:{
+   name:'Согласованность',term:'Consistency',plain:'После успешной операции сохраняются правила данных. Команда должна сформулировать их и закрепить в базе или в коде.',
+   test:'Приложение ошиблось и пытается снять 600 ₽ при остатке 500 ₽. Кредит в клубе запрещён. Кто остановит кассу?',
+   left:'Разрешено любое число',right:'CHECK (balance >= 0)',
+   stages:[
+    ['До ошибки','Баланс 500 ₽','Баланс 500 ₽','В обеих таблицах баланс обязателен. Справа задана дополнительная проверка — сумма должна быть не меньше нуля.'],
+    ['Записать 500 − 600','База принимает −100 ₽','База отклоняет −100 ₽','Число −100 подходит типу колонки. Слева никто не сообщил базе, что такой долг запрещён. Справа ограничение CHECK проверяет новое значение.'],
+    ['После обработки ошибки','Баланс −100 ₽','Баланс 500 ₽','Слева даже атомарная транзакция может зафиксировать ошибку в бизнес-логике. Справа после отказа касса откатывает покупку и показывает «Недостаточно средств».']
+   ],
+   cost:'Ограничения надо проектировать и проверять при изменениях. Для двух одинаковых билетов нужен отдельный запрет повторов. Буква C здесь описывает правила данных. Свежесть копии на другом сервере — другой вопрос.',
+   link:'#replica',next:'Почему копия отстаёт',ref:'pg'
+  },
+  I:{
+   name:'Изоляция',term:'Isolation',plain:'Уровень изоляции определяет, как параллельные операции влияют друг на друга. При Serializable итог такой, как если бы кассы работали по очереди.',
+   test:'Теперь свободная рассадка. В зале восемь мест, выдано семь билетов. Обе кассы сначала считают билеты, затем добавляют по одному с разными номерами. Что получится?',
+   left:'Read Committed',right:'Serializable',
+   stages:[
+    ['Обе кассы считают билеты','Обе видят 7 из 8','Обе видят 7 из 8','В этом опыте нет номеров кресел, общей блокировки или счётчика мест. Каждая касса разрешает покупку, если видит меньше восьми билетов.'],
+    ['Обе пробуют продать','Обе покупки проходят','Одна операция отменяется','Слева запросы видели только уже подтверждённые записи, каждый пропустил изменение соседа. Справа PostgreSQL обнаруживает, что обе продажи вместе нельзя объяснить очередью, и отклоняет одну с кодом 40001.'],
+    ['Повтор с самого начала','9 из 8 · лишний билет','8 из 8 · мест нет','Справа приложение повторяет всю отменённую транзакцию, включая подсчёт. Повтор видит восемь и отказывает. Какая из касс выиграет, заранее неизвестно.']
+   ],
+   cost:'Нужны обработка конфликтов и ограниченное число повторов. Для пронумерованных мест из первого опыта часто достаточно уникальной пары «занятие, место» и атомарного списания.',
+   link:'speed.html#tx',next:'Потренироваться с изоляцией',ref:'I'
+  },
+  D:{
+   name:'Долговечность',term:'Durability',plain:'После подтверждения изменения должны пережить оговорённый сбой. В этом опыте сервер теряет питание, а его диск остаётся исправным.',
+   test:'Касса показала «Оплачено». Питание пропало до записи обновлённой таблицы на диск. Найдём ли мы билет после запуска?',
+   left:'Ранний ответ · без ожидания диска',right:'Ждём запись журнала на диск',
+   stages:[
+    ['Покупка подготовлена','Журнал в памяти','Журнал в памяти','PostgreSQL сначала описывает изменение в журнале WAL. Он позволяет восстановить данные, даже если изменённые страницы таблицы попадут на диск позже.'],
+    ['Касса получает успех','Журнал ещё в памяти','Журнал уже на диске','При асинхронном подтверждении можно ответить раньше. В этом запуске журнал слева ещё не успел сохраниться. Справа сервер дождался сохранения журнала перед ответом.'],
+    ['Пропало питание · перезапуск','500 ₽ · билета нет','200 ₽ · билет найден','Слева в выбранный момент пропали последние изменения. Справа база восстановила покупку из журнала. Если слева журнал успел бы попасть на диск, покупка тоже могла бы сохраниться.']
+   ],
+   cost:'Ожидание диска добавляет время к ответу. Здесь считаем, что диск честно подтверждает запись. От потери самого диска нужны отдельные меры, например реплики и проверенные резервные копии.',
+   link:'#wal',next:'Проследить запись в журнал',ref:'D'
+  }
+ };
+ const dbs=['pg','redis','mongo'];
+ const icons={
+  pg:'<rect x="4" y="6" width="24" height="20" rx="3"/><path d="M4 13h24M4 19h24M13 13v13"/>',
+  redis:'<circle cx="10" cy="12" r="7"/><path d="m15 17 10 10 4-4-3-3-2 2-3-3 2-2-2-2-3 3"/>',
+  mongo:'<path d="M11 5H8q-2 0-2 3v5l-3 3 3 3v5q0 3 2 3h3m10-22h3q2 0 2 3v5l3 3-3 3v5q0 3-2 3h-3M12 12h8m-8 5h5m-5 5h7"/>',
+  mix:'<circle cx="16" cy="6" r="4"/><circle cx="7" cy="25" r="4"/><circle cx="25" cy="25" r="4"/><path d="M16 10v5H7v6m9-6h9v6"/>'
+ };
+ const icon=k=>`<svg viewBox="0 0 32 32" width="32" height="32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${icons[k]}</svg>`;
+ const docs=ids=>ids.map(id=>`<a href="${sources[id][1]}" target="_blank" rel="noopener noreferrer">${sources[id][0]} ↗</a>`).join(' ');
+ const group=(title,body)=>`<div class="tcGroup" role="group" aria-label="${title}">${body}</div>`;
+ const button=(key,value,on,body)=>`<button data-tc="${key}" value="${value}" aria-pressed="${on===value}">${body}</button>`;
+ const action=(key,label)=>`<button class="tcAct" data-tc="${key}">${label}</button>`;
+ const pair=(a,b)=>`<div><small>${a}</small><strong>${b}</strong></div>`;
+ const flow=items=>`<div class="tcFlow">${[0,2,4].map(i=>pair(items[i],items[i+1])).join('')}</div>`;
+ const pros=(gain,cost)=>`<div class="tcPros"><div><b>Что выигрываем</b><p>${gain}</p></div><div><b>Чем платим</b><p>${cost}</p></div></div>`;
+ const tabs={sale:choices.sale.tab,hold:choices.hold.tab,receipt:choices.receipt.tab,mix:'Собрать систему',acid:'Разобрать ACID'};
+ let tab='sale',db='pg',letter='A',stage=0,broken=false,alternate=false,layout='one';
+ const slug=()=>'/trade/'+tab+'/'+(tab==='acid'?letter:tab==='mix'?layout:db);
+ function compare(){
+  const item=choices[tab],retry=broken&&tab==='sale',x=retry&&alternate?{...item[db],...rerun[db]}:item[db];
+  return `<h1>${item.title}</h1><p class="tcAsk">${item.ask}</p>
+   <div class="tcPick">${group('Выбери реализацию',dbs.map(k=>button('db',k,db,icon(k)+`<span><b>${storageModels[k].name}</b><small>${item[k].label}</small></span>`)).join(''))}</div>
+   <section class="tcRun"><div class="tcTop"><div><div class="tcTag">${storageModels[db].name} · ${broken?'После события':'До события'}</div><h2>${broken?item.fault:item.question}</h2></div>
+   ${action('fault',broken?'↺ Вернуть начало':item.fault+' →')}</div>
+   <div aria-live="polite" id="tcOutcome">${broken?flow(x.event)+`<p>${x.result}</p>`:flow(['Клиент','Анна · A42',...x.data])+`<p>Сделай прогноз, нажми зелёную кнопку и переключи базу выше. Сравни результат для того же условия.</p>`}</div>
+   ${retry?`<div class="tcAgain"><span>${alternate?'Опыт 2 · изменили защиту':'Опыт 1 · повтори с другим правилом'}</span>${action('rerun',alternate?rerun[db].back:rerun[db].toggle+' →')}</div>`:''}</section>
+   ${pros(x.gain,x.cost)}
+   <details class="tcInfo" id="tcAnswer"><summary>Какое решение защитить перед командой?</summary>
+    <p>${item.verdict}</p><p><b>Как проверить.</b> ${item.check}</p></details>
+   <div class="tcLinks"><a href="#${x.more}">Разобрать связанный пример →</a> ${docs(x.ref)}</div>`
+ }
+ function acid(){
+  const g=guarantees[letter],[step,bad,good,why]=g.stages[stage];
+  return `<h1>Что обещает касса, когда говорит «Готово»?</h1>
+   <p class="tcAsk">ACID — четыре свойства транзакций. Транзакция объединяет изменения в одно действие. Выбери букву и сравни два запуска в PostgreSQL.</p>
+   <div class="tcAcid">${group('Свойство ACID',Object.entries(guarantees).map(([k,v])=>button('letter',k,letter,`<strong>${k}</strong> <span>${v.name}<small>${v.term}</small></span>`)).join(''))}</div>
+   <div class="tcExplain"><b>${g.name}.</b> ${g.plain}</div>
+   <section class="tcRun"><div class="tcTag">Опыт с двумя вариантами</div><h2>${g.test}</h2>
+    <div id="tcStage" aria-live="polite">
+    <div class="tcSteps">${g.stages.map(([label],i)=>button('stage',String(i),String(stage),`${i+1}. ${label}`)).join('')}</div>
+    <div class="tcSides">${pair(g.left,bad)}${pair(g.right,good)}</div><p>${why}</p></div>
+    <div class="tcBottom"><span>Шаг ${stage+1} из 3</span>${action('next',stage===2?'↺ Повторить опыт':'Следующий шаг →')}</div></section>
+   <div class="tcExplain"><b>Цена защиты.</b> ${g.cost}</div>
+   <div class="tcLinks"><a href="${g.link}">${g.next} →</a> ${docs([g.ref])}</div>
+   <details class="tcInfo"><summary>Бывает ли ACID за пределами реляционных баз?</summary>
+    <p>Да. Сначала назови границу операции. Для PostgreSQL можно включить изменения нескольких таблиц в одну транзакцию. Уровень изоляции, ограничения и способ подтверждения записи нужно выбрать осознанно.</p>
+    <p>В MongoDB изменение одного документа атомарно. Для нескольких документов есть транзакции на наборе реплик или в шардированном кластере. Уточни настройки чтения и подтверждения записи.</p>
+    <p>В Redis одну команду, например SET с условием, другие команды не прерывают. Команды группы MULTI/EXEC выполняются подряд. Если при выполнении одна завершится ошибкой, уже выполненные не откатятся автоматически. Что переживёт перезапуск, зависит от сохранения данных на диск.</p>
+    <div class="tcLinks">${docs(['mongo','exec','persist'])}</div></details>`
+ }
+
+ function mix(){
+  const multi=layout==='many';
+  const route=multi?
+   ['Redis · 15 секунд','Временное удержание','PostgreSQL · касса','Билет и списание', 'MongoDB · архив',broken?'P23 ещё не пришёл':'Копия P23 · 300 ₽']:
+   ['PostgreSQL · место','Срок в строке','PostgreSQL · касса','Билет и списание','PostgreSQL · чек','P23 · 300 ₽'];
+  return `<h1>Нужны ли клубу сразу три базы?</h1>
+   <p class="tcAsk">Анна купила билет. Поддержка сразу запрашивает чек P23. Сравни два устройства клуба. В обоих продажу решает касса, а удержание само по себе не даёт билет.</p>
+   <div class="tcMix">${group('Архитектура',button('layout','one',layout,icon('pg')+'Одна PostgreSQL')+button('layout','many',layout,icon('mix')+'Redis + PostgreSQL + MongoDB'))}</div>
+   <section class="tcRun"><div class="tcTop"><div><div class="tcTag">Путь заявки · ${broken?'сбой связи':'штатная работа'}</div><h2>${broken?'Связь с отдельным архивом пропала':'Где поддержка найдёт чек?'}</h2></div>
+   ${action('fault',broken?'Восстановить связь →':'Отключить связь с архивом →')}</div>
+   <div id="tcOutcome" aria-live="polite">${flow(route)}<p>${multi?
+     broken?'Анна уже заплатила. Поддержка видит «чек готовится». У кассы есть P23 и задание на отправку. Проверяем продажу там. Повторно деньги не снимаем.':
+     'Касса сохранила продажу, снимок чека и задание на отправку вместе. Обработчик доставил копию в архив. Повтор с тем же номером P23 не создаст второй чек, если получатель проверяет уникальность номера.':
+     broken?'Отдельного архива тут нет. Связь между системами не нужна, оператор читает P23 в кассе. Если сама касса недоступна, остановятся и продажа, и чтение.':
+     'При оплате касса сохраняет списание, билет и чек в одной транзакции. Поддержка читает P23 из той же базы после подтверждения.'}</p></div></section>
+   ${multi?pros('Если короткие удержания перегружают кассу, их можно вынести в Redis. Архив способен отдельно обслуживать запросы по разным видам чеков.','Три системы нужно развернуть и обслуживать. Копии могут опаздывать. Нужны очередь отправки, защита от дублей и сверка с кассой.'):
+     pros('Один источник данных, одна транзакция на продажу. Не надо согласовывать копии между системами. Хороший старт для небольшого клуба.','Частые удержания, продажи и обращения поддержки делят ресурсы одной базы. При росте нагрузки проверь план запросов и ожидания блокировок.')}
+   <details class="tcInfo"><summary>Когда оправдано усложнение?</summary>
+    <p>Замерь время ответа кассы при обычной и пиковой нагрузке. Проверь, что задерживают именно удержания или чтение чеков. Договорись, сколько секунд архив может отставать. Сравни задержки, отказы и стоимость обслуживания до и после разделения.</p>
+    <p>Если копия нужна, сохраняй задание на её отправку в одной транзакции с продажей. Такой журнал называется Outbox. При восстановлении связи обработчик повторяет доставку. Проверяй возраст старейшего задания и число пропущенных или повторных чеков.</p></details>
+   <div class="tcLinks"><a href="#outbox">Как повторить доставку без дубля →</a> ${docs(['outbox'])}</div>`
+ }
+ function paint(){
+  $('#whyPanel').innerHTML=`<div class="tc">
+   <div class="tcIntro"><div class="eyebrow">Фитнес-клуб · цена решения</div><small>Учебная модель · без подключения к базам</small></div>
+   <div class="tcMenu">${group('Что требуется клубу',Object.entries(tabs).map(([id,title],i)=>button('tab',id,tab,`<span>${i+1}</span>${title}`)).join(''))}</div>
+   ${tab==='acid'?acid():tab==='mix'?mix():compare()}
+   <footer class="tcFoot"><div><b>Теперь защити свой выбор</b><p>Что нужно клубу? Где хранится оригинал? Что выигрываем, чем рискуем и как это проверим?</p></div>
+   <div><a href="#${designId()}/why">Сравнить 8 баз →</a> <a href="architecture.html#compare">Решить другую задачу →</a></div></footer>
+   </div>`
+ }
+ function open(part,option){
+  pause();if(paperTimer)pauseReading();
+  if(part){
+   tab=Object.hasOwn(tabs,part)?part:'sale';
+   if(tab==='acid')letter=Object.hasOwn(guarantees,option)?option:'A';
+   else if(tab==='mix')layout=option==='many'?'many':'one';
+   else db=dbs.includes(option)?option:'pg';
+  }else if(part===undefined&&location.hash.includes('/trade')){
+   tab='sale';db='pg'
+  }
+  broken=false;alternate=false;stage=0;
+  setDesignMode(true);
+  $('#whyMode').setAttribute('aria-pressed','false');
+  $('#tradeMode').setAttribute('aria-pressed','true');
+  document.title='Компромиссы и ACID · Внутри базы';
+  paint();
+ }
+ function handle(el){
+  if(el.id==='tradeMode'){
+   if(!active()){open();designHash(slug());window.scrollTo(0,0)}
+   return true
+  }
+  if(!active()||!el.dataset.tc)return false;
+  const key=el.dataset.tc,value=el.value;
+  const show=$('#tcAnswer')?.open;
+  switch(key){
+   case 'tab':tab=value;broken=false;stage=0;break;
+   case 'db':db=value;break;
+   case 'layout':layout=value;break;
+   case 'letter':letter=value;stage=0;break;
+   case 'stage':stage=Number(value);break;
+   case 'next':stage=(stage+1)%3;break;
+   case 'fault':broken=!broken;break;
+   case 'rerun':alternate=!alternate;break;
+   default:return false;
+  }
+  if(key!=='rerun')alternate=false;
+  paint();designHash(slug());
+  if(show&&key!=='tab'&&$('#tcAnswer'))$('#tcAnswer').open=true;
+  const target=$('[data-tc="'+key+'"][value="'+value+'"]')||$('[data-tc="'+key+'"]');
+  target.focus({preventScroll:true});
+  if(innerWidth<740){
+   const area=$(({tab:'.tcMenu',db:'.tcPick',layout:'.tcMix',letter:'.tcAcid',fault:'.tcRun',rerun:'.tcRun',next:'#tcStage',stage:'#tcStage'})[key]);
+   area.scrollIntoView({block:'start'});
+  }
+  return true
+ }
+ const active=()=>$('#tradeMode').getAttribute('aria-pressed')==='true';
+ return {open,handle,active}
+})();
 
 const $=q=>document.querySelector(q);
 const safe=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -2288,13 +2695,14 @@ function route(){
  if($('#manual').open)$('#manual').close();
  if($('#picker').open)$('#picker').close();
  $('#plain').open=false;
- const [caseId,view,object]=location.hash.slice(1).split('/');
+ const [caseId,view,object,option]=location.hash.slice(1).split('/');
  scene=atlas.find(x=>x.id===caseId)||atlas[0];
  variant=0;input=caseId==='mongo'&&view==='links'&&object==='A42'?1:0;lens=false;selectedKey=null;
  document.title=scene.name+' · Внутри базы';
  chapter=1;trace=scene.trace(0,input);index=elapsed=0;wire=null;setup();
  setDesignMode(false);changeView(view!=='map',null,true);
  if(view==='why')openDesign();
+ if(view==='trade')Tradeoffs.open(object,option);
  if(view==='links')ClubLinks.open(object);
  window.scrollTo(0,0)
 }
