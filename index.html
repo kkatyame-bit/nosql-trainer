@@ -13,6 +13,7 @@ a{color:var(--blue);text-decoration-thickness:1px;text-underline-offset:4px}
 .row,.line,.brand,.introline,.person,.headline,nav{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 .line,.introline{justify-content:space-between}
 .wrap{width:min(1140px,100%);margin:auto;padding:0 25px}
+.studyRoute{background:#e9f4fb;border-radius:14px;padding:14px 18px;margin:12px 0}.studyRoute .row{justify-content:flex-start;gap:14px;margin-top:8px;display:flex;flex-wrap:wrap}.studyRoute a{font-size:15px;color:#154389;font-weight:650}
 header{background:white;border-bottom:1px solid var(--line)}
 header .line{min-height:76px;padding:12px 0}
 .brand{text-decoration:none;color:var(--ink);font-weight:780;letter-spacing:-.03em;font-size:1.26rem}
@@ -190,7 +191,7 @@ th{background:#d9e6ef}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head><body><header><div class="wrap"><div class="line"><a href="#home" class="brand"><svg viewBox="0 0 42 42" aria-hidden="true"><rect width="42" height="42" rx="13" fill="#284acd"/><path d="M6 22h8l4-11 6 20 4-11h8" fill="none" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Смена в клубе</a>
-<nav aria-label="Материалы"><a href="workbook.html">Тетрадь</a><a href="speed.html">Почему медленно?</a><a href="scale.html#shards">Шардинг</a><a href="inside.html">Внутри базы</a><a href="architecture.html">Велопрокат</a><a href="TZ.html">Задание</a><a href="practice.html">Тренажёр</a><a id="labs" href="START.html">Запросы</a><a href="#final">Итог</a></nav>
+<nav aria-label="Материалы"><a href="workbook.html">Тетрадь</a><a href="speed.html#case">Оптимизация БД</a><a href="scale.html#shards">Шардинг</a><a href="inside.html">Внутри базы</a><a href="architecture.html">Велопрокат</a><a href="TZ.html">Задание</a><a href="practice.html">Тренажёр</a><a id="labs" href="START.html">Запросы</a><a href="#final">Итог</a></nav>
 <a href="#final" class="mini" aria-label="Прогресс"><span class="bar"><div id="progress"></div></span><b id="points">0 / 9</b></a></div></div></header>
 <main id="app" class="wrap" tabindex="-1"></main><footer class="wrap line"><span id="notice">Данные вымышлены. Отметки хранятся в этом браузере.</span><a id="zip" href="Student.zip" download>Скачать курс и локальный стенд</a></footer>
 <noscript>Включи JavaScript для интерактивных схем. Техническое задание доступно по ссылке в меню.</noscript><script>'use strict';const ico={
@@ -305,13 +306,13 @@ function header(){
  document.title=(cur()?.title||'Смена в клубе')+' · Как устроены базы данных';
 }
 function pathList(){
- return `<div class="grid">${items.map((x,j)=>`<a href="#${x.id}" class="episode"><span class="ic">${icon(x.id,43)}</span><div><small>${x.time} · ${x.place}</small><strong>${x.short}</strong></div><b>${done(x)?'✓':'→'}</b></a>`).join('')}</div>`
+ return `<section class="studyRoute"><b>Разбор смены · почему тормозит база?</b><div class="row"><a href="speed.html#case">Начать с заявки →</a><a href="speed.html#latency">Скорость</a><a href="speed.html#indexes">Индексы</a><a href="speed.html#parts">Партиции</a><a href="speed.html#plans">Планы</a><a href="speed.html#tx">Изоляция</a></div></section><div class="grid">${items.map((x,j)=>`<a href="#${x.id}" class="episode"><span class="ic">${icon(x.id,43)}</span><div><small>${x.time} · ${x.place}</small><strong>${x.short}</strong></div><b>${done(x)?'✓':'→'}</b></a>`).join('')}</div>`
 }
 function welcome(){
  const x=items.find(a=>!done(a))||items[0];
  return `<div class="hero"><div class="summary"><div class="over">Базы данных с нуля</div><h1>Одна смена<br>в фитнес-клубе</h1><p>Анна нашла лишние 600 ₽ в чеке. На одно место записались двое. К вечеру в отчёте потерялись люди. Твоя работа — разобраться, как клуб хранит данные.</p>
  <div class="row"><a class="button primary" href="#${x.id}">${count()===9?'Повторить смену':count()?'Продолжить':'Начать смену'} →</a><a class="button" href="TZ.html">Задание</a></div>
- <div class="quiet">9 историй · без установки и кода</div><div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:12px"><a class="button" href="workbook.html">Рабочая тетрадь →</a><a class="button" href="speed.html">Почему тормозит база?</a></div><div style="margin-top:16px"><a class="button" style="background:#132f50;color:white;border:0" href="inside.html">▶ Внутри базы · 16 движущихся схем</a> <a class="button" href="engine.html#pg">Технические схемы · 8 баз →</a></div><div style="margin-top:12px"><a class="button" href="${local?'/#mongo':'START.html#mongo'}">Как подключиться и сделать первый запрос →</a></div><div style="margin-top:15px"><a href="architecture.html"><strong>Смена 02 · Велопрокат и архитектура →</strong></a></div></div><img src="club.png" alt="Анна и администратор сверяют чек с суммой на экране телефона"></div>
+ <div class="quiet">9 историй · без установки и кода</div><div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:12px"><a class="button" href="workbook.html">Рабочая тетрадь →</a><a class="button" href="speed.html#case">Почему тормозит база? 5 решений →</a></div><div style="margin-top:16px"><a class="button" style="background:#132f50;color:white;border:0" href="inside.html">▶ Внутри базы · 16 движущихся схем</a> <a class="button" href="engine.html#pg">Технические схемы · 8 баз →</a></div><div style="margin-top:12px"><a class="button" href="${local?'/#mongo':'START.html#mongo'}">Как подключиться и сделать первый запрос →</a></div><div style="margin-top:15px"><a href="architecture.html"><strong>Смена 02 · Велопрокат и архитектура →</strong></a></div></div><img src="club.png" alt="Анна и администратор сверяют чек с суммой на экране телефона"></div>
  <div class="introline"><div><div class="over">Выбери историю</div><h2>План смены</h2></div><span class="quiet">Начни с ресепшена. Перерыв после турникета.</span></div>
  ${pathList()}
  <section><h2>Как проходить</h2><p>Сначала выбери способ решить проблему. Дальше кнопками проведи данные от телефона до базы и обратно. Поменяй одно условие и объясни, что изменилось. Любой опыт можно повторить.</p>

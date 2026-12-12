@@ -127,6 +127,19 @@ blockquote{font-size:19px;color:#294660;background:#eff6fc;border-color:#6698c2}
  th,td{font-size:12px;padding:3px}
  #alias{width:100%}
 }
+.runs{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;text-align:center;margin:14px 0}
+.runs b{font-size:13px;font-variant-numeric:tabular-nums}
+.tube{height:80px;background:#eef4f7;display:flex;align-items:end;border-radius:4px;overflow:hidden}
+.tube i{display:block;width:100%;background:#167e70}
+.pairrows,.twocash{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.pairrows article,.twocash div{padding:16px;border:1px solid #c9d9e8;border-radius:12px}
+.pairrows .primaryrow{background:#e8f9f4;border-color:#45b098}
+#pairPanel,.series,.bottom{margin-top:16px}
+#pairPanel summary,.series summary{font-size:16px}
+.twocash{grid-template-columns:1fr 1fr;margin:18px 0;text-align:center}
+button[data-k="guess"]{width:100%;text-align:left}
+#tabs a[aria-current]:hover{color:white}
+@media(max-width:740px){.pairrows{grid-template-columns:1fr}.runs{gap:2px}.runs b{font-size:10px}.runs small{font-size:11px}.twocash div{padding:8px}}
 @media print{
  @page{size:A4;margin:16mm}
  .book header,.book main,.book noscript{display:none}

@@ -1,9 +1,81 @@
 'use strict';
-// Только фиксированные учебные опыты. Соединение удерживается до полного отката.
+// Только фиксированные учебные опыты. Два сеанса используют отдельную таблицу.
+// Для двух сеансов требуется общая таблица. Каждый опыт владеет только своей
+// одноразовой таблицей. Имена, уровни изоляции и команды задаёт сервер.
+let runningPair=false;
+async function compareIsolation(pool){
+ if(runningPair)throw Error('Опыт с двумя сеансами уже идёт. Повтори через несколько секунд.');
+ runningPair=true;
+ const table='public.club_training_'+require('node:crypto').randomBytes(12).toString('hex');
+ let a,b,created=false;
+ const levels=['READ COMMITTED','REPEATABLE READ','SERIALIZABLE'],cases=[];
+ const scalar=async(c,sql)=>(await c.query(sql)).rows[0].v;
+ const readPrice=c=>scalar(c,'SELECT price AS v FROM '+table+' WHERE id=1');
+ const onCall=c=>scalar(c,'SELECT count(*)::int AS v FROM '+table+' WHERE duty');
+ const off=(c,id)=>c.query('UPDATE '+table+' SET duty=false WHERE id=$1',[id]);
+ try{
+  a=await pool.connect();b=await pool.connect();
+  await a.query('CREATE UNLOGGED TABLE '+table+' (id integer PRIMARY KEY, duty boolean, price integer)');
+  created=true;
+  await a.query('INSERT INTO '+table+' VALUES (1,true,2400),(2,true,2400)');
+  for(const level of levels){
+   const begin='BEGIN ISOLATION LEVEL '+level;
+   await a.query('UPDATE '+table+' SET price=2400,duty=true');
+   await a.query(begin);
+   const before=await readPrice(a);
+   await b.query(begin);
+   await b.query('UPDATE '+table+' SET price=3000 WHERE id=1');
+   const pending=await readPrice(a);
+   await b.query('COMMIT');
+   const after=await readPrice(a);
+   await a.query('COMMIT');
+   const confirmed=await readPrice(a);
+   await a.query(begin);await b.query(begin);
+   const seen=[await onCall(a),await onCall(b)],outcome=['',''];
+   const clients=[a,b];
+   async function apply(i,fn){
+    try{await fn()}
+    catch(ex){
+     if(ex.code!=='40001')throw ex;
+     outcome[i]=ex.code;
+     await clients[i].query('ROLLBACK');
+    }
+   }
+   for(const i of [0,1])if(seen[i]>1)await apply(i,()=>off(clients[i],i+1));
+   for(const i of [0,1])if(!outcome[i]){
+    await apply(i,()=>clients[i].query('COMMIT'));
+    if(!outcome[i])outcome[i]='COMMIT';
+   }
+   let retry=null;
+   const loser=outcome.indexOf('40001');
+   if(loser>=0){
+    const c=clients[loser];
+    await c.query(begin);
+    retry=await onCall(c);
+    if(retry>1)await off(c,loser+1);
+    await c.query('COMMIT');
+   }
+   cases.push({level,before,pending,after,confirmed,seen,outcome,retry,left:await onCall(a)});
+  }
+  return {cases};
+ }finally{
+  try{
+   // Не возвращаем оборванную транзакцию в пул. Оба соединения освобождаем
+   // до очистки, чтобы незавершённая команда не удерживала блокировку.
+   for(const c of [b,a])if(c){
+    let discard=false;
+    try{await c.query('ROLLBACK')}catch{discard=true}
+    c.release(discard);
+   }
+   if(created)await pool.query('DROP TABLE '+table);
+  }finally{runningPair=false}
+ }
+}
 module.exports=async function demo(pool,{name,choices}){
- const limits={plan:[2,2,2],race:[2,3],atomic:[2,2],engine:[],speed:[]};
+ const limits={plan:[2,2,2],race:[2,3],atomic:[2,2],engine:[],speed:[],isolation:[]};
  const bounds=Object.hasOwn(limits,name)&&limits[name];
  if(!bounds||!Array.isArray(choices)||choices.length!==bounds.length||!choices.every((n,i)=>Number.isInteger(n)&&n>=0&&n<bounds[i]))throw Error('Проверь параметры опыта.');
+ if(name==='isolation')return compareIsolation(pool);
  const [a,b]=choices;
  const client=await pool.connect(),run=(sql,vals)=>client.query(sql,vals);
  try{
@@ -35,7 +107,14 @@ module.exports=async function demo(pool,{name,choices}){
        for(const child of p.Plans||[])walk(child,d+1);
       }
       walk(data.Plan);
-      tests.push({sql,operators,ids,planning:data['Planning Time'],execution:data['Execution Time']});
+      // Измеряем повторное выполнение отдельно от первого EXPLAIN.
+      const timings=[];
+      for(let repeat=0;repeat<7;repeat++){
+       const row=(await run('EXPLAIN (ANALYZE, TIMING OFF, FORMAT JSON) '+sql)).rows[0]['QUERY PLAN'][0];
+       timings.push(row['Execution Time']);
+      }
+      const indexBytes=Number((await run("SELECT sum(pg_indexes_size(relid)) AS size FROM pg_partition_tree($1::regclass) WHERE isleaf",[table])).rows[0].size??(await run('SELECT pg_indexes_size($1::regclass) AS size',[table])).rows[0].size);
+      tests.push({sql,operators,ids,timings,indexBytes,planning:data['Planning Time'],execution:data['Execution Time']});
      }
      if(idx)await run('DROP INDEX '+table+'_idx');
     }
