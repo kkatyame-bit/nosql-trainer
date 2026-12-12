@@ -205,7 +205,7 @@ th{background:#d9e6ef}
  <section><h2>Что от тебя ждут</h2><p>Для первого занятия достаточно браузера. Все примеры уже заполнены. Прочитай сообщение, предположи, что увидишь, и проверь это на схеме.</p>
  <div class="introgrid space"><div><b>1 · Утро</b><p>Пять историй до 10:30. Сначала выбирай решение на обычном языке.</p></div><div><b>2 · После обеда</b><p>Ещё четыре истории по желанию. Сравни поиск, отчёты и правила выдачи.</p></div><div><b>3 · Лаборатория</b><p>Только по заданию преподавателя открой подробные задачи с запросами. Работай с уже созданными данными.</p></div></div>
  <p class="quiet">Северный клуб обозначен north, южный — south. Номера вроде A42 и V06 помогают отличать людей и события. Март означает период с 1 марта до начала 1 апреля 2026 года по Москве.</p>
- <div class="line space"><span id="counter"></span><a id="editor" href="START.html">Перейти к запросам →</a></div></section>
+ <div class="line space"><span id="counter"></span><a id="editor" href="START.html#mongo">Подключение и первый запрос →</a></div></section>
  <div id="morning"></div>
  <article class="brief" id="start"><div class="clock"><svg width="64" height="64" viewBox="0 0 64 64" fill="none" stroke="#183452" stroke-width="3.3" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="7" y="12" width="50" height="40" rx="6" fill="#fff"/><path d="M7 25h50M29 25v27M7 38h50"/><path d="M12 19h11m11 0h13M13 32h9m13 13h12" stroke="#f27f49"/></svg><strong>07:45</strong><small>Ресепшен</small></div>
  <section><div class="over">Максим, администратор</div><h2>В клубе две Анны</h2><blockquote>«У нас две Анны. Одной нужно выдать браслет. Как понять, чья карта передо мной?»</blockquote>
@@ -270,5 +270,5 @@ th{background:#d9e6ef}
  const boxes=Array.from(document.querySelectorAll('input'));
  function update(){document.querySelector('#counter').textContent='Могу объяснить · '+boxes.filter(x=>x.checked).length+' из 9'}
  for(const box of boxes){try{box.checked=localStorage.getItem('tz-'+box.id)==='yes'}catch{}box.onchange=()=>{update();try{localStorage.setItem('tz-'+box.id,box.checked?'yes':'no')}catch{}}}
- update();document.querySelector('#print').onclick=()=>window.print();if(location.port==='18480')document.querySelector('#editor').href='/';
+ update();document.querySelector('#print').onclick=()=>window.print();if(location.port==='18480')document.querySelector('#editor').href='/#mongo';
  </script></body></html>

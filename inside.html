@@ -734,7 +734,7 @@ function setup(){
  <details><summary>Что упрощено и где бывает ошибка</summary><p>${s.trap}</p><a href="${s.source}" target="_blank" rel="noopener">Документация ↗</a></details></article>
  <article class="extra"><div class="eyebrow">Шаги запроса</div><div id="events">${trace.steps.map((f,k)=>`<button data-to="${k}"><b>${no(k)}</b> ${f.title}</button>`).join('')}</div></article>
  ${real()}`;
- $('#after').innerHTML=`<a href="index.html#${stories[s.id]}">История в клубе</a><a href="architecture.html#${arch[s.id]||s.id}">Практика по теме</a><a class="advance" href="#${other.id}">Далее · ${other.brand} →</a>`;
+ $('#after').innerHTML=`<a href="${local?'/':'START.html'}#${stories[s.id]}">Как подключиться →</a><a href="index.html#${stories[s.id]}">История в клубе</a><a href="architecture.html#${arch[s.id]||s.id}">Практика по теме</a><a class="advance" href="#${other.id}">Далее · ${other.brand} →</a>`;
 }
 function draw(){
  const s=scene,f=step(),[shape,label]=s.nodes[f.to],into=$('#diagram'),skipped=s.nodes.filter((x,n)=>!trace.steps.some(y=>y.to===n));

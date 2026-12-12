@@ -311,7 +311,7 @@ function welcome(){
  const x=items.find(a=>!done(a))||items[0];
  return `<div class="hero"><div class="summary"><div class="over">Базы данных с нуля</div><h1>Одна смена<br>в фитнес-клубе</h1><p>Анна нашла лишние 600 ₽ в чеке. На одно место записались двое. К вечеру в отчёте потерялись люди. Твоя работа — разобраться, как клуб хранит данные.</p>
  <div class="row"><a class="button primary" href="#${x.id}">${count()===9?'Повторить смену':count()?'Продолжить':'Начать смену'} →</a><a class="button" href="TZ.html">Задание</a></div>
- <div class="quiet">9 историй · без установки и кода</div><div style="margin-top:16px"><a class="button" style="background:#132f50;color:white;border:0" href="inside.html">▶ Внутри базы · 16 движущихся схем</a></div><div style="margin-top:15px"><a href="architecture.html"><strong>Смена 02 · Велопрокат и архитектура →</strong></a></div></div><img src="club.png" alt="Анна и администратор сверяют чек с суммой на экране телефона"></div>
+ <div class="quiet">9 историй · без установки и кода</div><div style="margin-top:16px"><a class="button" style="background:#132f50;color:white;border:0" href="inside.html">▶ Внутри базы · 16 движущихся схем</a></div><div style="margin-top:12px"><a class="button" href="${local?'/#mongo':'START.html#mongo'}">Как подключиться и сделать первый запрос →</a></div><div style="margin-top:15px"><a href="architecture.html"><strong>Смена 02 · Велопрокат и архитектура →</strong></a></div></div><img src="club.png" alt="Анна и администратор сверяют чек с суммой на экране телефона"></div>
  <div class="introline"><div><div class="over">Выбери историю</div><h2>План смены</h2></div><span class="quiet">Начни с ресепшена. Перерыв после турникета.</span></div>
  ${pathList()}
  <section><h2>Как проходить</h2><p>Сначала выбери способ решить проблему. Дальше кнопками проведи данные от телефона до базы и обратно. Поменяй одно условие и объясни, что изменилось. Любой опыт можно повторить.</p>
@@ -350,7 +350,7 @@ function play(x){
 }
 function realBox(x){
  const purpose=x.id==='start'?'Узнаем, сколько документов прочитала MongoDB в поиске покупок B07. Чтобы сравнить два способа, мы явно задаём план. В коллекции шесть документов.':x.probeText;
- if(!local)return `<p>${purpose}</p><p>Это занятие можно закончить без Docker. Если стенд запущен на этом компьютере, открой ту же историю в нём. Нажми «Проверить в настоящей базе». Учебные данные уже загружены.</p><div class="row"><a href="${home}index.html#${x.id}" target="_blank" rel="noopener" class="button">Открыть стенд ↗</a><a href="START.html#${x.lab||x.id}">Другие способы</a></div>`;
+ if(!local)return `<p>${purpose}</p><p>Это занятие можно закончить без Docker. Если стенд запущен на этом компьютере, открой ту же историю в нём. Нажми «Проверить в настоящей базе». Учебные данные уже загружены.</p><div class="row"><a href="${home}index.html#${x.id}" target="_blank" rel="noopener" class="button">Открыть стенд ↗</a><a href="START.html#${x.lab||x.id}">Подключение по шагам</a></div>`;
  return `<p>${purpose}</p>${x.id==='start'?'':`<pre>${safe(x.probe)}</pre>`}<button class="primary" data-real>Получить ответ БД</button><div id="fact" aria-live="polite"></div>`
 }
 async function requestReal(x,btn){
