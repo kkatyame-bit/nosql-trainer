@@ -130,13 +130,16 @@ const server=http.createServer(async(req,res)=>{
   check(/^(?:127\.0\.0\.1|localhost):18480$/.test(req.headers.host||''),'Используйте http://127.0.0.1:18480');
   if(req.method==='GET'&&req.url==='/')return send(200,fs.readFileSync('desk.html'),'text/html');
   if(req.method==='GET'&&req.url==='/status')return send(200,status);
-  if(req.method==='GET'&&req.url==='/index-demo'){
+  if(req.method==='GET'&&['/index-demo','/index-demo?client=B07','/index-demo?client=A42'].includes(req.url)){
+   const client=req.url.endsWith('=A42')?'A42':'B07';
    check(status.mongo.ready,'MongoDB запускается. Попробуй через минуту.');
    const plans=[];
    for(const [name,hint] of [['Просмотр всех',{$natural:1}],['По индексу',{client:1,status:1,day:-1}]]){
-    const r=await mdb.collection('sales').find({client:'B07'}).hint(hint).maxTimeMS(4000).explain('executionStats');
+    const query=()=>mdb.collection('sales').find({client}).hint(hint).maxTimeMS(4000);
+    const r=await query().explain('executionStats');
+    const ids=(await query().toArray()).map(x=>x._id).sort();
     const s=r.executionStats;
-    plans.push({name,docs:s.totalDocsExamined,keys:s.totalKeysExamined,returned:s.nReturned})
+    plans.push({name,ids,docs:s.totalDocsExamined,keys:s.totalKeysExamined,returned:s.nReturned})
    }
    return send(200,{plans})
   }

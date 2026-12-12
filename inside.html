@@ -189,11 +189,124 @@ dialog h3{margin:19px 0 7px;font-size:1rem}
  #output table{font-size:.75rem;table-layout:fixed}td{padding:5px}
 }
 @media(max-width:400px){.controls{padding:6px 7px 11px;gap:4px}.controls button,.controls select{padding:10px 5px}}
+
+[hidden]{display:none!important}
+.slipHead{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.slipHead h3{margin-right:auto}.slipHead button{padding:7px 10px;background:#264768;color:white;border:1px solid #7999b4;font-size:.86rem}
+#readRun{color:#0a3b3d;background:#9af7df;border-color:#76dfcc}
+.paperRow .waitingSlip{background:#112740;border-style:dashed}
+#casePlanOut{color:var(--text);margin-top:12px}
+#casePlanOut table{font-size:.87rem;table-layout:fixed;width:100%}
+#casePlanOut td{padding:5px}
+#casePlanOut p{margin:8px 0}
+#runCasePlan{margin-top:9px;width:100%}
+@media(max-width:680px){.slipHead h3{width:100%}.slipHead button{flex:auto;font-size:.8rem}#casePlanOut table{font-size:.78rem}}
+#viewMode,#viewMode>div,.caseTask,.caseInputs,.pathsHead,.caseButtons,.caseCheck>div{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+#viewMode{gap:16px;margin-bottom:14px;scroll-margin-top:12px}
+#viewMode>div{padding:4px;background:#dfe8f3;border-radius:14px;gap:3px}
+#viewMode button{background:transparent;border:0;padding:9px 16px}
+#viewMode button[aria-pressed=true]{background:white;box-shadow:0 2px 6px #11375818;color:#2344b2}
+#modeHint{font-size:.94rem;color:var(--mute)}
+#example{overflow-wrap:anywhere}
+.caseTask,.caseCheck,.talk{background:white;border:1px solid var(--border);border-radius:18px;padding:18px 22px}
+.caseTask{justify-content:space-between;margin-bottom:12px}
+.caseTask>div:first-child{flex:1 1 420px}
+.caseTask .eyebrow{margin-bottom:4px}
+.caseInputs button[aria-pressed=true],#toMap{color:white;background:#2546bf;border-color:#2546bf}
+.caseLayout{display:grid;grid-template-columns:minmax(0,1.95fr) minmax(322px,1fr);align-items:start;gap:14px}
+.paths{border-radius:20px;min-width:0;background:radial-gradient(#9ac1de1c 1px,transparent 1px) 0 0/19px 19px,linear-gradient(150deg,#102540,#153653);color:#fff;padding:19px 23px}
+.pathsHead{justify-content:space-between}
+.pathsHead h2{font-size:1.28rem}
+.pathsHead span,.pathName,#keyFact span{font-size:.89rem;color:#c0d7ec}
+.pathName{display:flex;gap:9px;align-items:center;margin:14px 0 7px;font-weight:680;letter-spacing:.01em}
+.pathName b{display:grid;place-items:center;width:22px;height:22px;border-radius:7px;background:#34537b;color:#eff8ff}
+.trip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px}
+.trip button{padding:12px;line-height:1.28;background:#203e5d;color:#fff;text-align:left;border-color:#486685;position:relative;font-size:1rem}
+.trip button:hover,.paperRow button:hover{border-color:white;filter:brightness(1.09)}
+.trip span{display:block;color:#bfd6ec;font-size:.81rem;margin-bottom:5px}
+.trip button[aria-pressed=true]{background:#76eed0;border-color:#beffef;color:#0b3042;box-shadow:0 1px 14px #76eed025}
+.trip button[aria-pressed=true] span{color:#145559}
+.trip button.parallel{border:2px dashed #85decf;padding:11px}
+.trip button+button:before{content:"→";position:absolute;left:-23px;top:50%;transform:translateY(-56%);font-size:18px;color:#8ab3d2}
+.trip button[aria-pressed=true]:before{color:#76eed0}
+.receipts,.casePicture{margin-top:19px;padding-top:16px;border-top:1px solid #54718c}
+.receipts h3{font-size:1rem}
+.paperRow{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin:12px 0}
+.paperRow button{padding:8px 2px;background:#16314a;border:1px solid #6c8499;color:#cedcea}
+.paperRow strong,.paperRow small,.paperRow span{display:block}
+.paperRow strong{font-size:1.08rem}
+.paperRow span{font-size:.85rem;font-weight:500;margin:2px 0 5px}
+.paperRow small{font-size:.76rem;color:inherit;border-top:1px dashed currentColor;padding-top:6px}
+.paperRow .foundSlip{color:#14393d;background:#a0f4dd;border-color:#baffea}
+.paperRow .extraSlip{color:#512f09;background:#ffca88;border-color:#ffdbb0}
+.paperRow [aria-pressed=true]{outline:2px solid white;outline-offset:2px}
+#slipNote,.shortlist{color:#dcecff;line-height:1.42;font-size:.93rem}
+.shortlist{margin-top:10px;color:#a6f6e1}.shortlist b{margin-right:8px}
+.casePicture{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(125px,1fr);align-items:center;gap:22px}
+.casePicture .micro{max-height:168px}
+#keyFact{display:grid;gap:6px}
+#keyFact small{color:#90f7d8;font-size:.95rem}
+.talk{padding:23px}
+#explainStep h2{margin:8px 0 12px}
+#explainStep p{font-size:1.06rem;line-height:1.55}
+.otherPath{display:grid;gap:3px;margin:18px 0 12px;background:#eff4fa;padding:13px;border-left:4px solid #6983a9;border-radius:3px 11px 11px 3px}
+.otherPath span{color:#4b617a;font-size:.86rem}
+.caseButtons button{flex:1 auto;padding:10px 6px}
+#toMap{width:100%;margin:10px 0 7px;padding:13px 10px}
+#answerClient{padding-bottom:0}
+#answerClient p{margin-top:10px;color:#104b45;background:#e3f7f0;padding:12px;border-radius:12px}
+.caseCheck{margin-top:14px}
+.caseCheck h3{line-height:1.3}
+.caseCheck>div{margin:12px 0 0}
+.caseCheck p:not(:empty){margin-top:13px}
+.rightVote{background:#d7f6eb;color:#0a5848;border-color:#289977}
+.retryVote{background:#ffefd6;color:#713711;border-color:#c48039}
+@media(prefers-reduced-motion:no-preference){
+ .trip button[aria-pressed=true]{animation:casePop .35s ease-out}
+ .foundSlip,.extraSlip{animation:casePop .25s ease-out backwards}
+ .paperRow button:nth-child(2){animation-delay:.06s}.paperRow button:nth-child(3){animation-delay:.12s}.paperRow button:nth-child(4){animation-delay:.18s}.paperRow button:nth-child(5){animation-delay:.24s}.paperRow button:nth-child(6){animation-delay:.3s}
+ @keyframes casePop{from{transform:translateY(4px);opacity:.7}to{transform:translateY(0);opacity:1}}
+}
+@media(max-width:1050px){
+ .paths,.talk,.caseTask,.caseCheck{padding:15px}
+ .trip{gap:19px}.trip button{padding:10px;font-size:.94rem}.trip button.parallel{padding:9px}
+ .trip button+button:before{left:-18px;font-size:15px}
+ .paperRow{gap:6px}.paperRow small{font-size:.7rem}
+}
+@media(max-width:910px){
+ .caseLayout{grid-template-columns:minmax(0,1fr)}
+ #viewMode{gap:8px}
+ .caseTask{gap:12px}
+ .caseInputs button{padding:10px 12px}
+}
+@media(max-width:640px){
+ #viewMode{justify-content:center;margin-bottom:10px}
+ #modeHint{display:none}
+ .caseTask,.caseCheck,.talk,.paths{padding:14px}
+ .caseTask p{font-size:.95rem}
+ .caseInputs{width:100%;gap:5px}.caseInputs button{flex:auto;font-size:.85rem;padding:10px 6px}
+ .pathsHead{gap:4px}.pathsHead h2{font-size:1.12rem}.pathsHead span{font-size:.8rem}
+ .pathName{margin-top:10px}
+ .trip{gap:5px}
+ .trip button,.trip button.parallel{padding:9px 5px;text-align:center;border-radius:9px;font-size:.82rem}
+ .trip span{font-size:.73rem}
+ .trip button+button:before{display:none}
+ .paperRow{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+ .paperRow button{padding:6px}.paperRow strong,.paperRow span{display:inline;margin-right:3px;font-size:.85rem}
+ .paperRow small{margin-top:5px;padding-top:3px}
+ .casePicture{grid-template-columns:minmax(0,1fr);gap:10px}
+ .casePicture .micro{max-height:120px}
+ #explainStep p{font-size:1rem}
+ #keyFact span{display:none}
+ .caseCheck button{flex:1 1 100%;text-align:left}
+}
 </style></head><body>
  <header><div class="wrap top"><a class="brand" href="index.html"><svg viewBox="0 0 42 42" aria-hidden="true"><rect width="42" height="42" rx="13" fill="#15355a"/><path d="M7 15l14-7 14 7-14 7z" fill="#7cf7d5"/><path d="M7 21l14 7 14-7m-28 6 14 7 14-7" stroke="#7cf7d5" stroke-width="3" fill="none"/></svg>Внутри базы</a>
  <nav><a href="index.html">Клуб</a><a href="architecture.html">Велопрокат</a><a href="architecture.html#guide">Справочник</a><a href="speed.html">Почему медленно?</a></nav>
  <div class="row"><button id="present">Режим занятия</button><button id="cases">Все схемы <span id="position"></span> ▾</button></div></div></header>
  <main class="wrap"><div class="casebar"><div><div class="eyebrow" id="num"></div><h1 id="title"></h1></div><div class="incident" id="incident"></div></div>
+ <div id="viewMode"><div role="group" aria-label="Как разобрать случай"><button id="storyMode">На примере</button><button id="diagramMode">Схема базы</button></div><span id="modeHint"></span></div>
+ <section id="example" aria-label="Разбор обращения"></section>
  <div id="stage"><div id="settings"></div><details id="plain"><summary>Я впервые это вижу · объяснить простыми словами</summary><div id="words"></div></details><div class="workspace"><section class="console" aria-label="Схема движения данных"><div class="panelhead"><span id="from"></span><button id="zoom">Внутрь узла</button></div><div id="diagram"></div><div class="hints" id="hint"></div>
  <div class="transport"><div id="duration"><div id="fill"></div></div><div class="timeline"><span id="time"></span><input id="seek" type="range" min="0" step="1" value="0" aria-label="Перемотка"></div>
  <div class="controls"><button id="restart" title="Сначала" aria-label="Сначала">↺</button><button id="prev" aria-label="Шаг назад">← <span class="desktop">Назад</span></button><button id="play">▶ Запустить</button><button id="next" aria-label="Шаг вперёд">Шаг →</button><select id="rate" aria-label="Скорость"><option value=".5">0,5×</option><option value="1" selected>1×</option><option value="1.5">1,5×</option><option value="2">2×</option></select></div></div></section>
@@ -287,19 +400,20 @@ function workshop(D){
   return 'B8 получила '+(b?'Лиза':'Анна')
  });
 
- lab('mongo','MongoDB','Где лежит чек','Олег · поддержка','«Чеков всего шесть. Почему при поиске покупок Бориса база открыла каждый документ?»',
+ lab('mongo','MongoDB','Где лежит чек','Олег · поддержка','«Клиент запросил историю покупок. Почему в одном случае мы открываем все шесть чеков, а в другом только часть? Поменяется ли ответ?»',
  ['По указателю','Перебор чеков'],'app/Поддержка|plan/План запроса|tree/Ключи индекса|disk/Коллекция|doc/Документ BSON|lens/Фильтр',
  'Сколько документов придётся открыть, чтобы найти все чеки клиента?',
  'В коллекции хранятся документы BSON, похожие на JSON с дополнительными типами. Индекс по client, status, day начинается с клиента. По этому префиксу можно отобрать адреса.',
  'Индекс занимает место и обновляется при изменениях. Здесь нужны вложенные позиции, поэтому придётся получить сами документы. Порядок в модели условный. Сравни totalDocsExamined и nReturned.','https://www.mongodb.com/docs/manual/reference/explain-results/',(go,b,t)=>{
   const client=t?'A42':'B07',sales=D.sales,found=sales.filter(x=>x.client===client),scan=b?sales:found,keys=[...sales].sort((a,b)=>a.client.localeCompare(b.client));
-  go(1,client,'Просим все чеки клиента','Один клиент может купить несколько товаров и вернуть покупку. Ищем все статусы и хотим получить позиции чека.','client = '+client+'|Нужны items|Все статусы',0);
-  if(!b)go(2,'IXSCAN','Выбираем диапазон ключей','Одинаковые значения первого поля индекса расположены рядом. Из подходящих записей берём ссылки на документы.',keys.map(x=>x.client+' → '+x._id).join('|'),keys.flatMap((x,i)=>x.client===client?[i]:[]));
-  go(3,b?'COLLSCAN':'FETCH',b?'Открываем всю коллекцию':'Забираем документы по адресам','Сначала посчитаем, сколько документов пришлось прочитать. Зелёным отмечены все открытые чеки, включая лишние.',sales.map(x=>x._id+' · '+x.client).join('|'),sales.flatMap((x,i)=>scan.includes(x)?[i]:[]));
+  go(1,client,'Просим все чеки клиента','Олег вводит номер '+client+'. Это код клиента. У каждого чека свой номер, например P19. Ищем все чеки этого клиента, включая возвраты, и состав каждой покупки.','client = '+client+'|Нужны items|Все статусы',0);
+  if(!b)go(2,'IXSCAN','Выбираем диапазон ключей','В указателе находим код '+client+'. Рядом стоят номера чеков '+found.map(x=>x._id).join(', ')+'. Теперь можно открыть их, пропустив чужие покупки.',keys.map(x=>x.client+' → '+x._id).join('|'),keys.flatMap((x,i)=>x.client===client?[i]:[]));
+  go(3,b?'COLLSCAN':'FETCH',b?'Открываем всю коллекцию':'Забираем документы по адресам','Сначала посчитаем, сколько документов пришлось прочитать. Зелёным показаны прочитанные документы. В ответ попадут только чеки клиента '+client+'.',sales.map(x=>x._id+' · '+x.client).join('|'),sales.flatMap((x,i)=>scan.includes(x)?[i]:[]));
   const x=found[0],item=x.items[0];
   go(4,x._id,'Раскрываем один чек','Документ хранит поля и список items. Сумма относится к моменту оплаты. Текущий тариф в другой коллекции на неё не влияет.','_id → '+x._id+'|client → '+client+'|paid → '+x.paid+' ₽|items[0] → '+item.sku+'|qty → '+item.qty+'|price → '+item.price,[3,4,5],'doc');
-  go(5,client,'Оставляем совпадения','Счётчики чтения и результата могут отличаться. Вспомни, что поиск должен вернуть все чеки клиента, а не только первый.','Открыто · '+scan.length+'|Подошло · '+found.length+'|Лишних · '+(scan.length-found.length),2);
-  go(0,'ответ','Сверяем список','При смене плана список ID останется прежним. Выигрыш зависит от того, какая доля документов подходит.',found.map(x=>x._id+' · '+x.paid+' ₽').join('|'),found.map((_,i)=>i));
+  go(5,client,'Оставляем совпадения','Открыли документов — '+scan.length+'. Из них принадлежат клиенту '+client+' — '+found.length+'. Остальные не попадут на экран Олега.','Открыто · '+scan.length+'|Подошло · '+found.length+'|Лишних · '+(scan.length-found.length),2);
+  const ids=found.map(x=>x._id).join(', '),person=t?'Анны':'Бориса';
+  go(0,'ответ','Что увидит Олег','В истории '+person+' видны те же номера чеков — '+ids+'. План — это способ поиска. При переборе база открывает все '+sales.length+' чеков, с указателем — '+found.length+'. Олег в обоих случаях просил все покупки по номеру '+client+'. '+(t?'У Анны пять чеков из шести, пропускаем только один.':'В чеке P19 восемь занятий по 375 ₽, всего 3 000 ₽.'),found.map(x=>x._id+' · '+x.paid+' ₽'+(x.status==='refunded'?' · возврат':'')).join('|'),found.map((_,i)=>i));
   return 'Открыто '+scan.length+' · найдено '+found.length
  },['Борис · B07','Анна · A42']);
  lab('redis','Redis','Куда пропала бронь','Лиза · клиент','«Место держали за Анной. Почему в одну секунду мне отказали, а чуть позже я смогла его занять?»',
@@ -625,6 +739,324 @@ const simple={
  view:['Директор смотрит на табло, а кассир ведёт журнал. Если перепутать порядок обновлений табло, последним может оказаться старое число.','CQRS разделяет обработку изменений и получение ответов. Проекция — данные, подготовленные для чтения. Версия указывает порядок состояний одного объекта.']
 };
 
+// Каждый столбец связан с кадром существующей схемы. Слева и справа сравниваются одни исходные данные.
+function situation(scene,t,paths,DATA){
+ const make=(request,task,stages,lines,replies,question,correct,other,hint)=>({request,task,stages,lines,replies,question,correct,other,hint});
+ const last=i=>paths[i].steps.length-1;
+ const frame=(i,k)=>paths[i].steps[k];
+ switch(scene.id){
+ case 'mongo':{
+  const owner=t?'Анна':'Борис',code=t?'A42':'B07',sales=DATA.sales,found=sales.filter(x=>x.client===code);
+  const ids=found.map(x=>x._id).join(', '),count=found.length,size=sales.length,skip=size-count;
+  const list=t?'5 чеков, включая возврат P20':'Чек P19 на 3 000 ₽';
+  const why=`План — это способ найти чеки. В обоих случаях условие одно и то же. Берём все чеки с номером клиента ${code}. Олег увидит ${ids}. Изменилось только число открытых чеков — ${count} вместо ${size}.`;
+  return make(t?'«Мне нужны все мои чеки, в том числе тот, по которому был возврат. Как проверить, что в списке ничего не пропало?»':'«Бумажный чек потерялся. Покупал восемь занятий йогой 11 марта. Можете найти мою покупку?»',
+   `${owner} сообщает номер ${code}. Олег из поддержки ищет покупки в коллекции sales. Каждый чек хранится там отдельным документом. B07 и A42 — номера клиентов, P19 — номер чека.`,
+   ['Куда смотрим','Что открыли','Что увидит Олег'],[
+   [[1,'Указатель '+code,`Олег вводит ${code}. В отдельном списке рядом с номерами клиентов записано, где найти их чеки. Напротив ${code} стоят ${ids}. Это и есть работа индекса.`],
+    [2,'Открыто '+count+' из '+size,`Из указателя база берёт адреса и открывает ${ids}. Пропущено документов других клиентов — ${skip}. Содержимое покупки хранится в самом чеке.`],
+    [last(0),list,why]],
+   [[0,'Вся коллекция','У базы есть только условие поиска. Она должна заглянуть в каждый чек, чтобы узнать номер клиента.'],
+    [1,'Открыто '+size+' из '+size,`Проверяем каждый номер клиента. Даже когда нашли ${found[0]._id}, останавливаться рано. В конце списка может быть ещё одна покупка. Лишних открытий — ${skip}.`],
+    [last(1),list,why]]],
+   [t?'Нашёл пять чеков. У P20 отмечен возврат, поэтому я покажу его отдельно от действующих покупок.':'Нашёл ваш чек P19 от 11 марта. В нём восемь занятий по 375 ₽, всего 3 000 ₽.',t?'Через полный просмотр нашли те же пять чеков, в том числе возврат P20.':'Результат тот же — P19 на 3 000 ₽. Для поиска пришлось проверить ещё пять чужих чеков.'],
+   'Что изменится, если убрать индекс и повторить тот же запрос?', 'Сколько чеков откроет база','Номера найденных чеков',why);
+ }
+ case 'pg':{
+  const key=[42,16,87][t],name=['Анна','Саша','Роман'][t],block=[2,0,3][t],slot=[1,2,3][t];
+  const answer=`Карточка №${key} найдена. Имя в карточке — ${name}. Перед выдачей браслета сверим владельца.`;
+  return make(`«На браслете номер ${key}. В базе 12 карточек. Почему один поиск проверяет целую таблицу, а другой сразу находит человека?»`,
+   'Маша на стойке ищет имя по номеру. В таблице четыре блока по три карточки. Выбери другой номер и проследи, куда приведёт указатель.',
+   ['Маршрут','Где нашли','Ответ на стойке'],[
+    [[2,'Дерево номеров',`Первая развилка индекса подсказывает, в какой группе искать №${key}. Внутри группы рядом с номером указан адрес карточки.`],
+     [4,'Блок '+block+' · строка '+slot,`Индекс указал блок ${block}, строку ${slot}. Прочли два блока указателя и один блок таблицы. Блоки в этой схеме считаем с нуля.`],
+     [last(0),name,answer]],
+    [[1,'Перебор','Открываем по очереди блоки 0, 1, 2 и 3. Каждую карточку сверяем с номером на браслете.'],
+     [block+2,'Совпало в блоке '+block,`В блоке ${block} встречается ${name}. В этом примере запрошены все совпадения. Оператор просмотра дочитывает таблицу целиком.`],
+     [last(1),name,'Маша видит то же имя. Система обратилась ко всем четырём блокам таблицы. Это не обязательно четыре чтения с диска.']]], [answer,answer],
+   'Что можно сравнить по этой схеме?', 'Число просмотренных блоков','Точное время в миллисекундах','Один и тот же блок может уже находиться в памяти. Время нужно измерить на сервере.');
+ }
+ case 'mvcc':return make('«Я открыла отчёт со стоимостью занятия 300 ₽. Коллега поменял цену на 500 ₽. Какую цену я увижу при повторной проверке?»',
+ 'Касса А дважды читает одну цену внутри одной транзакции. Между чтениями касса Б подтверждает изменение. Момент чтения определяет, какая версия видна.',
+ ['Первый запрос А','Касса Б','Второй запрос А'],[0,1].map(b=>[
+ [0,'300 ₽','Касса А начинает сверку. Ей видна последняя подтверждённая цена — 300 ₽.'],
+ [3,'Сохранила 500 ₽','Б подтвердила новую цену. Старое значение ещё может понадобиться открытому отчёту.'],
+ [4,b?'Всё ещё 300 ₽':'Теперь 500 ₽',b?'В режиме Repeatable Read оба чтения используют один снимок. Касса А закончит сверку с прежней ценой.':'В режиме Read Committed для второй команды берём новый снимок. В него уже попало изменение кассы Б.']]),
+ ['Вторая проверка учитывает новую цену 500 ₽.','Завершите текущую сверку и откройте новый отчёт, чтобы увидеть 500 ₽.'],
+ 'Касса А снова увидела 300 ₽. Это доказывает, что изменение потерялось?', 'Нет, она могла читать старый снимок','Да, цена не записалась','После завершения транзакции открой новую и проверь сохранённую цену.');
+ case 'wal':return make('«На балансе было 500 ₽. При оплате занятия за 300 ₽ погас экран. После включения в старом файле всё ещё 500 ₽. Списались деньги?»',
+ 'Вера проверяет запись о завершении операции в журнале. Перенеси момент сбоя по другую сторону подтверждения и сравни баланс.',
+ ['Заявка на списание','К моменту сбоя','После запуска'],[0,1].map(b=>[
+ [0,'500 − 300 ₽','В памяти баланс стал 200 ₽. В файле таблицы ещё 500 ₽. Одной этой разницы недостаточно, чтобы понять исход.'],
+ [2,b?'Нет подтверждения':'Есть COMMIT',b?'Сбой произошёл до фиксации. В журнале есть изменение, но нет подтверждения успешного завершения.':'Журнал с подтверждением уже сохранён на диске. Даже если старая страница таблицы осталась на месте, сервер сможет восстановить операцию.'],
+ [5,b?'Видно 500 ₽':'Видно 200 ₽',b?'Незавершённое списание не видно после восстановления.':'Сервер восстановил подтверждённое изменение. Платёж повторять нельзя.']]),
+ ['По журналу списание завершено. Остаток 200 ₽.','В этой базе списание не завершилось. До новой попытки сверим операцию по её номеру.'],
+ 'Что проверить до повторного списания?', 'Состояние операции по номеру','Только остаток в старом файле','Старая страница не показывает, была ли операция подтверждена.');
+ case 'lock':return make('«Мы обе выбрали велосипед B8. У Анны идёт оформление, а у Лизы касса застыла. Кому выдавать велосипед?»',
+ 'Обе кассы пытаются записать активную выдачу одного велосипеда. Один номер нельзя выдать двум людям одновременно. Измени решение первой кассы.',
+ ['Первая заявка','Решение Анны','Ответ второй кассе'],[0,1].map(b=>[
+ [2,'Лиза ждёт','Заявка Анны ещё не завершена. Пока она держит номер B8, второй кассе нужно дождаться исхода.'],
+ [3,b?'Отмена':'Подтверждение',b?'Анна отменила выдачу. Номер освободился, теперь можно снова проверить заявку Лизы.':'Анна подтвердила выдачу. У велосипеда появился действующий договор.'],
+ [5,b?'Выдать Лизе':'B8 у Анны',b?'Повторная проверка не нашла другой выдачи. Касса Лизы может записать договор.':'Касса Лизы увидела занятую запись и не оформила второй договор.']]),
+ ['B8 уже у Анны. Предложите Лизе другой велосипед.','Анна отменила заявку, B8 теперь выдан Лизе.'],
+ 'Можно ли обещать Лизе B8, пока Анна оформляет выдачу?', 'Подождать итог первой заявки','Да, ведь при поиске B8 был свободен','Состояние может измениться между поиском и записью. Ограничение проверяется и при записи.');
+ case 'redis':return make('«Анна нажала “Забронировать” и пошла оплачивать. Я хочу то же место. Почему через 5 секунд кнопка не сработала, а через 16 секунд сработала?»',
+ 'Клуб удерживает одно место на занятии Y17 на 15 секунд. Лиза пробует занять его в разное время. Сравни два независимых запуска.',
+ ['0 секунд','Попытка Лизы','Кто держит место'],[0,1].map(b=>[
+ [1,'Анна · 15 с','Создана временная запись. Имя занятия обозначает место, а значение записи говорит, чья сейчас очередь оплачивать.'],
+ [2,b?'16 с · срок истёк':'5 с · ещё 10 с',b?'Временная запись Анны уже истекла. Её попытка больше не удерживает место.':'Из 15 секунд прошло пять. Запись Анны ещё действует, поэтому команда Лизы не заменит её.'],
+ [4,b?'Лиза · 15 с':'Анна · 10 с',b?'Лиза получила новую бронь на 15 секунд. Запоздалый ответ по оплате Анны не должен удалить бронь Лизы.':'Остаток времени Анны не изменился из-за чужой попытки. Лиза не получила бронь.']]),
+ ['Сейчас место удерживает Анна. Лиза может проверить доступность позже.','Срок Анны истёк. Бронь Лизы действует до 31-й секунды. Это ещё не факт оплаты.'],
+ 'Поздний ответ по оплате Анны может снять бронь Лизы?', 'Нет, нужно сверить владельца','Да, у них одно место','У попыток разные номера. Снять удержание можно только после проверки, что оно ещё принадлежит этой попытке.');
+ case 'neo':return make('«В рекомендациях у меня два раза Юля. Это два аккаунта или мне дважды показывают одного человека?»',
+ 'Анна хочет найти новых знакомых через друзей. Борис и Лиза оба знакомы с Юлей. Сравни подсчёт рекомендаций и подсчёт людей.',
+ ['Через Бориса','Через Лизу','На экране Анны'],[0,1].map(b=>[
+ [2,'Илья и Юля','Проводим первую цепочку от Анны через Бориса к Юле. Это одна рекомендация.'],
+ [3,'Даша и Юля','Через Лизу пришли к той же Юле. Появился ещё один путь, а номер профиля Юли остался прежним.'],
+ [5,b?'3 человека':'4 строки',b?'Объединяем строки по номеру профиля. У Юли два общих друга, но её карточка одна.':'Приложение вывело по строке на путь. Поэтому Юля показана дважды.']]),
+ ['Профиль один. В список попали оба пути знакомства.','Теперь в списке три разных человека. У Юли покажем двух общих друзей.'],
+ 'По чему объединить две строки Юли?', 'По номеру профиля','По совпадению имени','У двух разных людей могут быть одинаковые имена. Сравниваем уникальные номера.');
+ case 'cass':{
+  const id=t?'V08':'V06',day=t?'1 апреля':'29 марта';
+  return make(`«Турникет пропустил Анну ${day}. В новом файле посещений ещё нет записи ${id}. Визит пропал?»`,
+  'Илья проверяет историю Анны. Сравни, где система берёт последнее посещение до и после записи накопленных изменений в постоянный файл.',
+  ['Вход Анны','Где новая запись','Ответ турникету'],[0,1].map(b=>[
+  [0,day+' · '+id,'Для номера A42 выбираем месяц посещения. При смене месяца у той же Анны будет другой раздел истории.'],
+  [b?3:2,b?'В новом файле':'В памяти',b?'Накопленные изменения перенесены в новый файл SSTable. Из него тоже можно прочитать визит.':'Событие уже отмечено в журнале и лежит в таблице в памяти. Чтобы показать его, не требуется ждать нового файла.'],
+  [last(b),'Найден '+id,'Чтение собирает данные из памяти и файлов. Последние номера в выбранном месяце — '+paths[b].steps.at(-1).values.join(', ')+'.']]),
+  ['Визит уже найден по коду клиента и месяцу. Он ещё в памяти.','Визит с тем же номером найден в файле. Повторно регистрировать его не нужно.'],
+  'Если нового файла ещё нет, нужно снова отмечать проход?', 'Сначала проверить историю','Сразу создать второй визит','Читать можно до переноса записи в постоянный файл. Проверь номер визита.');
+ }
+
+ case 'vectors':{
+  const term=t?'активную тренировку':'йогу',top=frame(0,4).values,seen=frame(0,2).hit.length;
+  return make(`«Ищу ${term}. Почему в рекомендациях есть ${t?'стретчинг':'пилатес'}, если я про него ничего не писал?»`,
+   'В учебном каталоге семь занятий. Для каждого подготовлены три числа, которые описывают его свойства. Выбери другое направление поиска и сравни тройку рекомендаций.',
+   ['Запрос','Проверка занятий','Первая рекомендация'],[0,1].map(b=>[
+   [0,scene.inputs[t],'Поиску передали три числа. Они задают направление, с которым мы сравним описания занятий. В этом примере числа подобраны вручную.'],
+   [b?1:2,b?'Все 7 занятий':seen+' из 7',b?'Сравниваем запрос с каждым занятием. Такой поиск помогает проверить, кого пропустил быстрый обход.':'Система идёт по связям между близкими занятиями. Часть каталога пропускает, поэтому может упустить подходящий вариант.'],
+   [b?3:4,top[0].split(' · ')[1],`Первые три позиции в этом опыте совпали. ${top.join(', ')}. Совпадение слов в названиях не требовалось.`]]),
+   ['Система подобрала занятия по близости их описаний. При необходимости сравним список со всеми семью занятиями.','Проверили все занятия. В этом примере быстрый поиск дал ту же тройку. На других запросах результат может отличаться.'],
+   'Этот быстрый обход всегда найдёт то же, что и полный поиск?', 'Нет, он может пропустить кандидата','Да, первые три совпали','Совпадение для одного запроса не гарантирует совпадения для всего каталога.');
+ }
+ case 'search':{
+  const word=scene.inputs[t];
+  return make(`«Я добавила курс №8 “Йога и растяжка”. По ссылке он открывается. Почему его нет, когда я ввожу “${word}”?»`,
+   'Лиза проверяет новый курс. Сравни чтение по номеру с поиском по слову до и после обновления поискового списка.',
+   ['Сохранение','Поисковый список','Выдача'],[0,1].map(b=>[
+    [0,'№8 записан','Карточка уже сохранена. Открыть конкретную карточку по номеру и найти её среди всех карточек по слову — две разные операции.'],
+    [3,b?'Курс №8 добавлен':'Только №1–7',b?'После обновления, которое называется refresh, поиск видит и новый курс.':'Поиск по словам пока использует предыдущий список курсов. Слово есть в новой карточке, но поиск её ещё не видит.'],
+    [5,b?'4 курса':'3 курса',`Запрос «${word}» вернул ${frame(b,5).values.map(x=>x.replace('Курс ','')).join(', ')}. ${b?'Номер 8 появился.':'Пока рано повторно добавлять курс.'}`]]),
+   ['Курс сохранён. Дождёмся обновления поиска и повторим запрос.','В поиске теперь четыре курса, включая №8.'],
+   'Нужно заново сохранить курс, если он открывается по номеру?', 'Сначала проверить обновление поиска','Сразу создать вторую карточку','Если после обновления результата всё ещё нет, проверь поле поиска и разбор слова.');
+ }
+ case 'analytics':return make('«В отчёте было 12 посещений, а после выбора марта осталось 10. У нас пропали две записи?»',
+ 'Ольга считает визиты по филиалам. Проверь, какие поля нужны для подсчёта и что меняет ограничение по месяцу.',
+ ['Условие отчёта','Какие данные нужны','Ответ'],[0,1].map(b=>[
+ [0,b?'Все даты':'Только март',b?'Для всего периода нужно сгруппировать записи по филиалу. Сравнение даты можно пропустить.':'Нужно проверить дату каждого подходящего визита и оставить март.'],
+ [2,b?'Только филиал':'Филиал и время','В этой модели поля лежат по отдельности. Можно обойтись без номера визита, клиента и вида занятия.'],
+ [3,b?'6 + 6 = 12':'4 + 6 = 10',frame(b,3).values.join('. ')+'. Два дополнительных визита на Севере относятся к другим месяцам.']]),
+ ['За март на Севере четыре визита, на Юге шесть.','За весь период по шесть в каждом филиале. Изменился период отчёта.'],
+ 'Что объясняет разницу в два визита?', 'Из отчёта исключили другие месяцы','Две записи удалены','Сравни результаты по филиалам. Меняется только число визитов на Севере.');
+ case 'cache':return make('«На моей карте B8 свободен, но касса отказывает в выдаче. Кто сейчас на нём едет?»',
+ 'Карта хранит быстрый ответ на 10 секунд. Через 2 секунды Анна забирает B8. Лиза подходит к кассе на 5-й секунде. Сравни, что будет, если старая копия останется.',
+ ['0 с · карта','2 с · выдача Анне','5 с · Лиза'],[0,1].map(b=>[
+ [3,'B8 свободен','Приложение спросило базу и сохранило копию ответа в кэше. Следующий показ карты можно ускорить.'],
+ [5,b?'Копия осталась':'Копия удалена',b?'В базе велосипед уже занят. Сигнал об удалении старой копии не дошёл.':'После выдачи старое значение удалено. Теперь карте нужно получить свежий ответ.'],
+ [6,b?'На карте свободен':'На карте занят',b?'Карта всё ещё показывает старую копию. Касса проверяет выдачу в основной базе и не отдаёт B8 Лизе.':'Карта получила актуальный статус. Касса видит тот же договор Анны и отклоняет вторую выдачу.']]),
+ ['Велосипед выдан Анне. На карте и в кассе он занят.','B8 у Анны. Касса права. Карта обновится при новом чтении после истечения срока копии.'],
+ 'Где проверять право на выдачу?', 'В основной системе в момент записи','По цвету значка на карте','Статус на карте мог устареть. Двойную выдачу должна исключить сама операция записи.');
+ case 'replica':return make('«Получила чек R5. Через секунду обновила историю покупок, там пусто. Мне платить ещё раз?»',
+ 'У клуба два сервера. Первый сохраняет оплату, второй получает копию с задержкой. Поменяй сервер, с которого приложение читает историю.',
+ ['Запись оплаты','Через 1 секунду','Через 3 секунды'],[0,1].map(b=>[
+ [0,'R5 сохранён','Основной сервер подтвердил запись R5 под номером изменения 41. Копии нужно время, чтобы применить её.'],
+ [3,b?'Видно R5':'R5 пока нет',b?'Приложение запросило историю с сервера, который только что записал платёж. Там чек уже есть.':'В копию попали только изменения до номера 40. Поэтому запрос к ней пока не находит новый чек.'],
+ [4,'Видно R5','Теперь оба сервера знают про изменение 41. Один и тот же платёж R5 появился на обоих экранах.']]),
+ ['Не платите повторно. Проверим R5 на основном сервере и обновим историю.','Новый платёж уже виден. Для показа сразу после оплаты мы прочитали данные там, где их сохранили.'],
+ 'Отсутствие чека в копии доказывает, что оплаты нет?', 'Нет, копия могла отстать','Да, надо платить заново','Сначала проверь номер операции у источника. Повторный платёж может списать деньги дважды.');
+ case 'outbox':return make('«Поездка R5 одна, но пришло два талона. Кто оформил вторую поездку?»',
+ 'Система послала задание E5 выпустить талон. Талон создан, но ответ об этом потерялся. Отправитель повторяет то же задание. Сравни поведение получателя.',
+ ['Первая доставка','Ответ потерян','Повтор E5'],[0,1].map(b=>[
+ [4,'Выдан T1','Запись о поездке и задание на отправку сохранили вместе. Получатель обработал E5 и выпустил первый талон T1.'],
+ [5,'Снова E5','Подтверждение не дошло. Из этого нельзя заключить, что талон не создан. На повтор уходит задание с тем же номером.'],
+ [6,b?'T1 и T2':'Только T1',b?'Каждую доставку приняли за новую просьбу. Поэтому появились два талона на одну поездку.':'Получатель уже записал номер E5 вместе с талоном T1. При повторе он вернул прежний результат.']]),
+ ['Для R5 есть один талон. Второй раз пришло то же самое задание.','Поездка одна. Сверим оба талона с поездкой R5 и разберём лишний выпуск.'],
+ 'Что сравнить при второй доставке?', 'Номер задания E5','Время получения','У повторной доставки новое время, но то же задание. Проверка и выпуск должны быть согласованы.');
+ case 'saga':return make('«При оплате проката B8 экран завис. Велосипед ещё нужен Лизе. Можно уже снять резерв и отдать его следующему?»',
+ 'Касса держит велосипед под заказ R5. У платежа номер P5. Сравни два случая — ответа пока нет или банк уже отказал.',
+ ['Бронь','Что сказал банк','Что делает касса'],[0,1].map(b=>[
+ [1,'B8 удержан','Другой посетитель не должен забрать этот велосипед, пока мы выясняем судьбу платежа в пределах срока резерва.'],
+ [3,b?'Точно отказал':'Ответ не дошёл',b?'Получен окончательный отказ для платежа P5. Деньги по этой попытке не списаны.':'Срок ожидания ответа вышел. Банк мог списать деньги, поэтому касса запрашивает статус P5, сохраняя прежний номер.'],
+ [b?4:5,b?'Освобождаем':'Выдаём Лизе',b?'Отдельным действием отменяем резерв. Другой покупатель может взять B8.':'При проверке банк подтвердил платёж. Резерв ещё действовал, и велосипед выдали по заказу R5.']]),
+ ['Платёж P5 подтверждён. Велосипед выдаём Лизе без повторного списания.','Банк отказал, резерв снят. Выдачи по этому заказу нет.'],
+ 'Можно ли считать отсутствие ответа банка отказом?', 'Сначала узнать состояние P5','Да, сразу снять бронь','Задержка ответа оставляет исход неизвестным. Для позднего платежа после снятия резерва нужны отдельные правила возврата.');
+ case 'view':return make('«В отчёте было две поездки, через секунду осталась одна. Кассир говорит, что ничего не отменял. Где вторая?»',
+ 'Ольга смотрит на копию отчёта. После двух выдач в ней должно быть две поездки. Но старый итог пришёл позже нового.',
+ ['Касса','Сначала пришло','Потом пришло'],[0,1].map(b=>[
+ [0,'R5 и R6','В основной системе две записи о выдаче. Сервис отчётов отдельно получает готовые итоги с номерами версий.'],
+ [3,'Версия 3 · две','Свежая версия пришла раньше предыдущей. На табло уже правильное число 2.'],
+ [4,b?'Версия 2 · одна':'Версия 2 пропущена',b?'Обработчик заменил свежий итог старым. Число стало 1, но в кассе по-прежнему две поездки.':'Версия 2 старше уже показанной версии 3. Для полных снимков одного отчёта её можно пропустить. Табло сохраняет 2.']]),
+ ['Обе поездки на месте. Проверка номера версии сохранила верный итог.','В кассе две записи. В отчёт пришёл старый итог, нужно восстановить последнюю версию.'],
+ 'Что защищает этот отчёт от возврата к старому итогу?', 'Сравнить номера версий','Всегда принять последний пришедший ответ','Здесь приходят полные итоги. Для изменений вида «прибавь один» нужно также выявлять пропуски.');
+ default:throw Error(scene.id);
+ }
+}
+
+let inStory=true,chapter=1,caseData,casePaths,correctAt=0;
+const buyer=()=>input?'A42':'B07';
+let paperTimer=0,paperIndex=0;
+function stopReading(){
+ clearInterval(paperTimer);paperTimer=0;paperIndex=0;
+ if($('#readRun'))$('#readRun').textContent='▶ Показать поиск';
+}
+function readPaper(automatic=false){
+ if(paperTimer){
+  clearInterval(paperTimer);paperTimer=0;
+  if(automatic){$('#readRun').textContent='▶ Продолжить';return}
+ }
+ const order=DATA.sales.flatMap((x,i)=>variant||x.client===buyer()?[i]:[]);
+ const tickPaper=()=>{
+  const selected=order[paperIndex++];
+  const opened=order.slice(0,paperIndex),matched=opened.filter(i=>DATA.sales[i].client===buyer());
+  highlightPaper(selected);
+  document.querySelectorAll('[data-sheet]').forEach((el,j)=>{
+   if(!opened.includes(j)&&order.includes(j)){
+    el.className='waitingSlip';
+    el.querySelector('small').textContent='Ждёт';
+   }
+  });
+  const result=matched.map(i=>DATA.sales[i]._id).join(' · ');
+  $('.shortlist').innerHTML=`<b>Открыто ${paperIndex} из ${order.length} · подошло ${matched.length}</b> ${result||'Пока совпадений нет'}`;
+  if(paperIndex===order.length){
+   stopReading();$('#readRun').textContent='↺ Повторить поиск';
+   $('#slipNote').insertAdjacentHTML('beforeend',` <b>Поиск завершён.</b>`);
+  }else $('#readRun').textContent=paperTimer?'Ⅱ Пауза':'▶ Продолжить';
+ };
+ if(automatic)paperTimer=setInterval(tickPaper,1300);
+ tickPaper();
+}
+function resetPapers(selected=-1){
+ stopReading();highlightPaper(selected);
+ $('.shortlist').innerHTML='<b>Олег получит</b> '+DATA.sales.filter(x=>x.client===buyer()).map(x=>x._id).join(' · ');
+}
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&paperTimer)readPaper(true)});
+function receiptPreview(){
+ const group=DATA.sales.filter(x=>x.client===buyer());
+ return `<section class="receipts"><div class="slipHead"><h3>Чеки в базе · нажми любой</h3><button id="readRun">▶ Показать поиск</button><button id="readStep">По одному →</button></div>
+ <div class="paperRow">${DATA.sales.map((x,j)=>`<button data-sheet="${j}"><strong>${x._id}</strong><span>${x.client}</span><small></small></button>`).join('')}</div>
+ <div id="slipNote" aria-live="polite"></div><div class="shortlist"><b>Олег получит</b> ${group.map(x=>x._id).join(' · ')}</div></section>`
+}
+function highlightPaper(selected=-1){
+ const id=buyer(),x=DATA.sales[selected];
+ document.querySelectorAll('[data-sheet]').forEach((el,j)=>{
+  const mine=DATA.sales[j].client===id;
+  el.setAttribute('aria-pressed',j===selected);
+  el.className=mine?'foundSlip':variant?'extraSlip':'skipSlip';
+  el.querySelector('small').textContent=mine?'✓ В ответ':variant?'Открыт зря':'Пропуск';
+ });
+ const note=$('#slipNote');
+ if(!x){
+  note.textContent=variant?'При переборе пришлось открыть все шесть документов и исключить чужие.':'Указатель ведёт только к чекам '+id+'. Остальные видны здесь для сравнения, база их не открывала.';
+  return;
+ }
+ const operation=x.client===id?'Совпадает с '+id+'. Отдаём в ответ.':variant?'Проверили и исключили. Другой клиент.':'В указателе другой клиент. Пропускаем.';
+ const items=x.items.map(row=>({YOGA:'Йога',POOL:'Бассейн',TOWEL:'Полотенце'}[row.sku]||row.sku)+' · '+row.qty+' × '+row.price+' ₽').join(', ');
+ note.innerHTML=`<b>${x._id} · ${x.client==='B07'?'Борис':'Анна'} · ${x.day.split('-').reverse().join('.')}</b> · ${items} = ${x.paid.toLocaleString('ru-RU')} ₽${x.status==='refunded'?' · возврат':''}. ${operation}`;
+}
+function caseLabel(b){
+ const names={mongo:['Индекс по клиенту','Перебор всех чеков'],mvcc:['Новый снимок на запрос','Один снимок на отчёт'],lock:['Анна подтверждает','Анна отменяет'],cass:['До записи в файл','После записи в файл'],vectors:['Быстрый обход','Проверить все занятия'],search:['До обновления поиска','После обновления поиска'],view:['Проверяем версию','Заменяем последним']};
+ return (names[scene.id]||scene.variants)[b];
+}
+function paintStory(){
+ casePaths=[scene.trace(0,input),scene.trace(1,input)];
+ caseData=situation(scene,input,casePaths,DATA);
+ const c=caseData;
+ const inputNames=scene.id==='vectors'?['Спокойные занятия','Активные занятия']:scene.inputs;
+ correctAt=(atlas.indexOf(scene)+input+Math.floor(atlas.indexOf(scene)/3))%2;
+ const questions=correctAt?[c.other,c.correct]:[c.correct,c.other];
+ $('#example').innerHTML=`<div class="caseTask"><div><div class="eyebrow">Что случилось</div><p>${safe(c.task)}</p></div>
+ ${inputNames.length?`<div class="caseInputs" role="group" aria-label="Изменить пример">${inputNames.map((x,j)=>`<button data-sample="${j}" aria-pressed="${input===j}">${safe(x)}</button>`).join('')}</div>`:''}</div>
+ <div class="caseLayout"><section class="paths"><div class="pathsHead"><h2>Два варианта</h2><span>Выбери шаг для разбора</span></div>
+ ${c.lines.map((line,b)=>`<div class="pathLine"><div class="pathName"><b>${b?'Б':'А'}</b> ${safe(caseLabel(b))}</div>
+ <div class="trip">${line.map(([k,label],j)=>`<button data-way="${b}" data-point="${j}"><span>${j+1} · ${safe(c.stages[j])}</span><strong>${safe(label)}</strong></button>`).join('')}</div></div>`).join('')}
+ ${scene.id==='mongo'?receiptPreview():`<div class="casePicture"><div id="caseGraphic"></div><div id="keyFact"></div></div>`}</section>
+ <aside class="talk"><div id="explainStep" aria-live="polite"></div><div class="caseButtons"><button id="peer">Сравнить с Б</button><button id="forwardCase">Дальше →</button></div>
+ <button id="toMap"></button>
+ <details id="answerClient"><summary>Как ответить на обращение?</summary><p></p></details>
+ ${local&&scene.id==='mongo'?'<button id="runCasePlan">Сверить с настоящей MongoDB</button><div id="casePlanOut" role="status"></div>':''}</aside></div>
+ <section class="caseCheck"><h3>${safe(c.question)}</h3><div>${questions.map((v,j)=>`<button data-vote="${j}">${safe(v)}</button>`).join('')}</div><p id="caseFeedback" role="status"></p></section>`;
+ choosePoint(variant,chapter);
+}
+function choosePoint(b,j){
+ variant=b;chapter=j;trace=casePaths[b];
+ const c=caseData,[k,label,explanation]=c.lines[b][j],f=trace.steps[k];index=k;elapsed=0;wire=null;
+ document.querySelectorAll('[data-way]').forEach(el=>{
+  const on=+el.dataset.way===b&&+el.dataset.point===j;
+  el.setAttribute('aria-pressed',on);
+  el.classList.toggle('parallel',!on&&+el.dataset.point===j);
+ });
+ $('#explainStep').innerHTML=`<div class="eyebrow">${b?'Б':'А'} · Шаг ${j+1} из 3</div><h2>${safe(label)}</h2><p>${safe(explanation)}</p>
+ <div class="otherPath"><span>Вариант ${b?'А':'Б'} · ${safe(caseLabel(1-b))}</span><b>${safe(c.lines[1-b][j][1])}</b></div>`;
+ $('#peer').textContent='Сравнить с '+(b?'А':'Б');
+ $('#forwardCase').textContent=j===2?'К началу ↺':'Дальше →';
+ $('#toMap').textContent='Показать этот шаг на схеме →';
+ $('#answerClient p').textContent=c.replies[b];
+ if(scene.id==='mongo')resetPapers();
+ else{
+  $('#caseGraphic').innerHTML=micro(f);
+  $('#keyFact').innerHTML=`<span>Данные на этом шаге</span><strong>${safe(f.title)}</strong><small>${safe(f.hit.map(i=>f.values[i]).join(' · ')||f.packet)}</small>`;
+ }
+}
+function changeView(example,at=null,autostart=false){
+ stopReading();pause();inStory=example;
+ $('#example').hidden=!example;
+ for(const id of ['stage','extra','predict'])$('#'+id).hidden=example;
+ $('#storyMode').setAttribute('aria-pressed',example);
+ $('#diagramMode').setAttribute('aria-pressed',!example);
+ $('#modeHint').textContent=example?'Зелёный шаг разобран справа. Пунктиром отмечен тот же шаг во втором варианте.':'Оранжевый узел выполняет шаг. Нажми на него, чтобы увидеть данные.';
+ if(example){
+  lens=false;paintStory();
+  const who=scene.id==='mongo'?(input?'Анна':'Борис')+' · обращение в клуб':scene.who;
+  $('#incident').innerHTML=`<span class="avatar">${who[0]}</span><div><b>${safe(who)}</b><p>${safe(caseData.request)}</p></div>`;
+ }else{
+  resetCase(autostart);
+  if(at!==null)jump(at);
+ }
+}
+function handleExample(el){
+ const d=el.dataset;
+ if(el.id==='storyMode'){
+  if(!inStory){
+   const line=situation(scene,input,[scene.trace(0,input),scene.trace(1,input)],DATA).lines[variant];
+   chapter=line.reduce((best,p,j)=>Math.abs(p[0]-index)<Math.abs(line[best][0]-index)?j:best,0);
+   changeView(true)
+  }
+  return true;
+ }
+ if(el.id==='diagramMode'||el.id==='toMap'){
+  if(inStory){
+   changeView(false,el.id==='toMap'?caseData.lines[variant][chapter][0]:null);
+   $('#viewMode').scrollIntoView({block:'start'});
+  }
+  return true;
+ }
+ if(!inStory)return false;
+ if(d.sample!==undefined){input=+d.sample;changeView(true);$('#example [data-sample][aria-pressed=true]').focus({preventScroll:true});return true}
+ if(d.way!==undefined){choosePoint(+d.way,+d.point);return true}
+ if(d.sheet!==undefined){resetPapers(+d.sheet);return true}
+ if(el.id==='readRun'||el.id==='readStep'){readPaper(el.id==='readRun');return true}
+ if(el.id==='runCasePlan'){requestPlan(true);return true}
+ if(el.id==='peer'||el.id==='forwardCase'){
+  choosePoint(el.id==='peer'?1-variant:variant,el.id==='peer'?chapter:(chapter+1)%3);return true;
+ }
+ if(d.vote!==undefined){
+  const good=+d.vote===correctAt;
+  document.querySelectorAll('[data-vote]').forEach(x=>x.className=x===el?(good?'rightVote':'retryVote'):'');
+  $('#caseFeedback').textContent=(good?'Верно. ':'Попробуй ещё раз. ')+caseData.hint;return true;
+ }
+ return false;
+}
+
 const $=q=>document.querySelector(q);
 const safe=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const atlas=workshop(DATA),local=location.port==='18480'&&['127.0.0.1','localhost'].includes(location.hostname);
@@ -653,7 +1085,7 @@ const context=(s)=>s.id==='outbox'&&s.nodes[step().to][0]==='net'||s.id==='view'
 function menu(){
  return [[0,4,'PostgreSQL · от запроса до диска'],[4,11,'Семь моделей и движков'],[11,16,'Архитектура · несколько систем']].map(([a,b,label])=>`<h3>${label}</h3><div class="catalog">${atlas.slice(a,b).map((s,j)=>`<a href="#${s.id}" class="${s.id===scene.id?'selected':''}"><span>${no(a+j)} · ${s.brand}</span><b>${s.name}</b></a>`).join('')}</div>`).join('')
 }
-function showMenu(){pause();$('#choices').innerHTML=menu();$('#picker').showModal()}
+function showMenu(){if(paperTimer)readPaper(true);pause();$('#choices').innerHTML=menu();$('#picker').showModal()}
 function progress(){
  const k=Math.min(1,elapsed/.76),phase=reduce?(k>.58?1:0):k*k*(3-2*k);
  if(!lens&&wire){
@@ -708,17 +1140,23 @@ function real(){
  const sql=id==='pg',mongo=id==='mongo';
  if(!sql&&!mongo)return '';
  const localPage='http://127.0.0.1:18480/inside.html#'+id;
- return `<article class="extra"><h3>Сравни с настоящей ${scene.brand}</h3><p>${sql?'Отдельный опыт на 20 000 временных строках. Читаем 10 последних событий клиента. EXPLAIN ANALYZE покажет, какие операции использовал сервер с индексом и без него. Все изменения откатываются.':'Ищем чеки Бориса B07 в шести загруженных документах. Сравни открытые документы, ключи индекса и число ответов.'}</p>${local?'<button id="real">Запросить план у базы</button><div id="output" role="status"></div>':`<p>Для этого опыта запусти полный комплект через start.cmd и <a href="${localPage}">открой схему на локальном стенде</a>.</p>`}</article>`
+ return `<article class="extra"><h3>Сравни с настоящей ${scene.brand}</h3><p>${sql?'Отдельный опыт на 20 000 временных строках. Читаем 10 последних событий клиента. EXPLAIN ANALYZE покажет, какие операции использовал сервер с индексом и без него. Все изменения откатываются.':'Ищем чеки '+(input?'Анны A42':'Бориса B07')+' в шести загруженных документах. Сравни открытые документы, ключи индекса и число ответов.'}</p>${local?'<button id="real">Запросить план у базы</button><div id="output" role="status"></div>':`<p>Для этого опыта запусти полный комплект через start.cmd и <a href="${localPage}">открой схему на локальном стенде</a>.</p>`}</article>`
 }
-async function requestPlan(){
- const el=$('#output'),btn=$('#real'),pg=scene.id==='pg';
+async function requestPlan(fromExample=false){
+ const el=$(fromExample?'#casePlanOut':'#output'),btn=$(fromExample?'#runCasePlan':'#real'),pg=scene.id==='pg',client=buyer();
  btn.disabled=true;el.textContent='Запрашиваем план…';
  try{
-  const res=pg?await fetch('/pg-demo',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:'plan',choices:[1,1,1]})}):await fetch('/index-demo');
+  const res=pg?await fetch('/pg-demo',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:'plan',choices:[1,1,1]})}):await fetch('/index-demo?client='+client);
   const data=await res.json();
   if(!res.ok)throw Error(data.error);
   const table=rows=>'<table>'+rows.map(r=>'<tr>'+r.map(v=>'<td>'+safe(v)+'</td>').join('')+'</tr>').join('')+'</table>';
   el.innerHTML=pg?`<pre>${safe(data.sql)}</pre>${['before','after'].map((k,j)=>`<b>${j?'С индексом':'Без индекса'}</b>${table([['Оператор','Выдал','Отсеял фильтр'],...data[k]])}`).join('')}<p>Seq Scan просматривает таблицу, Index Scan идёт по индексу. Sort упорядочивает, Limit ограничивает результат. Числа показывают строки на каждом этапе.</p>`:table([['План','Документы','Ключи','Найдено'],...data.plans.map(p=>[p.name,p.docs,p.keys,p.returned])]);
+  if(!pg){
+   const [scan,lookup]=data.plans;
+   const same=scan.ids.length===lookup.ids.length&&scan.ids.every((id,i)=>id===lookup.ids[i]);
+   const verdict=same?'Оба запроса вернули одни и те же чеки — '+scan.ids.join(', ')+'.':'Списки не совпали. Сверь исходные записи.';
+   el.insertAdjacentHTML('beforeend','<p><b>'+safe(client)+'</b> · '+safe(verdict)+' Через указатель база открыла '+lookup.docs+' документов из '+scan.docs+'. Колонка «Ключи» показывает, сколько записей указателя проверено.</p>');
+  }
  }catch(e){el.textContent='База не ответила. Проверь полный стенд. '+e.message}finally{btn.disabled=false}
 }
 function setup(){
@@ -747,7 +1185,7 @@ function draw(){
  $('#hint').textContent=lens?'Вид изнутри · листай шаги':skipped.length?'Бледный узел пропущен. Нажми его для смены пути.':'Нажми на любой узел, чтобы открыть его';
  $('#from').textContent=s.nodes[f.from][1]+(f.from===f.to?' · внутри':' → '+label);
  if(lens){
-  into.innerHTML=`<div class="zoomed"><div class="route">${s.nodes.map(([type,name],n)=>`<button data-node="${n}" aria-pressed="${n===f.to}">${name}</button>`).join('')}</div><div class="focusname"><svg viewBox="-80 -80 160 137" aria-hidden="true">${machine(shape,f.to,true)}</svg><div><small>Узел ${f.to+1} · ${safe(f.packet)}</small><h2>${label}</h2></div></div>${micro(f)}<p>Мятным отмечено то, с чем работает этот узел сейчас.</p></div>`
+  into.innerHTML=`<div class="zoomed"><div class="route">${s.nodes.map(([type,name],n)=>`<button data-node="${n}" aria-pressed="${n===f.to}">${name}</button>`).join('')}</div><div class="focusname"><svg viewBox="-80 -80 160 137" aria-hidden="true">${machine(shape,f.to,true)}</svg><div><small>Узел ${f.to+1} · ${safe(f.packet)}</small><h2>${label}</h2></div></div>${micro(f)}<p>Здесь выделено — ${safe(f.hit.map(i=>f.values[i]).join(' · ')||f.packet)}. ${safe(f.title)}.</p></div>`
  }else{
   into.innerHTML=network(s,trace,f);
   wire=$('#wire');travel=$('#traveler');flag=$('#flag');length=wire.getTotalLength()
@@ -768,14 +1206,17 @@ function route(){
  if($('#manual').open)$('#manual').close();
  if($('#picker').open)$('#picker').close();
  $('#plain').open=false;
- scene=atlas.find(x=>x.id===location.hash.slice(1))||atlas[0];
+ const [caseId,view]=location.hash.slice(1).split('/');
+ scene=atlas.find(x=>x.id===caseId)||atlas[0];
  input=variant=0;lens=false;
  document.title=scene.name+' · Внутри базы';
- resetCase(true);window.scrollTo(0,0)
+ chapter=1;trace=scene.trace(0,0);index=elapsed=0;wire=null;setup();
+ changeView(view!=='map',null,true);window.scrollTo(0,0)
 }
 document.addEventListener('click',e=>{
  const el=e.target.closest('button,[data-node],#choices a');if(!el)return;
  if(el.matches('#choices a')){$('#picker').close();return}
+ if(handleExample(el))return;
  const d=el.dataset;
  if(d.node!==undefined){focusNode(+d.node);return}
  if(d.to!==undefined){jump(+d.to);$('#stage').scrollIntoView({block:'start'});return}
@@ -809,6 +1250,12 @@ $('#seek').oninput=e=>{
 };
 document.addEventListener('keydown',e=>{
  if($('#picker').open||$('#manual').open||e.altKey||e.ctrlKey||e.metaKey)return;
+ if(inStory){
+  if(!e.target.closest('button, input, select, a, summary')&&['ArrowRight','ArrowLeft'].includes(e.key)){
+   e.preventDefault();choosePoint(variant,Math.max(0,Math.min(2,chapter+(e.key==='ArrowRight'?1:-1))));
+  }
+  return
+ }
  const node=e.target.closest('[data-node]');
  if(node&&e.target.closest('svg.map')&&['Enter',' '].includes(e.key)){e.preventDefault();focusNode(+node.dataset.node);return}
  if(e.key==='Escape'){if(lens)$('#zoom').click();else if(capture)$('#present').click();return}
