@@ -1,0 +1,622 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Масштабирование · Смена инженера</title><style>*{box-sizing:border-box}
+:root{--ink:#152f4c;--muted:#4b6177;--line:#d3dfe9;--green:#006653;--ice:#e3f7ef;--sea:#164165}
+body{margin:0;color:var(--ink);background:#f1f5f8;font:16px/1.48 'Segoe UI',Arial,sans-serif;overflow-wrap:anywhere}
+[hidden],#paper{display:none!important}
+.wrap{width:min(1260px,94%);margin:auto}
+header{background:#fff;border-bottom:1px solid var(--line);padding:11px 0}
+.row,.buttons,.brand,.choices,#tabs,footer{display:flex;flex-wrap:wrap;align-items:center;gap:9px}
+.row,.choices,footer{justify-content:space-between}
+.brand{font-size:21px;letter-spacing:-.03em}
+header .buttons,footer .buttons{gap:20px}
+a{color:var(--ink);text-decoration:none;font-weight:650}
+a:hover{text-decoration:underline;text-underline-offset:4px}
+button,input,textarea,select{font:inherit;color:inherit}
+button,select,input:not([type=checkbox],[type=range]),.btn{background:white;border:1px solid #bdcddc;border-radius:10px;padding:9px 13px;font-size:15px;max-width:100%}
+button,select,.btn,summary{font-weight:620;cursor:pointer}
+.btn{display:inline-block}
+button:hover,.btn:hover,#tabs a:hover,button[aria-pressed=true]{color:#074d41;background:#dbf6ed;border-color:#68c7ac;text-decoration:none}
+button:disabled{opacity:.55}
+.main,#tabs [aria-current]{background:#153959;color:white;border-color:#153959}
+.main:hover{background:#21547f;color:white}
+:focus-visible{outline:3px solid #e9993c;outline-offset:3px}
+h1,h2,h3{line-height:1.16;letter-spacing:-.025em;margin:.42em 0}
+h1{font-size:clamp(28px,3vw,39px)}
+h2{font-size:clamp(20px,2.1vw,25px)}
+h3{margin-top:19px}
+p{margin:10px 0 15px}
+small,.smallRow,#meter,#state{font-size:14px;color:var(--muted)}
+.over,#list h3{display:block;color:var(--green);font-size:12px;letter-spacing:.075em;text-transform:uppercase;font-weight:750;margin:4px 0 8px}
+.card,.bookbar,.outline{padding:clamp(16px,1.8vw,25px);background:white;box-shadow:0 3px 8px #132f5004;border:1px solid var(--line);border-radius:18px;min-width:0}
+details{margin-top:14px}
+summary{color:var(--green)}
+details p{color:var(--muted)}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.6 Consolas,monospace;background:#eff4f9;border-radius:10px;padding:14px}
+.tail{margin:20px 0}
+.split,.shelf{display:grid;grid-template-columns:minmax(0,1.48fr) minmax(0,1fr);align-items:start;gap:17px}
+.split+details{margin-top:18px}
+#tabs{margin:18px 0 22px}
+#tabs a{border:1px solid var(--line);background:#fff;border-radius:10px;padding:11px 14px;flex:auto;text-align:center}
+#tabs a[aria-current]{background:#153959}
+.heading{margin:10px 0 17px}
+select{max-width:100%;text-overflow:ellipsis}
+label{min-width:0}
+.ticket,.result,#intro,#importObservation,.proof,blockquote{background:var(--ice);padding:14px 18px;border-radius:13px;border-left:4px solid #58bc9d;margin:15px 0}
+.ticket{background:#fff5e3;border-color:#ecb45f;margin-bottom:19px}
+.ticket p{margin-bottom:0}
+.warn{background:#fff2df;border-color:#eca54a}
+.stats,.sum{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin:6px 0 17px}
+.stats div{border-radius:10px;padding:11px;background:#edf3f8}
+.stats b{display:block;font-size:19px}
+.plot{position:relative;height:245px;width:100%;margin:12px 0}
+#request{flex:1;accent-color:var(--green);min-width:90px}
+.stack{display:flex;width:100%;margin:14px 0;height:18px;border-radius:5px;overflow:hidden}
+.legend{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;font-size:14px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px}
+aside .buttons{margin:15px 0}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:right;border-bottom:1px solid var(--line);padding:5px}
+.diagram{margin:18px 0;background-color:#112e4c;background-image:radial-gradient(#294766 1px,transparent 1px);background-size:18px 18px;color:white;padding:22px;border-radius:15px}
+.diagram .over{color:#8ce4cf}
+.idxmap{display:block;width:100%;margin:12px auto 0}.diagram .buttons button{background:#1b3d60;border-color:#587291;color:white}.diagram .buttons button[aria-pressed=true]{background:#96f0d7;color:#122e4b}.diagram p{margin-bottom:0;font-size:15px}.diagram svg text{font-family:"Segoe UI",sans-serif}
+.diagram h2{margin-bottom:18px}
+.cells{display:flex;gap:7px;flex-wrap:wrap}
+.node,.cells div{flex:auto;text-align:center;border-radius:10px;border:1px solid #547395;background:#213e5c;padding:12px 7px;font:600 16px/1.4 Consolas,monospace}
+.drop{text-align:center;font-size:27px;color:#8ce4cf}
+.cells .on,.node{background:#154f54;border-color:#6ed1b7;color:#9bffe3}
+.cells.quad{display:grid;grid-template-columns:1fr 1fr}
+.months div{min-width:27%;font:15px/1.35 'Segoe UI',sans-serif}
+.months span,.months small{display:block;color:inherit}
+@keyframes reveal{from{transform:translateY(-7px);opacity:.84}to{transform:none;opacity:1}}
+@media(prefers-reduced-motion:no-preference){.cells .on,.lanes [aria-pressed=true]{animation:reveal .4s ease-out}}
+.choices{margin:0 0 18px;gap:14px}
+.operators{display:grid;gap:4px}
+.operators button{text-align:left;font-weight:450}
+.lanes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:17px 0;background:linear-gradient(to right,#eef5fa 49.8%,#ccd6e2 49.8%,#ccd6e2 50.2%,#fff5e6 50.2%);padding:10px;border-radius:10px}
+.lanes b{text-align:center}
+.lanes button{text-align:left}
+.lanes .later{background:transparent;color:var(--muted);border-style:dashed;font-weight:400}
+.lanes .fail{background:#fff0eb;border-color:#c66548;color:#853720}
+.vault{background:#122f4d;color:white;border-radius:12px;padding:15px}
+.vault b{display:block;color:#89f1d3;font-size:21px}
+footer{padding:18px 0 32px;border-top:1px solid var(--line);color:var(--muted);font-size:14px}
+.book main{padding-bottom:50px}
+.bookbar{margin:17px 0;padding:16px 21px}
+.bookbar .over{margin-top:0}
+.smallRow{margin-top:9px}
+.bookbar details{font-size:14px;margin-top:3px}
+.shelf{grid-template-columns:305px minmax(0,1fr)}
+.outline{position:sticky;top:10px;padding:16px}
+#choose{display:none}
+#list{max-height:calc(100vh - 146px);overflow:auto;scrollbar-width:thin}
+#list a{display:flex;gap:8px;align-items:center;padding:9px 7px;font-size:14px;font-weight:500;line-height:1.3;border-radius:9px}
+#list i{flex:none;font:600 13px Consolas,monospace;border-radius:7px;background:#edf3f9;padding:5px}
+#list a[aria-current]{color:white;background:#143956;font-weight:650}
+#list a[aria-current] i{color:#153854}
+#list .finished i{background:#bff3dd;color:#004638}
+#list h3{margin:15px 0 8px 5px}
+progress{width:100%;accent-color:var(--green);height:12px}
+#intro{margin-top:0}
+#page{padding:clamp(17px,2.3vw,35px)}
+#page .field{display:block;margin:20px 0;font-weight:600}
+.field b{display:inline-block;color:var(--green);padding-right:7px}
+.field textarea{width:100%;display:block;resize:vertical;min-height:84px;font:400 16px/28px 'Segoe UI',Arial,sans-serif;padding:9px 13px;border-radius:10px;border:1px solid #c8d7e3;background:repeating-linear-gradient(#fbfdff 0 27px,#dce8f1 27px 28px) 0 9px;margin-top:8px}
+.proof{display:flex;gap:9px;align-items:flex-start;cursor:pointer}
+input[type=checkbox]{flex:none;width:19px;height:19px;accent-color:var(--green)}
+blockquote{font-size:19px;color:#294660;background:#eff6fc;border-color:#6698c2}
+#importObservation p{white-space:pre-wrap}
+@media(max-width:980px){
+ .split{grid-template-columns:1fr}
+ .shelf{grid-template-columns:240px minmax(0,1fr)}
+ .smallRow{gap:6px}
+ .bookbar details{margin-top:10px}
+}
+@media(max-width:740px){
+ .shelf{grid-template-columns:1fr}
+ .outline{position:static}
+ #choose{display:block;width:100%}
+ #list{display:none}
+ header .buttons,footer .buttons{gap:10px;font-size:14px}
+ #tabs{gap:5px}
+ #tabs a{font-size:14px;padding:8px}
+ .stats{grid-template-columns:repeat(2,1fr)}
+ .bookbar,.card{padding:14px}
+ .diagram{padding:14px}
+ .legend{grid-template-columns:1fr}
+ button,.btn,select{font-size:14px;padding:8px 10px}
+ .lanes button{font-size:13px}
+ th,td{font-size:12px;padding:3px}
+ #alias{width:100%}
+}
+@media print{
+ @page{size:A4;margin:16mm}
+ .book header,.book main,.book noscript{display:none}
+ .book #paper{display:block!important}
+ body.book{background:white;color:black;font:11pt/1.38 Arial,sans-serif}
+ #paper article{break-before:page}
+ #paper article:first-child{break-before:auto}
+ #paper .space{min-height:25mm;white-space:pre-wrap;border-bottom:1px solid #abbdd0;margin:6px 0 18px}
+ #paper section{break-inside:avoid}
+ #paper b{break-after:avoid}
+}
+.lab #host .diagram{padding:18px}
+.bottom,.actions,.budget,.lesson{margin-top:18px}
+.lesson{margin-bottom:20px}
+.actions{display:grid;gap:8px}.actions button{text-align:left}
+#tabs a[aria-current]:hover{color:white}
+#host select{max-width:min(100%,395px)}
+.scorebar{font-size:14px;color:#365675;margin-bottom:15px}
+#trail,.steps,.bins{display:flex;gap:4px}
+#trail i{width:11px;height:7px;border-radius:4px;background:#d3dfe9}
+#trail i:nth-child(4),#trail i:nth-child(7),#trail i:nth-child(8){margin-right:5px}
+#trail .done,.steps .done{background:#08775f;color:white}
+.dashboard{padding-bottom:35px}
+.diagram button{color:#eaf3ff;background:#234464;border:1px solid #54708b}
+.diagram button:hover,.diagram button[aria-pressed=true]{border-color:#a2ffe5;box-shadow:0 0 0 2px #8df0d8}
+.diagram .buttons button[aria-pressed=true]{color:#102f47}
+.diagram .lit{background:#155552;border-color:#76dfc6}
+.diagram .alarm{background:#6b3f32;border-color:#ffb579}
+.diagram small{display:block;color:#ccdef0}
+.blocks,.nodes,.twins{display:grid;gap:7px;margin:14px auto}
+.blocks{grid-template-columns:repeat(auto-fit,minmax(85px,1fr))}
+.blocks button{padding:9px 3px}
+.router,.route{margin:18px auto 0;text-align:center;border-radius:10px;padding:10px 6px;font-weight:650;background:#163f60;border:1px solid #68adbb;width:fit-content;max-width:100%;min-width:50%}
+.pipes{display:block;width:100%;margin:-5px 0 -3px}
+.pipes path{stroke:#5e758c;stroke-width:3;fill:none}
+.pipes .on,.pipes .hot{stroke:#76ebcd;stroke-width:5;stroke-dasharray:6 9;animation:travel 1.5s linear infinite}
+.pipes .hot{stroke:#ffb976}
+.frozen .pipes path{animation-play-state:paused}
+@keyframes travel{to{stroke-dashoffset:-60}}
+.nodes{grid-auto-flow:column;grid-auto-columns:1fr;margin:0}
+.machine{min-width:0;padding:10px 1px}
+.machine b,.twins b{display:block;font-size:26px}
+.machine span{display:block}
+.meter,.budget>span{display:block;overflow:hidden;height:8px;border-radius:4px;background:#112e4c;margin:8px}
+.meter i,.budget i{display:block;height:100%;background:#74dfc9}
+.alarm i{background:#ffbc83}
+.budget>span{height:16px;margin:6px auto 12px;background:#e6edf5}
+.budget i{background:#1b658b}
+.budget+.budget i{background:#0d896b}
+.twins{grid-template-columns:1fr 1fr}
+.twins>div{background:#21435f;border:1px solid #5b7c97;padding:12px;border-radius:12px;text-align:center}
+.bins{margin:12px 0;gap:2px}.bins i{flex:1;background:linear-gradient(to top,#87efd2 var(--pct),#112e4c var(--pct));height:36px;border-radius:2px}
+.steps span{text-align:center;background:#e9f1fb;border-radius:15px;flex:auto;padding:3px}
+.history{background:#eff4f9;border-radius:12px;padding:12px;margin:14px 0}.history p{margin-bottom:0}
+@media(max-width:620px){
+ .lab #host .diagram{padding:11px}
+ .nodes{gap:4px}.machine,.machine small{font-size:12px}.machine b{font-size:20px}
+ .blocks{grid-template-columns:repeat(3,1fr)}
+ .twins>div{padding:7px}.twins p{font-size:13px}
+ #tabs a{flex:1 1 43%}
+ #host select{width:100%}
+ .scorebar{gap:4px}
+ .router{font-size:13px}
+ .diagram .buttons button{padding:8px}
+ .diagram .row{gap:7px}
+}
+@media(prefers-reduced-motion:reduce){.pipes .on,.pipes .hot{animation:none}}
+.blocks:has(>button:nth-child(24)){grid-template-columns:repeat(4,minmax(0,1fr))}
+.simboxes,.joinflow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px 0}
+.simboxes>div,.joinflow span{padding:15px;border-radius:12px;background:#edf3f8}
+.joinflow{grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;text-align:center;font-weight:650}
+.joinflow span{position:relative;background:#173e60;color:white}
+.joinflow span+span::before{content:'→';position:absolute;left:-19px;color:#0b7966}
+#burst{display:block;width:100%;margin:12px 0;accent-color:#147461}
+.bar{background:#e5a159;margin:8px 0;height:12px;overflow:hidden;border-radius:12px}
+.bar i{display:block;background:#0b806b;height:100%}
+@media(max-width:640px){.simboxes,.joinflow{grid-template-columns:1fr}.joinflow span+span::before{content:'↓';top:-24px;left:50%}.blocks:has(>button:nth-child(24)) button{font-size:12px;padding:8px 0}.blocks small{font-size:12px}}
+</style></head>
+ <body class="lab"><header><div class="wrap row">
+ <a href="index.html" class="brand"><svg viewBox="0 0 42 42" width="36" height="36" aria-hidden="true"><rect width="42" height="42" rx="13" fill="#15355a"/><path d="M7 15l14-7 14 7-14 7z" fill="#7cf7d5"/><path d="M7 21l14 7 14-7m-28 6 14 7 14-7" stroke="#7cf7d5" stroke-width="3" fill="none"/></svg>Клуб данных</a>
+ <nav class="buttons"><a href="index.html">Смена</a><a href="TZ.html">Задание</a><a href="engine.html">Внутри базы</a><a href="scale.html#shards">Шардинг и оптимизация</a><a href="workbook.html">Моя тетрадь →</a></nav></div></header>
+ <noscript>Для интерактивных занятий включи JavaScript.</noscript>
+ <main class="wrap dashboard"><nav id="tabs" aria-label="Задачи смены"></nav>
+ <div class="row scorebar"><span id="score" role="status"></span><span id="trail" aria-hidden="true"></span><span>Учебная модель · установка не нужна</span></div>
+ <div id="host"></div>
+ <div class="row tail"><a class="btn main" id="record">В тетрадь · перенести наблюдение ↗</a><a class="btn" href="speed.html#plans">Реальные планы PostgreSQL →</a></div>
+ <section id="extra" class="card" hidden></section><div id="guide"></div><footer><span>Прогресс остаётся в этом браузере. В тетради нажми «Добавить в записи».</span><div id="sources"></div></footer>
+ </main><script>'use strict';
+// Конечные наборы данных и проверяемые условия. Все числа относятся только к модели.
+const layouts=['Одна таблица','RANGE · месяц','LIST · клуб','HASH · клиент','Месяц → клуб'];
+const queries=['Март по всем клубам','Клуб Б за полгода','Клиент 42 за полгода','Клуб Б в марте'];
+const months=['Янв','Фев','Мар','Апр','Май','Июн'],clubs=['А','Б','В','Г'];
+const definitions=[
+ ['Весь архив в одном месте','Нет границы, по которой можно исключить часть таблицы. Для небольшой таблицы это нормальный вариант.'],
+ ['RANGE (visited_at)','Для каждой секции заданы нижняя граница включительно и верхняя исключительно. Старый месяц можно отсоединить целиком. Следи, чтобы для будущих дат были секции.'],
+ ['LIST (club)','У секции есть перечень допустимых клубов. Фильтр по времени сам по себе ничего не говорит о клубе. Для нового клуба нужно предусмотреть место.'],
+ ['HASH (member)','Равный ключ даёт тот же хеш. По номеру клиента можно найти одну группу. Соседние номера могут попасть в разные места. В игре считаем остаток от деления номера на 4.'],
+ ['RANGE (visited_at) → LIST (club)','Сначала убираем лишние месяцы, затем клубы. Получилось 24 секции, для каждой нужно поддерживать метаданные и локальные индексы. Сравни, сколько секций останется у запроса без месяца.']
+];
+function partitionModel(layout,q){
+ // 6 месяцев × 4 филиала × 600 уникальных номеров клиентов в каждом.
+ const groups=new Map();
+ for(let m=0;m<6;m++)for(let c=0;c<4;c++)for(let id=1;id<=600;id++){
+  const b=id%4,name=['Архив',months[m],clubs[c],'H'+b,months[m]+' · '+clubs[c]][layout];
+  const hit=[m===2,c===1,id===42,m===2&&c===1][q];
+  const possible=[true,![0,3].includes(q)||m===2,![1,3].includes(q)||c===1,q!==2||b===2,(q!==0||m===2)&&(q!==1||c===1)&&(q!==3||(m===2&&c===1))][layout];
+  if(!groups.has(name))groups.set(name,{name,possible,size:0,hits:0});
+  const g=groups.get(name);g.size++;g.hits+=Number(hit);
+ }
+ const blocks=[...groups.values()],active=blocks.filter(g=>g.possible);
+ return {blocks,n:active.length,rows:active.reduce((a,b)=>a+b.size,0),hits:active.reduce((a,b)=>a+b.hits,0)};
+}
+const layoutsGoal=['Проверь не больше 2 400 строк. Открой одну секцию.','Уложись в одну секцию и 3 600 проверок.','Найди все визиты клиента, проверив не больше четверти архива.','Прочитай не больше 600 строк.'];
+const keys=['Один узел','По времени','По клубу','Хеш клиента','Клиент + корзина'];
+const workloads=[
+ ['Вечерний пик','В клуб А пришли 72 человека, в Б, В и Г — по 16. Поддержка ищет историю клиента 42.','Убери очередь. Для истории нужен один узел.',0],
+ ['Всплеск у клиента','Терминал клиента 42 послал 72 разных события. Ещё 48 пришли от других клиентов.','Убери очередь. Для истории можно опросить все узлы.',0],
+ ['Отчёт филиала','Четыре клуба прислали по 30 визитов разных клиентов. Нужен отчёт только по клубу Б.','Убери очередь. Отчёт должен собрать один узел.',1]
+];
+const keyInfo=[
+ ['Все записи на A','Один владелец, нет обмена между шардами. Для начала проверь план, размер ответа и запас ресурсов одной машины.'],
+ ['Март → последний диапазон D','Четыре последовательных диапазона дат. Текущий день попал в последний. Растущее время направляет новые записи в один диапазон.'],
+ ['А → A, Б → B, В → C, Г → D','Клуб легко найти по названию. Для истории по одному номеру человека неизвестно, какие клубы он посещал.'],
+ ['Номер клиента % 4 → A, B, C или D','Вместо настоящего хеша используем остаток от деления на 4. Для 42 остаток 2, поэтому идём на C. У одного частого ключа всегда один и тот же адрес.'],
+ ['(Клиент + номер события) % 4','У одного клиента до четырёх корзин. Для повтора одной записи нужен тот же номер события. Историю собираем из нескольких ответов, упорядочиваем и проверяем дубли.']
+];
+function shardModel(mode,key,read,capacity=40){
+ const data=Array.from({length:4},()=>[]);
+ for(let i=0;i<120;i++){
+  const branch=mode===2?Math.floor(i/30):i<72?0:1+Math.floor((i-72)/16);
+  const id=mode===1?(i<72?42:i+1):i+1;
+  const event=mode===1&&i<72?i:0;
+  const shard=[0,3,branch,id%4,(id+event)%4][key];
+  data[shard].push({branch,id,event});
+ }
+ const dest=key===0?[0]:key===2&&read===1?[1]:key===3&&read===0?[2]:[0,1,2,3];
+ const loads=data.map(a=>a.length),queued=loads.reduce((a,b)=>a+Math.max(0,b-capacity),0);
+ const hits=data.map(rows=>rows.filter(x=>read===0?x.id===42:read===1?x.branch===1:true).length);
+ return {loads,queued,dest,hits,data};
+}
+const routeNames=['История № 42','Клуб Б','Вся сеть'];
+const phases=[
+ ['Владелец A','На A лежит корзина № 7. В карте маршрутов записано «7 → A». На D есть свободное место. Скопируй снимок корзины, пока A принимает события.',100,0,'A','Снять копию'],
+ ['Снимок устарел','На D приехали записи 1–100. За время копирования на A добавились 101–108. История на D неполна. Примени изменения из журнала с сохранением ID.',108,100,'A','Догнать по журналу'],
+ ['Данные догнали источник','Пока сверяем результат, может прийти ещё одна запись. На время перехода останови приём для этой корзины и дождись незавершённых запросов. Остальной клуб работает.',108,108,'A','Закрыть запись на A'],
+ ['Последняя запись в пути','До закрытия A успел подтвердить событие 109. Повторы запросов ждут. Перенеси хвост журнала и сверь все ID и содержимое.',109,108,'A','Применить хвост и сверить'],
+ ['Сверка пройдена','Идентификаторы и содержимое совпали. A больше не принимает запись в эту корзину. Обнови карту до версии 2 и разреши запись только на D.',109,109,'A','Переключить маршрут'],
+ ['Один действующий владелец','На D принято событие 110. Старый маршрут на A должен отклонить запись и заставить клиента перечитать карту. Откат к старой копии сейчас потерял бы 110. Нужна обратная синхронизация.',109,110,'D','Повторить переезд']
+];
+const risks=['Если просто переписать карту, 100 подтверждённых записей на D ещё нет.','На D не хватает 8 событий. Потеря проявится в отчёте.','Даже при равных счётчиках A может подтвердить ещё одну запись. Нужен единственный владелец права на запись.','На D ещё нет события 109. Дождись последней порции и проверь содержимое.','Два писателя могут выдать разные версии одного билета. Оставь A закрытым для записи.','На A нет события 110. Прежде чем возвращаться, перенеси его обратно и повтори процедуру смены владельца.'];
+if(typeof module!=='undefined')module.exports={partitionModel,shardModel,queries,layouts,keys,workloads,phases,risks};
+
+'use strict';
+// Стоимость одного примера. Тройки в вариантах — действие, наблюдение, объяснение.
+// Единица и результат относятся к названной операции, не ко времени отклика.
+const pgDocs='https://www.postgresql.org/docs/16/';
+const incidents=[
+ ['PostgreSQL','Глубокая страница','Администратор листает историю по убыванию даты и ID. Покажи следующие 20 строк, без повторов и пропусков на неизменных данных.',
+ 'Уже есть индекс (visited_at DESC, id DESC). План на OFFSET 10000 LIMIT 20 отдаёт 10 020 строк из индексного прохода перед отсечением. В один момент бывают два визита.',
+ 'Строк до LIMIT',10020,20,[
+ ['Запомнить только дату',20,'Строки с одинаковым временем на границе страницы можно пропустить.'],
+ ['Курсор из даты и ID',20,'Передай пару последней строки в WHERE (visited_at,id) < (:time,:id), сохрани тот же порядок. Два поля вместе задают однозначную границу.'],
+ ['Добавить индекс на имя',10020,'Порядок не связан с именем. Смещение всё ещё надо пройти.']],1,
+ 'Проверь стык страниц с одинаковым временем. Курсор не даёт прямой переход на произвольный номер. При меняющихся данных отдельно задай требования к снимку.',pgDocs+'queries-limit.html'],
+ ['MongoDB','Тяжёлые карточки','Тренер ждёт 100 имён и номеров карт. Изображения нужны только при открытии профиля.',
+ 'Индекс уже находит 100 документов. В каждом 90 КБ фотографий и 1 КБ нужных полей. Узкое место — объём ответа.',
+ 'Полезная нагрузка, КБ',9100,100,[
+ ['Проекция имени и карты',100,'В find укажи только нужные поля, исключи _id, если он не нужен. Приблизительно 100 × 1 КБ уйдёт клиенту.'],
+ ['Добавить реплику',9100,'С другой машины придут те же поля.'],
+ ['Ограничить ответ одной строкой',91,'Увидим одного человека вместо сотни.']],0,
+ 'Сверь все 100 пар полей. Меньший ответ не гарантирует, что диск прочитал меньше. Посмотри документы и ключи в explain.', 'https://www.mongodb.com/docs/manual/tutorial/project-fields-from-query-results/'],
+ ['Redis','Сетевые паузы','Табло проверяет 60 независимых ключей. За один обмен разрешено получить до 20 ответов.',
+ 'Команды быстрые. Клиент отправляет очередной GET только после получения предыдущего ответа. Считаем последовательные ожидания в приложении.',
+ 'Ожиданий ответа',60,3,[
+ ['Сделать длиннее TTL',60,'Тот же клиент ждёт 60 раз, а данные живут дольше.'],
+ ['Послать все 60 за раз',1,'Нарушен лимит памяти клиента на 20 ответов.'],
+ ['Три пакета по 20',3,'Pipeline отправляет команды до ожидания ответов. При заданном лимите получаются три группы.']],2,
+ 'Сопоставь результаты исходным ключам и проверь ошибки по каждой команде. Конвейер сам по себе не даёт атомарности.', 'https://redis.io/docs/latest/develop/using-commands/pipelining/'],
+ ['Cassandra','Журнал растёт','Один турникет пишет 1 000 событий в день. Поддержка всегда задаёт устройство и дату. Ограничи размер раздела при той же истории.',
+ 'Ключ раздела сейчас device. Храним 365 дней. Внутри нужна сортировка по времени с уникальным номером события.',
+ 'Строк в крупнейшем разделе',365000,1000,[
+ ['Ключ (device, день)',1000,'Раздел выбирают по устройству и дню. Для порядка внутри подойдут время и ID события.'],
+ ['Сделать день полем сортировки',365000,'При том же ключе раздела все дни остаются вместе.'],
+ ['Хранить только последние сутки',1000,'Утеряна необходимая история.']],0,
+ 'Для отчёта за месяц придётся читать много разделов. Выбирай период по пику записей, размеру строк и ширине типичного запроса.', 'https://cassandra.apache.org/doc/latest/cassandra/developing/data-modeling/data-modeling_logical.html'],
+ ['Neo4j','Лишние маршруты','Найди знакомых максимум в двух шагах от Анны. Включи прямые связи и сохрани всех подходящих людей.',
+ 'Стартовая вершина найдена по ID. В учебном дереве у каждого человека 5 исходящих рёбер FRIEND. Сейчас раскрывают до 4 шагов и отбрасывают длинные пути в приложении.',
+ 'Раскрыто рёбер',780,30,[
+ ['DISTINCT после обхода',780,'Результат можно очистить от повторов, но четыре уровня уже раскрыты.'],
+ ['Ограничить FRIEND до 1–2 шагов',30,'Предел нужен при поиске пути. Получается 5 + 25 рёбер. В реальной сети учитывай циклы и повторные вершины.'],
+ ['Оставить один шаг',5,'Потеряны друзья друзей.']],1,
+ 'Сравни список уникальных ID и PROFILE на узле с большим числом связей. Исключи самого клиента.', 'https://neo4j.com/docs/cypher-manual/current/planning-and-tuning/query-tuning/'],
+ ['Qdrant','Фильтр по филиалу','Нужны пять самых похожих тренировок в клубе Б. Для контрольного опыта считаем точное расстояние до каждого кандидата.',
+ 'Из 10 000 точек 200 принадлежат клубу Б. Сейчас приложение забирает полный рейтинг и фильтрует у себя. Для поля club доступен индекс полезной нагрузки.',
+ 'Расстояний в модели',10000,200,[
+ ['Сначала глобальный топ-5',5,'Все пять могут находиться в других клубах.'],
+ ['Удвоить размер вектора',10000,'Кандидатов столько же, сравнение каждого сложнее.'],
+ ['Отбор по club перед точным поиском',200,'В модели берём 200 ID по индексу поля и сравниваем только их. Для реального запроса передай фильтр в Qdrant.']],2,
+ 'Проверь ближайшие ID относительно точного поиска в Б. При приближённом поиске отдельно измерь полноту и время. План Qdrant зависит от селективности.', 'https://qdrant.tech/documentation/concepts/indexing/'],
+ ['OpenSearch','Экспорт без дублей','Выгрузи следующую сотню документов после 2 000, сохранив один снимок при параллельных изменениях.',
+ 'Рассматриваем окно результатов на одном шарде при сортировке. Сейчас from + size = 2 100. Доступен PIT — зафиксированный вид индекса. У сортировки есть уникальный последний ключ.',
+ 'Размер окна на шарде',2100,100,[
+ ['PIT и search_after',100,'Передай значения сортировки последней записи вместе с тем же PIT и запросом. Новое окно выдачи содержит 100 результатов.'],
+ ['Только search_after',100,'Окно меньше, но между страницами изменится состав документов.'],
+ ['Увеличить лимит окна',2100,'Глубокое смещение и меняющийся набор сохраняются.']],0,
+ 'Проверь границы страниц при вставке и удалении. Продлевай PIT в пределах выгрузки и освободи его после завершения. Размер окна не равен числу просмотренных документов.', 'https://docs.opensearch.org/latest/search-plugins/searching-data/paginate/'],
+ ['ClickHouse','Слишком много вставок','За секунду поступает 12 000 событий. Отчёт допускает задержку накопления до одной секунды. Нужно сохранить всё.',
+ 'Сейчас каждое событие отправляют отдельным INSERT. В очереди растёт число мелких частей. Считаем запросы приложения за этот интервал.',
+ 'Запросов INSERT',12000,4,[
+ ['Одно из 3 000 событий',4,'Выборка ломает точный счётчик.'],
+ ['Четыре пакета по 3 000',4,'Собери события пакетами с ограничением времени ожидания. Меньше отдельных вставок, меньше накладных расходов на маленькие части.'],
+ ['Ускорить SELECT',12000,'Не меняет способ поступления событий.']],1,
+ 'Сверь количество, уникальные ID и задержку появления данных. Проверь повтор пакета после сбоя, число частей и очередь слияний.', 'https://clickhouse.com/docs/optimize/bulk-inserts'],
+ ['Кэш','Все промахнулись сразу','100 посетителей одновременно открыли одно расписание после истечения срока кэша. Нужна актуальная версия.',
+ 'Один экземпляр приложения. Все 100 запросов видят пустой кэш до завершения первого чтения. Каждое чтение идёт в базу.',
+ 'Чтений источника',100,1,[
+ ['Увеличить срок после промаха',100,'Эта сотня уже промахнулась. Новый срок поможет только позже.'],
+ ['Вернуть старую версию всем',0,'Нарушена договорённость о свежести.'],
+ ['Объединить запросы по ключу',1,'Первый запрос читает базу, остальные ждут тот же результат. Для другого ключа возможен свой запрос.']],2,
+ 'Ограничь ожидание при сбое, не смешивай права доступа. При нескольких экземплярах локальное объединение действует только внутри каждого.', 'https://learn.microsoft.com/en-us/azure/architecture/patterns/cache-aside'],
+ ['Реплики','После оплаты пусто','После 10 оплат клиенты сразу открыли свои чеки. Ещё 90 человек запросили архив, которому допустимо отставать на минуту. Распредели чтения.',
+ 'Сейчас все 100 запросов идут к основному узлу. Задержка копии — 5 секунд. На копии ещё нет десяти новых оплат.',
+ 'Чтений на основном узле',100,10,[
+ ['Старые чеки на копию, новые к владельцу',10,'У источника останутся 10 чувствительных к свежести чтений. Архиву подходит измеренное отставание.'],
+ ['Всё читать с копии',0,'Новые чеки пока отсутствуют. Пользователь может повторить платёж.'],
+ ['Удвоить число копий для архива без смены маршрута',100,'Если запросы по-прежнему идут к владельцу, число копий не поможет.']],0,
+ 'При росте отставания за предел допуска измени маршрут и проверь запас мощности. Реплика хранит копию, шард владеет своей частью.',pgDocs+'warm-standby.html'],
+ ['PostgreSQL','Месячный отчёт','Нужно показать число входов по каждому из 30 полных дней. Вчерашние правки должны попасть в утренний отчёт.',
+ 'Каждый из 100 руководителей заново читает 300 000 событий за месяц. Ночная сверка завершается до открытия клуба. Считаем строки, прочитанные для одного показа.',
+ 'Строк за открытие',300000,30,[
+ ['LIMIT 30 в исходных событиях',30,'Тридцать отдельных событий не дают итоги месяца.'],
+ ['Обновить дневную сводку после сверки',30,'Заранее посчитай итоги, например в материализованном представлении. При показе хватит 30 строк.'],
+ ['Посчитать месяц заново в приложении',300000,'Все события ещё придётся передать.']],1,
+ 'Докажи равенство сумм по дням. Учитывай цену обновления, поздние события, время последнего успешного пересчёта и поведение при сбое.',pgDocs+'rules-materializedviews.html'],
+ ['PostgreSQL','Куда делось место','Часто меняются абонементы. Освободи для повторного использования место старых версий без долгой эксклюзивной блокировки.',
+ 'В учебном снимке накопилось 9 000 доступных для очистки версий. Долгих снимков нет. Данные и полезные индексы должны сохраниться.',
+ 'Старых версий, требующих очистки',9000,0,[
+ ['Только ANALYZE',9000,'Обновится статистика планировщика. Сами версии останутся.'],
+ ['VACUUM FULL в пик',0,'Перезапись таблицы требует эксклюзивной блокировки и дополнительного места.'],
+ ['Проверить autovacuum и обычный VACUUM',0,'В модели обычная очистка смогла обработать все доступные версии. Свободное место обычно остаётся внутри таблицы.']],2,
+ 'Проверь статистику очистки, длинные транзакции и повторный рост. Размер файла на диске может не уменьшиться.',pgDocs+'routine-vacuuming.html']
+];
+if(typeof module!=='undefined')module.exports=incidents;
+
+'use strict';
+const $=q=>document.querySelector(q);
+let burst=1,joinRows=12,algorithm=0,ordered=false;
+function capacity(){
+ const incoming=120*burst,scaled=shardModel(state.mode,state.key,state.read);
+ const boxes=[['Один узел',[incoming],40],['Один мощнее',[incoming],120],['Выбранная схема',scaled.loads.map(n=>n*burst),40]];
+ return `<span class="over">Дополнительный опыт · мощность</span><h2>Если взять один сервер мощнее?</h2>
+ <p>Оставь выбранное распределение «${keys[state.key]}» или поменяй его на схеме выше. Измени поток за тот же такт. Сохраняем пропорции ключей и считаем, сколько записей не успеем принять.</p>
+ <label for="burst">Входящий поток · <b>${incoming} событий</b></label>
+ <input id="burst" type="range" min="1" max="6" step="1" value="${Math.round(4*burst)}" aria-valuetext="${incoming} событий">
+ <div class="simboxes">${boxes.map(([n,arr,limit])=>{
+  const q=arr.reduce((s,v)=>s+Math.max(0,v-limit),0);
+  return `<div><b>${n}</b><p>${arr.map(num).slice(0,n==='Выбранная схема'&&state.key===0?1:arr.length).join(' / ')} → по ${limit} мест</p><div class="bar"><i style="width:${100*(incoming-q)/incoming}%"></i></div><b>В очереди · ${q}</b></div>`
+ }).join('')}</div>
+ <p>Зелёный участок — принятые записи, рыжий — очередь. Вертикальное масштабирование увеличивает мощность одной машины. Горизонтальное распределяет работу между несколькими. Сравни 120 и 150 событий для хеша клиента. Теперь повтори при всплеске у одного клиента.</p>
+ <small>Это идеализированные доли потока. Допускаются дробные средние. В модели мощность задана, в реальности тройной бюджет не гарантирует тройной прирост. Оцени стоимость, запас, отказ машины и сложность обслуживания.</small>`;
+}
+const joinType=['Nested Loop','Hash Join','Merge Join'];
+function joins(){
+ const n=joinRows;
+ const examples=[
+  ['Вложенный цикл',n+' визитов','Поиск по индексу','До '+n+' поисков',
+  'Берём визит, находим владельца по первичному ключу и повторяем. При малом числе визитов это удобно. В модели без кэша результатов делаем один поиск на каждый визит. При большом числе проходов проверь loops и обращения к буферам.'],
+  ['Соединение по хешу','600 клиентов','Хеш-таблица',num(n)+' проверок',
+  'В выбранном плане строим таблицу соответствий по 600 клиентам. Затем для каждого визита ищем совпадающий ключ. Построение имеет цену даже при 12 визитах. Если памяти мало, проверь число порций Batches и временные файлы. Планировщик может поменять стороны местами.'],
+  ['Слияние',ordered?'Уже по ID':'Два входа',ordered?'Сравниваем ID':'Сортируем по ID','Слияние потоков',
+  'Оба потока нужны в порядке ключа соединения. Сравниваем ключи и продвигаем указатель с меньшим значением. При совпадении отдаём все визиты этого клиента. Готовый порядок может убрать сортировки, например при подходящем проходе по индексу.']
+ ];
+ const [title,one,two,three,info]=examples[algorithm];
+ return `<span class="over">Дополнительный опыт · PostgreSQL</span><h2>Как JOIN собирает строку?</h2>
+ <p>Отчёту нужны имена. В таблице визитов есть только номер клиента. У всех визитов есть владелец, номер уникален в списке из 600 клиентов.</p>
+ <pre>SELECT v.id, c.name FROM visits v JOIN clients c ON c.id = v.member</pre>
+ <div class="buttons">${joinType.map((v,i)=>`<button data-join="${i}" aria-pressed="${i===algorithm}">${v}</button>`).join('')}<button id="rows">Визитов · ${num(n)} ⇄</button>${algorithm===2?`<button id="order" aria-pressed="${ordered}">Входы упорядочены · ${ordered?'да':'нет'}</button>`:''}</div>
+ <div class="joinflow">${[one,two,three,num(n)+' строк'].map(v=>`<span>${v}</span>`).join('')}</div>
+ <h3>${title}</h3><p>${info}</p><small>Выбери 12 или 12 000 визитов. Сопоставь тип работы, число повторов и память. По этим числам нельзя назвать самый быстрый план. Для решения нужны замеры на своих данных и сравнение оценок с фактическими строками.</small>`;
+}
+function extra(){
+ const box=$('#extra');
+ box.hidden=![1,3].includes(page());
+ box.innerHTML=box.hidden?'':page()===1?capacity():joins();
+}
+function updateBurst(){
+ const slider=$('#burst');
+ burst=Number(slider.value)/4;
+ const temp=document.createElement('div');temp.innerHTML=capacity();
+ for(const s of ['label','.simboxes'])$('#extra '+s).replaceWith(temp.querySelector(s));
+ slider.setAttribute('aria-valuetext',120*burst+' событий');
+}
+$('#extra').addEventListener('input',ev=>{if(ev.target.id==='burst')updateBurst()});
+$('#extra').addEventListener('click',ev=>{
+ const b=ev.target.closest('button');
+ if(!b)return;
+ if(b.id==='rows')joinRows=joinRows===12?12000:12;
+ if(b.id==='order')ordered=!ordered;
+ if(b.dataset.join)algorithm=Number(b.dataset.join);
+ extra();$(b.id?'#'+b.id:'[data-join="'+algorithm+'"]').focus({preventScroll:true});
+});
+
+'use strict';
+const num=x=>x.toLocaleString('ru-RU');
+const tabs=['layout','shards','move','ops'],titles=['Партиции','Шардинг','Переезд','Оптимизация'];
+const page=()=>Math.max(0,tabs.indexOf(location.hash.slice(1).split('/')[0]));
+const state={q:0,layout:0,block:-1,mode:0,key:2,read:0,side:0,node:-1,step:0,job:0,trial:-1};
+let note='',pin='',tested=false,mistake=false,examined=false,freeze=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const savedKey='club-scale-1';
+let progress=new Set(),temp=false;
+try{const arr=JSON.parse(localStorage.getItem(savedKey)||'[]');if(Array.isArray(arr))progress=new Set(arr.filter(x=>Number.isInteger(x)&&x>=0&&x<20))}catch{temp=true}
+function mark(n){
+ progress.add(n);
+ try{localStorage.setItem(savedKey,JSON.stringify([...progress]))}catch{temp=true}
+}
+const group=(key,values)=>`<div class="buttons">${values.map((s,i)=>`<button data-change="${key}" data-i="${i}" aria-pressed="${state[key]===i}">${s}</button>`).join('')}</div>`;
+const list=(key,values,offset)=>`<select aria-label="Выбрать задание" data-list="${key}">${values.map((s,i)=>`<option value="${i}" ${state[key]===i?'selected':''}>${progress.has(i+offset)?'✓ ':''}${i+1} · ${s}</option>`).join('')}</select>`;
+const stat=(key,v)=>`<div><small>${key}</small><b>${v}</b></div>`;
+const result=(s,ok=true)=>`<div class="result ${ok?'':'warn'}" role="status">${s}</div>`;
+const link=(s,u)=>`<a href="${u}" class="btn" target="_blank" rel="noopener">${s} ↗</a>`;
+const intro=(tag,title,controls,story)=>`<div class="row"><div><span class="over">${tag}</span><h1>${title}</h1></div>${controls}</div><div class="ticket">${story}</div>`;
+const tryBtn=(ok,pass,fail)=>`<div class="buttons"><button id="check" class="main">Проверить решение</button><button id="pin">Запомнить замер</button></div>
+ ${tested?result((ok?'<b>Цель достигнута.</b> '+pass:'<b>Попробуй ещё.</b> '+fail),ok):''}
+ ${pin?`<div class="history"><b>Прошлый замер</b><p>${pin}</p></div>`:''}`;
+const next=(name,id='advance')=>`<button class="main" id="${id}">${name} →</button>`;
+const hint=(q,a)=>`<details><summary>${q}</summary><p>${a}</p></details>`;
+const tips=`<details class="card lesson"><summary>Что выбрать в проекте и как проверить решение?</summary>
+ <p><b>1. Зафиксируй договорённость.</b> Кто ждёт, сколько записей в пике, какая допустима задержка и насколько свежим должен быть ответ? Задай метрику и проверку правильности, например p95 до 250 мс при 100 запросах в секунду и те же ID в том же порядке.</p>
+ <p><b>2. Найди узкое место.</b> Сравни быстрый и медленный запросы. Проверь очередь соединений, блокировки, сеть, процессор, диск, память, объём данных и фактический план. Уточни, проблема у всех или у одного крупного клиента.</p>
+ <p><b>3. Проверь простое изменение.</b> Убери повторные запросы и лишние поля. Проверь фильтр, индекс, статистику, порядок соединений, объём сортировки и время транзакции. При нехватке ресурса одной машины оцени увеличение её мощности и стоимость. Реплики могут разгрузить чтение при допустимом отставании. Секции упрощают отбор и удаление старых данных. Раздача данных по узлам усложнит маршруты и перенос.</p>
+ <p><b>4. Проведи сравнение.</b> Меняй один фактор, сохраняй смесь чтений и записей, распределение ключей и параллельность. Измеряй несколько повторов с одинаковым состоянием кэша. Сверяй ID, порядок, ошибки, p95, отставание копий, размер индексов, стоимость записи и восстановления.</p>
+ <p><b>5. Реши, когда отступить.</b> Согласуй порог остановки, начни с малой части трафика. Если ответ неверен или ухудшилась важная метрика, останови расширение. При миграции сначала сохрани все подтверждённые записи.</p>
+ <div class="buttons">${link('Поиск задержки','speed.html#latency')}${link('Сравнить планы','speed.html#plans')}${link('Устройство восьми баз','engine.html')}</div></details>`;
+function partitions(){
+ const {layout,q,block}=state,m=partitionModel(layout,q),chosen=m.blocks[block];
+ const ok=m.rows<=[2400,3600,3600,600][q]&&(q>1||m.n===1);
+ note=`${queries[q]} · ${layouts[layout]}. Открыто секций ${m.n} из ${m.blocks.length}, проверено строк ${m.rows}, найдено ${m.hits}.`;
+ if(tested&&ok)mark(q);
+ return intro('01 / Секции внутри одной таблицы','Сколько архива читать?',list('q',queries,0),
+ `<b>${queries[q]}.</b> В журнале 14 400 визитов. Каждый из 600 клиентов был раз в месяц в каждом из четырёх клубов. ${layoutsGoal[q]}`)+
+ `<div class="split"><section class="card"><span class="over">Способ разделения</span>${group('layout',layouts)}
+ <div class="diagram"><div class="row"><b>Один сервер · visits</b><span>Откроем ${m.n} из ${m.blocks.length}</span></div>
+ <div class="blocks">${m.blocks.map((b,i)=>`<button class="${b.possible?'lit':''}" data-change="block" data-i="${i}" aria-pressed="${block===i}">${b.name}<small>${b.possible?num(b.size):'пропуск'}</small></button>`).join('')}</div>
+ <p>${chosen?`${chosen.name} · ${chosen.possible?'проверяем '+num(chosen.size)+' строк, подходит '+num(chosen.hits):'по границам секции знаем, что подходящих визитов здесь нет.'}`:'Нажми на секцию. Зелёные придётся открыть, остальные исключаем по условию.'}</p></div>
+ <div class="stats">${stat('Всего строк','14 400')}${stat('Проверено',num(m.rows))}${stat('Пропустили',num(14400-m.rows))}${stat('В ответе',num(m.hits))}</div>
+ <small>Учебная модель без индексов. Считаем строки в выбранных секциях, а не время. Реальный план может прочитать меньше.</small></section>
+ <aside class="card"><span class="over">Как прочитать схему</span><h2>${definitions[layout][0]}</h2><p>${definitions[layout][1]}</p>
+ <p>Планировщик исключает секцию, когда докажет по границам, что в ней нет ответа. Это называют отсечением секций, или partition pruning.</p>
+ ${tryBtn(ok,'Теперь выбери другой запрос и проверь, пригодится ли та же схема.','Сверь число открытых секций и строк с целью. Что уже известно о месяце, филиале или клиенте?')}
+ ${hint('Пример для разбора','Для марта RANGE по месяцу оставляет одну секцию из шести. В ней 4 × 600 = 2 400 визитов. Если запрос задаёт один клуб за всё время, месяц заранее не известен.')}
+ <div class="buttons bottom">${next(q===3?'К шардингу':'Следующий запрос')}${link('Опыт PostgreSQL','speed.html#parts')}</div></aside></div>`;
+}
+const names=['A','B','C','D'];
+function shards(){
+ const {mode,key,node,read,side}=state,job=workloads[mode];
+ const m=shardModel(mode,key,read),ok=read===job[3]&&!m.queued&&(mode===1||m.dest.length===1);
+ if(tested&&ok)mark(4+mode);
+ const total=m.hits.reduce((a,b)=>a+b,0),flow=side?m.dest:m.loads.flatMap((v,i)=>v?[i]:[]);
+ const selected=key===0?[0]:[0,1,2,3];
+ note=`${job[0]} · ${keys[key]}. Нагрузка A–D = ${m.loads.join(' / ')}, очередь ${m.queued}. Чтение «${routeNames[read]}» → ${m.dest.map(i=>names[i]).join(', ')}, найдено ${total}.`;
+ const wires=selected.map(i=>{
+   const x=(i+.5)*600/selected.length,d=side?`M${x} 83 C${x} 42 300 69 300 12`:`M300 12 C300 69 ${x} 42 ${x} 83`;
+   return `<path d="${d}" class="${flow.includes(i)?(!side&&m.loads[i]>40?'hot':'on'):''}"/>`;
+ }).join('');
+ const cells=selected.map(i=>{
+  const load=m.loads[i],hot=load>40&&side===0,used=flow.includes(i);
+  return `<button data-change="node" data-i="${i}" aria-pressed="${node===i}" class="machine ${hot?'alarm':used?'lit':''}">
+  <b>${names[i]}</b><span>${side?(used?m.hits[i]+' шт.':'—'):load+' / 40'}</span>
+  <span class="meter"><i style="width:${Math.min(100,side?(used?100*m.hits[i]/total:0):load*2.5)}%"></i></span>
+  <small>${side?(used?'ответ':'пропуск'):hot?'ждут '+(load-40):'ждут 0'}</small></button>`;
+ }).join('');
+ return intro('02 / Ключ распределения','Спаси вечернюю смену',list('mode',workloads.map(x=>x[0]),4),
+ `<b>${job[0]}.</b> ${job[1]} <b>${job[2]}</b> Каждый узел успевает принять 40 записей за такт.`)+
+ `<div class="split"><section class="card"><span class="over">Как назначить владельца записи?</span>${group('key',keys)}
+ <div class="diagram ${freeze?'frozen':''}"><div class="row">${group('side',['Поток записи','Чтение'])}<button id="freeze">${freeze?'Оживить':'Пауза'}</button></div>
+ <div class="router">${side?'Сбор ответа · '+routeNames[read]:'Маршрутизатор · 120 событий'}</div>
+ <svg class="pipes" viewBox="0 0 600 86" aria-hidden="true">${wires}</svg>
+ <div class="nodes">${cells}</div>
+ <p>${node<0?'Нажми на сервер, чтобы увидеть его записи. Пунктир показывает путь.':`<b>Узел ${names[node]}</b> · ${m.loads[node]} записей. ${m.data[node].slice(0,3).map(x=>clubs[x.branch]+' / клиент '+x.id+' / событие '+x.event).join(' · ')||'Этот узел не получил записей.'} ${side&&flow.includes(node)?'Подходит '+m.hits[node]+'.':''}`}</p></div>
+ <div class="stats">${stat('В очереди',m.queued)}${stat('Пик на узле',Math.max(...m.loads))}${stat('Узлов чтения',m.dest.length)}${stat('В ответе',total)}</div>
+ <span class="over">Что прочитаем после обработки очереди?</span>${group('read',routeNames)}
+ <small>Маршрут чтения определяется условием запроса. Для истории известен только клиент, для отчёта только клуб. Все запросы здесь без даты.</small></section>
+ <aside class="card"><span class="over">Как работает ключ</span><h2>${keyInfo[key][0]}</h2><p>${keyInfo[key][1]}</p>
+ <p>Шард владеет частью записей. Маршрутизатор по ключу находит владельца. Без подходящего ключа запрос уходит на все шарды, затем ответы собираются вместе. Это называют scatter-gather.</p>
+ <p>${m.queued?`Самый загруженный сервер получил ${Math.max(...m.loads)} при лимите 40. Другие узлы не могут сами забрать его события.`:'Очереди нет. Посмотри, сколько узлов нужно при чтении.'}</p>
+ ${tryBtn(ok,'Объясни цену такого распределения. Попробуй другую нагрузку с тем же ключом.',read!==job[3]?'Верни запрос из условия задачи.':m.queued?'Посмотри, какое значение повторяется чаще всего. Можно ли разделить его между узлами?':'Запись помещается, но читателю приходится обращаться к нескольким узлам. Какое поле он знает?')}
+ ${hint('Что упрощено?','Это четыре независимых владельца диапазонов без реплик. Все записи равны по цене и пришли в марте. Пустая очередь за один такт не гарантирует быстрый ответ. В настоящем кластере измеряют байты, задержки, рост и частоту ключей, распределение чтений, сеть и сбои.')}
+ ${hint('А если добавить пятый шард?','Простая замена остатка от деления на 4 остатком от деления на 5 меняет адрес для многих клиентов. Чтобы переносить данные частями, часто вводят стабильные логические корзины и отдельную карту размещения. Попробуй переезд.')}
+ <div class="bottom">${next(mode===2?'К переезду':'Следующий пик')}</div></aside></div>`;
+}
+function migration(){
+ const {step}=state,[title,body,a,d,owner,action]=phases[step];
+ const risk=step<4?'Сразу сменить маршрут':step===4?'Открыть запись на обоих':'Сразу откатить на A';
+ note=`Корзина № 7 · ${title}. A — ${a}, D — ${d}, владелец ${owner}. ${mistake?risk+' → '+risks[step]:''}`;
+ if(step===5)mark(7);
+ return intro('03 / Перебалансировка','Переезд без пропавших билетов','<button id="restart">С начала</button>',
+ 'Узел A заполнен. Узел D свободен. Перенеси одну логическую корзину с билетами на D. У каждого билета уникальный номер. Нельзя потерять подтверждённую запись или оставить двух владельцев.')+
+ `<div class="split"><section class="card"><div class="row"><b>Карта маршрутов · версия ${step===5?2:1}</b><span>Корзина 7 → ${owner}</span></div>
+ <div class="diagram"><div class="twins">${[a,d].map((n,i)=>`<div><span class="over">Узел ${i?'D':'A'}</span><b>${n}</b><span>билетов</span><div class="bins">${Array.from({length:11},(_,k)=>`<i style="--pct:${Math.min(100,Math.max(0,(n-10*k)*10))}%"></i>`).join('')}</div>
+ <p>${i?(step===5?'Принимает запись':'Копия закрыта'):(step<3?'Принимает запись':'Запись закрыта')}</p></div>`).join('')}</div>
+ <div class="route">${step===0?'A → D · ждём снимок':step===1?'A → D · осталось 8':step===2?'Одинаково · запись продолжается':step===3?'A → D · осталось 1':step===4?'Сверка ID и содержимого ✓':'Новые билеты → D'}</div></div>
+ <div class="steps">${phases.map((p,i)=>`<span class="${i<=step?'done':''}">${i+1}</span>`).join('')}</div>
+ <p>Один сегмент — десять билетов. Снимок хранит состояние на момент копирования. Журнал позволяет догрузить изменения после снимка.</p>
+ ${hint('Что в реальной системе сложнее?','Это один учебный протокол с короткой остановкой записи в корзину. Реализация зависит от СУБД. Нужны повторяемое применение изменений, учёт удалений, контроль запаздывания, версия маршрута и запрет записи по устаревшей версии. Копию убирают только после проверки и периода наблюдения. При отказе до переключения сначала выясняют, где последняя подтверждённая версия.')}</section>
+ <aside class="card"><span class="over">Шаг ${step+1} из 6</span><h2>${title}</h2><p>${body}</p>
+ <div class="buttons">${next(action,'migrate')}<button id="risk">${risk}</button></div>
+ ${mistake?result('<b>Что сломается?</b> '+risks[step]+' Опасный шаг отменён.',false):''}
+ ${step===5?result('Все 110 билетов доступны на D. Проверь, почему нельзя просто откатиться к A.')+'<a class="btn main" href="#ops">К заявкам поддержки →</a>':''}
+ <p><small>Переезд меняет владельца. При репликации сохраняются копии. Корзина здесь специально выделена в карте, это отдельная модель после предыдущего задания.</small></p></aside></div>`;
+}
+function operations(){
+ const {job,trial}=state, [db,title,story,trace,unit,before,goal,options,target,verify,source]=incidents[job];
+ const picked=options[trial],ok=trial===target;
+ if(ok)mark(8+job);
+ note=`${db} · ${title}. ${unit} до опыта — ${before}. ${picked?picked[0]+' → '+picked[1]+'. '+(ok?'Цель выполнена.':'Цель не выполнена.'):'Решение ещё не проверено.'}`;
+ const meter=(s,v)=>`<div class="budget"><div class="row"><b>${s}</b><b>${v==null?'?':num(v)}</b></div><span><i style="width:${v===undefined?0:100*v/before}%"></i></span></div>`;
+ return intro('04 / Служба поддержки · '+db,title,list('job',incidents.map(v=>v[0]+' · '+v[1]),8),story)+
+ `<div class="split"><section class="card"><span class="over">1 · Сформулируй гипотезу</span><h2>${unit}</h2>
+ ${meter('До',before)}${meter('После',picked?.[1])}
+ <p>Цель — не более <b>${num(goal)}</b>. Проверь, что ответ по-прежнему верен и выполняются условия заявки.</p>
+ ${examined?result('<b>Что измерили</b><p>'+trace+'</p>'):'<button class="main" id="inspect">Изучить замеры →</button>'}
+ <p><small>Учебная модель. Сравниваем объём работы в одном сценарии. Длина полосы не показывает длительность запроса.</small></p>
+ ${link('Документация · '+db,source)}</section>
+ <aside class="card"><span class="over">2 · Измени один фактор</span><h2>Что попробуешь?</h2>
+ <div class="actions">${options.map(([s],i)=>`<button data-change="trial" data-i="${i}" aria-pressed="${i===trial}" ${examined?'':'disabled'}>${s}</button>`).join('')}</div>
+ ${picked?result('<b>'+(ok?'Заявка решена.':picked[1]<=goal?'Число подходит, условие нарушено.':'Цель ещё не достигнута.')+'</b> '+picked[2],ok):'<p>Сначала открой замеры и объясни соседу, что мешает уложиться в цель.</p>'}
+ ${ok?`<h3>3 · Как проверить в проекте</h3><p>${verify}</p>`:''}
+ <div class="buttons bottom">${job===11?'<a class="btn main" href="#layout">К началу →</a>':next('Следующая заявка')}<button id="retry">Повторить</button></div></aside></div>`;
+}
+const sources=[
+ ['PostgreSQL · секции','https://www.postgresql.org/docs/16/ddl-partitioning.html'],
+ ['MongoDB · выбор ключа','https://www.mongodb.com/docs/manual/core/sharding-choose-a-shard-key/'],
+ ['Microsoft · шардинг','https://learn.microsoft.com/en-us/azure/architecture/patterns/sharding'],
+ ['PostgreSQL · планы',pgDocs+'using-explain.html']
+];
+function render(){
+ const p=page(),s=tabs[p];
+ const content=[partitions,shards,migration,operations][p]();
+ $('#tabs').innerHTML=titles.map((t,i)=>`<a href="#${tabs[i]}" ${p===i?'aria-current="page"':''}>0${i+1} · ${t}</a>`).join('');
+ $('#host').innerHTML=content;extra();
+ $('#score').textContent=`${progress.size===20?'Смена завершена! ':''}Решено ${progress.size} из 20${temp?' · до закрытия страницы':''}`;
+ $('#trail').innerHTML=Array.from({length:20},(_,i)=>`<i class="${progress.has(i)?'done':''}"></i>`).join('');
+ $('#record').href='workbook.html#'+s+'~'+encodeURIComponent((pin?'До · '+pin+'\n':'')+'Модель · '+note);
+ $('#sources').innerHTML=link(...sources[p]);
+}
+function reloadStage(preserve=false){
+ pin='';tested=mistake=examined=false;
+ Object.assign(state,{layout:preserve?state.layout:0,block:-1,key:preserve?state.key:2,read:workloads[state.mode][3],side:0,node:-1,trial:-1,step:0});
+}
+function change(k,v){
+ state[k]=v;
+ if(['q','mode','job'].includes(k))reloadStage(true);
+ if(['key','layout','read'].includes(k)){tested=false;state.node=state.block=-1}
+ if(k==='read')state.side=1;
+ if(k==='key')state.side=0;
+}
+function refresh(previous){
+ render();
+ if(previous)$('#host').querySelector(previous)?.focus({preventScroll:true});
+}
+$('#host').addEventListener('change',ev=>{
+ const el=ev.target;
+ if(el.dataset.list){change(el.dataset.list,Number(el.value));refresh('select')}
+});
+$('#host').addEventListener('click',ev=>{
+ const b=ev.target.closest('button');
+ if(!b||b.disabled)return;
+ const {change:k,i}=b.dataset;
+ let focus=k?`[data-change="${k}"][data-i="${i}"]`:'#'+b.id;
+ if(k)change(k,Number(i));
+ else switch(b.id){
+  case 'check':tested=true;break;
+  case 'pin':pin=note;break;
+  case 'risk':mistake=true;break;
+  case 'restart':state.step=0;mistake=false;break;
+  case 'migrate':state.step=(state.step+1)%6;mistake=false;break;
+  case 'freeze':freeze=!freeze;break;
+  case 'inspect':examined=true;focus='[data-change="trial"]';break;
+  case 'retry':examined=false;state.trial=-1;focus='#inspect';break;
+  case 'advance':{
+    const p=page(),key=['q','mode','','job'][p],n=state[key]+1;
+    if(n===[4,3,0,12][p]){location.hash=tabs[p+1];return}
+    change(key,n);focus='select';window.scrollTo(0,0);break;
+  }
+ }
+ refresh(focus);
+});
+$('#guide').innerHTML=tips;
+function setJob(){if(location.hash==='#ops/join')requestAnimationFrame(()=>$('#extra').scrollIntoView({block:'start'}));const id=Number(location.hash.split('/')[1]);if(page()===3&&Number.isInteger(id)&&id>=1&&id<=incidents.length)state.job=id-1}
+window.addEventListener('hashchange',()=>{reloadStage();setJob();render();window.scrollTo(0,0)});
+setJob();
+render();
+</script></body></html>

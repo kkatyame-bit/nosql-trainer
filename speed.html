@@ -141,10 +141,10 @@ blockquote{font-size:19px;color:#294660;background:#eff6fc;border-color:#6698c2}
 </style></head>
  <body class="lab"><header><div class="wrap row">
  <a href="index.html" class="brand"><svg viewBox="0 0 42 42" width="36" height="36" aria-hidden="true"><rect width="42" height="42" rx="13" fill="#15355a"/><path d="M7 15l14-7 14 7-14 7z" fill="#7cf7d5"/><path d="M7 21l14 7 14-7m-28 6 14 7 14-7" stroke="#7cf7d5" stroke-width="3" fill="none"/></svg>Клуб данных</a>
- <nav class="buttons"><a href="index.html">Смена</a><a href="TZ.html">Задание</a><a href="engine.html">Внутри базы</a><a href="workbook.html">Моя тетрадь →</a></nav></div></header>
+ <nav class="buttons"><a href="index.html">Смена</a><a href="TZ.html">Задание</a><a href="engine.html">Внутри базы</a><a href="scale.html#shards">Шардинг и оптимизация</a><a href="workbook.html">Моя тетрадь →</a></nav></div></header>
  <noscript>Для интерактивных занятий включи JavaScript.</noscript>
  <main class="wrap"><nav id="tabs" aria-label="Разделы практикума"></nav><div id="host"></div>
- <div class="row tail"><a class="btn main" id="transfer">В тетрадь · перенести наблюдение ↗</a><a id="continue" class="btn"></a></div>
+ <div class="row tail"><a class="btn" href="scale.html">Игра · партиции и шардинг →</a><a class="btn main" id="transfer">В тетрадь · перенести наблюдение ↗</a><a id="continue" class="btn"></a></div>
  <footer><span>PostgreSQL 16</span><nav class="buttons" id="docs"></nav><a href="https://www.chartjs.org/" target="_blank" rel="noopener">Chart.js · MIT ↗</a></footer>
  </main><script>/*
 The MIT License (MIT)
@@ -441,7 +441,7 @@ function report(){
  <p>${part?(fn?'Здесь функция над ключом не даёт прямо сопоставить условие с границами секций. В плане видны и другие месяцы.':'Диапазон от 1 марта включительно до 1 апреля исключительно совпадает с границами марта. PostgreSQL исключает лишние секции даже без индекса.'):'В общей таблице нет месячных секций. Для ускорения можно сократить работу внутри неё.'}</p>
  <p>${idx===2?'Упорядоченный индекс начинается с member. Далее идут visited_at DESC и id DESC. Если путь сохраняет нужный порядок, LIMIT может остановить выдачу без отдельной сортировки.':idx?'Обычный индекс по member помогает найти кандидатов, но не задаёт порядок их визитов.':'Без подходящего индекса оператор проверяет строки доступных таблиц.'}</p>
  </aside></div>
- <details class="card"><summary>RANGE, LIST, HASH и шардинг простыми словами</summary>
+ <a class="btn" href="scale.html#layout">Попробовать RANGE, LIST, HASH и шардинг в игре →</a><details class="card"><summary>RANGE, LIST, HASH и шардинг простыми словами</summary>
  <p><b>RANGE</b> — интервалы, например один месяц. Полночь 1 апреля относится к апрельской секции. Заранее готовь следующие секции или продумай DEFAULT. Иначе вставка за пределами всех диапазонов может завершиться ошибкой.</p>
  <p><b>LIST</b> — явные наборы значений, например регионы. <b>HASH</b> — распределение по хешу ключа. Удобно делить нагрузку, но по календарю готовую группу не удалить.</p>
  <p>Секции логически образуют одну таблицу. Шардинг подразумевает распределение данных между отдельными узлами. Для широкой выборки секционирование может добавить работу планировщику. Индекс внутри секции решает другую задачу. На секционированной таблице PostgreSQL 16 уникальное ограничение должно включать все столбцы ключа секционирования, и сам ключ не должен содержать выражений.</p>
@@ -477,7 +477,7 @@ function render(){
  $('#tabs').innerHTML=names.map((n,j)=>`<a href="#${tags[j]}" ${j===page?'aria-current="page"':''}>0${j+1} · ${n}</a>`).join('');
  $('#host').innerHTML=[diagnostic,indexes,report,report,concurrent][page]();
  if(!page)paintSample();
- keepLink();$('#continue').href=page===4?'workbook.html#report':'#'+tags[page+1];
+ keepLink();$('#moreJoin')?.remove();if(page===3)$('#continue').insertAdjacentHTML('beforebegin','<a class="btn" id="moreJoin" href="scale.html#ops/join">Как работает JOIN →</a>');$('#continue').href=page===4?'workbook.html#report':'#'+tags[page+1];
  $('#continue').textContent=page===4?'Написать ответ поддержке →':'Дальше · '+names[page+1]+' →';
  $('#docs').innerHTML=docs[page].map(([label,url])=>`<a href="${pg+url}.html" target="_blank" rel="noopener">${label} ↗</a>`).join('');
  document.title=names[page]+' · Диагностика';
