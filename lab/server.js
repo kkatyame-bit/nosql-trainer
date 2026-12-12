@@ -140,15 +140,19 @@ const server=http.createServer(async(req,res)=>{
    }
    return send(200,{plans})
   }
-  if(req.method==='GET'&&/^\/(?:index\.html|TZ\.html|TZ\.txt|practice\.html|club\.png|data\/[a-z0-9-]+\.[a-z]+)$/.test(req.url)){
+  if(req.method==='GET'&&/^\/(?:index\.html|architecture\.html|opening\.png|TZ\.html|TZ\.txt|practice\.html|club\.png|data\/[a-z0-9-]+\.[a-z]+)$/.test(req.url)){
    const file='course'+req.url;
    if(!fs.existsSync(file))return send(404,{error:'Файл не найден'});
    if(file.endsWith('png')){res.writeHead(200,{'Content-Type':'image/png','Cache-Control':'private,max-age=3600'});return res.end(fs.readFileSync(file))}
    return send(200,fs.readFileSync(file),file.endsWith('html')?'text/html':'text/plain')
   }
-  if(req.method!=='POST'||req.url!=='/query')return send(404,{error:'Нет такой страницы'});
+  if(req.method!=='POST'||!['/query','/pg-demo'].includes(req.url))return send(404,{error:'Нет такой страницы'});
   check(req.headers.origin==='http://'+req.headers.host&&req.headers['content-type']==='application/json','Запускай запросы со страницы стенда.');
   let raw='';req.setEncoding('utf8');for await(const chunk of req){raw+=chunk;check(raw.length<16000,'Слишком большой запрос.')}
+  if(req.url==='/pg-demo'){
+   check(status.pg.ready,'Нужен полный стенд с PostgreSQL. Запусти start.cmd и дождись готовности.');
+   return send(200,await require('./pg-demo')(pg,json(raw)))
+  }
   const {db,text}=json(raw);
   check(keys.includes(db)&&status[db].ready,'База ещё не готова. Подожди несколько секунд.');
   const q=String(text||'').trim().replace(/;$/,'').trim();
