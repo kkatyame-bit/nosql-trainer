@@ -599,7 +599,7 @@ body:has(.rlDialog[open]){overflow:hidden}
 
 </style></head><body>
  <header><div class="wrap top"><a class="brand" href="index.html"><svg viewBox="0 0 42 42" aria-hidden="true"><rect width="42" height="42" rx="13" fill="#15355a"/><path d="M7 15l14-7 14 7-14 7z" fill="#7cf7d5"/><path d="M7 21l14 7 14-7m-28 6 14 7 14-7" stroke="#7cf7d5" stroke-width="3" fill="none"/></svg>Внутри базы</a>
- <nav><a href="index.html">Клуб</a><a href="architecture.html">Велопрокат</a><a href="architecture.html#guide">Справочник</a><a href="speed.html">Почему медленно?</a></nav>
+ <nav><a href="index.html">Клуб</a><a href="services.html">Карта сервисов</a><a href="architecture.html">Велопрокат</a><a href="architecture.html#guide">Справочник</a><a href="speed.html">Почему медленно?</a></nav>
  <div class="row"><button id="present">Режим занятия</button><button id="cases">Все схемы <span id="position"></span> ▾</button></div></div></header>
  <main class="wrap"><div class="casebar"><div><div class="eyebrow" id="num"></div><h1 id="title"></h1></div><div class="incident" id="incident"></div></div>
  <div id="viewMode"><div role="group" aria-label="Как разобрать случай"><button id="storyMode">На примере</button><button id="diagramMode">Схема базы</button><button id="whyMode" aria-controls="whyPanel" aria-pressed="false">Когда выбирать</button><button id="tradeMode" aria-controls="whyPanel" aria-pressed="false">Компромиссы и ACID</button></div><span id="modeHint"></span></div>
@@ -2480,7 +2480,7 @@ const Tradeoffs=(()=>{
    <details class="tcInfo"><summary>Когда оправдано усложнение?</summary>
     <p>Замерь время ответа кассы при обычной и пиковой нагрузке. Проверь, что задерживают именно удержания или чтение чеков. Договорись, сколько секунд архив может отставать. Сравни задержки, отказы и стоимость обслуживания до и после разделения.</p>
     <p>Если копия нужна, сохраняй задание на её отправку в одной транзакции с продажей. Такой журнал называется Outbox. При восстановлении связи обработчик повторяет доставку. Проверяй возраст старейшего задания и число пропущенных или повторных чеков.</p></details>
-   <div class="tcLinks"><a href="#outbox">Как повторить доставку без дубля →</a> ${docs(['outbox'])}</div>`
+   <div class="tcLinks"><a href="services.html#pg">▶ Пройти покупку на карте сервисов</a> <a href="#outbox">Как повторить доставку без дубля →</a> ${docs(['outbox'])}</div>`
  }
  function paint(){
   $('#whyPanel').innerHTML=`<div class="tc">
@@ -2488,7 +2488,7 @@ const Tradeoffs=(()=>{
    <div class="tcMenu">${group('Что требуется клубу',Object.entries(tabs).map(([id,title],i)=>button('tab',id,tab,`<span>${i+1}</span>${title}`)).join(''))}</div>
    ${tab==='acid'?acid():tab==='mix'?mix():compare()}
    <footer class="tcFoot"><div><b>Теперь защити свой выбор</b><p>Что нужно клубу? Где хранится оригинал? Что выигрываем, чем рискуем и как это проверим?</p></div>
-   <div><a href="#${designId()}/why">Сравнить 8 баз →</a> <a href="architecture.html#compare">Решить другую задачу →</a></div></footer>
+   <div><a href="services.html#${tab==='mix'||tab==='acid'?'pg':db}">Карта сервисов клуба →</a> <a href="#${designId()}/why">Сравнить 8 баз →</a> <a href="architecture.html#compare">Решить другую задачу →</a></div></footer>
    </div>`
  }
  function open(part,option){

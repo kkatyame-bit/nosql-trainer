@@ -13,7 +13,7 @@ ROOT = Path(__file__).resolve().parents[1]
 MODULES = ("integrations", "brokers", "design")
 FILES = set("""
 README.md RUN.txt index.html trainer.html START.html practice.html worksheet.html
-TZ.html TZ.txt club.png opening.png architecture.html inside.html engine.html
+TZ.html TZ.txt club.png opening.png architecture.html inside.html services.html engine.html
 workbook.html Workbook.pdf speed.html scale.html start.cmd core.cmd stop.cmd
 compose.yaml .dockerignore lab/.dockerignore lab/Dockerfile lab/package.json
 lab/package-lock.json lab/data.js lab/desk.html lab/server.js lab/pg-demo.js
