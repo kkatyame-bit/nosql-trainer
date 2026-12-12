@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Практикумы · Городской фестиваль</title>
+<style>:root{--ink:#172e42;--soft:#516475;--border:#d2dfdf;--brand:#086854;--wash:color-mix(in srgb,var(--brand) 8%,white);font:16px/1.49 "Segoe UI",Arial,sans-serif;color:var(--ink);background:#f4f6f5}
+*{box-sizing:border-box}
+body,h1,h2,h3,p{margin:0}body{overflow-wrap:anywhere}
+a{color:var(--brand);text-underline-offset:.2em;font-weight:650}a:hover{text-decoration-thickness:2px}
+.wrap{width:min(1240px,94%);margin:auto}
+header{background:#fff;border-bottom:1px solid var(--border)}
+.row,.buttons,header .wrap,#tabs{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.row,header .wrap{justify-content:space-between}
+header .wrap{padding:16px 0}
+.logo{display:flex;align-items:center;text-decoration:none;gap:10px;font-size:19px;color:var(--ink);font-weight:780;letter-spacing:-.4px}
+.logo i{display:grid;place-items:center;background:var(--brand);border-radius:11px;width:40px;height:40px;color:white}
+#saved,.fine{font-size:14px;color:var(--soft)}
+#tabs{justify-content:center;gap:4px;padding:12px 0}
+#tabs a,#lessons a{display:flex;align-items:center;gap:10px;color:var(--soft);text-decoration:none;padding:9px 16px;border-radius:10px}
+#tabs a:hover,#lessons a:hover{background:#e2eceb;color:var(--brand)}
+#tabs a[aria-current]{background:var(--brand);color:white}
+.columns{display:grid;grid-template-columns:258px minmax(0,1fr);align-items:start;gap:clamp(16px,3vw,50px);padding:16px 0 64px}
+aside{background:white;border-radius:20px;padding:14px;border:1px solid var(--border)}
+aside .row{padding:0 6px 12px}#total{background:var(--wash);padding:4px 10px;border-radius:9px;font-weight:700;color:var(--brand)}
+#lessons a{padding:9px;font-size:14px;line-height:1.28;margin:2px auto}
+#lessons i{font-style:normal;font-weight:700;font-size:12px;width:24px;flex-shrink:0;text-align:center;border-radius:7px;background:#edf2f2;padding:4px 0}
+#lessons a.done i{background:#c9f1d8;color:#045241}#lessons a.done i:after{content:"✓";display:block}
+#lessons a[aria-current]{background:var(--wash);color:var(--brand)}#lessons a[aria-current] i{background:var(--brand);color:white}#choose,#paper{display:none}
+.over{font-size:13px;font-weight:790;color:var(--brand);text-transform:uppercase;letter-spacing:1.1px}
+h1{font-size:clamp(30px,3.8vw,48px);line-height:1.1;letter-spacing:-1.3px;margin:6px 0 16px}
+h2{font-size:clamp(23px,3vw,30px);line-height:1.2;letter-spacing:-.65px;margin:8px 0 12px}
+h3{margin-top:22px}
+.ticket{background:var(--wash);padding:16px 20px;font-size:18px;border-radius:4px 14px 14px 4px;border-left:5px solid var(--brand);margin-bottom:16px}
+.card{background:white;padding:clamp(16px,2.1vw,30px);border:1px solid var(--border);border-radius:20px;box-shadow:0 6px 22px #14304906}
+summary{font-weight:730;cursor:pointer;color:var(--brand)}
+p,li{margin:9px 0 14px}ol,ul{padding-left:22px}
+.buttons,.row.end{margin-top:15px;gap:9px}
+details{border-bottom:1px solid var(--border);margin-bottom:17px;padding-bottom:12px}
+button,input,textarea,select{font:inherit;color:inherit;accent-color:var(--brand)}
+select,textarea,input{width:100%;border-radius:10px;padding:10px;border:1px solid #91a6b0;background:white;min-width:0}
+textarea{display:block;resize:vertical;font-weight:400;margin:6px 0 16px}
+input{display:block;margin:6px 0 16px}
+label{font-weight:650;display:block}
+button,.btn{font:650 15px/1.35 "Segoe UI",Arial,sans-serif;cursor:pointer;color:var(--brand);padding:10px 15px;min-height:44px;background:white;border-radius:11px;border:1px solid color-mix(in srgb,var(--brand) 45%,white);text-decoration:none;transition:background .16s}
+button:hover:not(:disabled),.btn:hover{background:var(--wash);border-color:var(--brand)}
+button[aria-pressed=true],.main,.btn.main:hover,button[aria-pressed=true]:hover:not(:disabled),button.main:hover:not(:disabled){color:white;background:var(--brand)}
+button:disabled{opacity:.52;cursor:default}
+:focus-visible{outline:3px solid #dc8c2c;outline-offset:3px}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.55;border-radius:13px;padding:15px;background:#edf2f5;color:#142d46}
+code,pre,#body{font-family:Consolas,monospace;font-size:15px}
+.board{border-radius:17px;margin:16px 0;color:#e5f4ff;padding:clamp(14px,2vw,24px);background:radial-gradient(#93ccdf25 1px,transparent 1px) 0 0/18px 18px,linear-gradient(126deg,#12283a,#19394b)}
+.board .row{font-weight:680;letter-spacing:.3px;font-size:14px;color:#c4e6f4}
+.board .buttons button{color:#f4fcff;background:#24485d;border-color:#7394a6}
+.board .buttons button:hover:not(:disabled){background:#41657a;border-color:white}
+.board label{margin-left:auto;font-size:14px}
+.board select{display:inline;width:auto;color:#142d46;margin-left:6px;padding:7px}
+.route{display:grid;align-items:center;grid-template-columns:repeat(3,minmax(0,1fr) 5%) minmax(0,1fr);margin:18px 0}
+.station{display:flex;background:#163246;border:1px solid #6f8998;color:#c6dce9;flex-direction:column;justify-content:center;align-items:center;font-size:15px;text-align:center;gap:9px;min-height:108px;padding:10px 6px;border-radius:15px;width:100%;height:100%}
+button.station:hover:not(:disabled){background:#32536b;color:white;border-color:white}
+button.station:disabled{opacity:1}.station.current{color:#ffdc91;background:#4d4131;border-color:#ffdc91;box-shadow:0 0 21px #ffdc9129}
+.station.past{color:#b4ffdb;background:#134b46;border-color:#77dab0}.station.fault{color:#ffdad5;background:#673441;border-color:#f6978c}
+.pipe{position:relative;background:#608396;height:2px;width:100%}.pipe:after{content:"";position:absolute;right:0;top:-3px;border:4px solid transparent;border-left:6px solid #93b4c6;border-right:0}
+.pipe.send:before{content:"";position:absolute;top:-4px;background:#ffd88c;border-radius:5px;width:10px;height:10px;box-shadow:0 0 12px #fff3ae;animation:across .76s ease-in-out 2}
+@keyframes across{from{left:0}to{left:calc(100% - 8px)}}
+.receipt{border-left:3px solid #ffd88c;padding:9px 14px;background:#0e2234;border-radius:3px 9px 9px 3px}
+.feed>div{border-left:2px solid #acc1ca;padding:6px 12px;font-size:15px}.feed b{margin-right:7px}
+.feed,.feedback{margin-bottom:16px}
+.feedback{margin:14px 0;padding:16px;border-radius:13px;color:#125046;background:#e1f6ed}.feedback.warn{background:#fff0dd;color:#7a3611}
+.shelves>div{display:flex;align-items:center;justify-content:space-between;gap:8px;border-bottom:1px solid #567283;padding:10px 0}
+.shelves small{white-space:nowrap}.token{font:700 14px Consolas,monospace;display:inline-block;background:#d9ecf7;color:#17364a;border-radius:7px;margin:2px;padding:6px 9px;animation:pop .25s ease-out}
+.token.taken{background:#ffde9c}.token.paid{background:#9df2c9}
+@keyframes pop{from{opacity:.6;transform:translateY(-4px)}}
+.tiles,.trio,.knobs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px 0}
+.knobs{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.knobs input{padding:0}
+.tiles div{background:var(--wash);border-radius:12px;padding:14px;color:var(--brand)}
+.tiles b{display:block;font-size:24px}.tiles small{font-weight:650}
+#toast{pointer-events:none;position:fixed;top:10px;width:max-content;max-width:90%;left:50%;transform:translateX(-50%);border-radius:14px;background:#152e43;color:white;padding:12px 24px;box-shadow:0 8px 30px #152e432e}
+.hero{margin:28px 0 24px;background:#132d41;color:#fff;display:grid;grid-template-columns:1.25fr 1fr;border-radius:25px;padding:clamp(24px,4vw,54px);align-items:center;gap:22px}
+.hero .over{color:#94f3d0}.hero h1{font-size:clamp(38px,5vw,63px)}.hero p{color:#c8dce8;font-size:18px;max-width:570px}
+.hero svg{width:100%;display:block}
+.trio{gap:18px}.trio article{display:flex;flex-direction:column;align-items:flex-start;border-top:6px solid var(--brand)}
+.trio h2{color:var(--brand)}.trio .btn{margin-top:auto}.trio .mini{margin:14px 0 0;font-size:14px}
+footer{padding:26px 0 60px}
+@media(max-width:980px){
+.columns{grid-template-columns:minmax(0,1fr);padding-top:0}
+#lessons{display:none}#choose{display:block}aside{display:flex;align-items:center;gap:8px;padding:10px;border-radius:13px}aside .row{padding:0;flex-shrink:0}aside b:first-child{display:none}
+.trio{grid-template-columns:1fr}.hero{grid-template-columns:1fr 40%}
+}
+@media(max-width:680px){
+#tabs{gap:4px}#tabs a{font-size:14px;padding:6px 9px}
+header .wrap{gap:6px;padding:11px 0}#saved{font-size:12px}.logo{font-size:17px}
+.ticket{font-size:16px}.row.end a{width:100%;text-align:center}.choices button{flex:1 1 100%;text-align:left}
+.route{display:flex;flex-direction:column;margin:12px 0}.station{min-height:52px;flex-direction:row;gap:12px;padding:9px;font-size:15px}
+.station svg{width:26px;height:26px}
+.pipe{min-height:20px;width:2px}.pipe.send:before{left:-4px;animation-name:down}.pipe:after{bottom:0;top:auto;right:-3px;border:4px solid transparent;border-top:6px solid #93b4c6;border-bottom:0}
+@keyframes down{from{top:0}to{top:12px}}
+.board label{margin:0}.board button{padding:8px 11px}.buttons{gap:6px}.knobs{grid-template-columns:1fr;gap:0}
+.tiles{gap:5px}.tiles div{padding:9px}.tiles b{font-size:20px}
+.hero{grid-template-columns:1fr;gap:0}.hero svg{max-width:320px;margin:auto}.hero p{font-size:16px}
+}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+@media print{body{background:white}body:has(#paper)>:not(#paper){display:none!important}#paper{display:block;font:12pt/1.45 Arial,sans-serif;background:white}}
+
+.try{border:1px solid var(--border);background:#f9fbfc;padding:18px;border-radius:16px;margin:12px 0 22px}.try #val{color:var(--brand)}.try select{margin-top:8px}
+.comparison{padding:1px 18px 6px;background:#f6f7fa;border-radius:15px;margin-bottom:16px}.comparison h3{margin:14px 0}
+.bar{margin:15px 0}.bar>div:last-child{height:12px;border-radius:5px;background:#d9e3ea;margin:6px 0;position:relative}.bar i{display:block;background:#238168;border-radius:5px;height:100%}.bar.high i{background:#c0562a}.bar em{position:absolute;height:20px;top:-4px;width:3px;background:#172e42}
+.replicas{display:flex;flex-wrap:wrap;gap:8px}.replicas div{display:grid;place-items:center;gap:4px;padding:12px;background:#daefe9;color:#155947;flex:1;min-width:106px;border-radius:12px}.replicas div.off{background:#f9e1d4;color:#883616}.replicas span{font-size:14px}
+.faults{margin:8px 0}
+:root{--brand:#076955}</style></head>
+<body><header><div class="wrap"><a class="logo" href="../studio/index.html"><i><svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><path d="M3 19H9L14 7L19 25L23 14H29" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></i>Городской фестиваль</a><a href="#start">Как заниматься ↓</a></div></header>
+ <main class="wrap"><div class="hero"><div><div class="over">Практикум системного аналитика</div><h1>Один фестиваль.<br>Три роли.</h1><p>Анна купила билет, но на входе её нет в списке. Проследи путь данных от кнопки «Записаться» до турникета. Найди, где потерялся результат.</p></div><svg viewBox="0 0 440 250" role="img" aria-label="Билет фестиваля связывает стадион и два сервиса">
+<defs><pattern id="dots" width="15" height="15" patternUnits="userSpaceOnUse"><circle cx="7" cy="7" r="1.25" fill="#7092a3" opacity=".43"/></pattern>
+<linearGradient id="t" x2="1" y2="1"><stop stop-color="#f9de8e"/><stop offset="1" stop-color="#ffac6f"/></linearGradient></defs>
+<rect width="440" height="250" rx="20" fill="url(#dots)"/>
+<g fill="none" stroke="#92efd4" stroke-width="3" stroke-linejoin="round"><path d="M69 94V161L182 220H283L371 176V89L261 34H180L78 85Z" stroke-dasharray="6 7"/><path d="M100 104L338 146M213 54V213" opacity=".58"/></g>
+<g transform="translate(6 39)"><path d="M4 35L65 3L127 35V83L65 114L4 83Z" fill="#194e50"/>
+<path d="M4 35L65 66L127 35V82L65 113L4 82Z" fill="#218574"/><path d="M65 66V113L4 82V35" fill="#167262"/>
+<path d="M4 35L65 3L127 35L65 66Z" fill="#96f1c9"/>
+<g stroke="#cefce6" stroke-width="2" fill="none"><path d="M10 55L65 83L120 55M10 70L65 98L120 70"/></g>
+<ellipse cx="65" cy="35" rx="27" ry="13" fill="#137865"/><ellipse cx="65" cy="35" rx="19" ry="8" fill="#74dfad"/></g>
+<g transform="translate(314 91)"><g id="server"><path d="M0 29L54 0L111 29V48L56 77L0 48Z" fill="#7182d9"/><path d="M0 29L54 0L111 29L56 58Z" fill="#d0ccff"/><path d="M56 59V77L0 48V29Z" fill="#54539e"/><path d="M12 43L25 50" stroke="#fff" stroke-width="4" stroke-linecap="round"/></g><use href="#server" y="-25"/><use href="#server" y="-50"/></g>
+<g transform="translate(135 81) rotate(-13 84 47)"><path d="M8 0H160Q168 0 168 8V36A11 11 0 0 0 168 58V86Q168 94 160 94H8Q0 94 0 86V58A11 11 0 0 0 0 36V8Q0 0 8 0" fill="url(#t)"/>
+<path d="M119 2V93" stroke="#884317" stroke-width="2" stroke-dasharray="5 6"/><path d="M17 51H35L47 20L65 74L77 41H102" stroke="#142d41" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M134 20V73M141 20V73M151 20V73" stroke-width="4" stroke="#653e2c"/></g>
+<g fill="#eaffc7"><circle cx="222" cy="34" r="6"/><circle cx="282" cy="220" r="6"/><circle cx="69" cy="161" r="6"/></g></svg></div>
+ <div class="trio"><article class="card" style="--brand:#076955"><div class="over">01 / 15 историй</div><h2>Интеграции</h2><strong>Договориться о данных</strong><p>Клубы объединяют расписания. Анна хочет записаться через партнёра и получить один билет. Ты отвечаешь за договор между системами.</p><p class="fine">Обмен данными · HTTP, JSON, webhook, SSE, WebSocket, SOAP, GraphQL, gRPC, файлы и версионирование.</p>
+ <a class="btn main" href="../integrations/index.html">Начать практику →</a>
+ <div class="mini"><a href="../integrations/task.md" download>Все ТЗ</a> · <a href="../integrations/workbook.pdf">Печатная тетрадь</a></div></article><article class="card" style="--brand:#5842ab"><div class="over">02 / 12 историй</div><h2>Брокеры сообщений</h2><strong>Доставить билет</strong><p>В 10 утра открываются продажи. Задачи на печать и события прохода живут по разным правилам. Выясни, что произойдёт при падении обработчика.</p><p class="fine">RabbitMQ и Apache Kafka · маршруты, повторы, очередь ошибок, группы, позиции, отставание, outbox и срок хранения.</p>
+ <a class="btn main" href="../brokers/index.html">Начать практику →</a>
+ <div class="mini"><a href="../brokers/task.md" download>Все ТЗ</a> · <a href="../brokers/workbook.pdf">Печатная тетрадь</a></div></article><article class="card" style="--brand:#924214"><div class="over">03 / 6 проектов</div><h2>Архитектура</h2><strong>Защитить решение</strong><p>Запусти фестиваль, переживи пик и переезд. Каждый проект имеет свой бюджет и проверку отказом. На защите объясни, за что платит команда.</p><p class="fine">Шесть проектов · запуск, пик продаж, недоступный каталог, зависший платёж, переезд без остановки и восстановление.</p>
+ <a class="btn main" href="../design/index.html">Начать практику →</a>
+ <div class="mini"><a href="../design/task.md" download>Все ТЗ</a> · <a href="../design/workbook.pdf">Печатная тетрадь</a></div></article></div>
+ <article class="card" id="start"><h2>Первый опыт за 10 минут</h2>
+ <ol><li>Зайди в <a href="../integrations/index.html#repeat/brief">историю с зависшей кнопкой оплаты</a>. Предскажи, что случится при втором нажатии.</li>
+ <li>Запиши прогноз в «Тетрадь». В «Истории» выбери действие и нажимай «Шаг». Сохрани наблюдение, выбери другой вариант и сравни последствия.</li>
+ <li>В «Тренажёре» дважды отправь один запрос, затем измени участника при том же ключе. Запиши, сколько появилось броней. В тетради скачай работу для сдачи.</li></ol>
+ <p>Первые задания выполняются в браузере. Для каждой практики есть свой лист и вопрос для защиты. Используй учебные данные. Текст сохраняется на устройстве, перед сменой браузера или адреса скачай копию JSON.</p>
+ <div id="launch"><h3>Опыты с реальными запросами</h3><p>В распакованном архиве открой Student → studio. Запусти Docker Desktop и выбери start.cmd для API или full.cmd для API, RabbitMQ и Kafka. Затем открой <a href="http://127.0.0.1:18580/">локальный стенд</a> и вкладку «Реальный стенд». Остановка — stop.cmd.</p></div>
+ </article></main><footer class="wrap">Клуб данных · Городской фестиваль</footer><script>
+const l=document.getElementById('launch');
+ if(location.port==='18580')l.innerHTML='<h3>Ты на локальном стенде</h3><p>Выбери практику и открой «Реальный стенд». Для брокеров запусти full.cmd. Для остановки используй stop.cmd.</p>';
+ else if(location.protocol==='https:')l.insertAdjacentHTML('beforeend','<a class="btn main" href="../Student.zip" download>Скачать Student.zip</a>');
+</script></body></html>

@@ -1,0 +1,558 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Архитектура · Городской фестиваль</title>
+<style>:root{--ink:#172e42;--soft:#516475;--border:#d2dfdf;--brand:#086854;--wash:color-mix(in srgb,var(--brand) 8%,white);font:16px/1.49 "Segoe UI",Arial,sans-serif;color:var(--ink);background:#f4f6f5}
+*{box-sizing:border-box}
+body,h1,h2,h3,p{margin:0}body{overflow-wrap:anywhere}
+a{color:var(--brand);text-underline-offset:.2em;font-weight:650}a:hover{text-decoration-thickness:2px}
+.wrap{width:min(1240px,94%);margin:auto}
+header{background:#fff;border-bottom:1px solid var(--border)}
+.row,.buttons,header .wrap,#tabs{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.row,header .wrap{justify-content:space-between}
+header .wrap{padding:16px 0}
+.logo{display:flex;align-items:center;text-decoration:none;gap:10px;font-size:19px;color:var(--ink);font-weight:780;letter-spacing:-.4px}
+.logo i{display:grid;place-items:center;background:var(--brand);border-radius:11px;width:40px;height:40px;color:white}
+#saved,.fine{font-size:14px;color:var(--soft)}
+#tabs{justify-content:center;gap:4px;padding:12px 0}
+#tabs a,#lessons a{display:flex;align-items:center;gap:10px;color:var(--soft);text-decoration:none;padding:9px 16px;border-radius:10px}
+#tabs a:hover,#lessons a:hover{background:#e2eceb;color:var(--brand)}
+#tabs a[aria-current]{background:var(--brand);color:white}
+.columns{display:grid;grid-template-columns:258px minmax(0,1fr);align-items:start;gap:clamp(16px,3vw,50px);padding:16px 0 64px}
+aside{background:white;border-radius:20px;padding:14px;border:1px solid var(--border)}
+aside .row{padding:0 6px 12px}#total{background:var(--wash);padding:4px 10px;border-radius:9px;font-weight:700;color:var(--brand)}
+#lessons a{padding:9px;font-size:14px;line-height:1.28;margin:2px auto}
+#lessons i{font-style:normal;font-weight:700;font-size:12px;width:24px;flex-shrink:0;text-align:center;border-radius:7px;background:#edf2f2;padding:4px 0}
+#lessons a.done i{background:#c9f1d8;color:#045241}#lessons a.done i:after{content:"✓";display:block}
+#lessons a[aria-current]{background:var(--wash);color:var(--brand)}#lessons a[aria-current] i{background:var(--brand);color:white}#choose,#paper{display:none}
+.over{font-size:13px;font-weight:790;color:var(--brand);text-transform:uppercase;letter-spacing:1.1px}
+h1{font-size:clamp(30px,3.8vw,48px);line-height:1.1;letter-spacing:-1.3px;margin:6px 0 16px}
+h2{font-size:clamp(23px,3vw,30px);line-height:1.2;letter-spacing:-.65px;margin:8px 0 12px}
+h3{margin-top:22px}
+.ticket{background:var(--wash);padding:16px 20px;font-size:18px;border-radius:4px 14px 14px 4px;border-left:5px solid var(--brand);margin-bottom:16px}
+.card{background:white;padding:clamp(16px,2.1vw,30px);border:1px solid var(--border);border-radius:20px;box-shadow:0 6px 22px #14304906}
+summary{font-weight:730;cursor:pointer;color:var(--brand)}
+p,li{margin:9px 0 14px}ol,ul{padding-left:22px}
+.buttons,.row.end{margin-top:15px;gap:9px}
+details{border-bottom:1px solid var(--border);margin-bottom:17px;padding-bottom:12px}
+button,input,textarea,select{font:inherit;color:inherit;accent-color:var(--brand)}
+select,textarea,input{width:100%;border-radius:10px;padding:10px;border:1px solid #91a6b0;background:white;min-width:0}
+textarea{display:block;resize:vertical;font-weight:400;margin:6px 0 16px}
+input{display:block;margin:6px 0 16px}
+label{font-weight:650;display:block}
+button,.btn{font:650 15px/1.35 "Segoe UI",Arial,sans-serif;cursor:pointer;color:var(--brand);padding:10px 15px;min-height:44px;background:white;border-radius:11px;border:1px solid color-mix(in srgb,var(--brand) 45%,white);text-decoration:none;transition:background .16s}
+button:hover:not(:disabled),.btn:hover{background:var(--wash);border-color:var(--brand)}
+button[aria-pressed=true],.main,.btn.main:hover,button[aria-pressed=true]:hover:not(:disabled),button.main:hover:not(:disabled){color:white;background:var(--brand)}
+button:disabled{opacity:.52;cursor:default}
+:focus-visible{outline:3px solid #dc8c2c;outline-offset:3px}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.55;border-radius:13px;padding:15px;background:#edf2f5;color:#142d46}
+code,pre,#body{font-family:Consolas,monospace;font-size:15px}
+.board{border-radius:17px;margin:16px 0;color:#e5f4ff;padding:clamp(14px,2vw,24px);background:radial-gradient(#93ccdf25 1px,transparent 1px) 0 0/18px 18px,linear-gradient(126deg,#12283a,#19394b)}
+.board .row{font-weight:680;letter-spacing:.3px;font-size:14px;color:#c4e6f4}
+.board .buttons button{color:#f4fcff;background:#24485d;border-color:#7394a6}
+.board .buttons button:hover:not(:disabled){background:#41657a;border-color:white}
+.board label{margin-left:auto;font-size:14px}
+.board select{display:inline;width:auto;color:#142d46;margin-left:6px;padding:7px}
+.route{display:grid;align-items:center;grid-template-columns:repeat(3,minmax(0,1fr) 5%) minmax(0,1fr);margin:18px 0}
+.station{display:flex;background:#163246;border:1px solid #6f8998;color:#c6dce9;flex-direction:column;justify-content:center;align-items:center;font-size:15px;text-align:center;gap:9px;min-height:108px;padding:10px 6px;border-radius:15px;width:100%;height:100%}
+button.station:hover:not(:disabled){background:#32536b;color:white;border-color:white}
+button.station:disabled{opacity:1}.station.current{color:#ffdc91;background:#4d4131;border-color:#ffdc91;box-shadow:0 0 21px #ffdc9129}
+.station.past{color:#b4ffdb;background:#134b46;border-color:#77dab0}.station.fault{color:#ffdad5;background:#673441;border-color:#f6978c}
+.pipe{position:relative;background:#608396;height:2px;width:100%}.pipe:after{content:"";position:absolute;right:0;top:-3px;border:4px solid transparent;border-left:6px solid #93b4c6;border-right:0}
+.pipe.send:before{content:"";position:absolute;top:-4px;background:#ffd88c;border-radius:5px;width:10px;height:10px;box-shadow:0 0 12px #fff3ae;animation:across .76s ease-in-out 2}
+@keyframes across{from{left:0}to{left:calc(100% - 8px)}}
+.receipt{border-left:3px solid #ffd88c;padding:9px 14px;background:#0e2234;border-radius:3px 9px 9px 3px}
+.feed>div{border-left:2px solid #acc1ca;padding:6px 12px;font-size:15px}.feed b{margin-right:7px}
+.feed,.feedback{margin-bottom:16px}
+.feedback{margin:14px 0;padding:16px;border-radius:13px;color:#125046;background:#e1f6ed}.feedback.warn{background:#fff0dd;color:#7a3611}
+.shelves>div{display:flex;align-items:center;justify-content:space-between;gap:8px;border-bottom:1px solid #567283;padding:10px 0}
+.shelves small{white-space:nowrap}.token{font:700 14px Consolas,monospace;display:inline-block;background:#d9ecf7;color:#17364a;border-radius:7px;margin:2px;padding:6px 9px;animation:pop .25s ease-out}
+.token.taken{background:#ffde9c}.token.paid{background:#9df2c9}
+@keyframes pop{from{opacity:.6;transform:translateY(-4px)}}
+.tiles,.trio,.knobs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px 0}
+.knobs{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.knobs input{padding:0}
+.tiles div{background:var(--wash);border-radius:12px;padding:14px;color:var(--brand)}
+.tiles b{display:block;font-size:24px}.tiles small{font-weight:650}
+#toast{pointer-events:none;position:fixed;top:10px;width:max-content;max-width:90%;left:50%;transform:translateX(-50%);border-radius:14px;background:#152e43;color:white;padding:12px 24px;box-shadow:0 8px 30px #152e432e}
+.hero{margin:28px 0 24px;background:#132d41;color:#fff;display:grid;grid-template-columns:1.25fr 1fr;border-radius:25px;padding:clamp(24px,4vw,54px);align-items:center;gap:22px}
+.hero .over{color:#94f3d0}.hero h1{font-size:clamp(38px,5vw,63px)}.hero p{color:#c8dce8;font-size:18px;max-width:570px}
+.hero svg{width:100%;display:block}
+.trio{gap:18px}.trio article{display:flex;flex-direction:column;align-items:flex-start;border-top:6px solid var(--brand)}
+.trio h2{color:var(--brand)}.trio .btn{margin-top:auto}.trio .mini{margin:14px 0 0;font-size:14px}
+footer{padding:26px 0 60px}
+@media(max-width:980px){
+.columns{grid-template-columns:minmax(0,1fr);padding-top:0}
+#lessons{display:none}#choose{display:block}aside{display:flex;align-items:center;gap:8px;padding:10px;border-radius:13px}aside .row{padding:0;flex-shrink:0}aside b:first-child{display:none}
+.trio{grid-template-columns:1fr}.hero{grid-template-columns:1fr 40%}
+}
+@media(max-width:680px){
+#tabs{gap:4px}#tabs a{font-size:14px;padding:6px 9px}
+header .wrap{gap:6px;padding:11px 0}#saved{font-size:12px}.logo{font-size:17px}
+.ticket{font-size:16px}.row.end a{width:100%;text-align:center}.choices button{flex:1 1 100%;text-align:left}
+.route{display:flex;flex-direction:column;margin:12px 0}.station{min-height:52px;flex-direction:row;gap:12px;padding:9px;font-size:15px}
+.station svg{width:26px;height:26px}
+.pipe{min-height:20px;width:2px}.pipe.send:before{left:-4px;animation-name:down}.pipe:after{bottom:0;top:auto;right:-3px;border:4px solid transparent;border-top:6px solid #93b4c6;border-bottom:0}
+@keyframes down{from{top:0}to{top:12px}}
+.board label{margin:0}.board button{padding:8px 11px}.buttons{gap:6px}.knobs{grid-template-columns:1fr;gap:0}
+.tiles{gap:5px}.tiles div{padding:9px}.tiles b{font-size:20px}
+.hero{grid-template-columns:1fr;gap:0}.hero svg{max-width:320px;margin:auto}.hero p{font-size:16px}
+}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+@media print{body{background:white}body:has(#paper)>:not(#paper){display:none!important}#paper{display:block;font:12pt/1.45 Arial,sans-serif;background:white}}
+
+.try{border:1px solid var(--border);background:#f9fbfc;padding:18px;border-radius:16px;margin:12px 0 22px}.try #val{color:var(--brand)}.try select{margin-top:8px}
+.comparison{padding:1px 18px 6px;background:#f6f7fa;border-radius:15px;margin-bottom:16px}.comparison h3{margin:14px 0}
+.bar{margin:15px 0}.bar>div:last-child{height:12px;border-radius:5px;background:#d9e3ea;margin:6px 0;position:relative}.bar i{display:block;background:#238168;border-radius:5px;height:100%}.bar.high i{background:#c0562a}.bar em{position:absolute;height:20px;top:-4px;width:3px;background:#172e42}
+.replicas{display:flex;flex-wrap:wrap;gap:8px}.replicas div{display:grid;place-items:center;gap:4px;padding:12px;background:#daefe9;color:#155947;flex:1;min-width:106px;border-radius:12px}.replicas div.off{background:#f9e1d4;color:#883616}.replicas span{font-size:14px}
+.faults{margin:8px 0}
+:root{--brand:#924214}</style></head>
+<body><header><div class="wrap"><a class="logo" href="../studio/index.html"><i><svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><path d="M3 19H9L14 7L19 25L23 14H29" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></i>Городской фестиваль</a><a href="../studio/index.html">← Все практикумы</a><span id="saved"></span></div></header>
+  <nav class="wrap" aria-label="Разделы" id="tabs"></nav>
+  <main class="wrap columns"><aside><div class="row"><b>Заполнено</b><span id="total"></span></div><select id="choose" aria-label="Практика"></select><nav aria-label="Практики" id="lessons"></nav></aside><div id="main"></div></main>
+  <div id="toast" role="status" hidden></div><pre id="paper"></pre><script>
+'use strict';
+const track='design',data={"title":"Архитектура","tag":"Защитить решение","lead":"Запусти фестиваль, переживи пик и переезд. Каждый проект имеет свой бюджет и проверку отказом. На защите объясни, за что платит команда.","color":"#924214","lessons":[{"id":"pilot","title":"Собрать пилот за месяц","story":"У фестиваля 4 разработчика, 20 рабочих дней и бюджет 60 человеко-дней на реализацию. Регистрация, каталог и оплата должны выйти вместе. Банк остаётся внешним.","lesson":"На C4 Context покажи людей, систему и внешние зависимости. На уровне Containers раскрой, какие приложения и хранилища работают внутри. Модуль — граница кода. Отдельно развёртываемый сервис добавляет сетевые договоры и операционную стоимость.","nodes":["Посетитель","Витрина","Продажи","Банк"],"packet":"База проекта · 36 дней\nОдин развёртываемый сервер · ещё 6 дней\nКаждый отдельный сервис · ещё 12 дней","variants":[{"label":"Разделить на четыре сервиса","hops":["4 развёртывания","36 + 48 дней","84 больше 60"],"why":"При данном бюджете не останется времени на поставку и интеграцию.","win":false},{"label":"Модульный монолит","hops":["Одна поставка","36 + 6 дней","18 дней резерва"],"why":"Раздели каталог, продажи и адаптер банка по ответственности. Начни с одного процесса и отдельно опиши владельца каждой таблицы.","win":true}],"question":"Сдай две схемы C4, перечень владельцев и ADR с измеримым условием выделения сервиса.","reference":"https://c4model.com/diagrams/system-context"},{"id":"rush","title":"Пережить старт продаж","story":"В пике 240 запросов в секунду. Один экземпляр API выдерживает 90. Читаем сеанс из общего хранилища. Даже при потере одной копии не должно быть очереди. Бюджет 4 экземпляра.","lesson":"Балансировщик распределяет запросы между здоровыми экземплярами. Если сессия хранится только в памяти узла, переключение может разлогинить клиента. Суммарная мощность ограничена также базой и зависимостями.","nodes":["Клиенты","Балансировщик","API","База"],"packet":"Вход · 240 запросов/с\nAPI · 90 на экземпляр\nБаза · 300 операций/с, по одной на запрос","variants":[{"label":"Четыре экземпляра","hops":["Один отключён","3 × 90 = 270","240 проходят"],"why":"Хватает 30 запросов в секунду запаса при потере узла, если база выдерживает и нагрузка ровная.","win":true},{"label":"Три экземпляра","hops":["Один отключён","2 × 90 = 180","60 ждут за секунду"],"why":"Нормальную нагрузку три узла держат. При сбое спрос выше мощности.","win":false},{"label":"Один большой сервер","hops":["Сервер отключён","Нет резерва","Продажи стоят"],"why":"Быстрая машина без замены — единая точка отказа.","win":false}],"question":"Рассчитай мощность N−1, нарисуй место хранения сессии, предложи проверку p95 и действие при перегрузке.","reference":"https://learn.microsoft.com/en-us/azure/architecture/guide/design-principles/scale-out"},{"id":"bank","title":"Не заморозить витрину","story":"Поставщик каталога выдаёт 503. Витрина может показывать данные возрастом до 60 секунд. Подтверждение продажи без проверки места запрещено.","lesson":"Circuit Breaker временно прекращает вызовы при серии ошибок, затем пропускает пробный запрос. Bulkhead отделяет лимиты ресурсов разных зависимостей. Кэш допустим только в пределах договора свежести.","nodes":["Приложение","Ограничитель","Каталог","Витрина"],"packet":"Порог · 2 ошибки подряд\nПауза · 30 с\nСнимок каталога · 20 с","variants":[{"label":"Всегда повторять","hops":["5 запросов × 3","15 попыток","Нагрузка выросла"],"why":"Бесконтрольные повторы занимают ресурсы и усугубляют отказ.","win":false},{"label":"Продать по старой копии","hops":["Кэш доступен","Проверка пропущена","Риск двойной продажи"],"why":"Разрешение показать старое расписание не разрешает продавать последнее место.","win":false},{"label":"Разомкнуть и показать снимок","hops":["Два отказа","Три быстрых ответа","Продажа закрыта"],"why":"В пределах возраста можно отдать помеченный снимок. После паузы пробуем восстановление.","win":true}],"question":"Нарисуй состояния ограничителя. Что будет при возрасте снимка 61 с и как отделить витрину от кассы?","reference":"https://learn.microsoft.com/en-us/azure/architecture/patterns/circuit-breaker"},{"id":"payment","title":"Деньги списаны, билет не выдан","story":"Сервис брони удерживает место пять минут. Банк мог списать деньги, но ответ потерян. Нельзя списать дважды или отдать оплаченное место другому.","lesson":"Сага — последовательность локальных действий с явными состояниями и компенсирующими операциями. Тайм-аут не определяет, успешно ли сработал банк. У возврата денег тоже есть состояние и срок.","nodes":["Бронь","Банк","Координатор","Билет"],"packet":"reservation R7 · held\npayment P19 · timeout\npartnerReference R7-1","variants":[{"label":"Сразу повторить с новым ID","hops":["Банк списал","Повтор оплаты","Два списания"],"why":"Неизвестный результат не равен отказу.","win":false},{"label":"Проверить операцию R7-1","hops":["Статус pending","Сверка → paid","Один билет"],"why":"Пока сверяем, сохраняем защиту места. При подтверждении и доступном резерве фиксируем выдачу.","win":true},{"label":"Сразу отменить бронь","hops":["Истёк ответ","Место свободно","Деньги без билета"],"why":"До освобождения нужны правила для позднего успеха и компенсации.","win":false}],"question":"Подготовь диаграмму последовательности для успеха, отказа, тайм-аута и позднего успеха после истечения резерва.","reference":"https://learn.microsoft.com/en-us/azure/architecture/patterns/saga"},{"id":"migration","title":"Перенести старый каталог","story":"Старый портал работает круглосуточно. Выдели каталог, начав с 5% чтений. Запись должна оставаться у одного владельца. В пилоте допустимо не более 1% ошибок.","lesson":"Strangler Fig переводит функции на новую реализацию частями. Canary направляет долю трафика к новому варианту. Теневое чтение позволяет сравнить ответы без изменения пользовательского результата.","nodes":["Портал","Маршрутизатор","Новый каталог","Решение"],"packet":"10 000 запросов\n5% в пилоте\n12 ошибок в пилоте","variants":[{"label":"Считать от общего потока","hops":["12 / 10 000","0,12%","Риск пропущен"],"why":"Проблема растворилась в старом трафике.","win":false},{"label":"Отключить старую запись сразу","hops":["Сверка не завершена","Два источника","Нельзя безопасно вернуть"],"why":"Сначала согласуй перенос данных и границу владения.","win":false},{"label":"Считать внутри пилота","hops":["12 / 500","2,4%","Вернуть чтение"],"why":"Порог нарушен. Останови рост доли и направь чтение на старый каталог, пока он владеет данными.","win":true}],"question":"Опиши порядок 5 → 25 → 100%, условие остановки и обратный перенос после смены владельца.","reference":"https://learn.microsoft.com/en-us/azure/architecture/patterns/strangler-fig"},{"id":"recovery","title":"Восстановить продажи","story":"После ошибочного изменения цен нужно восстановить корректное состояние. Допустима потеря до 5 минут данных, простой до 30 минут. У обычной реплики та же ошибка.","lesson":"RPO ограничивает допустимую потерю по времени. RTO задаёт срок восстановления сервиса. Реплика может повторить ошибку. Для возврата к моменту времени нужны пригодная резервная копия, журнал и проверенный процесс восстановления.","nodes":["Инцидент","Копия","Журнал","Продажи"],"packet":"Последняя годная точка отстаёт на 3 мин\nКопия 12 мин + журнал 8 мин + сверка 6 мин","variants":[{"label":"Копия и журнал до ошибки","hops":["Потеря 3 мин","12 + 8 + 6","26 минут"],"why":"В выбранном сценарии обе цели соблюдены. Перед открытием сверяем оплаченные билеты с банком.","win":true},{"label":"Переключиться на реплику","hops":["Переключение","Ошибка уже на копии","Неверные цены"],"why":"Доступность не устраняет логическую ошибку.","win":false},{"label":"Ночная копия без журнала","hops":["Быстрый возврат","Потеря 6 часов","Нарушен RPO"],"why":"Время восстановления и допустимый объём потерь проверяются отдельно.","win":false}],"question":"Составь план учебного восстановления, критерий готовности и правила сверки с внешним банком.","reference":"https://www.postgresql.org/docs/16/continuous-archiving.html"}],"deliverable":"Приложи схему из блоков и стрелок с владельцами данных. Напиши короткое решение ADR — контекст, ограничения, два варианта, выбор, цена, последствия, измерение и условия пересмотра. Покажи проверку на сбой.","words":["C4 — схемы с разным увеличением. На контексте видны люди и соседние системы, на уровне контейнеров — работающие приложения и хранилища. Контейнер C4 не обязательно связан с Docker.","ADR — короткая запись о выборе и его последствиях. Укажи, при каком измеримом изменении выбор нужно пересмотреть.","N−1 — проверка работы при потере одного узла. p95 — время, за которое укладывается 95% измеренных запросов. Пропускная способность показывает число завершённых запросов за единицу времени.","Сага — шаги с локальной фиксацией и компенсирующими действиями. Пилотная выкладка направляет часть трафика на новую версию. RTO ограничивает время восстановления, RPO — допустимую потерю последних изменений во времени."],"hint":"Двигай ползунки и сравни показатели с ограничениями. На локальном стенде для всех проектов доступен дополнительный опыт с каталогом и ограничителем вызовов."};
+// Небольшие опыты с одним изменяемым условием. Значения и формулы относятся к истории.
+const trials=track==='integrations'?{
+ http:['Ответ карточки','Идентификатор ресурса','Y7',v=>v==='Y7'?'GET /sessions/Y7 → 200 · Йога, 1 место':'GET /sessions/'+encodeURIComponent(v)+' → 404 · в модели известна только Y7. Список без совпадений вернул бы 200 и [].'],
+ contract:['Проверка кода','Поле member в JSON, укажи значение вместе с кавычками','"0042"',v=>{
+  let code;try{code=JSON.parse(v)}catch{return '400 · Неверный JSON. Число не может начинаться с двух нулей.'}
+  return typeof code==='string'&&/^[0-9]{4}$/.test(code)?'Принято · строка из четырёх цифр, начальные нули сохранены.':'422 · Нужна строка из четырёх цифр. Код этого партнёра отличается от формата API брони A42.'
+ }],
+ rights:['Чей это билет?','Проверка PATCH по договору',['Нет токена','Только sessions:read','Запись разрешена, чужая бронь','Запись разрешена, своя бронь'],i=>['401 · Нужна аутентификация.','403 · Недостаточно прав на метод.','403 · Проверили владельца объекта и отклонили изменение.','200 · Записали изменения, вернули карточку.'][i]],
+ later:['Как часто спрашивать?','Период опроса, с',[1,60,10],v=>v<10?'Слишком часто. Сервис попросил подождать 10 секунд перед первой проверкой.':'Запросов GET до ответа с результатом · '+Math.ceil(300/v)+'. Увидим готовность на '+Math.ceil(300/v)*v+'-й секунде при первом опросе через заданный интервал.'],
+ hook:['Потерянный ответ','Получено одинаковых уведомлений',[1,8,2],v=>'Сохраняем e7 атомарно вместе с эффектом. Повторов без повторной выдачи · '+(v-1)+'. Выдан 1 абонемент. Без защиты могло быть '+v+'.'],
+ sse:['Возобновить показ','Последнее принятое ID',[14,19,17],v=>v<17?'На сервере остались только 18 и 19. Нужен свежий снимок, затем события после его версии.':v===19?'Ждём следующее событие.':('Last-Event-ID '+v+' → '+(v===18?'19':'18 → 19')+'. Теперь свободно 2 места. Воспроизведение реализует сам сервер.')],
+ ws:['Кто поменял зал?','Текущая версия на сервере',[3,8,4],v=>v===4?'Команда c8 с expectedVersion 4 принята. Новая версия 5. Оба экрана получают изменение.':'Конфликт версий с командой c8. Запросить состояние версии '+v+' и решить, стоит ли менять зал. Сам WebSocket этого не проверяет.'],
+ soap:['Ответ адаптера','Что вернул бассейн?',['Разрешён проход','Истёк срок билета','Нет ответа сервера'],i=>['{"id":"0042","allowed":true}','{"id":"0042","allowed":false,"reason":"EXPIRED"}','HTTP 504 · результат неизвестен. Записываем сбой зависимости отдельно от отказа в проходе.'][i]],
+ graphql:['Цена выборки','Занятий в списке',[1,80,10],v=>'При отдельном вызове за деталями каждого занятия получим 1 + '+v+' = '+(v+1)+' вызовов к базе. Один пакетный запрос по всем ID после списка даст 2 вызова при достаточном размере пакета.'],
+ grpc:['Уложиться в срок','Обработка на сервере, мс',[1,400,240],v=>v+60>=300?'Истекает дедлайн. Результат мог сохраниться. Проверь по ID до повторной команды.':'Сеть и кодирование занимают 60 мс. Всего '+(v+60)+' мс, осталось '+(240-v)+' мс.'],
+ file:['Сверка пакета','Состояние файла',['Расширение .part','Готова только 1 строка','Готовы 2 строки','Та же партия, другая сумма'],i=>['Ждать завершения записи.','Ожидали две строки. Изолировать пакет до проверки.','16000 копеек. Фиксируем batchId и контрольную сумму в журнале импорта.','Конфликт batchId. Остановить повтор и сверить версию с поставщиком.'][i]],
+ version:['Перевод единиц','Сумма в копейках',[1,30000,15000],v=>v%100?'Для v1 с целыми рублями договорись о дробной цене или отдельной версии. Точное значение '+(v/100).toFixed(2)+' ₽.':'v1.price = '+(v/100)+' ₽ · v2.amountMinor = '+v+' для RUB. Проверь валюту до пересчёта.'],
+ limits:['Хватит ли времени на повтор?','Оставшийся бюджет, с',[1,10,2],v=>v<=3?'В бюджет не помещается даже ожидание с последующим вызовом. Заверши запрос с понятным сообщением.':'Через 3 с можно начать проверку. На вызов остаётся до '+(v-3)+' с без учёта случайной задержки и сети. Установи предел повторов.'],
+ exchange:['Склеить поступления','Ключ для уникальности',['Только externalId','source + externalId'],i=>i?'Два независимых визита в 09:00 UTC. Для этой модели ID уникален только у источника.':'Оба ID равны 42. Один визит потерян. Совпадение времени не доказывает дубль.']
+}:track==='brokers'?{
+ role:['Рассылка факта','Независимых подписок',[1,6,2],v=>'На каждую из '+v+' подписок нужна своя доставка факта. В одной очереди с '+v+' конкурирующими обработчиками команду получает один из них при обычной успешной доставке.'],
+ route:['Правило direct','Ключ привязки очереди VIP','print.vip',v=>v==='print.vip'?'Ключ совпал в точности. VIP получит сообщение.':'VIP ничего не получит. Символ * в direct не служит шаблоном.'],
+ load:['Принтер завис','Prefetch первого принтера',[1,12,12],v=>'Если первый успел забрать свой лимит до подключения второго, у него зависнет '+v+'. Второму доступно '+(12-v)+' из 12. При закрытии канала неполучившие ACK задания вернутся.'],
+ groups:['Распределение чтения','Потребителей в группе статистики',[1,8,4],v=>'При трёх партициях занято '+Math.min(3,v)+', свободно '+Math.max(0,v-3)+'. При равномерном распределении максимум на одном читателе · '+Math.ceil(3/v)+'. Независимая группа контроля увидит все три.'],
+ offset:['Рестарт на P1','Сохранённая позиция',[17,21,19],v=>v<19?'Повторим уже обработанные записи, штук · '+(19-v):v===19?'Первые необработанные данные на позиции 19. Это следующая запись.':'Пропуск необработанных записей · '+(v-19)+'. Нужна сверка.'],
+ lag:['Расчёт отставания','Читателей по 45 записей в секунду',[1,5,2],v=>{
+ const served=v===1?45:v===2?85:120;
+ return 'По 40 на каждую из трёх партиций. За минуту отставание вырастет на '+(120-served)*60+' записей. '+(v===2?'Один читатель успевает 45 из 80, другой видит только 40.':'Суммарно обрабатываем '+served+' в секунду без начального долга.')
+ }],
+ outbox:['Остановить процесс','Место сбоя',['До фиксации общей транзакции','После записи в outbox','После отправки до отметки'],i=>['Нет ни продажи, ни строки события. Сверить состояние банка.','Продажа и запись E19 сохранены. Отправитель заберёт событие после старта.','Возможна повторная отправка E19. Получатель должен узнать прежний ID.'][i]],
+ retention:['Сколько нужно диска?','Число копий, включая основную',[1,5,3],v=>'Минимум '+(72*v)+' ГБ при 1 ГБ/ч за 72 часа. Заложи запас на сегменты, индексы и пики. Проверь ограничения и по размеру, и по времени.'],
+ contract:['Проверка совместимости','Новый вариант события',['Добавить необязательную валюту RUB','Переименовать amountKop','Изменить значение старого поля'],i=>['Возможно при допущении, что старые читатели игнорируют новые поля. Проверь их на тестовом наборе.','Старые потребители не найдут обязательное поле. Нужна миграция.','Структура прежняя, смысл нарушен. Проверь расчёт итога в рублях.'][i]]
+}:{};
+function trial(){
+ const exp=trials[prefix()];if(!exp)return '';
+ const [title,label,options]=exp;
+ const control=typeof options==='string'?`<input id="param" maxlength="60" value="${esc(options)}">`:typeof options[0]==='string'?`<select id="param">${options.map((v,i)=>`<option value="${i}">${esc(v)}</option>`).join('')}</select>`:`<input type="range" min="${options[0]}" max="${options[1]}" value="${options[2]}" id="param">`;
+ return `<section class="try"><h2>${esc(title)}</h2><label>${esc(label)} <b id="val"></b>${control}</label><div class="feedback" aria-live="polite" id="trialResult"></div>${click('Сохранить результат опыта','recordTrial','class="main"')}</section>`
+}
+let trialText='';
+function preview(){
+ const input=$('#param');if(!input)return;
+ const [title,label,opts,compute]=trials[prefix()],v=typeof opts==='string'?input.value.trim():Number(input.value);
+ const result=compute(v);
+ $('#val').textContent=input.type==='range'?' · '+v:'';
+ $('#trialResult').textContent=result;
+ trialText=title+' · '+label+' · '+(input.tagName==='SELECT'?opts[v]:v)+'\n'+result;
+}
+document.addEventListener('input',e=>{if(e.target.id==='param')preview()});
+'use strict';
+const $=q=>document.querySelector(q),esc=s=>String(s??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;'),n=v=>v.toLocaleString('ru-RU');
+const live=['localhost','127.0.0.1'].includes(location.hostname)&&location.port==='18580';
+const items=data.lessons,base='festival-v1-'+track,prefix=()=>items[current].id,zero=i=>String(i+1).padStart(2,'0');
+let current=0,mode='story',variant=-1,step=0,timer,records={},memory=false;
+const actions=['Сначала запиши прогноз в тетрадь.','Выбери вариант и пройди три передачи на схеме.','Проверь другой путь, объясни результат и приложи замер.'];
+function loadNotes(v){
+ if(!v||v.course!==track||v.version!==1||!v.sheets||typeof v.sheets!=='object'||Array.isArray(v.sheets))throw Error();
+ for(const [id,row] of Object.entries(v.sheets)){
+  if(!items.some(x=>x.id===id)||!row||typeof row!=='object'||Array.isArray(row))throw Error();
+  for(const [key,value] of Object.entries(row))if(!['0','1','2','log','tried'].includes(key)||typeof value!=='string'||value.length>12000)throw Error();
+ }
+ return v.sheets;
+}
+try{const raw=localStorage.getItem(base);if(raw)records=loadNotes(JSON.parse(raw))}catch{memory=true}
+const backup=()=>JSON.stringify({course:track,version:1,sheets:records},null,2);
+function persist(){try{localStorage.setItem(base,backup());memory=false}catch{memory=true}meter()}
+const rec=()=>records[prefix()]??={};
+const done=x=>[0,1,2,'tried'].every(k=>records[x.id]?.[k]?.trim());
+function meter(){
+ $('#total').textContent=items.filter(done).length+' / '+items.length;
+ $('#saved').textContent=memory?'Скачай копию до выхода':'Записи в этом браузере';
+ document.querySelectorAll('[data-lesson]').forEach((el,i)=>el.classList.toggle('done',done(items[i])));
+}
+const sym=['<circle cx="18" cy="12" r="6"/><path d="M6 31c0-14 24-14 24 0"/>','<rect x="3" y="6" width="30" height="24" rx="4"/><path d="M3 13h30M12 19l-4 3 4 3m12-6 4 3-4 3"/>','<ellipse cx="18" cy="8" rx="13" ry="5"/><path d="M5 8v20c0 7 26 7 26 0V8M5 17c0 7 26 7 26 0"/>','<path d="M4 6h28v21H17l-8 6v-6H4zM11 16l5 5 10-10"/>','<path d="M3 8h30v22H3zM3 9l15 12 15-12"/>','<path d="M2 5h32v10H2zM2 21h32v10H2zM8 10h3M8 26h3"/>'];
+const icon=i=>`<svg viewBox="0 0 36 36" width="36" height="36" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${sym[i]}</svg>`;
+const click=(s,id,extra='')=>`<button type="button" data-do="${id}" ${extra}>${s}</button>`;
+const pressed=on=>'aria-pressed="'+on+'"';
+const strips=(labels,attr,picked)=>labels.map((v,i)=>click(esc(v),attr+'-'+i,pressed(i===picked))).join('');
+const url=(m,i=current)=>'#'+items[i].id+(m==='story'?'':'/'+m);
+const noteFields=x=>['Мой прогноз. Какое правило важно сохранить?',x.question,'Сравнение двух вариантов. Что измерил, что может пойти не так и как проверю исправление?'];
+function route(){
+ stop();const [id,m]=location.hash.slice(1).split('/');
+ const pick=items.findIndex(x=>x.id===id);
+ const j=pick<0?0:pick;
+ if(j!==current){current=j;step=0;variant=-1}
+ mode=['book','brief','lab','live'].includes(m)?m:'story';
+ if(track==='brokers'&&mode==='lab')kind=[5,6,7,8,10].includes(current)?'kafka':'rabbit';
+ lastLive='';
+ render();scrollTo(0,0);
+}
+function stop(){clearInterval(timer);timer=null}
+function nav(){
+ $('#lessons').innerHTML=items.map((x,i)=>`<a data-lesson href="${url(mode,i)}" ${current===i?'aria-current="page"':''}><i>${zero(i)}</i>${esc(x.title)}</a>`).join('');
+ $('#choose').innerHTML=items.map((x,i)=>`<option value="${i}" ${i===current?'selected':''}>${zero(i)} · ${esc(x.title)}</option>`).join('');
+ $('#tabs').innerHTML=Object.entries({brief:'Задание',story:'История',lab:'Тренажёр',live:'Реальный стенд',book:'Тетрадь'}).map(([m,title])=>`<a href="${url(m)}" ${mode===m?'aria-current="page"':''}>${title}</a>`).join('');
+}
+function render(){
+ nav();const x=items[current];document.title=x.title+' · '+data.title;
+ $('#main').innerHTML=`<div class="over">${data.title} / Практика ${zero(current)}</div><h1>${esc(x.title)}</h1>
+ <div class="ticket">${esc(x.story)}</div>
+ ${({story,lab,book,brief,liveBoard})[mode==='live'?'liveBoard':mode](x)}
+ <div class="row end"><a href="${url('brief')}">Условия задания</a><a href="${url('book')}" class="btn">Открыть лист ${zero(current)} →</a>
+ ${current+1<items.length?`<a class="btn main" href="${url('story',current+1)}">Следующая практика →</a>`:`<a class="btn main" href="../studio/index.html">Все практикумы →</a>`}</div>`;
+ meter();
+ if(mode==='lab'){drawLab();preview()}
+ if(mode==='lab'&&track==='integrations'&&res)labNote='POST /bookings · '+key+' · '+res+' · всего '+orders.size;
+}
+function brief(x){
+ return `<article class="card"><span class="over">Техническое задание</span><h2>${esc(data.tag)}</h2><p>${esc(data.lead)}</p>
+ <details><summary>Словарь для старта</summary><ul>${data.words.map(s=>'<li>'+esc(s)+'</li>').join('')}</ul></details><ol>${actions.map(a=>`<li>${a}</li>`).join('')}<li>${esc(x.question)}</li></ol><h3>Входные данные</h3><pre>${esc(x.packet)}</pre>
+ <h3>Что сдавать</h3><p>${esc(data.deliverable)} Критерий приёмки — два сравнимых опыта, явное бизнес-правило, подтверждение результата и проверка сбоя. Назови допущения.</p>
+ <div class="buttons"><a class="btn main" href="${url('story')}">Начать →</a><a class="btn" href="task.md" download>Все ТЗ · текст</a><a class="btn" href="workbook.pdf" target="_blank">Бланк с QR-кодами ↗</a></div></article>`
+}
+function story(x){
+ return `<article class="card"><details open><summary>Как это устроено</summary><p>${esc(x.lesson)}</p></details>
+ <details><summary>Разобрать термины</summary><ul>${data.words.map(s=>'<li>'+esc(s)+'</li>').join('')}</ul></details>
+ <div class="row"><b>Как поступишь?</b><a href="${url('book')}">Записать прогноз ↗</a></div>
+ <div class="buttons choices">${strips(x.variants.map(v=>v.label),'variant',variant)}</div><div id="screen">${screen(x)}</div>
+ <details><summary>Посмотреть данные</summary><pre>${esc(x.packet)}</pre></details>
+ <p><b>Для защиты.</b> ${esc(x.question)}</p><div class="buttons"><a class="btn main" href="${url('lab')}">Проверить в тренажёре →</a><a href="${x.reference}" target="_blank" rel="noopener">Первоисточник ↗</a></div></article>`;
+}
+function screen(x){
+ const v=x.variants[variant],last=step===3;
+ return `<div class="board"><div class="row"><span>Путь обмена · модель</span><b>${step} / 3</b></div>
+ <div class="route">${x.nodes.map((s,i)=>`<button data-do="step-${i}" class="station ${i===step?'current':i<step?'past':''}" ${!v?'disabled':''}>${icon((track==='brokers'?[4,5,2,3]:track==='design'?[0,1,5,2]:[0,1,2,3])[i])}<b>${esc(s)}</b></button>${i<3?`<span class="pipe ${i+1===step?'send':''}"></span>`:''}`).join('')}</div>
+ <div class="receipt">${v?step?esc(v.hops[step-1]):'Нажми «Шаг» или «Пуск».':'Выбери вариант выше, чтобы проследить передачу.'}</div>
+ <div class="buttons">${click('↺','step-0') + click('←','back',step?'':'disabled')+click(timer?'Пауза':'▶ Пуск','play',v?'':'disabled')+click('Шаг →','next',!v||last?'disabled':'')}<label>Темп <select id="delay">${[1600,3200,5800].map(d=>`<option value="${d}" ${delay===d?'selected':''}>${n(d/1000)} с</option>`).join('')}</select></label></div></div>
+ <div class="feed" aria-live="polite">${v?v.hops.slice(0,step).map((hop,i)=>`<div><b>${i+1} · ${esc(x.nodes[i])} → ${esc(x.nodes[i+1])}</b> ${esc(hop)}</div>`).join(''):''}</div>
+ ${last&&v?`<div class="feedback ${v.win?'':'warn'}"><b>${v.win?'Условие выполнено':'Есть риск'}</b><p>${esc(v.why)}</p>${click('Добавить наблюдение','saveStep')}</div>`:''}`
+}
+let delay=3200;
+function advance(next){
+ if(variant<0)return;
+ step=Math.max(0,Math.min(3,next));if(step===3)stop();
+ $('#screen').innerHTML=screen(items[current]);
+}
+function book(x){
+ const r=rec();
+ return `<article class="card"><div class="row"><b>Рабочий лист ${zero(current)}</b><a href="workbook.pdf" target="_blank">Бланк для печати ↗</a></div>
+ <p>Пиши своими словами. Галочка появится после заполнения трёх полей и добавления наблюдения. Оценку выставляет преподаватель.</p>
+ ${noteFields(x).map((s,i)=>`<label class="field">${esc(s)}<textarea data-field="${i}" maxlength="5000" rows="3">${esc(r[i])}</textarea></label>`).join('')}
+ <label class="field">Журнал опытов · сюда попадают наблюдения с кнопки в практике<textarea data-field="log" maxlength="12000" rows="5">${esc(r.log)}</textarea></label>
+ <div class="buttons">${click('Скачать работу','send','class="main"')+click('Скачать копию','copy')+click('Открыть копию','restore')+click('Печать','print')}</div>
+ <input type="file" id="load" accept=".json" hidden><p>Сдай текстовый файл преподавателю. Копия JSON пригодится для переноса между сайтом и локальным стендом. Автоматической отправки нет. Используй вымышленные данные.</p></article>`;
+}
+function saveEntry(line){
+ const r=rec(),newLog=(r.log?r.log+'\n\n':'')+line;
+ if(newLog.length>12000){notify('Лист заполнен. Сначала сократи журнал.');return}
+ r.log=newLog;r.tried='yes';persist();notify('Записано на лист '+zero(current));
+}
+function notify(text){
+ const note=$('#toast');note.textContent=text;note.hidden=false;clearTimeout(note.timeout);note.timeout=setTimeout(()=>note.hidden=true,3400);
+}
+function exportWork(){
+ return items.map((x,i)=>{
+  const r=records[x.id];if(!r)return '';
+  return [zero(i)+' · '+x.title,...noteFields(x).map((q,k)=>q+'\n'+(r[k]||'—')),'Журнал\n'+(r.log||'—')].join('\n\n')
+ }).filter(Boolean).join('\n\n────────────────\n\n')
+}
+function download(ext,value){
+ const link=document.createElement('a');link.download=track+'-festival.'+ext;
+ link.href=URL.createObjectURL(new Blob([ext==='txt'?'\uFEFF':'',value],{type:ext==='txt'?'text/plain':'application/json'}));link.click();setTimeout(()=>URL.revokeObjectURL(link.href),3000);
+}
+document.addEventListener('input',ev=>{
+ const el=ev.target;if(el.dataset.field!==undefined){rec()[el.dataset.field]=el.value;rec().tried=rec().log?.trim()?'yes':'';persist()}
+});
+document.addEventListener('change',async ev=>{
+ const b=ev.target;
+ if(b.id==='choose')location.hash=url(mode,Number(b.value));
+ if(b.id==='delay'){delay=Number(b.value);stop();advance(step)}
+ if(b.id==='load'&&b.files[0]){
+  try{
+   if(b.files[0].size>2000000)throw Error();
+   const v=loadNotes(JSON.parse(await b.files[0].text()));
+   if(confirm('Заменить листы этого практикума данными из копии?')){records=v;persist();render();notify('Копия загружена')}
+  }catch{notify('Нужна корректная копия JSON именно этого практикума.')}
+  b.value='';
+ }
+});
+document.addEventListener('click',ev=>{
+ const b=ev.target.closest('[data-do]');if(!b)return;
+ const [id,v]=b.dataset.do.split('-'),k=Number(v);
+ if(mode==='lab'){operate(id,k);return}
+ if(mode==='live'){runLive(id);return}
+ const playing=!!timer;stop();
+ switch(id){
+  case 'variant':variant=k;step=0;render();break;
+  case 'step':advance(k);break;
+  case 'next':advance(step+1);break;
+  case 'back':advance(step-1);break;
+  case 'play':if(!playing){if(step===3)step=0;timer=setInterval(()=>advance(step+1),delay)}advance(step);break;
+  case 'saveStep':{const v=items[current].variants[variant];saveEntry('Модель · '+v.label+'\n'+v.hops.join(' → '));break}
+  case 'copy':download('json',backup());break;
+  case 'send':if(exportWork())download('txt',exportWork());else notify('Заполни хотя бы один лист.');break;
+  case 'restore':$('#load').click();break;
+  case 'print':$('#paper').textContent=exportWork()||'Заполни лист или открой бланк с QR-кодами.';window.print();break;
+ }
+});
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&timer){stop();advance(step)}});
+window.addEventListener('hashchange',route);
+
+let labNote='',kind='rabbit',qState,logState;
+function lab(x){
+ return `<article class="card"><span class="over">Модель в браузере · ${data.title}</span><p>${esc(x.lesson)}</p><details><summary>Данные текущей истории</summary><pre>${esc(x.packet)}</pre></details>
+ ${trial()}<div id="lab"></div><div class="buttons bottom">${click('Добавить наблюдение','add','class="main"')}<a class="btn" href="${url('live')}">К настоящему стенду →</a></div>
+ <p class="fine">Измени одно условие и сравни. ${esc(data.hint)} В журнал попадёт результат текущего опыта.</p></article>`
+}
+const tiles=(pairs)=>`<div class="tiles">${pairs.map(([label,value])=>`<div><small>${esc(label)}</small><b>${esc(value)}</b></div>`).join('')}</div>`;
+function resetQ(){
+ qState={ready:['T7','T8','T9'],flight:'',done:[],dead:[],effects:[],protect:true,msg:'Забери T7, сохрани результат и отключи принтер до ACK.'};
+ logState={part:[[],[],[]],group:0,sel:0,pos:[[0,0,0],[0,0,0]],saved:[[0,0,0],[0,0,0]],msg:'Выбери ключ события. Для наглядности в модели ключ делим по остатку на 3.'};
+}
+resetQ();
+function stamps(a){return a.map(s=>`<i class="token">${s}</i>`).join('')||'—'}
+function rabbit(op){
+ const q=qState,f=q.flight;
+ if(op==='take'&&!f&&q.ready.length){q.flight=q.ready.shift();q.msg=q.flight+' в работе. Ждём ACK.'}
+ if(op==='effect'&&f){
+  if(q.protect&&q.effects.includes(f))q.msg='Повтор '+f+' обнаружен. Второго билета нет.';
+  else{q.effects.push(f);q.msg='Напечатан '+f+'. Брокер пока не получил ACK.'}
+ }
+ if(op==='ack'&&f){q.done.push(f);q.flight='';q.msg=q.effects.includes(f)?'Доставка завершена.':'Подтвердили слишком рано. '+f+' не напечатан и не вернётся.'}
+ if(op==='crash'&&f){q.ready.unshift(f);q.flight='';q.msg='Канал оборвался. Неподтверждённое сообщение в модели вернулось в начало. Забери его снова.'}
+ if(op==='reject'&&f){q.dead.push(f);q.flight='';q.msg='Отказ без возврата. В модели настроен маршрут в DLQ.'}
+ if(op==='safe'){q.protect=!q.protect;q.msg='Защита по ID '+(q.protect?'включена':'выключена')}
+ labNote=`RabbitMQ · ожидание ${q.ready}, в работе ${q.flight||'—'}, ACK ${q.done}, DLQ ${q.dead}, напечатано ${q.effects}. ${q.msg}`;
+ const able=q.flight?'':'disabled';
+ return `<h2>Печать билетов</h2><p>Одно сообщение в работе. Пройди цепочку «Забрать → Напечатать → Сбой → Забрать → Напечатать». Повтори без защиты и сравни число билетов.</p>
+ <div class="board shelves">${[['Готово к доставке',q.ready],['Ждёт ACK',q.flight?[q.flight]:[]],['Подтверждено',q.done],['Ошибки · DLQ',q.dead],['Бумажные билеты',q.effects]].map(([label,a])=>`<div><b>${label}</b><span>${stamps(a)}</span></div>`).join('')}</div>
+ <div class="buttons">${click('Забрать','take',!q.flight&&q.ready.length?'':'disabled')+click('Напечатать','effect',able)+click('ACK','ack',able)+click('Сбой','crash',able)+click('В DLQ','reject',able)+click('Защита по ID · '+(q.protect?'вкл':'выкл'),'safe',pressed(q.protect))+click('Сначала','reset')}</div><div class="feedback" role="status">${esc(q.msg)}</div>`
+}
+function kafka(op,k){
+ const s=logState;
+ if(op==='group')s.group=k;
+ if(op==='part')s.sel=k;
+ if(op==='publish'){
+  const key=[42,7,8][k];s.sel=key%3;
+  s.part[s.sel].push(key);s.msg='Ключ '+key+' → P'+s.sel+'. Позиция '+(s.part[s.sel].length-1)+'. На стенде Kafka использует другой алгоритм.'
+ }
+ const j=s.sel,p=s.pos[s.group],c=s.saved[s.group],a=s.part[j];
+ if(op==='read'&&p[j]<a.length){s.msg='Получено событие '+a[p[j]]+' с позиции '+p[j]+'. До commit прогресс хранится у читателя.';p[j]++}
+ if(op==='commit'){c[j]=p[j];s.msg='Группа сохранила следующую позицию '+c[j]+' в P'+j+'. Журнал не очищается.'}
+ if(op==='reboot'){s.pos[s.group]=[...c];s.msg='После сбоя читаем от сохранённых позиций. Без commit начинаем с нуля по правилу этой модели.'}
+ const pos=s.pos[s.group];
+ const lag=s.part.reduce((sum,v,i)=>sum+v.length-c[i],0);
+ labNote=`Kafka · группа ${s.group+1}, размер журналов ${s.part.map(a=>a.length)}, позиция ${pos}, commit ${c}, lag ${lag}. ${s.msg}`;
+ return `<h2>Журнал проходов</h2><p>Отправь два события с одним ключом. Прочитай первое и перезапусти читателя до commit. Теперь повтори с commit и переключись на другую группу.</p>
+ <div class="buttons">${strips(['Отправить 42','Отправить 7','Отправить 8'],'publish',-1)}</div><div class="board shelves">${s.part.map((arr,i)=>`<div><b>P${i}</b><span>${arr.map((key,o)=>`<i class="token ${o<c[i]?'paid':o<pos[i]?'taken':''}">${key} · #${o}</i>`).join('')||'Пусто'}</span><small>commit ${c[i]}</small></div>`).join('')}<p>Ключ · #offset. Жёлтый — прочитано, зелёный — сохранена позиция.</p></div>
+ <div class="buttons">${strips(['Статистика','Контроль'],'group',s.group)} ${strips(['P0','P1','P2'],'part',s.sel)}</div>
+ ${tiles([['Позиция',pos[j]],['Commit',c[j]],['Lag группы',lag]])}
+ <div class="buttons">${click('Прочитать','read',pos[j]<a.length?'':'disabled')+click('Commit','commit')+click('Сбой читателя','reboot')+click('Сначала','reset')}</div><div class="feedback" role="status">${esc(s.msg)}</div>`;
+}
+const experiments=[
+ ['Сколько стоит запуск?',['Число отдельных сервисов','Лимит человеко-дней'],[4,60],[1,30],[6,100],['Отдельные сервисы','Модули в одном процессе']],
+ ['Что переживёт пик?',['Запросов в секунду','Экземпляров API'],[240,3],[50,1],[450,6],['Потерян один API','Все работают']],
+ ['Доступно ли расписание?',['Возраст снимка, с','Попыток за паузу'],[20,5],[0,2],[120,20],['Размыкатель включён','Без ограничителя']],
+ ['Что делать с поздней оплатой?',['Минута ответа банка','Резерв, мин'],[6,5],[1,1],[12,10],['Сверять по ключу','Повторить как новую']],
+ ['Продолжать переключение?',['Доля пилота, %','Ошибок в пилоте'],[5,12],[1,0],[100,80],['Порог по пилоту','Порог по всему потоку']],
+ ['Успеем восстановиться?',['Отставание точки, мин','Восстановление копии, мин'],[3,12],[0,5],[15,45],['Журнал и сверка','Только ночная копия']]
+];
+const designs=experiments.map(x=>[...x[2],0]);
+function calc(j){
+ const [a,b,t]=designs[j],x=items[j];
+ let status,metrics,path,pass,why;
+ if(j===0){
+  const cost=36+(t?6:12*a);pass=cost<=Math.min(b,80);
+  path=['Витрина',t?'Один сервер':a+' сервис(а)','Продажи','Банк'];
+  metrics=[['Чел. дни',cost],['Лимит',b],['Остаток',b-cost]];why=t?'Одна поставка с внутренними границами. Изменение числа сервисов здесь не меняет затраты.':'Каждая независимая поставка добавляет 12 дней на интеграцию и сопровождение.';
+ }else if(j===1){
+  const count=b-(t?0:1),cap=Math.min(300,count*90);pass=cap>=a&&b<=4;
+  metrics=[['Доступно API',count],['Предел, запросов/с',cap],['Рост очереди/с',Math.max(0,a-cap)]];
+  path=['Вход '+a,'Балансировка',count+' × 90','База ≤ 300'];why=b>4?'Бюджет превышен.':cap===300?'Ограничение теперь у базы, проверь запас и время ответа.':'Один экземпляр даёт до 90 обрабатываемых запросов в секунду. Проверь потерю узла.';
+ }else if(j===2){
+  const calls=t?b:2;pass=!t&&a<=60;
+  metrics=[['Вызовов',calls],['Пропущено',b-calls],['Свежесть',a<=60?'годится':'истекла']];
+  path=['Витрина',t?'Все вызовы':'Блокировка','Каталог 503',a<=60?'Снимок':'Нет данных'];why='Модель серии во время одной паузы. Даже с пригодным снимком продажа закрыта. После паузы нужен пробный запрос.';
+ }else if(j===3){
+  pass=!t;
+  metrics=[['Ответ, мин',a],['Срок, мин',b],['Возможных списаний',t?2:1]];
+  path=['Бронь',t?'Новый ID':'Сверка','Банк · paid',t?'Риск дубля':a>=b?'Возврат':'Билет'];
+  why=a>=b?'В модели к концу срока место уже отдали. Позднюю оплату нужно вернуть и проверить завершение компенсации.':'Ответ пришёл до истечения резерва. Проверь, что платёж и билет уникальны.';
+ }else if(j===4){
+  const rate=b/a,overall=b/100,go=(t?overall:rate)<=1;
+  pass=!t&&rate<=1;path=['10 000',a+'% в пилот',b+' ошибок',go?'Продолжить':'Стоп'];
+  metrics=[['В пилоте',a*100],['Ошибки пилота',n(rate)+'%'],['Общий фон',n(overall)+'%']];why='Порог 1% относится к пилотным запросам. '+(go!==(rate<=1)?'Выбран неверный знаменатель, решение опасно.':'Сравни показатель с порогом и размером выборки.');
+ }else{
+  const loss=t?360:a,minutes=b+(t?0:8)+6;pass=loss<=5&&minutes<=30;
+  metrics=[['Потеря, мин',loss],['Простой, мин',minutes],['Запас времени',30-minutes]];
+  path=['Копия',t?'Без журнала':'Журнал +8','Сверка +6','Проверка целей'];why='У ночной копии в модели потеря шесть часов. У варианта с журналом точка задаётся ползунком. Включи ещё и время обнаружения в реальном проекте.';
+ }
+ status=pass?'В рамках условий':'Нужно пересмотреть решение';
+ if(j===4)status=t?'Неверная база сравнения':pass?'Порог соблюдён':'Останови пилот и верни чтение';
+ if(j===3&&!t)status=a>=b?'Нужна компенсация':'Можно подтвердить бронь';
+ const fault=pass?-1:[1,b>4||90*(b-(t?0:1))<300?2:3,t?1:3,1,t?1:2,3][j];
+ return {status,path,metrics,pass,why,fault};
+}
+function design(){
+ const [name,labels,,low,high,titles]=experiments[current],d=designs[current];
+ return `<h2>${name}</h2><div class="buttons">${strips(titles,'policy',d[2])}</div>
+ <div class="knobs">${labels.map((v,i)=>`<label>${v} · <b id="val${i}">${d[i]}</b><input type="range" min="${low[i]}" max="${high[i]}" value="${d[i]}" data-range="${i}"></label>`).join('')}</div>
+ <div id="picture"></div>${click('Вернуть условия','reset')}`;
+}
+function comparison(j){
+ const [a,b,t]=designs[j];
+ const bar=(text,value,limit,unit,scale=Math.max(value,limit,1))=>`<div class="bar ${value>limit?'high':''}"><div class="row"><b>${text}</b><span>${n(value)} из ${n(limit)} ${unit}</span></div><div><i style="width:${100*value/scale}%"></i><em style="left:${Math.min(99.6,100*limit/scale)}%"></em></div></div>`;
+ let detail;
+ if(j===0){
+  const cost=36+(t?6:a*12);
+  detail=bar('Бюджет',cost,b,'чел. дней')+`<p>36 + ${t?'6':a+' × 12'} = ${cost}. ${cost>80?'У четырёх разработчиков за 20 дней всего 80 человеко-дней.':''}</p>`;
+ }else if(j===1){
+  const count=b-(t?0:1),through=Math.min(a,90*count);
+  detail=`<div class="replicas">${Array.from({length:b},(_,i)=>`<div class="${i>=count?'off':''}">${icon(5)}<b>API ${i+1}</b><span>${i<count?n(through/count)+' / 90':'Отключён'}</span></div>`).join('')}</div>
+  ${bar('Вход в API',a,90*count,'запр./с',Math.max(300,a,90*count))}
+  ${bar('Из API в базу',through,300,'операций/с',Math.max(300,a,90*count))}
+  <p>При равномерной нагрузке через систему проходит до min(${a}, ${count*90}, 300) = ${Math.min(through,300)} запросов в секунду. Выделено ${b} из 4 разрешённых экземпляров.</p>`;
+ }else if(j===2){
+  detail=`<div class="faults">${Array.from({length:b},(_,i)=>`<i class="token ${t||i<2?'taken':'paid'}">${i+1} · ${t||i<2?'503':'обход'}</i>`).join('')}</div>${bar('Возраст снимка',a,60,'с')}<p>После каждого 503 посетитель видит ${a<=60?'расписание с отметкой времени.':'сообщение о недоступности расписания.'} Обход сразу возвращает такой же результат, не нагружая зависимость.</p>`;
+ }else if(j===3){
+  detail=bar('Ответ банка и срок резерва',a,b,'мин')+`<p>В этом опыте в конце последней минуты резерв истекает до обработки ответа. ${t?'У банка два разных ключа. Сверь обе операции.':'Результат ищем по прежнему ключу R7-1.'}</p>`;
+ }else if(j===4){
+  detail=bar('Ошибки пилота',b/a,1,'%')+bar('Ошибки всего потока',b/100,1,'%')+`<p>${b} / ${n(a*100)} × 100 = ${n(b/a)}%. Для наглядности старый каталог отвечает без ошибок.</p>`;
+ }else{
+  detail=bar('RPO · потеря изменений',t?360:a,5,'мин')+bar('RTO · длительность работ',b+(t?0:8)+6,30,'мин')+`<p>${b} мин на копию ${t?'':' + 8 мин на журнал'} + 6 мин на сверку. Запиши отдельно время переключения.</p>`;
+ }
+ return `<section class="comparison"><h3>Проверь расчёт</h3>${detail}</section>`;
+}
+function picture(){
+ const {status,path,metrics,pass,why,fault}=calc(current),d=designs[current],ex=experiments[current];
+ labNote=ex[5][d[2]]+' · '+ex[1].map((s,i)=>s+' '+d[i]).join(', ')+'\n'+path.join(' → ')+'\n'+metrics.map(v=>v.join(' ')).join(', ')+' · '+status;
+ $('#picture').innerHTML=`<div class="board"><div class="row"><b>Модель решения</b><span>${esc(ex[5][d[2]])}</span></div><div class="route">${path.map((v,j)=>`<div class="station ${j===fault?'fault':'past'}">${icon([0,1,5,2][j])}<b>${esc(v)}</b></div>${j<3?'<span class="pipe send"></span>':''}`).join('')}</div></div>
+ ${tiles(metrics)}${comparison(current)}<div class="feedback ${pass?'':'warn'}" role="status"><b>${status}</b><p>${why}</p></div>`;
+}
+document.addEventListener('input',ev=>{
+ const key=ev.target.dataset.range;if(key===undefined)return;
+ designs[current][+key]=+ev.target.value;$('#val'+key).textContent=ev.target.value;picture()
+});
+let member='A42',key='test-1',res='',orders=new Map();
+function builder(){
+ return `<h2>Собери запрос бронирования</h2><p>Создай бронь. Повтори тот же запрос, затем измени участника при том же ключе. Восстанови исходное тело и проверь другой ключ.</p>
+ <label>Idempotency-Key<input id="key" maxlength="60" value="${esc(key)}"></label>
+ <label>POST /bookings · тело JSON<textarea id="body" rows="4" spellcheck="false">${esc(member.startsWith('{')?member:JSON.stringify({member,lesson:'Y7'},null,2))}</textarea></label>
+ <div class="buttons">${click('Отправить','simulate','class="main"')+click('Другой участник','swap')+click('Сломать JSON','break')+click('Сначала','reset')}</div>
+ <div class="feedback"><b>Создано броней · ${orders.size}</b><pre>${esc(res||'Ожидаем запрос')}</pre></div>`;
+}
+function simulate(){
+ key=$('#key').value.trim();const text=$('#body').value;
+ let x;
+ try{x=JSON.parse(text)}catch{return '400 · Проверь кавычки и скобки в JSON'}
+ if(!/^[-a-zA-Z0-9]{1,60}$/.test(key))return '400 · Нужен ключ из букв, цифр или дефисов';
+ if(!x||!['A42','B07'].includes(x.member)||x.lesson!=='Y7'||Object.keys(x).length!==2)return '422 · Нужны ровно member (A42 или B07) и lesson (Y7)';
+ const prev=orders.get(key);
+ if(prev)return prev.member===x.member?'200 · Повтор '+prev.id:'409 · Конфликт ключа';
+ const id='R'+(orders.size+1);orders.set(key,{member:x.member,id});return '201 · Создана бронь '+id;
+}
+function drawLab(op,k){
+ labNote='';
+ if(track==='integrations')$('#lab').innerHTML=builder();
+ if(track==='brokers'){
+  $('#lab').innerHTML=`<div class="buttons">${strips(['RabbitMQ','Kafka'],'switch',Number(kind==='kafka'))}</div>${kind==='rabbit'?rabbit(op):kafka(op,k)}`
+ }
+ if(track==='design'){$('#lab').innerHTML=design();picture()}
+}
+function operate(op,k){
+ if(op==='recordTrial'){saveEntry('Опыт · '+trialText);return}
+ if(op==='add'){if(!labNote)return notify('Сначала выполни опыт.');saveEntry('Тренажёр · '+labNote);return}
+ if(op==='reset'){
+  if(track==='integrations'){orders.clear();res='';key='test-1';member='A42'}
+  if(track==='design')designs[current]=[...experiments[current][2],0];
+  if(track==='brokers')resetQ()
+ }
+ if(op==='switch')kind=k?'kafka':'rabbit';
+ if(op==='policy')designs[current][2]=k;
+ if(['simulate','swap','break'].includes(op)){
+  const body=$('#body').value;
+  key=$('#key').value;
+  if(op==='simulate')res=simulate();else res='';
+  member=op==='swap'?(body.includes('A42')?'B07':'A42'):op==='break'?'{ "member":':body;
+  drawLab();if(op==='simulate'){$('#body').value=body;labNote='POST /bookings · '+key+' · '+res+' · всего '+orders.size}return
+ }
+ drawLab(op,k)
+}
+
+let runId='fest-'+Date.now().toString(36),lastLive='';
+function liveBoard(){
+ const url='http://127.0.0.1:18580/'+track+'/index.html#'+prefix()+'/live';
+ const file=track==='brokers'?'full.cmd':'start.cmd';
+ if(!live)return `<article class="card"><span class="over">Подключение · на своём компьютере</span><h2>Запустить опыт</h2>
+ <p>Вкладки «История» и «Тренажёр» работают без установки. Здесь потребуется Docker Desktop с движком Linux-контейнеров. В первый раз понадобятся интернет и время на загрузку образов.</p>
+ <ol><li>${location.protocol==='file:'?'В распакованном архиве открой соседнюю папку studio.':'<a href="../Student.zip" download>Скачай Student.zip</a>, распакуй и открой Student → studio.'}</li>
+ <li>Запусти Docker Desktop. В Windows дважды щёлкни ${file}. Для других систем выполни в каталоге studio команду ниже.</li>
+ <li>Открой локальную ссылку и дождись готовности. Повтори опыт дважды. Пришли журнал наблюдений вместе с работой.</li></ol>
+ <pre>docker compose ${track==='brokers'?'--profile full up -d --build':'up -d --build web'}</pre>
+ <p>Схема подключения · браузер → 127.0.0.1:18580 → учебный сервис → ${track==='brokers'?'Kafka или RabbitMQ в сети Docker':'внутренний обработчик'}. Публичный сайт не запускает этот сервис.</p>
+ <a class="btn main" href="${url}" target="_blank" rel="noopener">Открыть свой стенд ↗</a>
+ <p>Если получаешь ошибку соединения, проверь Docker и команду <code>docker compose --profile full ps</code>. Для остановки — stop.cmd. Переноси записи между браузерными адресами через JSON-копию в тетради.</p></article>`;
+ const groups={
+ integrations:[['card','GET карточки'],['create','POST брони'],['another','Изменить тело'],['gql','GraphQL'],['hook','Webhook'],['sse','SSE'],['ws','WebSocket']],
+ brokers:[['ack','RabbitMQ · ACK'],['retry','RabbitMQ · NACK'],['dead','RabbitMQ · DLQ'],['read','Kafka · прочитать'],['commit','Kafka · commit']],
+ design:[['normal','Каталог отвечает'],['down','Каталог недоступен'],['cut','Включить ограничитель']]
+ };
+ const help={
+ integrations:'GET должен вернуть Y7. Дважды отправь POST и проверь ID. Затем измени тело при том же ключе. В GraphQL убери поле seats. В SSE дождись трёх событий, в WebSocket получи эхо. Webhook отправляется второму обработчику внутри контейнера.',
+ brokers:'В RabbitMQ проверь ID до и после повтора. В Kafka сравни ключи, партиции и позиции. Для каждого опыта создаются новая группа и три записи в одном учебном топике. На экране показаны только новые события этого запуска. Абсолютные позиции могут расти.',
+ design:'Пять запросов к витрине. Сравни здоровый каталог, пять ответов 503 и отключение после двух сбоев. Два HTTP-обработчика работают в одном контейнере. Сбой задаётся программно, пауза и пробное восстановление здесь не моделируются.'
+ };
+ return `<article class="card"><span class="over">Локальный стенд · 127.0.0.1:18580</span><h2>Эксперимент на стенде</h2><p>${help[track]}</p>
+ ${track==='integrations'?`<label>Ключ повторной отправки<input id="liveKey" maxlength="60" value="${esc(runId)}"></label><label>Запрос GraphQL<textarea rows="2" id="query">{ session { id name seats } }</textarea></label><p class="fine">Модель брони проверяет идемпотентность, места не списываются. Ключи хранятся в памяти процесса, не более 500. Вводи только вымышленные значения.</p>`:''}
+ <div class="buttons" id="liveActions">${groups[track].map(([id,label])=>click(label,id)).join('')}</div>
+ <pre id="output" role="status">Нажми на опыт. Появятся запрос и ответ.</pre>${click('В журнал','saveLive','class="main"')}</article>`
+}
+async function runLive(id){
+ if(!live)return;
+ if(id==='saveLive'){if(lastLive)saveEntry('Стенд · '+lastLive);else notify('Сначала выполни опыт.');return}
+ const section=$('#liveActions'),out=$('#output'),lock=flag=>section.querySelectorAll('button').forEach(b=>b.disabled=flag);
+ lastLive='';lock(true);out.textContent='Ожидаем ответ…';
+ try{
+  if(id==='sse'||id==='ws'){
+   const ws=id==='ws';
+   const ch=ws?new WebSocket('ws://'+location.host+'/chat'):new EventSource('/events');
+   out.textContent=ws?'Отправили «Зал Б»':'Открыт поток /events';let count=0;
+   try{await new Promise((ok,fail)=>{
+    const t=setTimeout(fail,6000);
+    ch.onerror=()=>{clearTimeout(t);fail()};
+    if(ws)ch.onopen=()=>ch.send('Зал Б');
+    ch.onmessage=v=>{out.textContent+='\n'+v.data;if(++count===(ws?1:3)){clearTimeout(t);ok()}}
+   })}finally{ch.close()}
+  }else{
+   const method=id==='card'?'GET':'POST';
+   const headers={'Content-Type':'application/json'};
+   const type=['ack','retry','dead'].includes(id)?'rabbit':['read','commit'].includes(id)?'kafka':id==='hook'?'hook':'path';
+   let path='/demo',body={type,action:id==='hook'?'send':id};
+   if(id==='card'){path='/sessions/Y7';body=undefined}
+   if(id==='gql'){path='/graphql';body={query:$('#query').value}}
+   if(id==='create'||id==='another'){
+    runId=$('#liveKey').value;path='/bookings';headers['Idempotency-Key']=runId;body={member:id==='create'?'A42':'B07',lesson:'Y7'}
+   }
+   const r=await fetch(path,{method,headers,body:JSON.stringify(body),signal:AbortSignal.timeout(24000)});
+   const val=await r.json();out.textContent=method+' '+path+' '+(JSON.stringify(body)||'')+'\nHTTP '+r.status+'\n'+(val.log?[val.source,...val.log].join('\n'):JSON.stringify(val,null,2))
+  }
+  if(out.isConnected)lastLive=out.textContent;
+ }catch{out.textContent='Не удалось завершить. Проверь запуск контейнеров и повтори.'}
+ finally{lock(false)}
+}
+route();
+</script></body></html>

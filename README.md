@@ -1,5 +1,7 @@
 # Смена в клубе
 
+[Новые практикумы фестиваля](studio/index.html) · [Интеграции](integrations/index.html) · [Брокеры](brokers/index.html) · [Архитектура](design/index.html) · [Как запустить стенд](studio/README.md)
+
 Начни с [рабочей тетради](https://kkatyame-bit.github.io/nosql-trainer/workbook.html). Для первого занятия нужны только листы 1–6 и браузер. В архиве открой workbook.html. Записи хранятся у тебя. Сохрани копию JSON для переноса, а файл club-workbook.txt отправь преподавателю.
 
 [Смена инженера · 20 задач](https://kkatyame-bit.github.io/nosql-trainer/scale.html) — секции, выбор ключа шардинга, перенос между узлами и 12 заявок на оптимизацию. Для работы без интернета открой scale.html. Результаты модели перенеси в листы 24–27. Для игры достаточно браузера.
