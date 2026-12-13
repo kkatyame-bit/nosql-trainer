@@ -10,6 +10,7 @@ services:
     init: true
     mem_limit: 384m
     environment:
+      CLUB_EXISTING: ${CLUB_EXISTING:-0}
       CORE_ONLY: ${CORE_ONLY:-0}
   mongo:
     image: mongo:7

@@ -1,0 +1,94 @@
+name: club8-clients
+# Optional short-lived access to one training database from a local desktop client.
+x-client: &client
+  image: node:22-alpine
+  user: node
+  init: true
+  read_only: true
+  restart: "no"
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
+  networks: [local, lab]
+  mem_limit: 96m
+  command:
+    - node
+    - -e
+    - |
+      const net=require('node:net');
+      const [host,...ports]=process.env.LAB_TARGET.split(' ');
+      for(const port of ports){
+        const server=net.createServer(client=>{
+          const db=net.createConnection(Number(port),host);
+          const close=()=>{client.destroy();db.destroy()};
+          for(const s of [client,db]){
+            s.on('error',close);
+            s.on('close',close);
+          }
+          client.pipe(db).pipe(client);
+        });
+        server.listen(Number(port),'0.0.0.0');
+      }
+      setTimeout(()=>process.exit(0),7200000);
+services:
+  client-mongo:
+    <<: *client
+    profiles: ["mongo"]
+    environment:
+      LAB_TARGET: "mongo 27017"
+    ports:
+      - "127.0.0.1:27028:27017"
+  client-redis:
+    <<: *client
+    profiles: ["redis"]
+    environment:
+      LAB_TARGET: "redis 6379"
+    ports:
+      - "127.0.0.1:16379:6379"
+  client-neo:
+    <<: *client
+    profiles: ["neo"]
+    environment:
+      LAB_TARGET: "neo 7474 7687"
+    ports:
+      - "127.0.0.1:17474:7474"
+      - "127.0.0.1:17687:7687"
+  client-cass:
+    <<: *client
+    profiles: ["cass"]
+    environment:
+      LAB_TARGET: "cass 9042"
+    ports:
+      - "127.0.0.1:19042:9042"
+  client-vectors:
+    <<: *client
+    profiles: ["vectors"]
+    environment:
+      LAB_TARGET: "vectors 6333"
+    ports:
+      - "127.0.0.1:16333:6333"
+  client-search:
+    <<: *client
+    profiles: ["search"]
+    environment:
+      LAB_TARGET: "search 9200"
+    ports:
+      - "127.0.0.1:19200:9200"
+  client-analytics:
+    <<: *client
+    profiles: ["analytics"]
+    environment:
+      LAB_TARGET: "analytics 8123"
+    ports:
+      - "127.0.0.1:18123:8123"
+  client-pg:
+    <<: *client
+    profiles: ["pg"]
+    environment:
+      LAB_TARGET: "pg 5432"
+    ports:
+      - "127.0.0.1:15432:5432"
+networks:
+  local: {}
+  lab:
+    external: true
+    name: clubnosql8_private

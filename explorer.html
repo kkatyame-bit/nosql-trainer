@@ -1,0 +1,514 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Базы клуба · Просмотр данных</title>
+<style>
+*{box-sizing:border-box} :root{--ink:#172e40;--blue:#10293d;--teal:#086956;--line:#d6e0e3;--dim:#4d6574;--mint:#e1f4ec}
+body{margin:0;color:var(--ink);background:#eff3f5;font:16px/1.49 "Segoe UI",system-ui,sans-serif}
+a{color:var(--teal);font-weight:650;text-underline-offset:3px}
+button,input,textarea,.btn{font:inherit;color:inherit;max-width:100%;padding:8px 13px;border:1px solid #c9d6db;border-radius:9px;background:white}
+button,.btn{cursor:pointer;font-weight:650;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:6px;line-height:1.35}
+button:hover,.btn:hover{border-color:var(--teal);background:#edf9f6}
+button[aria-pressed=true]{background:var(--mint);border-color:#52a693;color:#085945}
+:focus-visible{outline:3px solid #e1911e;outline-offset:2px}
+.primary,.primary:hover{color:white;background:var(--teal);border-color:transparent}.primary:hover{background:#075845}
+button:disabled{opacity:.55;cursor:progress} .big{padding:10px 18px;font-size:17px}
+small,.small{font-size:14px;color:var(--dim)}.tag{letter-spacing:.08em;text-transform:uppercase;font-size:12px;font-weight:750;color:var(--dim)}
+b,h1,h2,h3{line-height:1.22}h1{font-size:clamp(26px,3vw,34px);letter-spacing:-.03em;margin:4px 0}
+h2{font-size:21px;margin:0}h3{margin:10px 0;font-size:18px}p{margin:6px 0 12px}
+.row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.spread{justify-content:space-between}
+.wrap{max-width:1560px;margin:auto;padding:0 24px}header{background:var(--blue);color:white}
+header .wrap{padding-block:14px}header a{color:#d7efe9;text-decoration:none}header nav{gap:20px!important;font-size:15px}
+.brand{font-size:19px;color:white;font-weight:750}.brand svg{background:#35cc9f;border-radius:10px;padding:5px}
+.layout{display:grid;grid-template-columns:224px minmax(0,1fr);gap:24px;padding-top:22px;padding-bottom:50px}
+aside,main,section,article,.row>*,.split>*,.grid>*,.record>*{min-width:0;overflow-wrap:anywhere}
+.panel,aside{border-radius:16px;background:white;border:1px solid var(--line);padding:18px;box-shadow:0 3px 6px #11274104}
+aside{align-self:start;padding:14px;position:sticky;top:10px}
+#dbs{display:grid;gap:5px;margin:12px -5px}
+.db{display:flex;align-items:center;padding:11px 9px;border-radius:10px;gap:10px;text-decoration:none;color:var(--ink);border:1px solid transparent}
+.db svg{flex-shrink:0}.db small{display:block;font-weight:450;line-height:1.25;font-size:13px;margin-top:3px}
+.db:hover{background:#f0f7f6}.db[aria-current=page]{background:#e2f5ee;border-color:#94cbbd;color:var(--teal)}
+.db .dot{margin-left:auto;flex-shrink:0}.dot{display:inline-block;width:9px;height:9px;background:#95a5b0;border-radius:50%}
+.ok{background:#108661}.wait{background:#ecaa38}.bad{background:#d95648}
+#ready{font-weight:650}.intro{margin:12px 0 16px;font-size:17px;max-width:90ch}
+.task{background:#ffefd0;color:#7a4806;padding:5px 9px;border-radius:7px;display:inline-block;font-size:14px;font-weight:700}
+.tools{margin:12px 0}.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(310px,.88fr);gap:18px}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.table{max-height:325px;overflow:auto;border:1px solid var(--line);border-radius:10px}
+table{width:100%;font-size:14px;border-spacing:0;text-align:left;white-space:nowrap}th{position:sticky;top:0;background:#f1f5f7;color:#415669;font-weight:650}
+td,th{padding:9px 10px;border-bottom:1px solid #e8edef;max-width:245px;overflow:hidden;text-overflow:ellipsis}
+tr:last-child td{border-bottom:0}tr.pick{cursor:pointer}tr.pick:hover{background:#f2fbf8}
+tr.selected{background:var(--mint)}tr.selected td:first-child{box-shadow:inset 4px 0 0 #0c8b70}
+td button{background:none;border:0;padding:1px 3px;color:var(--teal);text-decoration:underline;text-underline-offset:3px}
+.record{background:#f3f7f8;border:1px solid #dfe9eb;padding:15px;border-radius:12px;overflow:auto}
+dl{margin:10px 0;display:grid;grid-template-columns:minmax(116px,1fr) minmax(0,1fr);gap:0 10px}
+dt,dd{margin:0;border-bottom:1px solid #dae5e8;padding:5px 0;overflow-wrap:anywhere}dt{font-weight:650;font-size:14px}dt small{display:inline;margin-left:6px;font-size:12px;font-weight:450}
+dd{font:15px/1.45 Consolas,monospace;color:#145465}dd details{margin:0}dd summary{font-family:"Segoe UI",system-ui,sans-serif}
+.record .btn{font-size:14px;color:var(--teal);padding:6px 10px}.note{font-size:15px;border-left:3px solid #27a688;padding:3px 0 3px 10px}
+pre,code,textarea{font:15px/1.5 Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+pre,textarea{background:#10293d;color:#dcf6ec;border:0;padding:13px;border-radius:10px;width:100%;margin:8px 0;tab-size:2}
+pre{max-height:390px;overflow:auto}textarea{resize:vertical;display:block;min-height:98px}
+details{margin-top:12px}summary{cursor:pointer;color:var(--teal);font-weight:650}summary:hover{text-decoration:underline}
+section+section,.block{margin-top:16px} .alert{padding:14px;border:1px solid #e1ae78;background:#fff2dc;border-radius:9px;color:#752e17;white-space:pre-wrap}
+.pill{display:inline-block;padding:3px 9px;background:#ebf1f4;border-radius:6px;font-size:14px;color:#405b69}
+#graph svg{display:block;width:100%;max-height:295px}#graph g{cursor:pointer}#graph g:hover rect,#graph g:focus rect{stroke:#d98216;stroke-width:3}
+#graph text{font:600 14px "Segoe UI",sans-serif} #graph .gid{font-size:12px}
+#qResult{overflow-wrap:anywhere}.guide li{margin-bottom:10px}.guide{max-width:850px}.guide ol{padding-left:22px}
+.metric{display:grid;grid-template-columns:1fr 3fr;gap:6px;align-items:center;margin-bottom:6px}.track{background:#d9e7ea;border-radius:5px}.track i{display:block;height:10px;background:#14856b;border-radius:5px}
+[hidden]{display:none!important}
+@media(max-width:1140px){.layout{grid-template-columns:195px minmax(0,1fr);gap:15px}.grid,.split{grid-template-columns:1fr}.record{max-height:none}.db{gap:6px}.db svg{width:24px}aside{padding:10px}.wrap{padding-inline:16px}}
+@media(max-width:840px){.layout{display:block;padding-top:10px}aside{position:static;margin-bottom:14px}#dbs{grid-template-columns:repeat(4,minmax(0,1fr))}.db small,aside .legend{display:none}.db{font-size:14px;padding:7px;gap:4px}.db svg{width:18px}.panel{padding:13px}header nav{gap:12px!important;font-size:14px}}
+@media(max-width:650px){#dbs{grid-template-columns:repeat(2,minmax(0,1fr));margin:6px -4px 0}.wrap{padding-inline:10px}.db{padding:5px 8px}header .wrap{padding-block:9px}h2{font-size:19px}.record{padding:10px}.grid,.split{gap:12px}.intro{font-size:16px}.tools button, .tools a{font-size:14px}input{width:100%}}
+</style></head>
+<body>
+<header><div class="wrap row spread"><a class="brand row" href="index.html"><svg width="35" height="35" viewBox="0 0 28 28" aria-hidden="true"><path d="M1 14h7l4-11 6 22 4-11h5" stroke="#10293d" fill="none" stroke-width="2.6" stroke-linejoin="round"/></svg>Клуб · Базы данных</a><nav class="row"><a href="START.html" id="lesson">Задания</a><a href="inside.html" id="inside">Как устроено</a><a href="engine.html" id="engine">Техническая схема</a><a href="workbook.html">Тетрадь</a></nav></div></header>
+<div class="wrap layout">
+<aside><div class="row spread"><span class="tag">Подключения</span><span id="ready" class="small"></span></div><nav id="dbs" aria-label="Базы данных"></nav><div class="legend small" id="legend"></div></aside>
+<main id="main"><noscript>Включи JavaScript для подключения к базам.</noscript></main>
+</div>
+<script>
+'use strict';
+const base='http://127.0.0.1:18480/', live=location.origin===base.slice(0,-1)||location.origin==='http://localhost:18480';
+const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[<>"'&]/g,k=>({'<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;','&':'&amp;'}[k]));
+const pretty=x=>esc(JSON.stringify(x,null,2)), url=(k,obj='',item='')=>'#'+[k,obj,item].filter(Boolean).map(encodeURIComponent).join('/');
+const models={
+
+ mongo:{
+  name:'MongoDB',label:'Чеки и тарифы',path:'M6 3H17L22 8V25H6Z M16 3V9H22 M10 14H18 M10 19H15',where:'club8',native:'MongoDB Compass',
+  task:'Анна видит цену 3 000 ₽. Сколько она заплатила по чеку P17?',guide:'Открой P17, раскрой items и нажми «Тариф T8» под записью. Сравни цену при оплате с ценой сегодня.',
+  sets:{sales:['Чеки','sales','_id','client','day','paid','status','tariff','items'],tariffs:['Тарифы','tariffs','_id','name','now']},
+  schema:'Коллекция — группа документов. В sales один документ хранит чек целиком, вместе с позициями items. Индекс — отсортированный указатель. В списке индексов sales найди client, status, day. Порядок полей важен. В тарифах есть свой индекс по _id.',
+  lang:'MongoDB · JSON в скобках',samples:[
+   ['Чеки Анны','db.sales.find({"client":"A42"})','Поменяй A42 на B07. Проверь, сменились ли номера чеков.'],
+   ['Оплаты за март','db.sales.find({"client":"A42","status":"paid","day":{"$gte":"2026-03-01","$lt":"2026-04-01"}})','Убери условие "status":"paid" вместе с запятой. Какой возврат попал в ответ?'],
+   ['Цена сейчас','db.tariffs.find({"_id":"T8"})','Сравни now с paid в P17. Изменение тарифа не должно переписать прошлую покупку.']]
+ },
+ redis:{
+  name:'Redis',label:'Ключи и бронь',path:'M10 15A6 6 0 1 1 15 10L24 19V24H19V21H16V18H13Z M9 9H10',where:'DB 0 · ns8:*',native:'Redis Insight',
+  task:'Два человека одновременно хотят последнее место. Кому достанется бронь?',guide:'Посмотри ключ занятия Y17. Внизу выбери «Занять на 30 с», выполни и сразу попробуй «Второй клиент». Следи за TTL.',
+  sets:{keys:['Ключи','ns8:*','key','type','ttl','value']},
+  schema:'Ключ — уникальный адрес значения. У string одно значение, у hash несколько полей. TTL показывает секунды до удаления. −1 означает бессрочный ключ, −2 означает, что при проверке ключ отсутствовал. Список обновляется после команды.',
+  lang:'Redis · по команде на строку',samples:[
+   ['Занятие','HGETALL ns8:class:Y17','Сколько мест и минут указано? В ответе чередуются имя поля и значение.'],
+   ['Занять на 30 с','SET ns8:hold:Y17 A42 NX EX 30\nGET ns8:hold:Y17\nTTL ns8:hold:Y17','Выполни один раз. OK означает успех. NX разрешает создать только отсутствующий ключ. EX задаёт срок в секундах.'],
+   ['Второй клиент','SET ns8:hold:Y17 B07 NX EX 30\nGET ns8:hold:Y17\nTTL ns8:hold:Y17','Если у SET ответ null, место уже удерживается. GET покажет кем. Через 30 секунд попробуй снова.'],
+   ['Осталось времени','GET ns8:hold:Y17\nTTL ns8:hold:Y17','Повторяй команду. Когда срок истечёт, получишь null и −2. Учебная бронь не списывает места из карточки занятия.']]
+ },
+ neo:{
+  name:'Neo4j',label:'Люди и друзья',path:'M8 8L19 13 M8 21L19 16 M4 6a3 3 0 1 0 6 0a3 3 0 1 0-6 0 M4 22a3 3 0 1 0 6 0a3 3 0 1 0-6 0 M18 14a3 3 0 1 0 6 0a3 3 0 1 0-6 0',where:'neo4j · Club8',native:'Neo4j Browser',
+  task:'Кому Анна может предложить совместную тренировку?',guide:'Нажми «Анна» на графе. Линиями выделятся прямые друзья. Перейди к одному из них и посмотри, кто знаком с Анной через него.',
+  sets:{people:['Люди',':Club8','id','name'],links:['Знакомства',':FRIEND','source','target']},
+  schema:'Узел — человек с меткой Club8 и полями id и name. Ребро FRIEND соединяет двух людей. В базе у связи есть направление. Здесь дружбу читаем в обе стороны, поэтому в запросе нет стрелки.',
+  lang:'Cypher',samples:[
+   ['Прямые друзья',`MATCH (a:Club8 {id:'A42'})-[:FRIEND]-(b:Club8)
+RETURN b.id AS id, b.name AS name`,'Замени A42 на B07 и сравни ответ с линиями на графе.'],
+   ['Через друга',`MATCH (a:Club8 {id:'A42'})-[:FRIEND*2]-(b:Club8)
+WHERE b <> a AND NOT (a)-[:FRIEND]-(b)
+RETURN DISTINCT b.id AS id, b.name AS name`,'Ищем за два перехода. Исключаем саму Анну и уже знакомых. Почему нужен DISTINCT?']]
+ },
+ cass:{
+  name:'Cassandra',label:'Лента посещений',path:'M4 5H24V11H4Z M4 15H24V21H4Z M10 5V11 M10 15V21',where:'ns8',native:'cqlsh',
+  task:'Анна вошла дважды в одну секунду. Потерялась ли запись?',guide:'Найди V05 и V06. Сравни время, клуб и номер события. Открой этот же визит в отчётной базе.',
+  sets:{visits:['Визиты','visits_by_member','visit_id','member','ym','at_local','club','kind']},
+  schema:'Раздел объединяет строки одного клиента за один месяц. В метаданных это partition_key из member и ym. Внутри раздела clustering задаёт порядок по времени и номеру визита. Поэтому одинаковые отметки времени допустимы.',
+  lang:'CQL',samples:[
+   ['Март Анны',`SELECT * FROM ns8.visits_by_member
+WHERE member='A42' AND ym='2026-03'`,'Поменяй месяц на 2026-04. Ты выберешь другой раздел.'],
+   ['Одна секунда',`SELECT * FROM ns8.visits_by_member
+WHERE member='A42' AND ym='2026-03'
+AND at_local='2026-03-29 17:00:00'`,'Сосчитай строки. Какой столбец различает два визита с одинаковым временем?']]
+ },
+ vectors:{
+  name:'Qdrant',label:'Похожие занятия',path:'M4 3V24H25 M8 19L16 11 M12 11H16V15 M9 7H10 M20 6H21 M18 18H20',where:'Коллекция club8',native:'Qdrant Dashboard',
+  task:'Запись на йогу закрылась. Какие занятия предложить взамен?',guide:'Выбери точку 1. Посмотри три числа в vector, затем запусти поиск. Сравни первую тройку с поиском для бассейна.',
+  sets:{points:['Точки','club8','id','payload','vector']},
+  schema:'Точка содержит номер, вектор и описание payload. Три числа вручную кодируют свойства занятий. Это учебная модель. Cosine сравнивает направление векторов, поэтому база может вернуть нормированные значения. indexed_vectors_count показывает, сколько векторов попало в индекс, а не размер коллекции.',
+  lang:'POST /collections/club8/points/query · тело JSON',samples:[
+   ['Как йога','{"query":[1,0,0],"limit":4}','Сравни score и названия. Первым может быть сам образец. Чем больше score, тем ближе направление.'],
+   ['Как бассейн','{"query":[0,0,1],"limit":4}','Проверь, как смена направления изменила верх списка.'],
+   ['Только север','{"query":[1,0,0],"filter":{"must":[{"key":"club","match":{"value":"north"}}]},"limit":4}','Сравни с первым поиском. Куда пропала йога в южном клубе?']]
+ },
+ search:{
+  name:'OpenSearch',label:'Поиск по тексту',path:'M19 11a8 8 0 1 0-16 0a8 8 0 1 0 16 0 M17 17L25 25',where:'Индекс club8',native:'OpenSearch HTTP API',
+  task:'Посетитель ввёл «йога». Почему в результатах оказался стретчинг?',guide:'Найди запись 7. Сравни заголовок title и описание info. Запусти по очереди два поиска ниже.',
+  sets:{docs:['Документы','club8','id','title','info','club']},
+  schema:'Mapping описывает поля индекса. Текст title и info разбирается для поиска слов. Для точного фильтра по клубу подходит club типа keyword. Результат с большим score релевантнее в рамках текущего поиска.',
+  lang:'POST /club8/_search · тело JSON',samples:[
+   ['По названию','{"query":{"match":{"title":"йога"}}}','Ищи слово в заголовке. Посмотри, какие номера вернулись.'],
+   ['По описанию','{"query":{"match":{"info":"йога"}}}','Посмотри info у занятия 7. Затем замени слово на «растяжка».'],
+   ['По филиалу','{"query":{"term":{"club":"south"}}}','Поменяй south на north. Здесь требуется точное значение поля.']]
+ },
+ analytics:{
+  name:'ClickHouse',label:'Отчёты по клубам',path:'M4 24V15H8V24Z M12 24V5H16V24Z M20 24V10H24V24Z',where:'club',native:'ClickHouse Play',
+  task:'Сколько визитов было в каждом клубе за март?',guide:'Проверь визиты за границами марта и запусти отчёт. Затем сравни число визитов с числом разных людей.',
+  sets:{visits:['Визиты','ns8_visits','visit_id','club','member','at_local','kind']},
+  schema:'MergeTree хранит данные по столбцам. Для отчёта достаточно прочитать нужные поля. sorting_key показывает порядок строк внутри частей таблицы. Первичный ключ здесь помогает пропускать блоки и не требует уникальности визита.',
+  lang:'SQL · ClickHouse',samples:[
+   ['Визиты за март',`SELECT club, count() AS visits
+FROM ns8_visits WHERE at_local >= '2026-03-01' AND at_local < '2026-04-01'
+GROUP BY club ORDER BY club`,'Проверь, учитывается ли V08 в полночь 1 апреля.'],
+   ['Уникальные гости',`SELECT club, count() AS visits, uniqExact(member) AS guests
+FROM ns8_visits WHERE at_local >= '2026-03-01' AND at_local < '2026-04-01'
+GROUP BY club ORDER BY club`,'Один человек мог прийти несколько раз и даже посетить оба клуба. Сравни visits и guests.'],
+   ['До строк',`SELECT * FROM ns8_visits WHERE member='A42' ORDER BY at_local, visit_id`,'Сравни с лентой Анны за март в Cassandra. Проверь диапазон дат.']]
+ },
+ pg:{
+  name:'PostgreSQL',label:'Велопрокат',path:'M3 5H25V23H3Z M3 11H25 M3 17H25 M11 11V23 M18 11V23',where:'club · public',native:'pgAdmin',
+  task:'Можно ли выдать велосипед B7 ещё одному клиенту?',guide:'Выбери B7, перейди к выдаче R2. Поле returned без даты означает, что возврат ещё не зарегистрирован. Проверь также B10.',
+  sets:{equipment:['Велосипеды','ns8_equipment','bike','station'],rides:['Выдачи','ns8_rides','ride','bike','member','started','returned']},
+  schema:'В equipment номер bike — первичный ключ. В rides он внешний и ссылается на существующий велосипед. CHECK проверяет даты. Эти правила сами по себе не запрещают две одновременные выдачи. Посмотри реальные ограничения в constraints.',
+  lang:'SQL · PostgreSQL',samples:[
+   ['История B7',`SELECT * FROM ns8_rides WHERE bike='B7' ORDER BY started`,'Поменяй B7 на B10. Пустая история ещё не доказывает, что велосипед существует.'],
+   ['Кто не вернул',`SELECT e.bike, e.station, r.ride, r.member
+FROM ns8_equipment e JOIN ns8_rides r ON r.bike=e.bike
+WHERE r.returned IS NULL ORDER BY e.bike`,'Удали условие WHERE r.returned IS NULL. Почему B7 повторяется?'],
+   ['Что свободно',`SELECT e.* FROM ns8_equipment e
+WHERE NOT EXISTS (SELECT 1 FROM ns8_rides r
+ WHERE r.bike=e.bike AND r.returned IS NULL)
+ORDER BY e.bike`,'Найди велосипед без единой выдачи. Выборка показывает состояние на момент запроса и ничего не бронирует.']]
+ }
+};
+
+
+const fields={_id:'Номер документа',day:'Дата',tariff:'Код тарифа',items:'Позиции чека',client:'Клиент',paid:'Сумма, ₽',status:'Статус',now:'Цена сегодня, ₽',key:'Адрес',value:'Значение',type:'Тип значения',ttl:'Срок в секундах',source:'От кого',target:'К кому',member:'Клиент',ym:'Месяц',at_local:'По Москве',visit_id:'Номер визита',kind:'Занятие',club:'Филиал',vector:'Признаки',payload:'Описание',title:'Название',info:'Текст',bike:'Велосипед',station:'Станция',ride:'Выдача',started:'Выдали',returned:'Вернули',id:'Номер',name:'Имя или название'};
+let db,model,obj,record,snap,session=0,request=0,health={},polling=false;
+const keys=Object.keys(models),active=()=>model.sets[obj], stamp=()=>new Date().toLocaleTimeString('ru-RU');
+const link=(h,t)=>`<a class="btn" href="${esc(h)}">${esc(t)} ↗</a>`;
+function side(){
+ $('#dbs').innerHTML=keys.map(k=>{
+  const a=models[k],s=health[k],status=!live?'Запуск':s?.ready?'Подготовлена':s?.off?'Выключена':s?'Ожидание':'Нет связи';
+  return `<a class="db" href="#${k}" ${db===k?'aria-current="page"':''}><svg width="29" height="29" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${a.path}"/></svg><span>${a.name}<small>${a.label}</small></span><i class="dot ${s?.ready?'ok':s&&!s.off?'wait':''}" title="${status}" aria-label="${status}"></i></a>`
+ }).join('');
+ $('#ready').textContent=live?keys.filter(k=>health[k]?.ready).length+' / 8':'Запуск';
+ $('#legend').innerHTML=live?'<span class="dot ok"></span> Подготовлена<br><span class="dot wait"></span> Запускается<br><span class="dot"></span> Выключена или нет связи':'Здесь можно выбрать базу и узнать, как к ней подключиться.';
+ for(const [id,file] of [['lesson','START'],['inside','inside'],['engine','engine']])$('#'+id).href=file+'.html#'+db;
+}
+function intro(){
+ return `<div class="row spread"><div><div class="tag">${model.where}</div><h1>${model.name}</h1></div><div class="row">${live?'<button id="refresh">↻ Обновить данные</button>':''}<a class="btn" href="#${db}/client">Как открыть ${model.native} ↗</a></div></div>
+ <div class="intro"><span class="task">Кейс ${keys.indexOf(db)+1} / 8</span> <b>${model.task}</b> <div>${model.guide}</div></div>`;
+}
+function setup(){
+ const file=location.protocol==='file:';
+ return `<section class="panel guide"><div class="tag">Подключение на своём компьютере</div><h2>Открыть ${model.name} в Docker</h2>
+ <p>Эта страница с инструкцией. Настоящие записи читает локальный стенд. Если он уже работает, нажми зелёную кнопку.</p>
+ <a class="btn big primary" href="${base}explorer.html${esc(location.hash||'#mongo')}">Перейти к данным ${model.name} →</a>
+ <h3>Если стенда ещё нет</h3><ol>
+ <li>${file?'Распакуй архив целиком.':'<a href="Student.zip" download>Скачай Student.zip</a> и распакуй целиком.'} Используй свежую папку <b>Student</b>. На пару достаточно одного компьютера.</li>
+ <li>Запусти <a href="https://www.docker.com/products/docker-desktop/">Docker Desktop</a> и дождись готовности. На Windows дважды щёлкни <b>databases.cmd</b> в папке Student. На Mac или Linux открой терминал в этой папке и выполни <code>docker compose up -d --build</code>.</li>
+ <li>Выбери базу в открывшемся окне. Через обычный <b>start.cmd</b> нажми «Реальные БД» вверху. Для всех восьми нужен полный запуск. <b>core.cmd</b> готовит первые четыре. Исходные данные загрузятся сами.</li>
+ <li>Нажми строку, раскрой «Структура», затем выбери пример и нажми «Выполнить». Для остановки используй <b>stop.cmd</b> или <code>docker compose stop</code>.</li></ol>
+ <p>Адрес 127.0.0.1 ведёт на твой компьютер. Если видишь ошибку 404, обнови архив и запусти start.cmd из новой папки. При первой загрузке могут понадобиться несколько минут.</p>
+ <div class="row">${link('RUN.txt','Запуск подробно')}${link('START.html#'+db+'/play','Площадка без стенда')}</div></section>`;
+}
+function shell(){
+ return `<section class="panel"><div class="row spread"><h2>1. Открой запись</h2><span class="small" id="source"></span></div>
+ <div class="row tools spread"><div class="row" id="objects"></div><input id="filter" type="search" aria-label="Поиск по полученным записям" placeholder="Найти в ответе…" autocomplete="off"></div>
+ <div class="grid"><div><div id="graph"></div><div id="records"></div><div id="count" class="small"></div></div><article class="record" id="record" aria-live="polite"></article></div>
+ <details id="structure"><summary>Структура · как база хранит эти данные</summary><p>${model.schema}</p><pre id="metadata"></pre><div class="small" id="commands"></div></details>
+ </section>
+ <section class="panel" id="editor"><div class="row spread"><h2>2. Задай свой вопрос</h2><span class="pill">${model.lang}</span></div>
+ <div id="examples" class="row tools">${model.samples.map(([name],i)=>`<button data-example="${i}">${name}</button>`).join('')}</div>
+ <div class="split"><div><label for="command" class="small">Измени запрос или выполни готовый</label><textarea id="command" spellcheck="false"></textarea>
+ <div class="row"><button id="send" class="primary big">▶ Выполнить в ${model.name}</button><small>Ctrl + Enter</small></div>
+ <p class="small">Редактор принимает учебные запросы на чтение.${db==='redis'?' Здесь также можно создать бронь ns8:hold:… на 1–120 секунд.':''}</p></div>
+ <div><div class="note" id="hint"></div><div id="qResult" role="status"></div></div></div></section>
+ <div class="row spread block">${link('START.html#'+db,'Задания и отчёт')}${link('inside.html#'+db,'Что происходит внутри')}${link('#'+keys[(keys.indexOf(db)+1)%keys.length],'Дальше · '+models[keys[(keys.indexOf(db)+1)%keys.length]].name)}</div>`;
+}
+const plain=x=>x===null?'NULL':typeof x==='object'?JSON.stringify(x):String(x??'');
+const fmt=x=>esc(plain(x));
+function table(rows,cols,pick=false){
+ if(!rows.length)return '<p>Нет записей. Проверь условия поиска.</p>';
+ return `<div class="table" tabindex="0"><table><thead><tr>${cols.map(c=>`<th title="${esc(fields[c]||c)}">${esc(c)}</th>`).join('')}</tr></thead><tbody>${rows.map((r,j)=>`<tr ${pick?`data-row="${snap.rows[obj].indexOf(r)}" class="pick ${r===record?'selected':''}"`:''}>${cols.map((c,i)=>`<td title="${fmt(r[c])}">${!i&&pick?`<button>${fmt(r[c])}</button>`:pick&&c==='items'&&Array.isArray(r[c])?'× '+r[c].length:fmt(r[c])}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+}
+function rowid(s,r){return s==='links'?r.source+'-'+r.target:String(r[model.sets[s][2]])}
+function graph(){
+ if(db!=='neo'||obj!=='people'||$('#filter').value)return '';
+ const {people,links}=snap.rows;
+ if(!people.length||people.length>10)return '';
+ const xy=new Map(people.map(({id},i)=>[id,[220+158*Math.sin(i*2*Math.PI/people.length),136-108*Math.cos(i*2*Math.PI/people.length)]]));
+ const friends=new Set();
+ const edges=links.map(({source:a,target:b})=>{
+  if(!xy.has(a)||!xy.has(b))return '';
+  const on=a===record?.id||b===record?.id;
+  if(on)friends.add(a===record.id?b:a);
+  const [x,y]=xy.get(a),[u,v]=xy.get(b);
+  return `<line x1="${x}" y1="${y}" x2="${u}" y2="${v}" stroke="${on?'#078767':'#c6d6dc'}" stroke-width="${on?4:1.6}"/>`
+ }).join('');
+ return `<svg viewBox="0 0 440 274" aria-label="Знакомства. Нажми на имя.">${edges}${people.map((p,i)=>{
+  const [x,y]=xy.get(p.id),on=p===record;
+  return `<g data-node="${i}" tabindex="0" role="button" aria-label="${esc(p.name)}" transform="translate(${x} ${y})"><rect x="-45" y="-22" rx="13" width="90" height="44" stroke="#429487" fill="${on?'#096451':friends.has(p.id)?'#d8f6e8':'white'}"/><text text-anchor="middle" fill="${on?'white':'#15354b'}" y="-2">${esc(p.name)}<tspan x="0" dy="16" class="gid">${esc(p.id)}</tspan></text></g>`
+ }).join('')}</svg><details><summary>Посмотреть людей в таблице</summary>${table(people,['id','name'],true)}</details>`;
+}
+function describe(r){
+ const a=[],add=(d,o,k,t)=>{if(k!=null)a.push(link(url(d,o,k),t+' '+k))};
+ let note='';
+ const member=r.member??r.client??(obj==='people'?r.id:null);
+ if(member){
+  if(db!=='neo')add('neo','people',member,'Человек');
+  if(db!=='mongo')a.push(link(url('mongo','sales','~'+member),'Чеки '+member));
+  if(db!=='cass')a.push(link(url('cass','visits','~'+member),'Визиты '+member));
+  if(db!=='pg')a.push(link(url('pg','rides','~'+member),'Прокат '+member));
+ }
+ if(obj==='sales'){
+  note=(r.status==='refunded'?'Возврат. Исключи чек из оплаченных. ':'Сумма покупки хранится в paid. ')+'В items смотри код услуги sku, количество qty и цену единицы price.';
+  add('mongo','tariffs',r.tariff,'Тариф');if(r._id==='P17')add('redis','keys','ns8:paid:P17','Копия суммы');
+ }
+ if(obj==='tariffs'){
+  note='Поле now хранит текущую цену. Найди чеки с тем же тарифом и сравни суммы.';
+  a.push(link(url('mongo','sales','~'+r._id),'Чеки '+r._id));
+  if(r._id==='T8')add('redis','keys','ns8:price:T8','Цена в Redis');
+ }
+ if(db==='redis'){
+  note=r.type==='hash'?'seats — число мест, minutes — длительность занятия.':r.ttl>=0?'Временный ключ. Значение TTL зафиксировано при чтении. Нажми «Обновить данные».':'Значение по этому ключу хранится без срока удаления.';
+  const id=r.key.split(':').pop();
+  if(r.key.startsWith('ns8:price:'))add('mongo','tariffs',id,'Тариф');
+  if(r.key.startsWith('ns8:paid:'))add('mongo','sales',id,'Чек');
+  if(r.key.startsWith('ns8:hold:')&&typeof r.value==='string')add('neo','people',r.value,'Владелец');
+ }
+ if(obj==='people'){
+  note='Нажми на имя знакомого. Зелёные линии показывают один переход от выбранного человека.';
+  for(const edge of snap.rows.links){
+   if(![edge.source,edge.target].includes(r.id))continue;
+   const id=edge.source===r.id?edge.target:edge.source;add('neo','people',id,snap.rows.people.find(p=>p.id===id)?.name||'Друг')
+  }
+ }
+ if(obj==='links'){add('neo','people',r.source,'Начало');add('neo','people',r.target,'Конец')}
+ if(obj==='visits'){
+  note='Сравни дату, номер визита и филиал в двух системах. Это отдельные копии одного события.';
+  a.unshift(link(url(db==='cass'?'analytics':'cass','visits',r.visit_id),r.visit_id+' в '+(db==='cass'?'ClickHouse':'Cassandra')));
+ }
+ if(obj==='points'||obj==='docs'){
+  note='Один и тот же номер занятия связывает описание в поиске и точку в рекомендациях.';
+  add(obj==='points'?'search':'vectors',obj==='points'?'docs':'points',r.id,obj==='points'?'Текст занятия':'Вектор занятия');
+ }
+ if(obj==='equipment'){
+  const history=snap.rows.rides.filter(q=>q.bike===r.bike);
+  note=history.length?'Выдачи этого велосипеда связаны с ним по bike. Проверь returned у каждой.':'В просмотренных выдачах этого велосипеда нет.';
+  for(const q of history)add('pg','rides',q.ride,'Выдача');
+ }
+ if(obj==='rides'){note=r.returned===null?'NULL — время возврата не записано.':'Возврат зарегистрирован.';add('pg','equipment',r.bike,'Велосипед')}
+ return `${note?`<p class="note">${esc(note)}</p>`:''}${a.length?`<div class="small">Связанные записи по коду</div><div class="row">${a.join('')}</div>`:''}`;
+}
+function value(k,x){
+ if(!x||typeof x!=='object')return fmt(x);
+ if(k==='vector'&&Array.isArray(x))return x.map((n,i)=>`<div class="metric"><span>${Number(n).toFixed(2)}</span><div class="track"><i style="width:${Math.min(100,Math.abs(Number(n))*100)}%"></i></div></div>`).join('');
+ return `<details ${k==='items'?'':'open'}><summary>${Array.isArray(x)?'Элементы · '+x.length:'Поля'}</summary><pre>${pretty(x)}</pre></details>`;
+}
+function render(){
+ const filter=$('#filter').value.trim().toLowerCase(),all=snap.rows[obj];
+ const rows=all.filter(r=>!filter||Object.values(r).some(x=>plain(x).toLowerCase().includes(filter)));
+ if(!rows.includes(record))record=rows[0];
+ $('#objects').innerHTML=Object.entries(model.sets).map(([k,[label,name]])=>`<button data-set="${k}" aria-pressed="${obj===k}">${label} · ${name} (${snap.rows[k].length})</button>`).join('');
+ const g=graph(),container=$('#records'),scroll=container.firstElementChild;
+ const pos=[scroll?.scrollTop||0,scroll?.scrollLeft||0];
+ $('#graph').innerHTML=g;
+ container.innerHTML=g?'':table(rows,active().slice(2),true);
+ if(container.firstElementChild)container.firstElementChild.scrollTo(...pos.reverse());
+ $('#count').textContent='Показано '+rows.length+' из '+all.length+' полученных · фильтр по загруженным записям'+(all.length===100?' · лимит 100':'');
+ const panel=$('#record');panel.scrollTop=0;
+ panel.innerHTML=!record?'<p>Совпадений нет. Очисти фильтр или выбери другой набор.</p>':`<div class="tag">${active()[1]} / ${esc(rowid(obj,record))}</div><dl>${Object.entries(record).map(([k,v])=>`<dt>${esc(k)}<small>${esc(fields[k])}</small></dt><dd>${value(k,v)}</dd>`).join('')}</dl>${describe(record)}<details><summary>Исходная запись · JSON</summary><pre>${pretty(record)}</pre></details>`;
+}
+
+const clients={
+ "mongo": [
+  "https://www.mongodb.com/docs/compass/connect/",
+  "В Compass нажми Add new connection, вставь адрес, нажми Connect. Открой club8 → sales → Documents. В Filter вставь только {\"_id\":\"P17\"} и нажми Find.",
+  "mongodb://127.0.0.1:27028/club8?directConnection=true"
+ ],
+ "redis": [
+  "https://redis.io/docs/latest/operate/redisinsight/install/install-on-desktop/",
+  "В Redis Insight добавь локальную базу по адресу ниже. DB 0, пароль не задан. Открой Browser, введи ns8:* в фильтр ключей, нажми ns8:class:Y17.",
+  "redis://127.0.0.1:16379"
+ ],
+ "neo": [
+  "https://neo4j.com/docs/browser/operations/dbms-connection/",
+  "В Neo4j Browser при запросе подключения укажи bolt://127.0.0.1:17687 и режим без аутентификации. В верхней строке выполни запрос и выбери вид Graph. Если предложен другой порт, введи :server connect и исправь адрес.",
+  "MATCH p=(:Club8)-[:FRIEND]->(:Club8) RETURN p LIMIT 25",
+  "http://127.0.0.1:17474/browser/"
+ ],
+ "cass": [
+  "https://cassandra.apache.org/doc/stable/cassandra/managing/tools/cqlsh.html",
+  "В графическом клиенте с поддержкой Cassandra укажи узел 127.0.0.1, порт 19042, дата-центр datacenter1, пространство ns8. Встроенный cqlsh доступен и без проброса порта. Из папки Student выполни docker compose exec cass cqlsh и вставь запрос с точкой с запятой.",
+  "SELECT * FROM ns8.visits_by_member WHERE member='A42' AND ym='2026-03';"
+ ],
+ "vectors": [
+  "https://qdrant.tech/documentation/web-ui/",
+  "В Dashboard открой Collections → club8. Для просмотра в Console отправь команду ниже. В ответе раскрой result, посмотри vector и payload.",
+  "GET collections/club8/points/1",
+  "http://127.0.0.1:16333/dashboard"
+ ],
+ "search": [
+  "https://docs.opensearch.org/latest/dashboards/getting-started/explore-dev-tools/",
+  "Ссылка откроет реальный JSON индекса в браузере. В Postman создай запрос GET по тому же адресу и нажми Send. Замени 7 на 1 в адресе ниже, чтобы запросить другой документ. Отдельная программа Dashboards в комплект не входит.",
+  "http://127.0.0.1:19200/club8/_doc/7",
+  "http://127.0.0.1:19200/club8/_search?size=7"
+ ],
+ "analytics": [
+  "https://clickhouse.com/docs/interfaces/http",
+  "В Play укажи адрес http://127.0.0.1:18123, пользователя club и учебный пароль local_club_only. Вставь запрос и нажми Run.",
+  "SELECT club, count() FROM club.ns8_visits GROUP BY club",
+  "http://127.0.0.1:18123/play"
+ ],
+ "pg": [
+  "https://www.pgadmin.org/docs/pgadmin4/latest/server_dialog.html",
+  "В pgAdmin выбери Servers → Register → Server. На вкладке General введи имя «Учебный клуб». На Connection заполни поля ниже и нажми Save. Раскрой Databases → club → Schemas → public → Tables. Правая кнопка по ns8_rides → View/Edit Data → All Rows.",
+  "Host name/address     127.0.0.1\nPort                  15432\nMaintenance database  club\nUsername              club\nPassword              local_club_only"
+ ]
+};
+
+function nativeGuide(){
+ const [docs,info,params,web]=clients[db];
+ return `<section class="panel guide"><div class="tag">Дополнительно · для демонстрации</div><h2>${model.name} через ${model.native}</h2>
+ <p>Для обычного урока достаточно общего просмотра. Внешний клиент получает прямой доступ к этой же учебной базе и может менять данные. Используй только свой компьютер и вымышленные записи.</p>
+ <ol><li>Сначала запусти полный стенд из свежей папки Student. На Windows дважды щёлкни <b>clients.cmd</b> и нажми <b>${keys.indexOf(db)+1}</b>. Включится локальное подключение к ${model.name} на два часа. На Mac и Linux выполни в терминале этой папки команду ниже.</li></ol>
+ <pre>docker compose -f clients.yaml up -d client-${db}</pre>
+ <p><b>2. ${web?'Открой ссылку после запуска.':'Открой отдельное приложение.'}</b> ${esc(info)}</p>
+ ${web?`<a class="btn primary" target="_blank" rel="noopener noreferrer" href="${web}">Открыть ${model.native} ↗</a>`:''}
+ <pre>${esc(params)}</pre>
+ <p><b>3. После показа закрой прямой доступ.</b> В Windows нажми 0 в clients.cmd, чтобы закрыть все дополнительные подключения. Для остановки только этой базы выполни в папке Student</p>
+ <pre>docker compose -f clients.yaml stop client-${db}</pre>
+ <p class="small">Доступ ограничен адресом 127.0.0.1. Не публикуй порты в сети. Если порт занят, используй общий просмотр. Дополнительные приложения не устанавливаются автоматически.</p>
+ <div class="row"><a class="btn primary" href="#${db}">← К записям ${model.name}</a><a href="${docs}" target="_blank" rel="noopener noreferrer">Документация ↗</a></div></section>`;
+}
+
+
+async function api(path,body){
+ const res=await fetch('/'+path,{signal:AbortSignal.timeout(21000),cache:'no-store',...(body?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}:{})});
+ const data=await res.json();
+ if(!res.ok)throw Error(data.error||'Ошибка подключения');
+ return data;
+}
+function errorMsg(err){
+ return `<p class="alert">${esc(err.message)}<br>Проверь, что Docker запущен. При ошибке запроса попробуй исходный пример.</p>`;
+}
+function example(i){
+ const [,query,hint]=model.samples[i];
+ const box=$('#command');
+ box.value=query;box.rows=Math.min(9,Math.max(3,query.split('\n').length+1));
+ $('#hint').textContent=hint;
+ document.querySelectorAll('[data-example]').forEach(el=>el.setAttribute('aria-pressed',String(+el.dataset.example===i)));
+ resetAnswer();
+}
+function resetAnswer(){
+ request++;
+ $('#send').disabled=false;
+ $('#qResult').innerHTML='<p class="small">Здесь появится ответ базы после запуска.</p>'
+}
+function showResult(data,elapsed){
+ const list=Array.isArray(data)?data:[data],cols=[...new Set(list.flatMap(r=>Object.keys(r||{})))];
+ const items=!list.length?'<p>База вернула пустой результат. Проверь фильтр.</p>':
+  cols.length&&list.every(row=>row&&typeof row==='object')?table(list,cols):'';
+ return `<p><b>${model.name} · ${stamp()}</b> <span class="pill">${elapsed} мс с передачей</span></p>${items}<details ${items?'':'open'}><summary>Ответ редактора · JSON</summary><pre>${pretty(data)}</pre></details>`;
+}
+async function execute(){
+ if($('#send').disabled)return;
+ const q=$('#command').value.trim(),serial=++request,k=db;
+ $('#send').disabled=true;
+ $('#qResult').textContent='Отправляем запрос…';
+ const begin=performance.now();
+ try{
+  const {result}=await api('query',{db:k,text:q});
+  if(request!==serial)return;
+  $('#qResult').innerHTML=showResult(result,Math.round(performance.now()-begin));
+  if(db==='redis'){
+   const fresh=await api('inspect',{db:k});
+   if(request!==serial)return;
+   const hold=q.match(/\bns8:hold:[\w:-]+/);
+   snap=fresh;
+   $('#filter').value='';
+   record=snap.rows.keys.find(r=>r.key===(hold?.[0]||record?.key));
+   meta();render();
+  }
+ }catch(err){if(request===serial)$('#qResult').innerHTML=errorMsg(err)}
+ finally{if(request===serial)$('#send').disabled=false}
+}
+function meta(){
+ $('#metadata').textContent=JSON.stringify(snap.structure,null,2);
+ $('#commands').textContent='Что запросил просмотр · '+snap.command;
+ $('#source').textContent='Получено из '+model.name+' · '+stamp();
+}
+function choose(index){
+ record=snap.rows[obj][index];render();
+ if(innerWidth<1141)$('#record').scrollIntoView({block:'nearest'});
+}
+function wire(){
+ $('#filter').oninput=render;
+ $('#objects').onclick=e=>{
+  const b=e.target.closest('[data-set]');if(!b)return;
+  location.hash=url(db,b.dataset.set);
+  if(b.dataset.set===obj){$('#filter').value='';render()}
+ };
+ $('#examples').onclick=e=>{const b=e.target.closest('[data-example]');if(b)example(+b.dataset.example)};
+ $('#records').onclick=$('#graph').onclick=e=>{
+  const b=e.target.closest('[data-row],[data-node]');if(b)choose(+(b.dataset.row??b.dataset.node));
+ };
+ $('#graph').onkeydown=e=>{
+  if(e.target.matches('[data-node]')&&['Enter',' '].includes(e.key)){
+   e.preventDefault();const i=e.target.dataset.node;choose(+i);$('[data-node="'+i+'"]')?.focus()
+  }
+ };
+ $('#send').onclick=execute;
+ $('#command').oninput=()=>{
+  resetAnswer();
+  $('#hint').textContent='Запрос изменён. Выполни его и сравни результат с исходным примером.';
+  document.querySelectorAll('[data-example]').forEach(el=>el.setAttribute('aria-pressed','false'));
+ };
+ $('#command').onkeydown=e=>{if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)){e.preventDefault();execute()}};
+}
+function loadRows(target){
+ record=target&&!target.startsWith('~')?snap.rows[obj].find(r=>rowid(obj,r)===target):undefined;
+ $('#filter').value=target?.startsWith('~')?target.slice(1):'';
+ if(target&&!target.startsWith('~')&&!record)$('#filter').value=target;
+ meta();render();
+}
+function route(){
+ const [k,o,id]=location.hash.slice(1).split('/');
+ let item='';try{item=decodeURIComponent(id||'')}catch{}
+ return [keys.includes(k)?k:'mongo',o,item]
+}
+async function openDB(preserve=false){
+ const serial=++session;request++;
+ const [k,o,target]=route();
+ const saved=preserve&&$('#command')?{text:$('#command').value,filter:$('#filter').value,chosen:record&&rowid(obj,record),hint:$('#hint').textContent,task:$('[data-example][aria-pressed=true]')?.dataset.example}:null;
+ db=k;model=models[k];obj=Object.hasOwn(model.sets,o)?o:Object.keys(model.sets)[0];record=null;snap=null;
+ document.title=model.name+' · Базы клуба';side();
+ const top=intro();
+ const show=html=>{$('#main').innerHTML=top+html;if($('#refresh'))$('#refresh').onclick=()=>openDB(true)};
+ if(!live){show(setup()+(o==='client'?nativeGuide():''));return}
+ if(o==='client'){show(nativeGuide());return}
+ show('<div role="status">Запрашиваем '+model.name+'…</div>');
+ try{
+  const state=await api('status');
+  if(serial!==session)return;
+  health=state;side();
+  const status=state[db];
+  if(!status?.ready){
+   show(`<section class="panel" id="waiting"><h2>${status?.off?'Нужен полный стенд':'База запускается…'}</h2><p>${esc(status?.message)}</p><p>${status?.off?'Останови короткий режим через stop.cmd и запусти start.cmd.':'Проверяем готовность каждые 6 секунд.'}</p></section>`);return
+  }
+  const fresh=await api('inspect',{db});
+  if(serial!==session)return;
+  snap=fresh;show(shell());wire();example(0);
+  loadRows(target);
+  if(saved){
+   $('#command').value=saved.text;$('#hint').textContent=saved.hint;
+   document.querySelectorAll('[data-example]').forEach(el=>el.setAttribute('aria-pressed',String(el.dataset.example===saved.task)));
+   $('#filter').value=saved.filter;record=snap.rows[obj].find(r=>rowid(obj,r)===saved.chosen);render()
+  }
+ }catch(err){if(serial===session)show(errorMsg(err))}
+}
+window.addEventListener('hashchange',()=>{window.scrollTo(0,0);openDB()});
+if(live)setInterval(async()=>{
+ if(polling||document.hidden)return;
+ polling=true;
+ try{
+  const h=await api('status');
+  if(JSON.stringify(h)!==JSON.stringify(health)){health=h;side()}
+  if($('#waiting')&&h[db]?.ready)openDB()
+ }catch{
+  health={};side();
+  if($('#source'))$('#source').textContent='Нет связи · показан прошлый ответ. Нажми «Обновить данные».';
+ }finally{polling=false}
+},6000);
+openDB();
+
+</script></body></html>

@@ -1,5 +1,9 @@
 # Смена в клубе
 
+[Реальные БД · как открыть все восемь](https://kkatyame-bit.github.io/nosql-trainer/explorer.html) · [Просмотр после запуска Docker](http://127.0.0.1:18480/explorer.html)
+
+В свежей папке Student запусти start.cmd. Открой «Реальные БД», выбери запись, перейди к связанным данным, раскрой структуру и выполни запрос. Для отдельного клиента нажми на его название возле заголовка базы.
+
 [![Состояние сборки](https://github.com/kkatyame-bit/nosql-trainer/actions/workflows/pages.yml/badge.svg?branch=main)](https://github.com/kkatyame-bit/nosql-trainer/actions/workflows/pages.yml) · [Сборки и публикации сайта](https://github.com/kkatyame-bit/nosql-trainer/actions/workflows/pages.yml)
 
 [Новые практикумы фестиваля](studio/index.html) · [Интеграции](integrations/index.html) · [Брокеры](brokers/index.html) · [Архитектура](design/index.html) · [Как запустить стенд](studio/README.md)

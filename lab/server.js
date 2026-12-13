@@ -116,12 +116,18 @@ const query={
   finally{await c.query('ROLLBACK');c.release()}
  }
 };
+const inspect=require('./inspect')({mdb,redis,cypher,cass,call,qurl,surl,ch,pg});
 const keys=Object.keys(seed),status=Object.create(null);
 async function bootstrap(k){
  if(process.env.CORE_ONLY==='1'&&keys.indexOf(k)>=4){status[k]={ready:false,off:true,message:'Отключено в базовом режиме'};return}
  status[k]={ready:false,message:'Подготовка базы…'};
  for(;;)try{
-   await seed[k]();status[k]={ready:true,message:'Готово'};console.log(k+' ready');return
+   if(process.env.CLUB_EXISTING==='1'){
+     if(k==='redis'&&!redis.isOpen)await redis.connect();
+     if(k==='cass')await cass.connect();
+     await inspect[k]();
+   }else await seed[k]();
+   status[k]={ready:true,message:'Готово'};console.log(k+' ready');return
  }catch(e){status[k].message='Ожидаем базу · '+e.message.slice(0,150);console.log(k,e.message.slice(0,160));await sleep(4500)}
 }
 const server=http.createServer(async(req,res)=>{
@@ -143,13 +149,13 @@ const server=http.createServer(async(req,res)=>{
    }
    return send(200,{plans})
   }
-  if(req.method==='GET'&&/^\/(?:index\.html|architecture\.html|inside\.html|services\.html|engine\.html|speed\.html|scale\.html|workbook\.html|Workbook\.pdf|opening\.png|TZ\.html|TZ\.txt|practice\.html|club\.png|data\/[a-z0-9-]+\.[a-z]+)$/.test(req.url)){
+  if(req.method==='GET'&&/^\/(?:explorer\.html|index\.html|architecture\.html|inside\.html|services\.html|engine\.html|speed\.html|scale\.html|workbook\.html|Workbook\.pdf|opening\.png|TZ\.html|TZ\.txt|practice\.html|club\.png|data\/[a-z0-9-]+\.[a-z]+)$/.test(req.url)){
    const file='course'+req.url;
    if(!fs.existsSync(file))return send(404,{error:'Файл не найден'});
    if(file.endsWith('png')){res.writeHead(200,{'Content-Type':'image/png','Cache-Control':'private,max-age=3600'});return res.end(fs.readFileSync(file))}
    return send(200,fs.readFileSync(file),file.endsWith('html')?'text/html':file.endsWith('.pdf')?'application/pdf':'text/plain')
   }
-  if(req.method!=='POST'||!['/query','/pg-demo'].includes(req.url))return send(404,{error:'Нет такой страницы'});
+  if(req.method!=='POST'||!['/query','/pg-demo','/inspect'].includes(req.url))return send(404,{error:'Нет такой страницы'});
   check(req.headers.origin==='http://'+req.headers.host&&req.headers['content-type']==='application/json','Запускай запросы со страницы стенда.');
   let raw='';req.setEncoding('utf8');for await(const chunk of req){raw+=chunk;check(raw.length<16000,'Слишком большой запрос.')}
   if(req.url==='/pg-demo'){
@@ -158,6 +164,7 @@ const server=http.createServer(async(req,res)=>{
   }
   const {db,text}=json(raw);
   check(keys.includes(db)&&status[db].ready,'База ещё не готова. Подожди несколько секунд.');
+  if(req.url==='/inspect')return send(200,await inspect[db]());
   const q=String(text||'').trim().replace(/;$/,'').trim();
   check(q.length>0&&!q.includes(';'),'Принимается один запрос за раз. В Redis разделяй команды переводом строки.');
   const result=await query[db](q);return send(200,{result})
