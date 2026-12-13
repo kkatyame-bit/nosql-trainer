@@ -14,7 +14,7 @@ MODULES = ("integrations", "brokers", "design")
 FILES = set("""
 README.md RUN.txt index.html trainer.html START.html practice.html worksheet.html
 TZ.html TZ.txt club.png opening.png architecture.html inside.html services.html engine.html
-workbook.html Workbook.pdf speed.html scale.html start.cmd core.cmd stop.cmd
+workbook.html Workbook.pdf NoSQL-90-Student.pdf speed.html scale.html start.cmd core.cmd stop.cmd
 compose.yaml .dockerignore lab/.dockerignore lab/Dockerfile lab/package.json
 lab/package-lock.json lab/data.js lab/desk.html lab/server.js lab/pg-demo.js
 data/01-mongo.json data/02-redis.txt data/03-graph.cypher data/04-visits.cql
