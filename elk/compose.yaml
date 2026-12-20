@@ -1,0 +1,53 @@
+name: club8-elastic
+services:
+  elasticsearch:
+    image: docker.elastic.co/elasticsearch/elasticsearch:9.3.2
+    environment:
+      discovery.type: single-node
+      node.store.allow_mmap: "false"
+      xpack.security.enabled: "false"
+      xpack.ml.enabled: "false"
+      ES_JAVA_OPTS: "-Xms512m -Xmx512m"
+    networks: [lesson]
+    mem_limit: 1536m
+    healthcheck:
+      test: ["CMD-SHELL", "curl --silent --fail http://localhost:9200/_cluster/health > /dev/null"]
+      interval: 8s
+      timeout: 5s
+      retries: 30
+  logstash:
+    image: docker.elastic.co/logstash/logstash:9.3.2
+    environment:
+      LS_JAVA_OPTS: "-Xms256m -Xmx256m"
+      PIPELINE_WORKERS: "1"
+    depends_on:
+      elasticsearch:
+        condition: service_healthy
+    volumes:
+      - ./club.conf:/usr/share/logstash/pipeline/logstash.conf:ro
+      - ./events.ndjson:/sample/events.ndjson:ro
+    networks: [lesson]
+    mem_limit: 896m
+  kibana:
+    image: docker.elastic.co/kibana/kibana:9.3.2
+    environment:
+      ELASTICSEARCH_HOSTS: '["http://elasticsearch:9200"]'
+      SERVER_HOST: "0.0.0.0"
+      TELEMETRY_ENABLED: "false"
+      NEWSFEED_ENABLED: "false"
+    ports: ["127.0.0.1:15602:5601"]
+    networks: [lesson, local]
+    depends_on:
+      elasticsearch:
+        condition: service_healthy
+    mem_limit: 1536m
+networks:
+  lesson:
+    internal: true
+    ipam:
+      config:
+        - subnet: "${CLUB8_ELK_BACK:-10.253.81.0/28}"
+  local:
+    ipam:
+      config:
+        - subnet: "${CLUB8_ELK_UI:-10.253.81.16/28}"

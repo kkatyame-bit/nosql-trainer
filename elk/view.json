@@ -1,0 +1,8 @@
+{
+  "data_view": {
+    "id": "club8-logs-view",
+    "title": "club8-logs*",
+    "name": "Club8 Logs",
+    "timeFieldName": "@timestamp"
+  }
+}
