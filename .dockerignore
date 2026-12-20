@@ -3,6 +3,7 @@
 !lab/*.js
 !lab/package*.json
 !lab/desk.html
+!clients.html
 !explorer.html
 !index.html
 !architecture.html

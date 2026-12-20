@@ -1,0 +1,8 @@
+{"seq":1,"trace_id":"T16","service":"gateway","status":200,"duration_ms":48,"message":"Профиль клиента открыт"}
+{"seq":2,"trace_id":"T17","service":"gateway","status":202,"duration_ms":8,"message":"Приняли запрос на оплату P17"}
+{"seq":3,"trace_id":"T17","service":"payment","status":200,"duration_ms":122,"message":"Банк подтвердил оплату P17"}
+{"seq":4,"trace_id":"T18","service":"catalog","status":200,"duration_ms":18,"message":"Список занятий загружен"}
+{"seq":5,"trace_id":"T17","service":"receipt","status":503,"duration_ms":805,"message":"Сервис чеков недоступен"}
+{"seq":6,"trace_id":"T17","service":"gateway","status":502,"duration_ms":972,"message":"Не удалось выдать чек клиенту"}
+{"seq":7,"trace_id":"T19","service":"payment","status":504,"duration_ms":2010,"message":"Истекло время ожидания банка"}
+{"seq":8,"trace_id":"T20","service":"receipt","status":200,"duration_ms":50,"message":"Чек выдан по другой операции"}

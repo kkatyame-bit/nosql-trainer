@@ -28,6 +28,7 @@ FILES.update(f"{m}/{f}" for m in MODULES for f in ("index.html", "task.md", "wor
 FILES.update(("design/workshop.html", "studio/design.js"))
 FILES.update(("studio/tickets.js", "studio/ticket-contract.js", "brokers/producer.html", "brokers/kafka.postman_collection.json"))
 FILES.update(("studio/meeting.js", "integrations/meeting.html", "integrations/2gis.html", "integrations/2gis.postman_collection.json"))
+FILES.update(["clients.html","panels.cmd","panels-stop.cmd","panels.yaml","elk/compose.yaml","elk/club.conf","elk/events.ndjson","elk/view.json","elk/default.json","elk/start.cmd","elk/stop.cmd"])
 
 
 def require(condition, error):

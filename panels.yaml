@@ -1,0 +1,53 @@
+name: club8-lesson
+# Supervised classroom use, on one Windows PC per pair. All published ports are loopback-only.
+services:
+  insight:
+    image: redis/redisinsight@sha256:2c4684628233e6f3aee1d8279b54cd19f420afb64b8ce6d9cc477919c234373d
+    environment:
+      RI_REDIS_HOST: redis
+      RI_REDIS_PORT: "6379"
+      RI_REDIS_DB: "0"
+      RI_REDIS_ALIAS: "Фитнес-клуб · Redis"
+    volumes: [insight_data:/data]
+    ports: ["127.0.0.1:15540:5540"]
+    networks: [local, lab]
+    mem_limit: 512m
+  ch-ui:
+    image: ghcr.io/caioricciuti/ch-ui@sha256:64cf58eb282e0361da36b8ad3fa4790448d1a7faf82d292f9cfaafd3e034a8ce
+    environment:
+      APP_URL: "http://127.0.0.1:13488"
+      CLICKHOUSE_URL: "http://analytics:8123"
+      CONNECTION_NAME: "Club ClickHouse"
+      ALLOW_LOGIN_URL: "false"
+    ports: ["127.0.0.1:13488:3488"]
+    volumes: [ch_data:/app/data]
+    networks: [local, lab]
+    mem_limit: 384m
+  pgweb:
+    image: sosedoff/pgweb:0.16.2
+    command: ["--readonly", "--lock-session"]
+    environment:
+      PGWEB_DATABASE_URL: "postgres://club:local_club_only@pg:5432/club?sslmode=disable"
+    ports: ["127.0.0.1:18081:8081"]
+    networks: [local, lab]
+    mem_limit: 192m
+  dashboards:
+    image: opensearchproject/opensearch-dashboards:2.17.1
+    environment:
+      OPENSEARCH_HOSTS: '["http://search:9200"]'
+      DISABLE_SECURITY_DASHBOARDS_PLUGIN: "true"
+      SERVER_HOST: "0.0.0.0"
+    ports: ["127.0.0.1:15601:5601"]
+    networks: [local, lab]
+    mem_limit: 1024m
+networks:
+  local:
+    ipam:
+      config:
+        - subnet: "${CLUB8_PANELS_UI:-10.253.81.80/28}"
+  lab:
+    external: true
+    name: clubnosql8_private
+volumes:
+  insight_data: {}
+  ch_data: {}

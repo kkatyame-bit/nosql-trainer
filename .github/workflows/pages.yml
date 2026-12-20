@@ -39,6 +39,9 @@ jobs:
         run: |
           docker compose -f compose.yaml --profile full config --quiet
           docker compose -f studio/compose.yaml --profile full config --quiet
+          docker compose -f panels.yaml config --quiet
+          docker compose -f clients.yaml --profile "*" config --quiet
+          docker compose -f elk/compose.yaml config --quiet
 
       - name: Подготовить артефакт GitHub Pages
         uses: actions/upload-pages-artifact@v5
